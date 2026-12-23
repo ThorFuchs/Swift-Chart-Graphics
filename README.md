@@ -2,7 +2,7 @@
 
 Native charts for prepared data, drawn with Swift Charts and SwiftUI and styled by Swift-Styles. Swift 6.4 · macOS 15+ · iOS 18+.
 
-The package draws 134 chart profiles. Each one has an input contract, checks its data, and gives the same drawing on screen and in a PDF. [Evidence/report.json](Evidence/report.json) lists the state of every profile. There is no release yet.
+The package draws 134 chart profiles. Each one has an input contract, checks its data, and gives the same drawing on screen and in a PDF. [Evidence/report.json](Evidence/report.json) lists the state of every profile. There is no release yet, and iOS apps cannot be signed until Swift-Styles renames a folder, see [Limits](Documentation/Limits.md).
 
 [Architecture](Documentation/Architecture.md) · [Profile index](Documentation/Profiles.md) · [Limits](Documentation/Limits.md) · [Plan](Documentation/Plan.md) · [Contracts](Contracts/README.md)
 

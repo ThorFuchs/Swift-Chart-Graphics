@@ -1,0 +1,550 @@
+{
+ "reviewer": "Claude, from the pictures at 480 × 270 px",
+ "date": "2026-12-23",
+ "profiles": {
+  "keyed-measures/bar/diverging-bar": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/bar/diverging-stacked-bar": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/bar/faceted-category-column": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/bar/grouped-column": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/bar/horizontal-ranked-bar": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/bar/horizontal-stacked-composition": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/bar/horizontal-stacked-proportion": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/bar/overlapping-category-bars": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/bar/pictorial-magnitude-bar": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/bar/population-pyramid": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/bar/stacked-absolute-column": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/bar/stacked-proportion-column": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/bar/vertical-category-column": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/bullet/target-bullet": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/composition/concentric-ring-composition": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/composition/radial-part-to-whole": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/dot/category-change-arrow": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/dot/category-dot": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/dot/category-range-comparison": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/dot/lollipop-comparison": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/dot/point-interval-estimate": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/marimekko/marimekko": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/polar-area/directional-frequency-rose": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/polar-area/radial-rose-area": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/seat-layout/prepared-semicircular-seat-map": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/unit/isotype-unit": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/unit/waffle-composition": {
+   "reviewed": true,
+   "limits": []
+  },
+  "keyed-measures/unit-subset/count-proportion-unit-strip": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/box/grouped-sample-boxplot": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/box/prepared-boxplot": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/density/overlapping-density-curves": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/density/ridgeline-density": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/density/violin-density": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/directional/directional-frequency-rose": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/dot/grouped-strip-with-summary": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/dot/ordinal-strip-plot": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/estimate-interval/forest-effect-interval": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/estimate-interval/mean-error-band": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/estimate-interval/point-interval-estimate": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/histogram/barcode-distribution": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/histogram/cumulative-distribution": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/histogram/empirical-cdf": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/histogram/overlapping-frequency-histogram": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/histogram/prebinned-frequency": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/histogram/relative-frequency-histogram": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/histogram/repeated-histograms": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/histogram/sample-frequency-histogram": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/histogram/stacked-frequency-histogram": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/histogram/variable-width-density-histogram": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/model-diagnostic/empirical-theoretical-density": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/quantile/quantile-quantile": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/scatter/rectangular-binned-bubble": {
+   "reviewed": true,
+   "limits": []
+  },
+  "sample-populations/unit/stacked-observation-dots": {
+   "reviewed": true,
+   "limits": []
+  },
+  "multivariate-observations/parallel-coordinates/parallel-coordinate-profile": {
+   "reviewed": true,
+   "limits": []
+  },
+  "multivariate-observations/radar/radar-profile": {
+   "reviewed": true,
+   "limits": []
+  },
+  "multivariate-observations/scatter/bounded-observation-zones": {
+   "reviewed": true,
+   "limits": []
+  },
+  "multivariate-observations/scatter/diverging-color-scatter": {
+   "reviewed": true,
+   "limits": []
+  },
+  "multivariate-observations/scatter/faceted-scatter": {
+   "reviewed": true,
+   "limits": []
+  },
+  "multivariate-observations/scatter/grouped-scatter": {
+   "reviewed": true,
+   "limits": []
+  },
+  "multivariate-observations/scatter/image-scatter": {
+   "reviewed": true,
+   "limits": []
+  },
+  "multivariate-observations/scatter/polar-position-scatter": {
+   "reviewed": true,
+   "limits": []
+  },
+  "multivariate-observations/scatter/proportional-area-bubble": {
+   "reviewed": true,
+   "limits": []
+  },
+  "multivariate-observations/scatter/quadrant-reference-scatter": {
+   "reviewed": true,
+   "limits": []
+  },
+  "multivariate-observations/scatter/text-scatter": {
+   "reviewed": true,
+   "limits": []
+  },
+  "multivariate-observations/scatter/xy-scatter": {
+   "reviewed": true,
+   "limits": []
+  },
+  "multivariate-observations/ternary/ternary-composition": {
+   "reviewed": true,
+   "limits": []
+  },
+  "multivariate-observations/vector-arrows/paired-displacement-arrows": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/area/centered-streamgraph": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/area/faceted-area-series": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/area/gapped-area": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/area/overlapping-area-series": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/area/rank-ribbon": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/area/stacked-absolute-area": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/area/stacked-proportion-area": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/area/zero-baseline-area": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/bar/consecutive-period-change": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/bar/ordinal-period-column": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/bar/radial-seasonal-bars": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/connected-scatter/connected-scatter": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/difference/difference-area": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/difference/forecast-interval-bands": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/difference/interval-range-series": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/difference/line-with-band": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/directional/directional-line-profile": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/financial/ohlc-candlestick": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/financial/renko-price-chart": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/funnel/ordered-stage-funnel": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/funnel/stage-funnel-comparison": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/index/relative-index-line": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/line/cumulative-sum-line": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/line/faceted-series": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/line/gapped-line": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/line/numeric-line": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/line/numeric-multiseries-line": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/line/residual-over-time": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/line/seasonal-cycle-plot": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/line/series-with-reference": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/line/weighted-series-path": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/model-diagnostic/roc-curve": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/rank-change/rank-bump-series": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/rank-change/slope-comparison": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/rank-frames/ranked-bar-sequence": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/signal-ridge/ordered-signal-ridgeline": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/state-timing/state-timing-traces": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/tensor-heatmap/diverging-value-stripes": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/timeline/interval-timeline": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/timeline/ordered-event-timeline": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/timeline/route-time-diagram": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/timeline/temporal-period-column": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-series/waterfall/waterfall-contributions": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-grids/heatmap-records/categorical-heatmap": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-grids/heatmap-records/temporal-heatmap": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-grids/matrix-of-views/matrix-of-views": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-grids/raster-grid/continuous-grid-heatmap": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-grids/scatter/ordinal-bubble-matrix": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-grids/seat-grid/seat-grid": {
+   "reviewed": true,
+   "limits": []
+  },
+  "indexed-grids/tensor-heatmap/correlation-matrix": {
+   "reviewed": true,
+   "limits": []
+  },
+  "trees/hierarchy-layout/prepared-circle-packing": {
+   "reviewed": true,
+   "limits": []
+  },
+  "trees/hierarchy-layout/prepared-icicle": {
+   "reviewed": true,
+   "limits": []
+  },
+  "trees/hierarchy-layout/prepared-treemap": {
+   "reviewed": true,
+   "limits": []
+  },
+  "trees/tree/cluster-dendrogram": {
+   "reviewed": true,
+   "limits": []
+  },
+  "graphs/network/arc-network": {
+   "reviewed": true,
+   "limits": []
+  },
+  "graphs/network/positioned-network": {
+   "reviewed": true,
+   "limits": []
+  },
+  "graphs/network/prepared-directed-network": {
+   "reviewed": true,
+   "limits": []
+  },
+  "graphs/network/weighted-adjacency-matrix": {
+   "reviewed": true,
+   "limits": []
+  },
+  "graphs/schematic-route/positioned-routes": {
+   "reviewed": true,
+   "limits": []
+  },
+  "geography/choropleth/grid-choropleth": {
+   "reviewed": true,
+   "limits": []
+  },
+  "fields/field-raster/categorical-field-raster": {
+   "reviewed": true,
+   "limits": []
+  },
+  "fields/field-raster/sampled-field-raster": {
+   "reviewed": true,
+   "limits": []
+  },
+  "fields/function-curve/sampled-function-curve": {
+   "reviewed": true,
+   "limits": []
+  },
+  "fields/planar-path/planar-route-paths": {
+   "reviewed": true,
+   "limits": []
+  },
+  "fields/tessellation/group-convex-hull": {
+   "reviewed": true,
+   "limits": []
+  },
+  "fields/tile-map/tile-grid-map": {
+   "reviewed": true,
+   "limits": []
+  },
+  "fields/vector-field/vector-field": {
+   "reviewed": true,
+   "limits": []
+  }
+ },
+ "notCovered": [
+  "VoiceOver was not listened to; the accessibility tree was read on macOS for three profiles, the items and summaries for all.",
+  "No real iPhone or iPad. The iOS tests ran unsigned in the simulator, without picture comparison and accessibility tree.",
+  "macOS 15 and iOS 18 are checked by the compiler only.",
+  "No colour vision review of the palettes.",
+  "iOS apps cannot be signed until Swift-Styles renames a resource folder.",
+  "No person has approved the pictures yet."
+ ]
+}

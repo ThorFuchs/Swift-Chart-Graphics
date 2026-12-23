@@ -1,0 +1,77 @@
+{
+  "selector": "keyed-measures/bar/overlapping-category-bars",
+  "batch": "CG06",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "contract": true,
+    "semantics": true,
+    "rendering": true,
+    "accessibility": true,
+    "export": true,
+    "style": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "category as number": "schema",
+      "category empty": "schema",
+      "category missing": "schema",
+      "category unknown": "incomplete",
+      "context unit missing": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row missing": "incomplete",
+      "first row only": "membership",
+      "first row repeated": "duplicate",
+      "group as number": "schema",
+      "group empty": "schema",
+      "group missing": "schema",
+      "group unknown": "membership",
+      "no rows": "schema",
+      "value as text": "schema",
+      "value missing": "schema",
+      "value negative": "schema"
+    }
+  },
+  "rendering": {
+    "baselines": {
+      "standard": "8e501be8cabda7dcc860bf738acdf183697d413a3c6f5d7e189f7785d288009e",
+      "midnight": "c3529f2389f88930e187624eb9041279fa7fb5529e3e60f96a0528ed416e1e82",
+      "keys": "38a1e0d4c65e07fc2a05a31b464ffd21429d98f53f81f37dc0f672e1cb79beec"
+    },
+    "axisDeviationPoints": 0,
+    "axisLabels": [
+      "horizontal"
+    ],
+    "diagnostics": []
+  },
+  "accessibility": {
+    "items": 4,
+    "audioGraph": true
+  },
+  "export": {
+    "pdf": {
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular"
+        }
+      ],
+      "height": 270,
+      "pages": 1,
+      "rasters": [],
+      "width": 480
+    },
+    "bytes": 31288,
+    "milliseconds": 6.4,
+    "renderKey": "5586dd62e9510dc2642952e774ac4160491414df4543eedec0c3a57a7d2360fe"
+  },
+  "limits": [],
+  "source": {
+    "commit": "5d64e6d5c131f798af9feb91c36e96c8ec67a096",
+    "run": "Local run on macOS 27.3 with Xcode 27.2: 43 of 43 tests in debug and in release, 41 of 41 in the iOS 27.2 simulator. CI: https://github.com/ThorFuchs/Swift-Chart-Graphics/pull/16/checks",
+    "system": "Version 27.3 (Build 26C5035r)",
+    "styleRevision": "f6da800cca63b3980b8afbb1976a565d8b7777fc",
+    "rendererVersion": "1"
+  }
+}

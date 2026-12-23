@@ -1,0 +1,93 @@
+{
+  "selector": "sample-populations/histogram/overlapping-frequency-histogram",
+  "batch": "CG07",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "contract": true,
+    "semantics": true,
+    "rendering": true,
+    "accessibility": true,
+    "export": true,
+    "style": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "context unit missing": "schema",
+      "count 1e308": "schema",
+      "count as text": "schema",
+      "count missing": "schema",
+      "count negative": "schema",
+      "count plus one half": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row missing": "incomplete",
+      "first row repeated": "order",
+      "group as number": "schema",
+      "group empty": "schema",
+      "group missing": "schema",
+      "group unknown": "incomplete",
+      "hi 1e308": "order",
+      "hi as text": "schema",
+      "hi missing": "schema",
+      "hi negative": "range",
+      "hi one million": "order",
+      "hi plus one half": "order",
+      "hi zero": "range",
+      "lo 1e308": "range",
+      "lo as text": "schema",
+      "lo missing": "schema",
+      "lo negative": "range",
+      "lo one million": "range",
+      "lo plus one half": "range",
+      "no rows": "schema",
+      "rows reversed": "order"
+    }
+  },
+  "rendering": {
+    "baselines": {
+      "standard": "aa5619a57beabe8938a6561a9c9d5abb6b1632624ab679b002e85dc720cbd750",
+      "midnight": "608c9cd4a93db10ea25f659dfe2fa1cf794d01d2c5ed00204c2a9ed556ecfcb5",
+      "keys": "fb0cf2a6c7ad0ffa6873977e47c06f42bbea51fbc664c4c7b2cbd96b162163a2"
+    },
+    "axisDeviationPoints": 0.0,
+    "axisLabels": [
+      "horizontal"
+    ],
+    "diagnostics": [
+      {
+        "kind": "comparability",
+        "message": "group totals differ (A 6, B 7); compare counts with care"
+      }
+    ]
+  },
+  "accessibility": {
+    "items": 4,
+    "audioGraph": true
+  },
+  "export": {
+    "pdf": {
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular"
+        }
+      ],
+      "height": 270,
+      "pages": 1,
+      "rasters": [],
+      "width": 480
+    },
+    "bytes": 30627,
+    "milliseconds": 7.4,
+    "renderKey": "f5615a2ca26b2738a166fc7a146ea8f1d7c61c2b2989cee8379eb940c90ce144"
+  },
+  "limits": [],
+  "source": {
+    "commit": "5d64e6d5c131f798af9feb91c36e96c8ec67a096",
+    "run": "Local run on macOS 27.3 with Xcode 27.2: 43 of 43 tests in debug and in release, 41 of 41 in the iOS 27.2 simulator. CI: https://github.com/ThorFuchs/Swift-Chart-Graphics/pull/16/checks",
+    "system": "Version 27.3 (Build 26C5035r)",
+    "styleRevision": "f6da800cca63b3980b8afbb1976a565d8b7777fc",
+    "rendererVersion": "1"
+  }
+}

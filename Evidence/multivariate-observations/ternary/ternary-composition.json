@@ -1,0 +1,92 @@
+{
+  "selector": "multivariate-observations/ternary/ternary-composition",
+  "batch": "CG11",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "contract": true,
+    "semantics": true,
+    "rendering": true,
+    "accessibility": true,
+    "export": true,
+    "style": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "a 1e308": "schema",
+      "a as text": "schema",
+      "a missing": "schema",
+      "a negative": "schema",
+      "a one million": "schema",
+      "a plus one half": "sum",
+      "a zero": "sum",
+      "b 1e308": "schema",
+      "b as text": "schema",
+      "b missing": "schema",
+      "b negative": "schema",
+      "b one million": "schema",
+      "b plus one half": "sum",
+      "b zero": "sum",
+      "c 1e308": "schema",
+      "c as text": "schema",
+      "c missing": "schema",
+      "c negative": "schema",
+      "c one million": "schema",
+      "c plus one half": "sum",
+      "c zero": "sum",
+      "context denominator missing": "schema",
+      "context partA missing": "schema",
+      "context partB missing": "schema",
+      "context partC missing": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row repeated": "duplicate",
+      "id as number": "schema",
+      "id empty": "schema",
+      "id missing": "schema",
+      "no rows": "schema"
+    }
+  },
+  "rendering": {
+    "baselines": {
+      "standard": "7960c24272ba3502664db23337f32e24d5f5df9e8243279a56548aeefa2aff2a",
+      "midnight": "f80727490847154b6d099bb42addb9273923f8853daa30bcdfde28a5b6654cae"
+    },
+    "axisDeviationPoints": 0,
+    "axisLabels": [
+      "horizontal"
+    ],
+    "diagnostics": []
+  },
+  "accessibility": {
+    "items": 3,
+    "audioGraph": false
+  },
+  "export": {
+    "pdf": {
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular"
+        }
+      ],
+      "height": 270,
+      "pages": 1,
+      "rasters": [],
+      "width": 480
+    },
+    "bytes": 30286,
+    "milliseconds": 4.5,
+    "renderKey": "85288df264bd6e24889fc8fdb3de6b5b68b511212dc0de265690951437f63437"
+  },
+  "limits": [
+    "No audio graph, because the vertical axis is not one measured quantity."
+  ],
+  "source": {
+    "commit": "5d64e6d5c131f798af9feb91c36e96c8ec67a096",
+    "run": "Local run on macOS 27.3 with Xcode 27.2: 43 of 43 tests in debug and in release, 41 of 41 in the iOS 27.2 simulator. CI: https://github.com/ThorFuchs/Swift-Chart-Graphics/pull/16/checks",
+    "system": "Version 27.3 (Build 26C5035r)",
+    "styleRevision": "f6da800cca63b3980b8afbb1976a565d8b7777fc",
+    "rendererVersion": "1"
+  }
+}

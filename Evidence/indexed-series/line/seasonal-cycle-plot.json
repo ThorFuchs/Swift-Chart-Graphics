@@ -1,0 +1,153 @@
+{
+  "selector": "indexed-series/line/seasonal-cycle-plot",
+  "batch": "CG08",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "run": true,
+    "contract": true,
+    "semantics": true,
+    "accessibility": true,
+    "rendering/standard": true,
+    "renderingIOS/standard": true,
+    "export/standard": true,
+    "style/standard": true,
+    "rendering/editorial": true,
+    "renderingIOS/editorial": true,
+    "export/editorial": true,
+    "style/editorial": true,
+    "rendering/midnight": true,
+    "renderingIOS/midnight": true,
+    "export/midnight": true,
+    "style/midnight": true
+  },
+  "problems": {},
+  "input": "b486cca3e58b75ae59e712ff05a5b46a9b784ea6595d1075ecb185c20e4d3f15",
+  "plan": "25d4c556cbdce1adf0ad63a9f23c3fee6e5471d9f4eebbdc9a3296b6df736a9f",
+  "contexts": {
+    "standard": {
+      "baseline": {
+        "file": "standard.png",
+        "sha256": "1176663a02dc30ad88537e23a9f0005edb79efec706af000e6ca826a79f06e27"
+      },
+      "png": "1176663a02dc30ad88537e23a9f0005edb79efec706af000e6ca826a79f06e27",
+      "pdf": "3d4d7ffb83171beaf55db567085adf656446eba0ffb14381393a4848d1234c68",
+      "renderKey": "e22040a30566209b0338640d15ccf754171b91308a75283814d3c93a11a1ec57",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30381
+        }
+      ],
+      "rasters": [],
+      "words": 22,
+      "pdfBytes": 30688
+    },
+    "editorial": {
+      "baseline": {
+        "file": "editorial.png",
+        "sha256": "1176663a02dc30ad88537e23a9f0005edb79efec706af000e6ca826a79f06e27"
+      },
+      "png": "1176663a02dc30ad88537e23a9f0005edb79efec706af000e6ca826a79f06e27",
+      "pdf": "06f3e89d11e70332ce752894e6ae78826a14f951a9eed6f3210a544d4350750e",
+      "renderKey": "4f4d5c619d60023a6eb60a79b57f9fd7d4f5bbdd2b2ba243bc06c9b7335e3e04",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30381
+        }
+      ],
+      "rasters": [],
+      "words": 22,
+      "pdfBytes": 30688
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.png",
+        "sha256": "b049aa334b409d8661533ea63bed860872ede8a01c46e1a8d5a22fdb7180aed1"
+      },
+      "png": "b049aa334b409d8661533ea63bed860872ede8a01c46e1a8d5a22fdb7180aed1",
+      "pdf": "06b071bf39c3ced85fbd41933788a80be35fea3b4979e9923f010d1f30a21e7e",
+      "renderKey": "7982c7ca29d40f914854d4040d92d398777b5a6d1ad6958cf1f956a19952f311",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30111
+        },
+        {
+          "embedded": true,
+          "name": "AAAAAC+SourceSans3-Regular",
+          "programBytes": 29921
+        }
+      ],
+      "rasters": [],
+      "words": 22,
+      "pdfBytes": 55674
+    }
+  },
+  "keys": null,
+  "review": {
+    "by": "Claude, from the pictures at 480 × 270 px",
+    "kind": "model",
+    "date": "2026-12-23",
+    "human": null
+  },
+  "accessibility": {
+    "items": 6,
+    "tableRows": 6,
+    "audioGraph": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "context cycle missing": "schema",
+      "context period missing": "schema",
+      "context seasonOrder missing": "schema",
+      "context seasonOrder other text": "order",
+      "context unit missing": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row only": "order",
+      "first row repeated": "duplicate",
+      "no rows": "schema",
+      "period 1e308": "schema",
+      "period as text": "schema",
+      "period missing": "schema",
+      "period negative": "schema",
+      "period plus one half": "schema",
+      "season as number": "schema",
+      "season empty": "schema",
+      "season missing": "schema",
+      "season unknown": "order",
+      "value as text": "schema",
+      "value missing": "schema"
+    }
+  },
+  "diagnostics": [],
+  "limits": [],
+  "source": {
+    "commit": "7f390781421f94475443aee6119c7e6d020f64b6",
+    "sources": "1828ef8c431bf055885fb37e0c218b69bc9eb16c2064730f115612f0b2935e33",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51400474362",
+    "systems": {
+      "macOS": "Version 27.0.1 (Build 26A434)",
+      "iOS simulator": "Version 27.2 (Build 24B8117)"
+    },
+    "styleRevision": "f6da800cca63b3980b8afbb1976a565d8b7777fc",
+    "rendererVersion": "2"
+  }
+}

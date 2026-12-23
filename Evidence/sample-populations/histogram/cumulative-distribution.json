@@ -1,0 +1,153 @@
+{
+  "selector": "sample-populations/histogram/cumulative-distribution",
+  "batch": "CG04",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "run": true,
+    "contract": true,
+    "semantics": true,
+    "accessibility": true,
+    "rendering/standard": true,
+    "renderingIOS/standard": true,
+    "export/standard": true,
+    "style/standard": true,
+    "rendering/editorial": true,
+    "renderingIOS/editorial": true,
+    "export/editorial": true,
+    "style/editorial": true,
+    "rendering/midnight": true,
+    "renderingIOS/midnight": true,
+    "export/midnight": true,
+    "style/midnight": true
+  },
+  "problems": {},
+  "input": "ffd53b66bf7a1d990074123f1effb6c869c86d7aabcd8622ab2ea768f4bb5548",
+  "plan": "f8e08d4277266539f278d2c6ae1f1bf9fab88135ecbb8de363ae4f143436d869",
+  "contexts": {
+    "standard": {
+      "baseline": {
+        "file": "standard.png",
+        "sha256": "235060e8563661bc9419486bf3eebff2f77524264fce8aa15ca5aea45b2841e3"
+      },
+      "png": "235060e8563661bc9419486bf3eebff2f77524264fce8aa15ca5aea45b2841e3",
+      "pdf": "631e5df086bfcd633cd54c1418056a4f7afd89cd54950ed53119d415cad304ca",
+      "renderKey": "cca59554f310d6d535422b72bb0f5472827153f8d0dc7e2f67b87aa6902d0260",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30247
+        }
+      ],
+      "rasters": [],
+      "words": 14,
+      "pdfBytes": 30316
+    },
+    "editorial": {
+      "baseline": {
+        "file": "editorial.png",
+        "sha256": "235060e8563661bc9419486bf3eebff2f77524264fce8aa15ca5aea45b2841e3"
+      },
+      "png": "235060e8563661bc9419486bf3eebff2f77524264fce8aa15ca5aea45b2841e3",
+      "pdf": "543e206ed6551e6e76636bbd6b36907d9625bcd9effafaada47787932b552bff",
+      "renderKey": "b2b2423e6217e5f1b00402c583de3f533bedefaa0095e59b8e41f1e1b8341008",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30247
+        }
+      ],
+      "rasters": [],
+      "words": 14,
+      "pdfBytes": 30314
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.png",
+        "sha256": "50886f5f4bbf60ff7797f1e47b367a8ddbd82e94bb428700792334a744b49fd1"
+      },
+      "png": "50886f5f4bbf60ff7797f1e47b367a8ddbd82e94bb428700792334a744b49fd1",
+      "pdf": "90533e44a63fc83215d15091c31e41a91135e3e0ec65f8897c8572b6f6c04b46",
+      "renderKey": "2d3543ab8416ed864c149296075be0c3e6af12e81b963b449adc09f3294dfd07",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 29958
+        },
+        {
+          "embedded": true,
+          "name": "AAAAAC+SourceSans3-Regular",
+          "programBytes": 29849
+        }
+      ],
+      "rasters": [],
+      "words": 14,
+      "pdfBytes": 55181
+    }
+  },
+  "keys": null,
+  "review": {
+    "by": "Claude, from the pictures at 480 × 270 px",
+    "kind": "model",
+    "date": "2026-12-23",
+    "human": null
+  },
+  "accessibility": {
+    "items": 4,
+    "tableRows": 4,
+    "audioGraph": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "context unit missing": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row repeated": "order",
+      "fraction 1e308": "schema",
+      "fraction as text": "schema",
+      "fraction missing": "schema",
+      "fraction negative": "schema",
+      "fraction one million": "schema",
+      "fraction plus one half": "order",
+      "no rows": "schema",
+      "rows reversed": "order",
+      "threshold 1e308": "order",
+      "threshold as text": "schema",
+      "threshold missing": "schema",
+      "threshold one million": "order"
+    }
+  },
+  "diagnostics": [
+    {
+      "kind": "convention",
+      "message": "a fraction holds until the next threshold; nothing is interpolated between thresholds"
+    }
+  ],
+  "limits": [],
+  "source": {
+    "commit": "7f390781421f94475443aee6119c7e6d020f64b6",
+    "sources": "1828ef8c431bf055885fb37e0c218b69bc9eb16c2064730f115612f0b2935e33",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51400474362",
+    "systems": {
+      "macOS": "Version 27.0.1 (Build 26A434)",
+      "iOS simulator": "Version 27.2 (Build 24B8117)"
+    },
+    "styleRevision": "f6da800cca63b3980b8afbb1976a565d8b7777fc",
+    "rendererVersion": "2"
+  }
+}

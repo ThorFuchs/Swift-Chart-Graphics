@@ -1,0 +1,170 @@
+{
+  "selector": "sample-populations/histogram/overlapping-frequency-histogram",
+  "batch": "CG07",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "run": true,
+    "contract": true,
+    "semantics": true,
+    "accessibility": true,
+    "rendering/standard": true,
+    "renderingIOS/standard": true,
+    "export/standard": true,
+    "style/standard": true,
+    "rendering/editorial": true,
+    "renderingIOS/editorial": true,
+    "export/editorial": true,
+    "style/editorial": true,
+    "rendering/midnight": true,
+    "renderingIOS/midnight": true,
+    "export/midnight": true,
+    "style/midnight": true,
+    "rendering/keys": true
+  },
+  "problems": {},
+  "input": "2f9f26ca2ecc916b7154ed4da21c479cd56c1a4ffc9f56a4eed9c742b586a072",
+  "plan": "446236b13561fb01c731886ec2e2743c615864e63eaf45e260b8cacfeec0d257",
+  "contexts": {
+    "standard": {
+      "baseline": {
+        "file": "standard.png",
+        "sha256": "aa5619a57beabe8938a6561a9c9d5abb6b1632624ab679b002e85dc720cbd750"
+      },
+      "png": "aa5619a57beabe8938a6561a9c9d5abb6b1632624ab679b002e85dc720cbd750",
+      "pdf": "964c966343231684f8d98300e3928dc04dc9184c73ca7852056711eefec13fb4",
+      "renderKey": "2420b9f72d6e8253abe627ba1ac61ee7fdbee47b0c8bcd6ef8725f16892e89e3",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30213
+        }
+      ],
+      "rasters": [],
+      "words": 21,
+      "pdfBytes": 30688
+    },
+    "editorial": {
+      "baseline": {
+        "file": "editorial.png",
+        "sha256": "aa5619a57beabe8938a6561a9c9d5abb6b1632624ab679b002e85dc720cbd750"
+      },
+      "png": "aa5619a57beabe8938a6561a9c9d5abb6b1632624ab679b002e85dc720cbd750",
+      "pdf": "fe097fbe530c50eb487ecb0d30ffb74e9cc0716f067046110c162df1d4fc8909",
+      "renderKey": "7690d841611936765e2a82bf4f447eab53a4816ebd76903f8531b22a593a7001",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30213
+        }
+      ],
+      "rasters": [],
+      "words": 21,
+      "pdfBytes": 30688
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.png",
+        "sha256": "608c9cd4a93db10ea25f659dfe2fa1cf794d01d2c5ed00204c2a9ed556ecfcb5"
+      },
+      "png": "608c9cd4a93db10ea25f659dfe2fa1cf794d01d2c5ed00204c2a9ed556ecfcb5",
+      "pdf": "a5725815609175df7feab683bee5dabba66c7ca18e963ed60dec4e2b29ae5564",
+      "renderKey": "5a74fea36dc277fb02698521d93f5243ec717e924cbfdf1855fa0b2d14d51818",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30003
+        },
+        {
+          "embedded": true,
+          "name": "AAAAAC+SourceSans3-Regular",
+          "programBytes": 29770
+        }
+      ],
+      "rasters": [],
+      "words": 21,
+      "pdfBytes": 55545
+    }
+  },
+  "keys": {
+    "file": "keys.png",
+    "sha256": "fb0cf2a6c7ad0ffa6873977e47c06f42bbea51fbc664c4c7b2cbd96b162163a2"
+  },
+  "review": {
+    "by": "Claude, from the pictures at 480 × 270 px",
+    "kind": "model",
+    "date": "2026-12-23",
+    "human": null
+  },
+  "accessibility": {
+    "items": 4,
+    "tableRows": 4,
+    "audioGraph": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "context unit missing": "schema",
+      "count 1e308": "schema",
+      "count as text": "schema",
+      "count missing": "schema",
+      "count negative": "schema",
+      "count plus one half": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row missing": "incomplete",
+      "first row repeated": "order",
+      "group as number": "schema",
+      "group empty": "schema",
+      "group missing": "schema",
+      "group unknown": "incomplete",
+      "hi 1e308": "order",
+      "hi as text": "schema",
+      "hi missing": "schema",
+      "hi negative": "range",
+      "hi one million": "order",
+      "hi plus one half": "order",
+      "hi zero": "range",
+      "lo 1e308": "range",
+      "lo as text": "schema",
+      "lo missing": "schema",
+      "lo negative": "range",
+      "lo one million": "range",
+      "lo plus one half": "range",
+      "no rows": "schema",
+      "rows reversed": "order"
+    }
+  },
+  "diagnostics": [
+    {
+      "kind": "comparability",
+      "message": "group totals differ (A 6, B 7); compare counts with care"
+    }
+  ],
+  "limits": [],
+  "source": {
+    "commit": "7f390781421f94475443aee6119c7e6d020f64b6",
+    "sources": "1828ef8c431bf055885fb37e0c218b69bc9eb16c2064730f115612f0b2935e33",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51400474362",
+    "systems": {
+      "macOS": "Version 27.0.1 (Build 26A434)",
+      "iOS simulator": "Version 27.2 (Build 24B8117)"
+    },
+    "styleRevision": "f6da800cca63b3980b8afbb1976a565d8b7777fc",
+    "rendererVersion": "2"
+  }
+}

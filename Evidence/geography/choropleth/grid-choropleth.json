@@ -1,0 +1,152 @@
+{
+  "selector": "geography/choropleth/grid-choropleth",
+  "batch": "CG10",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "run": true,
+    "contract": true,
+    "semantics": true,
+    "accessibility": true,
+    "rendering/standard": true,
+    "renderingIOS/standard": true,
+    "export/standard": true,
+    "style/standard": true,
+    "rendering/editorial": true,
+    "renderingIOS/editorial": true,
+    "export/editorial": true,
+    "style/editorial": true,
+    "rendering/midnight": true,
+    "renderingIOS/midnight": true,
+    "export/midnight": true,
+    "style/midnight": true
+  },
+  "problems": {},
+  "input": "f535cd9317ed7ac546e962dcabaecd9a75fd189a89a52de8fb261ac6c6cf741d",
+  "plan": "db5e0a336f1df70f1c17a902cae55665d546cc684c7dab3ec9ca16b563ad08a6",
+  "contexts": {
+    "standard": {
+      "baseline": {
+        "file": "standard.macOS-27.0.png",
+        "sha256": "1804ee46cd2008994ab44b68fc3ebc78c48c7fe38fba1c19bcec8ea1361ecd7e"
+      },
+      "png": "d42b5ac67f87a3fb7b6def4817c0fd10a473ab6fd0436f514843da7f0365c312",
+      "pdf": "938c64d03a9e912a836b5ba509f79fe930fd508213177000c2801b63f1e86295",
+      "renderKey": "6c35d42e0fdef90f4a8ed83df923c65d66a180612930f67053472818bf98a89d",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30133
+        }
+      ],
+      "rasters": [],
+      "words": 17,
+      "pdfBytes": 34791
+    },
+    "editorial": {
+      "baseline": {
+        "file": "editorial.macOS-27.0.png",
+        "sha256": "1804ee46cd2008994ab44b68fc3ebc78c48c7fe38fba1c19bcec8ea1361ecd7e"
+      },
+      "png": "d42b5ac67f87a3fb7b6def4817c0fd10a473ab6fd0436f514843da7f0365c312",
+      "pdf": "42f3a436c48ae9c145db7e0470535c9ac308c7cc9305e44fd68460cbc3ecb1ba",
+      "renderKey": "c76af76c8244fa50c3eb23ebd3747714ae95d7b0c18766c3b6dd805a59410187",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30133
+        }
+      ],
+      "rasters": [],
+      "words": 17,
+      "pdfBytes": 34791
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.macOS-27.0.png",
+        "sha256": "ebfd1bc2c53f80557313167f92442249580cd4778a25866a8214d0f987960796"
+      },
+      "png": "c0bf6c659fe2fc0857d9dedd8688069c8495be2928eff5f79680dcf2188ed101",
+      "pdf": "4538d4197592b78f844ae28323a699dea90a391f7c605d27f792eb90115162aa",
+      "renderKey": "7112d132878903f6ec5857049bd2f25eb2985b26b163c796d67fe2c4e55fd622",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30133
+        }
+      ],
+      "rasters": [],
+      "words": 17,
+      "pdfBytes": 34798
+    }
+  },
+  "keys": null,
+  "review": {
+    "by": "Claude, from the pictures at 480 × 270 px",
+    "kind": "model",
+    "date": "2026-12-23",
+    "human": null
+  },
+  "accessibility": {
+    "items": 3,
+    "tableRows": 3,
+    "audioGraph": false
+  },
+  "contract": {
+    "rejectedChanges": {
+      "column 1e308": "schema",
+      "column as text": "schema",
+      "column missing": "schema",
+      "column negative": "schema",
+      "column one million": "limit",
+      "column plus one half": "schema",
+      "context layout missing": "schema",
+      "context unit missing": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row repeated": "duplicate",
+      "no rows": "schema",
+      "region as number": "schema",
+      "region empty": "schema",
+      "region missing": "schema",
+      "row 1e308": "schema",
+      "row as text": "schema",
+      "row missing": "schema",
+      "row negative": "schema",
+      "row one million": "limit",
+      "row plus one half": "schema",
+      "value as text": "schema",
+      "value missing": "schema"
+    }
+  },
+  "diagnostics": [],
+  "limits": [
+    "No audio graph, because the vertical axis is not one measured quantity."
+  ],
+  "source": {
+    "commit": "7f390781421f94475443aee6119c7e6d020f64b6",
+    "sources": "1828ef8c431bf055885fb37e0c218b69bc9eb16c2064730f115612f0b2935e33",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51400474362",
+    "systems": {
+      "macOS": "Version 27.0.1 (Build 26A434)",
+      "iOS simulator": "Version 27.2 (Build 24B8117)"
+    },
+    "styleRevision": "f6da800cca63b3980b8afbb1976a565d8b7777fc",
+    "rendererVersion": "2"
+  }
+}

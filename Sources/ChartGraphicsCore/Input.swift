@@ -296,6 +296,14 @@ struct Builder {
                     ticks: names.enumerated().map { Tick(vertical ? (0.0 - Double($0)) : Double($0), $1) })
     }
 
+    /// The same ticks with free room at both ends, as a share of the axis, for text beside the outermost marks.
+    static func roomy(_ axis: Axis, below: Double, above: Double) -> Axis {
+        guard case .number(let low, let high) = axis.scale else { return axis }
+        var axis = axis
+        axis.scale = .number(lower: low - (high - low) * below, upper: high + (high - low) * above)
+        return axis
+    }
+
     static let blank = Axis("", .number(lower: 0, upper: 1), hidden: true)
     func frame(_ low: Double, _ high: Double) -> Axis { Axis("", .number(lower: low, upper: high), hidden: true) }
 

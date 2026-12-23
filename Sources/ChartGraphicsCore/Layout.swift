@@ -104,7 +104,7 @@ public enum LabelLayout {
             guard let p = transform.point(label.x, label.y) else { omitted.append(label); continue }
             let size = measure(label)
             if let fit = label.fit, size.width > fit.x * unit.x || size.height > fit.y * unit.y { omitted.append(label); continue }
-            let choices = alternatives(label.anchor).map { box(p, size, $0, label.distance) }.map { label.anchor == .center ? clamped($0, bounds) : $0 }
+            let choices = (label.movable ? alternatives(label.anchor) : [label.anchor]).map { box(p, size, $0, label.distance) }.map { label.anchor == .center ? clamped($0, bounds) : $0 }
             // Half a line of leading may touch; the glyphs themselves may not.
             let free = choices.first { choice in
                 bounds.contains(choice) && !placed.contains { $0.frame.grown(-1).intersects(choice.grown(-1)) }

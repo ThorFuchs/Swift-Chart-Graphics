@@ -17,7 +17,7 @@ extension Planner {
     }
 
     static func scaleLabels(_ rings: [(radius: Double, label: String)], bearing: Double) -> Layer {
-        .labels(rings.filter { $0.radius > 0 }.map { let p = Geometry.polar(bearing, $0.radius); return Layer.Label(text: $0.label, x: at(p.x), y: at(p.y), anchor: .center) })
+        .labels(rings.filter { $0.radius > 0 }.map { let p = Geometry.polar(bearing, $0.radius); return Layer.Label(text: $0.label, x: at(p.x), y: at(p.y), anchor: .center, backed: true) })
     }
 
     static let compass: [(bearing: Double, label: String)] = [(0, "N"), (45, ""), (90, "E"), (135, ""), (180, "S"), (225, ""), (270, "W"), (315, "")]
@@ -41,7 +41,8 @@ extension Planner {
         polarFrame(&b, rings: scale.rings, spokes: spokes)
         let radius = { (v: Double) in area ? (v / scale.limit).squareRoot() : v / scale.limit }
         b.add(.shapes(bins.filter { $0.value > 0 }.map { Layer.Shape(id: $0.id, steps: Geometry.wedge(from: $0.start, to: $0.end, outer: radius($0.value)), fill: Paint(.area, opacity: 0.75), line: Paint(.background)) }))
-        b.add(scaleLabels(scale.rings, bearing: ((bins.first?.end ?? 45) + (bins.first?.start ?? 0)) / 2 + 1e-9))
+        // The edge between two sectors is clear of the names, which stand at the sector centres.
+        b.add(scaleLabels(scale.rings, bearing: bins.first?.end ?? 45))
         b.diagnose(.invisible, bins.filter { $0.value == 0 }.map(\.label), "zero has no sector")
         for bin in bins {
             let p = Geometry.polar((bin.start + bin.end) / 2, max(0.08, radius(bin.value) / 2))
@@ -268,7 +269,8 @@ extension Planner {
             let head = try input.points("headLength")
             var b = Builder(input, .series)
             b.note("Arrows run \(try input.text("pairMeaning")); the angle on screen depends on both scales")
-            b.panel(x: try b.values(try input.text("xUnit"), try input.rows.flatMap { [try $0.number("x1"), try $0.number("x2")] }), y: try b.values(try input.text("yUnit"), try input.rows.flatMap { [try $0.number("y1"), try $0.number("y2")] }))
+            b.panel(x: Builder.roomy(try b.values(try input.text("xUnit"), try input.rows.flatMap { [try $0.number("x1"), try $0.number("x2")] }), below: 0.06, above: 0.06),
+                    y: Builder.roomy(try b.values(try input.text("yUnit"), try input.rows.flatMap { [try $0.number("y1"), try $0.number("y2")] }), below: 0.13, above: 0.13))
             for row in input.rows {
                 let a = PlanPoint(try row.number("x1"), try row.number("y1")), c = PlanPoint(try row.number("x2"), try row.number("y2")), name = try row.text("id")
                 b.add(.points([Layer.Point(id: "start\(row.index)", x: at(a.x), y: at(a.y), radius: 3, symbol: a == c ? .diamond : .circle, paint: Paint(.area))]))

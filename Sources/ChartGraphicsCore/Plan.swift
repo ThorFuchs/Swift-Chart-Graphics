@@ -180,11 +180,16 @@ public enum Layer: Hashable, Sendable, Codable {
         public var distance: Double = 0
         /// Panel-space size the text must fit. Text that does not fit is reported and left out of the drawing.
         public var fit: PlanPoint?
+        /// Stands on a patch of the background colour, for text that crosses rings, spokes or fills.
+        public var backed = false
+        /// False when another side would put the text on its own mark. It is then left out and reported.
+        public var movable = true
 
         public init(text: String, x: PlanValue, y: PlanValue, role: TextRole = .axisLabel, paint: Paint = Paint(.label),
-                    anchor: Anchor = .center, distance: Double = 0, fit: PlanPoint? = nil) {
+                    anchor: Anchor = .center, distance: Double = 0, fit: PlanPoint? = nil, backed: Bool = false, movable: Bool = true) {
             (self.text, self.x, self.y, self.role) = (text, x, y, role)
             (self.paint, self.anchor, self.distance, self.fit) = (paint, anchor, distance, fit)
+            (self.backed, self.movable) = (backed, movable)
         }
     }
     public struct Shape: Hashable, Sendable, Codable {

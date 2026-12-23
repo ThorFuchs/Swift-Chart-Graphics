@@ -62,7 +62,7 @@ let package = Package(
         .testTarget(name: "ChartGraphicsTests", dependencies: [
             "ChartGraphicsCore", "ChartGraphicsStyles",
             .product(name: "DesignTokensCore", package: "Swift-Styles"),
-        ]),
+        ], resources: [.copy("Fixtures")]),
     ] + appleTargets,
     swiftLanguageModes: [.v6]
 )

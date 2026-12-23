@@ -26,6 +26,8 @@ struct SchemaValidator {
         if let constant = rules["const"], constant != value { throw fail("value differs from the required constant") }
         switch value {
         case .number(let n):
+            // JSON text cannot express these, a request built in code can.
+            guard n.isFinite else { throw fail("the number is not finite") }
             if let limit = rules["minimum"]?.numberValue, n < limit { throw fail("\(n) is below the minimum \(limit)") }
             if let limit = rules["maximum"]?.numberValue, n > limit { throw fail("\(n) is above the maximum \(limit)") }
             if let limit = rules["exclusiveMinimum"]?.numberValue, n <= limit { throw fail("\(n) must be greater than \(limit)") }

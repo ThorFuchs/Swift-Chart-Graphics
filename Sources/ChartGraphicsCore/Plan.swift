@@ -175,6 +175,12 @@ public enum Layer: Hashable, Sendable, Codable {
         public var distance: Double = 0
         /// Panel-space size the text must fit. Text that does not fit is reported and left out of the drawing.
         public var fit: PlanPoint?
+
+        public init(text: String, x: PlanValue, y: PlanValue, role: TextRole = .axisLabel, paint: Paint = Paint(.label),
+                    anchor: Anchor = .center, distance: Double = 0, fit: PlanPoint? = nil) {
+            (self.text, self.x, self.y, self.role) = (text, x, y, role)
+            (self.paint, self.anchor, self.distance, self.fit) = (paint, anchor, distance, fit)
+        }
     }
     public struct Shape: Hashable, Sendable, Codable {
         public var id: String

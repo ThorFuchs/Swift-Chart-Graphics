@@ -218,6 +218,13 @@ struct Builder {
     }
 
     mutating func add(_ layer: Layer) {
+        var layer = layer
+        if case .lines(let lines) = layer {
+            // One coordinate has a marker at most, but no line.
+            let drawn = lines.filter { $0.points.count > 1 }
+            diagnose(.invisible, lines.filter { $0.points.count < 2 }.map(\.id), "a single coordinate has no line")
+            layer = .lines(drawn)
+        }
         let empty: Bool = switch layer {
         case .bars(let i, _): i.isEmpty
         case .cells(let i): i.isEmpty

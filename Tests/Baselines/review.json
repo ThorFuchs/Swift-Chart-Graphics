@@ -3,10 +3,10 @@
  "kind": "model",
  "date": "2026-12-23",
  "notCovered": [
-  "VoiceOver was not listened to; the accessibility tree was read on macOS for three profiles, the items and summaries for all.",
+  "VoiceOver was not listened to; the accessibility tree was read on macOS only.",
   "No real iPhone or iPad. The iOS tests ran unsigned in the simulator, without picture comparison and accessibility tree.",
   "macOS 15 and iOS 18 are checked by the compiler only.",
-  "The test process on macOS 27.0.1 draws 21 profiles up to half a point away from macOS 27.3. They have a second reviewed baseline; the cause is not known.",
+  "The test process on macOS 27.0.1 draws 18 profiles up to half a point away from macOS 27.3. They have a second reviewed baseline; the cause is not known.",
   "No colour vision review of the palettes.",
   "The contexts standard and editorial of diagram-v1 have the same values, so their pictures are equal. Only midnight looks different.",
   "iOS apps cannot be signed until Swift-Styles renames a resource folder.",
@@ -105,11 +105,25 @@
   },
   "keyed-measures/bar/stacked-absolute-column": {
    "limits": [],
-   "images": {}
+   "images": {
+    "editorial.png": "d78b5c44edda188c5ec76cf8c8df61fe81be5d789046bafbd75ae73aa57e32a8",
+    "keys.png": "fc31b137b6d2f973fe64c68b87e4141721e6ab32cb700d7637631cb13ab1a9b4",
+    "midnight.png": "316e82de193f4739386f432740070cb855e83e7ea6ed3372fb30d1fcc84c91a5",
+    "standard.png": "d78b5c44edda188c5ec76cf8c8df61fe81be5d789046bafbd75ae73aa57e32a8"
+   }
   },
   "keyed-measures/bar/stacked-proportion-column": {
    "limits": [],
-   "images": {}
+   "images": {
+    "editorial.macOS-27.0.png": "1688a7a7c1d3637a3bc898f0e68e8abbc7136bb1f768c70fb243405d4cc72cfc",
+    "editorial.png": "82062c1e892db6509bc196891211106e6748bef60e4381f7ae6b7e9d12972ed6",
+    "keys.macOS-27.0.png": "c21fe4be54285c032f0068663a003ed55040b68152bbf3a98f22b4bf7f5e225d",
+    "keys.png": "0c3e5c519bc98ae35df6cde75a600b5326be8d8c65ec75072fb88f123e816faa",
+    "midnight.macOS-27.0.png": "80034bf2bb5e8b6e206d1c819026306c6bc89554bda9d90225dcd2b3e54ab069",
+    "midnight.png": "2c9c046ffcea47a439c92f5517989615d7077f737ae23e9d9c8ef58ff16e3512",
+    "standard.macOS-27.0.png": "1688a7a7c1d3637a3bc898f0e68e8abbc7136bb1f768c70fb243405d4cc72cfc",
+    "standard.png": "82062c1e892db6509bc196891211106e6748bef60e4381f7ae6b7e9d12972ed6"
+   }
   },
   "keyed-measures/bar/vertical-category-column": {
    "limits": [],

@@ -3,11 +3,11 @@
 ## Not verified
 
 - **VoiceOver by ear.** Tests read the accessibility tree, the summaries, the items and the audio graph. Nobody has listened to VoiceOver or used the charts with a braille display.
-- **Real devices and older systems.** The tests run on macOS and, built without a signature, in the iOS simulator. The picture comparison and the accessibility tree are tested on macOS only. The deployment floor of macOS 15 and iOS 18 is checked by the compiler only.
+- **Real devices and older systems.** The tests run on macOS and, built without a signature, in the iOS simulator. The picture comparison and the accessibility tree are tested for every profile, on macOS only. The deployment floor of macOS 15 and iOS 18 is checked by the compiler only.
 - **Colour vision.** Swift-Color marks its palettes as candidates without a colour vision review. Dashes, symbols and letters repeat the category, so colour is never the only sign.
+- **A third look.** The contexts `standard` and `editorial` of `diagram-v1` have the same values, so their pictures are equal. Only `midnight` looks different.
 - **Statistical fitness.** The package checks the form of prepared data. It cannot tell whether an estimate, density or interval was computed well.
-
-- **Differences between systems.** In the test process on macOS 27.0.1, 21 profiles are drawn up to half a point away from their picture on 27.3. The gallery command draws the same on both. Content and order are equal. The cause is not known, a change in SwiftUI is likely. These profiles have a second baseline, `*.macOS-27.0.png`.
+- **Differences between systems.** In the test process on macOS 27.0.1, 18 profiles are drawn up to half a point away from their picture on 27.3. The gallery command draws the same on both. Content and order are equal. The cause is not known, a change in SwiftUI is likely. These profiles have a second baseline, `*.macOS-27.0.png`.
 
 ## By design
 

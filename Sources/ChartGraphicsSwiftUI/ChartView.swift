@@ -188,8 +188,14 @@ struct FlowLayout: Layout {
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.width ?? .infinity
         let rows = rows(subviews, width)
-        let widest = rows.map { row in row.range.reduce(0) { $0 + subviews[$1].sizeThatFits(.unspecified).width } + spacing * Double(row.range.count - 1) }.max() ?? 0
-        return CGSize(width: widest, height: rows.reduce(0) { $0 + $1.height } + lineSpacing * Double(max(0, rows.count - 1)))
+        var widest = 0.0, height = lineSpacing * Double(max(0, rows.count - 1))
+        for row in rows {
+            var length = spacing * Double(row.range.count - 1)
+            for i in row.range { length += subviews[i].sizeThatFits(.unspecified).width }
+            widest = max(widest, length)
+            height += row.height
+        }
+        return CGSize(width: widest, height: height)
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {

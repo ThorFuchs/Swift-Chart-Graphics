@@ -25,7 +25,7 @@ struct MarkLayer: ChartContent {
         self.layer = layer
     }
 
-    var body: some ChartContent {
+    @ChartContentBuilder var body: some ChartContent {
         switch layer {
         case .bars(let bars, let horizontal): self.bars(bars, horizontal)
         case .cells(let cells): self.cells(cells)
@@ -34,7 +34,8 @@ struct MarkLayer: ChartContent {
         case .areas(let areas): self.areas(areas)
         case .points(let points): self.points(points)
         case .rules(let rules): self.rules(rules)
-        case .sectors, .labels, .shapes, .arrows, .images: Plot { }
+        // An empty Plot needs macOS 27 with the current SDK. No rules draw nothing either.
+        case .sectors, .labels, .shapes, .arrows, .images: self.rules([])
         }
     }
 

@@ -54,6 +54,23 @@ jobs:
         run: swift run --package-path Examples/Consumer
       - name: Test on the iOS simulator
         if: ${{ !cancelled() }}
+        # Unsigned, because codesign refuses the resource bundles of Swift-Styles for iOS. Their folder is called Resources.
+        # The test bundles run in a simulator of their own, which is deleted afterwards.
         run: |
-          xcodebuild -list
-          xcodebuild test -scheme Swift-Chart-Graphics-Package -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGNING_ALLOWED=NO
+          set -euo pipefail
+          derived="$RUNNER_TEMP/ios" devices="$RUNNER_TEMP/simulators"
+          xcodebuild build-for-testing -scheme Swift-Chart-Graphics-Package -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$derived" ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO
+          mkdir -p "$devices"
+          device=$(xcrun simctl --set "$devices" create chart-graphics 'iPhone 17')
+          trap 'xcrun simctl --set "$devices" shutdown "$device" || true; xcrun simctl --set "$devices" delete "$device"' EXIT
+          xcrun simctl --set "$devices" bootstatus "$device" -b
+          platform="$DEVELOPER_DIR/Platforms/iPhoneSimulator.platform/Developer"
+          products="$derived/Build/Products/Debug-iphonesimulator"
+          export SIMCTL_CHILD_DYLD_FRAMEWORK_PATH="$products:$products/PackageFrameworks:$platform/Library/Frameworks"
+          export SIMCTL_CHILD_DYLD_LIBRARY_PATH="$products:$platform/usr/lib"
+          for bundle in ChartGraphicsTests ChartGraphicsAppleTests; do
+            xcrun simctl --set "$devices" spawn "$device" "$platform/Library/Xcode/Agents/xctest" "$products/$bundle.xctest" 2>&1 | tee "$RUNNER_TEMP/$bundle.log"
+            # A bundle that runs no test would pass as well.
+            grep -Eq 'Test run with [1-9][0-9]* tests? .*passed' "$RUNNER_TEMP/$bundle.log"
+          done

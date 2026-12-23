@@ -4,20 +4,34 @@ import Foundation
 /// Polar views, comparisons and distributions with custom geometry.
 extension Planner {
     /// Rings, spokes and labels of a compass or radar frame. The outer radius is 1 in panel units.
+    /// The frame encloses what is drawn, so a triangle is not reduced to the size of its circle.
     static func polarFrame(_ b: inout Builder, rings: [(radius: Double, label: String)], spokes: [(bearing: Double, label: String)], straight: Bool = false) {
-        b.panel(x: b.frame(-1.3, 1.3), y: b.frame(-1.22, 1.22), equalUnits: true)
+        let tips = straight ? spokes.map { Geometry.polar($0.bearing, 1) } : [PlanPoint(-1, -1), PlanPoint(1, 1)], margin = 0.28
+        let xs = tips.map(\.x), ys = tips.map(\.y)
+        b.panel(x: b.frame((xs.min() ?? -1) - margin, (xs.max() ?? 1) + margin), y: b.frame((ys.min() ?? -1) - margin, (ys.max() ?? 1) + margin), equalUnits: true)
         let center = PlanPoint(0, 0)
         b.add(.shapes(rings.filter { $0.radius > 0 }.map { ring in
             Layer.Shape(id: "ring", steps: straight ? Geometry.polyline(spokes.map { Geometry.polar($0.bearing, ring.radius) }, closed: true) : Geometry.circle(center, ring.radius), line: Paint(.stroke), stroke: .hairline)
         } + spokes.map { Layer.Shape(id: "spoke", steps: Geometry.polyline([center, Geometry.polar($0.bearing, 1)]), line: Paint(.stroke), stroke: .hairline) }))
         b.add(.labels(spokes.filter { !$0.label.isEmpty }.map { spoke in
             let p = Geometry.polar(spoke.bearing, 1), side = sin(spoke.bearing * .pi / 180)
-            return Layer.Label(text: spoke.label, x: at(p.x), y: at(p.y), anchor: abs(side) < 0.3 ? (p.y > 0 ? .above : .below) : side > 0 ? .trailing : .leading, distance: 5)
+            return Layer.Label(text: spoke.label, x: at(p.x), y: at(p.y), anchor: abs(side) < 0.3 ? (p.y > 0 ? .above : .below) : side > 0 ? .trailing : .leading, distance: 3)
         }))
     }
 
     static func scaleLabels(_ rings: [(radius: Double, label: String)], bearing: Double) -> Layer {
         .labels(rings.filter { $0.radius > 0 }.map { let p = Geometry.polar(bearing, $0.radius); return Layer.Label(text: $0.label, x: at(p.x), y: at(p.y), anchor: .center, backed: true) })
+    }
+
+    /// A bearing for ring labels: outside every drawn sector or on an edge between two, and as far from the named spokes as possible.
+    static func freeBearing(_ bins: [Bin], named: [Double]) -> Double {
+        func apart(_ a: Double, _ b: Double) -> Double { abs((a - b).remainder(dividingBy: 360)) }
+        func rank(_ a: Double) -> (Int, Double) {
+            let covered = bins.contains { $0.value > 0 && apart(a, ($0.start + $0.end) / 2) < ($0.end - $0.start) / 2 - 1e-6 }
+            return (covered ? 0 : 1, min(45, named.map { apart(a, $0) }.min() ?? 45))
+        }
+        let candidates = stride(from: 22.5, to: 360, by: 22.5) + bins.map(\.end)
+        return candidates.reduce(45) { rank($1) > rank($0) ? $1 : $0 }
     }
 
     static let compass: [(bearing: Double, label: String)] = [(0, "N"), (45, ""), (90, "E"), (135, ""), (180, "S"), (225, ""), (270, "W"), (315, "")]
@@ -41,8 +55,7 @@ extension Planner {
         polarFrame(&b, rings: scale.rings, spokes: spokes)
         let radius = { (v: Double) in area ? (v / scale.limit).squareRoot() : v / scale.limit }
         b.add(.shapes(bins.filter { $0.value > 0 }.map { Layer.Shape(id: $0.id, steps: Geometry.wedge(from: $0.start, to: $0.end, outer: radius($0.value)), fill: Paint(.area, opacity: 0.75), line: Paint(.background)) }))
-        // The edge between two sectors is clear of the names, which stand at the sector centres.
-        b.add(scaleLabels(scale.rings, bearing: bins.first?.end ?? 45))
+        b.add(scaleLabels(scale.rings, bearing: freeBearing(bins, named: spokes.filter { !$0.label.isEmpty }.map(\.bearing))))
         b.diagnose(.invisible, bins.filter { $0.value == 0 }.map(\.label), "zero has no sector")
         for bin in bins {
             let p = Geometry.polar((bin.start + bin.end) / 2, max(0.08, radius(bin.value) / 2))
@@ -77,7 +90,7 @@ extension Planner {
             let earlier = try input.text("earlier"), later = try input.text("later")
             var b = Builder(input, .interval)
             b.note("Arrows run from \(earlier) to \(later)")
-            b.panel(x: try b.values(try input.text("unit"), try input.rows.flatMap { [try $0.number("before"), try $0.number("after")] }), y: b.categories("", try input.names("category")))
+            b.panel(x: Builder.roomy(try b.values(try input.text("unit"), try input.rows.flatMap { [try $0.number("before"), try $0.number("after")] }), below: 0.03, above: 0.03), y: b.categories("", try input.names("category")))
             b.legend = [LegendEntry(label: earlier, paint: Paint(.muted), swatch: .symbol(.circle)), LegendEntry(label: "\(later), or no change", paint: Paint(.area), swatch: .symbol(.diamond))]
             for row in input.rows {
                 let name = category(try row.text("category")), a = try row.number("before"), c = try row.number("after")
@@ -196,7 +209,10 @@ extension Planner {
                 if input.flag("showMarkers") { b.add(.points(markers(data, id: name, radius: 3, symbol: .categorical(slot), role: .categorical(slot)))) }
                 for (row, p) in zip(rows, data) { b.item("\(name), \(axes[try row.integer("axis")])", b.text(try row.number("value")), x: at(p.x), y: at(p.y)) }
             }
-            b.add(scaleLabels(rings, bearing: turn / 2))
+            // Beside the spoke with the smallest values, where the fewest lines cross. Between spokes the straight rings lie closer to the centre.
+            let peaks = try axes.indices.map { axis in try groups.map { try $0.rows[axis].number("value") }.max() ?? 0 }
+            let quiet = Double(peaks.indices.min { peaks[$0] < peaks[$1] } ?? 0) * turn
+            b.add(.labels(rings.map { let p = Geometry.polar(quiet, $0.radius); return Layer.Label(text: $0.label, x: at(p.x), y: at(p.y), anchor: sin(quiet * .pi / 180) > 0.3 ? .above : .leading, distance: 3) }))
             return b.done()
         },
         "multivariate-observations/scatter/image-scatter": { input in
@@ -209,7 +225,8 @@ extension Planner {
             }
             let size = try input.points("imageSize"), data = try points(input.rows, "x", "y")
             var b = Builder(input, .series)
-            try scatterPanel(&b, input, grid: true)
+            // The image size is in points and the plot is not known here; half an image on 300 by 150 points fits.
+            try scatterPanel(&b, input, grid: true, room: min(0.25, size / 200))
             b.add(.images(try zip(input.rows, data).map { Layer.Image(id: "row\($0.index)", asset: try $0.text("asset"), x: $1.x, y: $1.y, size: size) }))
             return b.done()
         },
@@ -270,7 +287,7 @@ extension Planner {
             var b = Builder(input, .series)
             b.note("Arrows run \(try input.text("pairMeaning")); the angle on screen depends on both scales")
             b.panel(x: Builder.roomy(try b.values(try input.text("xUnit"), try input.rows.flatMap { [try $0.number("x1"), try $0.number("x2")] }), below: 0.06, above: 0.06),
-                    y: Builder.roomy(try b.values(try input.text("yUnit"), try input.rows.flatMap { [try $0.number("y1"), try $0.number("y2")] }), below: 0.13, above: 0.13))
+                    y: Builder.roomy(try b.values(try input.text("yUnit"), try input.rows.flatMap { [try $0.number("y1"), try $0.number("y2")] }), below: 0.17, above: 0.17))
             for row in input.rows {
                 let a = PlanPoint(try row.number("x1"), try row.number("y1")), c = PlanPoint(try row.number("x2"), try row.number("y2")), name = try row.text("id")
                 b.add(.points([Layer.Point(id: "start\(row.index)", x: at(a.x), y: at(a.y), radius: 3, symbol: a == c ? .diamond : .circle, paint: Paint(.area))]))
@@ -305,7 +322,8 @@ extension Planner {
                 let middle = Double(try $0.integer("phase") - Int(first)) * turn
                 return Layer.Shape(id: "row\($0.index)", steps: Geometry.wedge(from: middle - turn * 0.4, to: middle + turn * 0.4, inner: hole, outer: radius(try $0.number("value"))), fill: Paint(.area, opacity: 0.85))
             }))
-            b.add(scaleLabels(marks, bearing: turn / 2))
+            // The inner circle is the baseline named in the note. A zero there would cover the sectors.
+            b.add(scaleLabels(Array(marks.dropFirst()), bearing: turn / 2))
             for row in input.rows {
                 let p = Geometry.polar(Double(try row.integer("phase") - Int(first)) * turn, radius(try row.number("value")))
                 b.item(row, x: at(p.x), y: at(p.y))
@@ -403,9 +421,11 @@ extension Planner {
         b.add(.blocks(widths.indices.filter { widths[$0] > 0 }.map { Layer.Block(id: "row\(rows[$0].index)", x1: -widths[$0] / 2, x2: widths[$0] / 2, y1: -0.35 - Double($0), y2: 0.35 - Double($0), paint: Paint(.area)) }))
         b.diagnose(.invisible, zip(order, widths).filter { $1 == 0 }.map(\.0), "zero has no width")
         if target {
-            b.add(.shapes(targets.indices.map { i in
+            // The dashes run over bars of any colour, so a wider line of the background colour lies beneath them.
+            b.add(.shapes(targets.indices.flatMap { i in
                 let y = 0.0 - Double(i), t = targets[i] / 2
-                return Layer.Shape(id: "target\(i)", steps: Geometry.polyline([PlanPoint(-t, y - 0.42), PlanPoint(t, y - 0.42), PlanPoint(t, y + 0.42), PlanPoint(-t, y + 0.42)], closed: true), line: Paint(.label), stroke: .dashed)
+                let steps = Geometry.polyline([PlanPoint(-t, y - 0.42), PlanPoint(t, y - 0.42), PlanPoint(t, y + 0.42), PlanPoint(-t, y + 0.42)], closed: true)
+                return [Layer.Shape(id: "target\(i):halo", steps: steps, line: Paint(.background), stroke: Stroke(width: 4)), Layer.Shape(id: "target\(i)", steps: steps, line: Paint(.label), stroke: .dashed)]
             }))
             b.legend = [LegendEntry(label: "Observed", paint: Paint(.area), swatch: .fill), LegendEntry(label: "Target", paint: Paint(.label), swatch: .line(.dashed))]
         }

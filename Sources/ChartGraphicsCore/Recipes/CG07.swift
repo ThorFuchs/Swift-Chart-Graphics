@@ -26,7 +26,7 @@ extension Planner {
             [(box.low, box.q1), (box.q3, box.high)].filter { $0.0 != $0.1 }.map { Layer.Rule(direction: .vertical, at: category(box.name), from: $0.0, to: $0.1, paint: Paint(.label)) }
         }))
         b.add(.cells(boxes.flatMap { box in
-            [box.low, box.high].map { Layer.Cell(id: "cap:\(box.name)", x: category(box.name), y: at($0), width: .ratio(0.25), height: .points(1.5), paint: Paint(.label)) }
+            [("cap-low", box.low), ("cap-high", box.high)].map { Layer.Cell(id: "\($0):\(box.name)", x: category(box.name), y: at($1), width: .ratio(0.25), height: .points(1.5), paint: Paint(.label)) }
         }))
         b.add(.bars(boxes.filter { $0.q1 != $0.q3 }.map { Layer.Bar(id: "box:\($0.name)", category: $0.name, start: $0.q1, end: $0.q3, paint: Paint(.area), width: .ratio(0.5)) }, horizontal: false))
         b.add(.cells(boxes.map { Layer.Cell(id: "median:\($0.name)", x: category($0.name), y: at($0.median), width: .ratio(0.5), height: .points(2.5), paint: Paint($0.q1 == $0.q3 ? .label : .contrast(on: .area))) }))

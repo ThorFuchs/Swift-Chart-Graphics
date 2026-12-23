@@ -134,12 +134,12 @@ extension Planner {
             var b = Builder(input, .grid)
             b.note("Classification: \(try input.text("classification"))")
             let slots = b.series(classes, as: .fill)
-            let cells = try raster(&b, input, data)
+            let cells = try raster(&b, input, data), kinds = try input.rows.map { slots[try $0.text("class")] ?? 0 }
             b.add(.blocks(try zip(input.rows, cells.boxes).map { row, q in
                 let slot = slots[try row.text("class")] ?? 0
                 return Layer.Block(id: "row\(row.index)", x1: q.0, x2: q.1, y1: q.2, y2: q.3, paint: Paint(.categorical(slot)), outlined: false, key: Builder.key(slot))
             }))
-            if input.flag("showSamples") { b.add(.points(data.enumerated().map { Layer.Point(id: "sample\($0)", x: at($1.x), y: at($1.y), radius: 2.5, paint: Paint(.label)) })) }
+            if input.flag("showSamples") { b.add(.points(data.enumerated().map { Layer.Point(id: "sample\($0)", x: at($1.x), y: at($1.y), radius: 2.5, paint: Paint(.contrast(on: .categorical(kinds[$0])))) })) }
             for (row, p) in zip(input.rows, data) { b.item(row, x: at(p.x), y: at(p.y)) }
             return b.done()
         },

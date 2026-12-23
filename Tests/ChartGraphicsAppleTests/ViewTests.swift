@@ -49,6 +49,23 @@ private let columns = "keyed-measures/bar/vertical-category-column"
     }
 }
 
+/// Names that two lines do not hold are reported, never cut in silence.
+@MainActor @Test func shortenedNamesAreReported() throws {
+    let selector = "keyed-measures/dot/point-interval-estimate"
+    let long = "An exceptionally long category name that nobody could fit beside a plot of this width, not even on two lines"
+    var request = try ChartRequest.example(selector)
+    guard case .array(var rows) = request.data, case .object(var row) = rows[0] else { Issue.record("no rows"); return }
+    row["category"] = .string(long)
+    rows[0] = .object(row)
+    request.data = .array(rows)
+    let appearance = try GalleryStyles.appearance(.standard), size = CGSize(width: 480, height: 270)
+    let scene = try ChartScene(plan: ChartPlan(request), appearance: appearance), plain = try GallerySamples.scene(selector, appearance: appearance)
+    _ = try ChartExport.image(scene, size: size)
+    _ = try ChartExport.image(plain, size: size)
+    #expect(scene.log.panels[0]?.shortenedNames == [long])
+    #expect(plain.log.panels[0]?.shortenedNames == [])
+}
+
 @MainActor @Test func sceneFailsBeforeDrawing() throws {
     let appearance = try GalleryStyles.appearance(.standard)
     let images = try ChartPlan(.example("multivariate-observations/scatter/image-scatter"))

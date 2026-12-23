@@ -206,6 +206,12 @@ public struct ArrowGeometry: Hashable, Sendable {
 public enum KeyPlacement {
     public static func places(_ panel: Panel, _ t: PlotTransform, measure: (String) -> (width: Double, height: Double)) -> [(key: String, center: PlanPoint)] {
         var out: [(key: String, center: PlanPoint)] = []
+        // Bars and blocks may cover each other. Their keys move to a part that belongs to one mark alone.
+        var boxes: [(key: String, box: PlanRect)] = []
+        func addBox(_ key: String?, _ a: PlanPoint?, _ b: PlanPoint?) {
+            guard let key, let a, let b else { return }
+            boxes.append((key, PlanRect(x: min(a.x, b.x), y: min(a.y, b.y), width: abs(a.x - b.x), height: abs(a.y - b.y))))
+        }
         func add(_ key: String?, _ a: PlanPoint?, _ b: PlanPoint?) {
             guard let key, let a, let b else { return }
             let size = measure(key)
@@ -223,16 +229,20 @@ public enum KeyPlacement {
                     let band = horizontal ? t.unit.y : t.unit.x
                     let slot = bar.dodge.flatMap { groups.firstIndex(of: $0) }
                     let offset = slot.map { ((Double($0) + 0.5) / Double(groups.count) - 0.5) * band * 0.8 } ?? 0
-                    let half = band * 0.35 / Double(slot == nil ? 1 : groups.count)
+                    let half = switch bar.width {
+                    case .ratio(let r): band * min(1, r) / 2 / Double(slot == nil ? 1 : groups.count)
+                    case .points(let width): width / 2
+                    case .inset(let i): band / 2 - i
+                    }
                     if horizontal {
                         guard let a = t.point(.number(bar.start), name), let b = t.point(.number(bar.end), name) else { continue }
-                        add(bar.key, PlanPoint(a.x, a.y + offset - half), PlanPoint(b.x, b.y + offset + half))
+                        addBox(bar.key, PlanPoint(a.x, a.y + offset - half), PlanPoint(b.x, b.y + offset + half))
                     } else {
                         guard let a = t.point(name, .number(bar.start)), let b = t.point(name, .number(bar.end)) else { continue }
-                        add(bar.key, PlanPoint(a.x + offset - half, a.y), PlanPoint(b.x + offset + half, b.y))
+                        addBox(bar.key, PlanPoint(a.x + offset - half, a.y), PlanPoint(b.x + offset + half, b.y))
                     }
                 }
-            case .blocks(let blocks): for b in blocks { add(b.key, t.point(PlanPoint(b.x1, b.y1)), t.point(PlanPoint(b.x2, b.y2))) }
+            case .blocks(let blocks): for b in blocks { addBox(b.key, t.point(PlanPoint(b.x1, b.y1)), t.point(PlanPoint(b.x2, b.y2))) }
             case .areas(let areas):
                 for area in areas {
                     // The tallest sample has the most room.
@@ -262,6 +272,19 @@ public enum KeyPlacement {
                 }
             default: break
             }
+        }
+        for (i, own) in boxes.enumerated() {
+            let size = measure(own.key), r = own.box
+            guard r.width >= size.width, r.height >= size.height * 0.8 else { continue }
+            func center(_ across: Double, _ down: Double) -> PlanPoint {
+                PlanPoint(r.x + size.width / 2 + across * (r.width - size.width), r.y + r.height / 2 + (down - 0.5) * max(0, r.height - size.height))
+            }
+            let spots = [(0.5, 0.5), (0.5, 0.1), (0.5, 0.9), (0.1, 0.5), (0.9, 0.5), (0.1, 0.1), (0.9, 0.1), (0.1, 0.9), (0.9, 0.9)].map { center($0.0, $0.1) }
+            let free = spots.first { spot in
+                let text = PlanRect(x: spot.x - size.width / 2, y: spot.y - size.height / 2, width: size.width, height: size.height)
+                return !boxes.enumerated().contains { $0.offset != i && $0.element.box.grown(-0.5).intersects(text) }
+            }
+            out.append((own.key, free ?? spots[0]))
         }
         return out
     }

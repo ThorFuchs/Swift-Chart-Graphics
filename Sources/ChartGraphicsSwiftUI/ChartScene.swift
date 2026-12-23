@@ -29,6 +29,8 @@ public final class ChartLayoutLog {
         /// Direct labels left out because they had no free or large enough place.
         public var omittedLabels: [String]
         public var axisLabels: AxisLabelLayout
+        /// Names beside the plot that may end in an ellipsis, because two lines do not hold them.
+        public var shortenedNames: [String] = []
     }
     public internal(set) var panels: [Int: PanelReport] = [:]
     public init() {}

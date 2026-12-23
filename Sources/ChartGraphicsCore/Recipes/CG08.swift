@@ -35,7 +35,8 @@ extension Planner {
             let data = try points(rows, "x", "y")
             var b = Builder(input, .series)
             b.note("Path order: \(try input.text("orderMeaning"))")
-            b.panel(x: try b.values(try input.text("xUnit"), data.map(\.x)), y: try b.values(try input.text("yUnit"), data.map(\.y)))
+            b.panel(x: Builder.roomy(try b.values(try input.text("xUnit"), data.map(\.x)), below: 0.03, above: 0.03),
+                    y: Builder.roomy(try b.values(try input.text("yUnit"), data.map(\.y)), below: 0.17, above: 0.17))
             coincident(&b, data)
             b.add(.shapes([Layer.Shape(id: "path", steps: Geometry.polyline(data), line: Paint(.area))]))
             if input.flag("showMarkers") || data.count == 1 {
@@ -156,7 +157,7 @@ extension Planner {
             try input.covers(stages, "stageOrder", field: "stage")
             try input.complete(try input.names("entity"), "entity", stages, "stage")
             var b = Builder(input, .series)
-            b.panel(x: Axis("", .number(lower: -0.35, upper: 1.35), ticks: [Tick(0, stages[0]), Tick(1, stages[1])]), y: try b.values(try input.text("unit"), try input.rows.map { try $0.number("value") }))
+            b.panel(x: Axis("", .number(lower: -0.35, upper: 1.35), ticks: [Tick(0, stages[0]), Tick(1, stages[1])]), y: Builder.roomy(try b.values(try input.text("unit"), try input.rows.map { try $0.number("value") }), below: 0.06, above: 0.06))
             var ends: [Layer.Label] = []
             for (name, rows) in try input.groups("entity") {
                 let sorted = try rows.sorted { a, _ in try a.text("stage") == stages[0] }
@@ -270,11 +271,11 @@ extension Planner {
                     add(m, c)
                 } else { add(a, c) }
             }
-            b.add(.areas(above.enumerated().map { Layer.Area(id: "above\($0)", samples: $1, paint: Paint(.categorical(0), opacity: 0.45)) }
-                         + below.enumerated().map { Layer.Area(id: "below\($0)", samples: $1, paint: Paint(.categorical(2), opacity: 0.45)) }))
+            b.add(.areas(above.enumerated().map { Layer.Area(id: "above\($0)", samples: $1, paint: Paint(.categorical(0), opacity: 0.45), key: "+") }
+                         + below.enumerated().map { Layer.Area(id: "below\($0)", samples: $1, paint: Paint(.categorical(2), opacity: 0.45), key: "\u{2212}") }))
             if input.flag("showReference") { b.add(.lines([Layer.Line(id: "reference", points: target, paint: Paint(.label), stroke: .dashed)])) }
             b.add(.lines([Layer.Line(id: "actual", points: actual, paint: Paint(.label))]))
-            b.legend = [LegendEntry(label: "Above reference", paint: Paint(.categorical(0), opacity: 0.45), swatch: .fill), LegendEntry(label: "Below reference", paint: Paint(.categorical(2), opacity: 0.45), swatch: .fill),
+            b.legend = [LegendEntry(label: "Above reference", paint: Paint(.categorical(0), opacity: 0.45), swatch: .fill, key: "+"), LegendEntry(label: "Below reference", paint: Paint(.categorical(2), opacity: 0.45), swatch: .fill, key: "\u{2212}"),
                         LegendEntry(label: "Actual", paint: Paint(.label), swatch: .line(.theme))]
             if input.flag("showReference") { b.legend.append(LegendEntry(label: "Reference", paint: Paint(.label), swatch: .line(.dashed))) }
             for (row, p) in zip(input.rows, zip(actual, target)) { b.item(row, x: at(p.0.x), y: at(p.0.y), extra: "difference \(input.format.signed(p.0.y - p.1.y))") }

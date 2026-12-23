@@ -24,7 +24,7 @@ struct PanelView: View {
             if let title = panel.title { appearance.text(title, .chartTitle, scene.color(.label)).lineLimit(1) }
             if rings.isEmpty {
                 GeometryReader { geometry in
-                    chart(width: Double(geometry.size.width))
+                    chart(geometry.size)
                         .frame(width: geometry.size.width, height: geometry.size.height)
                 }
             } else {
@@ -48,7 +48,8 @@ struct PanelView: View {
         return (b - a) / (d - c)
     }
 
-    private func chart(width: Double) -> some View {
+    private func chart(_ size: CGSize) -> some View {
+        let width = Double(size.width)
         let layers = overlayLayers
         let insets = insets(width)
         let labelLayout = xLabels(width - insets.leading - insets.trailing)
@@ -73,8 +74,8 @@ struct PanelView: View {
         }
         .chartOverlay { proxy in
             measured(proxy) { plot, page, origin in
-                let _ = record(proxy, plot, origin, page, labelLayout)
-                overlay(plot: plot, page: page, layers: layers.above, front: true)
+                let _ = record(proxy, plot, origin, page, labelLayout, shortened(width))
+                overlay(plot: plot, page: page, layers: layers.above, front: true, available: size)
             }
         }
         .padding(insets)
@@ -154,6 +155,13 @@ struct PanelView: View {
         let face = appearance.face(panel.y.role)
         let texts: [String] = if case .category(let names) = panel.y.scale { names } else { panel.y.ticks.map(\.label) }
         return min(width * 0.35, (texts.map { face.size($0).width }.max() ?? 0) + 1)
+    }
+
+    /// Line breaks fall between words, so two lines are only counted on for a good part of their length.
+    private func shortened(_ width: Double) -> [String] {
+        guard !panel.y.hidden, case .category(let names) = panel.y.scale else { return [] }
+        let limit = yLabelWidth(width), face = appearance.face(panel.y.role)
+        return names.filter { face.size($0).width > limit * 1.6 }
     }
 
     private func label(_ text: String, _ axis: ChartGraphicsCore.Axis) -> some View {
@@ -268,7 +276,7 @@ struct PanelView: View {
     }
 
     /// The ends of both scales define the plot. Every tick, category and item in between is compared with Swift Charts.
-    private func record(_ proxy: ChartProxy, _ plot: CGRect, _ origin: CGPoint, _ page: CGRect, _ layout: AxisLabelLayout) {
+    private func record(_ proxy: ChartProxy, _ plot: CGRect, _ origin: CGPoint, _ page: CGRect, _ layout: AxisLabelLayout, _ shortened: [String]) {
         let t = transform(plot)
         var worst = 0.0
         func compare(_ own: Double?, _ chart: CGFloat?, _ start: CGFloat) {
@@ -294,17 +302,17 @@ struct PanelView: View {
             }
         }
         let omitted = scene.log.panels[index]?.omittedLabels ?? []
-        scene.log.panels[index] = .init(plotFrame: t.frame, pageFrame: PlanRect(plot.offsetBy(dx: page.minX, dy: page.minY)), deviation: worst, omittedLabels: omitted, axisLabels: layout)
+        scene.log.panels[index] = .init(plotFrame: t.frame, pageFrame: PlanRect(plot.offsetBy(dx: page.minX, dy: page.minY)), deviation: worst, omittedLabels: omitted, axisLabels: layout, shortenedNames: shortened)
     }
 
-    private func overlay(plot: CGRect, page: CGRect, layers: [Layer], front: Bool) -> some View {
+    private func overlay(plot: CGRect, page: CGRect, layers: [Layer], front: Bool, available: CGSize? = nil) -> some View {
         let t = transform(plot), size = page.size
         return ZStack(alignment: .topLeading) {
             if !front { grid(t) }
             if front, rings.isEmpty { categoryNames(t) }
             ForEach(Array(layers.enumerated()), id: \.offset) { _, layer in OverlayLayer(scene: scene, layer: layer, transform: t) }
             if front {
-                let labels = directLabels(t, size)
+                let labels = directLabels(t, size, available ?? size)
                 if keys { KeyLetters(scene: scene, panel: panel, transform: t, taken: labels.map(\.frame)) }
                 texts(labels)
                 if interactive { selectionLayer(t) }
@@ -314,10 +322,12 @@ struct PanelView: View {
         .allowsHitTesting(front && interactive)
     }
 
-    private func directLabels(_ t: PlotTransform, _ size: CGSize) -> [LabelLayout.Placed] {
+    private func directLabels(_ t: PlotTransform, _ size: CGSize, _ available: CGSize) -> [LabelLayout.Placed] {
         let labels = panel.layers.flatMap { layer -> [Layer.Label] in if case .labels(let labels) = layer { labels } else { [] } }
         // Direct labels must not run into tick labels, so they stay within the plot when there are axes.
-        let whole = PlanRect(x: 0, y: 0, width: Double(size.width), height: Double(size.height))
+        // A plot with equal units may leave free space on both sides, which labels can use.
+        let x = max(0, Double(available.width - size.width)), y = max(0, Double(available.height - size.height))
+        let whole = PlanRect(x: -x / 2, y: -y / 2, width: Double(size.width) + x, height: Double(size.height) + y)
         let bounds = panel.x.hidden && panel.y.hidden ? whole : t.frame.grown(2)
         let result = LabelLayout.place(labels, in: t, bounds: bounds) { appearance.face($0.role).size($0.text) }
         if !labels.isEmpty {

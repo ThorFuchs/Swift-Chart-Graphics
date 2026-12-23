@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: Apache-2.0
-#if os(macOS)
 import ChartGraphicsCore
 import ChartGraphicsExport
 import ChartGraphicsGallery
@@ -10,6 +9,7 @@ import Foundation
 import ImageIO
 import Testing
 
+#if os(macOS)
 private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map(\.id) }
 
 /// Compares every profile with its reviewed picture, 480 × 270 pt at one pixel per point.
@@ -32,6 +32,7 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
         }
     }
 }
+#endif
 
 /// The comparison itself notices a moved bar and forgives antialiasing.
 @MainActor @Test func comparisonIsSensitive() throws {
@@ -93,4 +94,3 @@ struct Pixels {
         return Double(count) / Double(width * height)
     }
 }
-#endif

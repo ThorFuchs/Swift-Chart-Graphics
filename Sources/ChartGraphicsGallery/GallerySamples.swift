@@ -27,7 +27,8 @@ public enum GallerySamples {
         context.setFillColor(CGColor(srgbRed: gray, green: gray, blue: gray, alpha: 1))
         context.fillEllipse(in: CGRect(x: 4, y: 4, width: 88, height: 88))
         context.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
-        for i in 0...(index % 4) { context.fill(CGRect(x: 26 + i * 12, y: 30, width: 7, height: 36)) }
+        let strokes = index % 4 + 1, start = (96 - (strokes * 12 - 5)) / 2
+        for i in 0..<strokes { context.fill(CGRect(x: start + i * 12, y: 30, width: 7, height: 36)) }
         return context.makeImage()
     }
 }

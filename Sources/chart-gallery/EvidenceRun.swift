@@ -19,7 +19,10 @@ enum EvidenceRun {
         var imageMilliseconds: Double
         var deviation: Double
         var omittedLabels: [String]
+        var shortenedNames: [String]
         var axisLabels: [String]
+        /// The legend has letters for readers who cannot tell the colours apart, so `keys.png` differs from `standard.png`.
+        var redundancyKeys: Bool
         var items: Int
         var diagnostics: [ChartDiagnostic]
         var audioGraph: Bool
@@ -59,7 +62,8 @@ enum EvidenceRun {
                     selector: profile.id, pdf: try PDFInspection(pdf), pdfBytes: pdf.count,
                     planMilliseconds: planning.milliseconds, pdfMilliseconds: pdfTime.milliseconds, imageMilliseconds: imageTime.milliseconds,
                     deviation: reports.map(\.deviation).max() ?? 0, omittedLabels: reports.flatMap(\.omittedLabels),
-                    axisLabels: reports.map { "\($0.axisLabels)" }, items: scene.plan.items.count, diagnostics: scene.plan.diagnostics,
+                    shortenedNames: reports.flatMap(\.shortenedNames), axisLabels: reports.map { "\($0.axisLabels)" },
+                    redundancyKeys: scene.plan.legend.contains { $0.key != nil }, items: scene.plan.items.count, diagnostics: scene.plan.diagnostics,
                     audioGraph: AudioGraph(scene.plan) != nil, renderKey: try scene.renderKey(size: size, output: "pdf")))
             }
             let keyed = try GallerySamples.scene(profile.id, appearance: GalleryStyles.appearance(.standard), options: ChartOptions(redundancyKeys: true))

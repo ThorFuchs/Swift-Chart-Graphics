@@ -14,7 +14,12 @@ struct OverlayLayer: View {
             ForEach(Array(shapes.enumerated()), id: \.offset) { _, shape in
                 let path = path(shape.steps)
                 if let fill = shape.fill { path.fill(scene.color(fill)) }
-                if let line = shape.line { path.stroke(scene.color(line), style: scene.style(shape.stroke)) }
+                if let line = shape.line {
+                    let style = scene.style(shape.stroke)
+                    // SwiftUI starts the dashes of a closed rectangle at another corner in a picture than in a PDF, so they are cut here.
+                    let dashes = style.dash.isEmpty ? path : Path(path.cgPath.copy(dashingWithPhase: 0, lengths: style.dash))
+                    dashes.stroke(scene.color(line), style: StrokeStyle(lineWidth: style.lineWidth, lineCap: style.lineCap, lineJoin: style.lineJoin))
+                }
             }
         case .arrows(let arrows):
             ForEach(Array(arrows.enumerated()), id: \.offset) { _, arrow in self.arrow(arrow) }

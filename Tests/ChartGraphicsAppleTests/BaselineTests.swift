@@ -12,23 +12,30 @@ import Testing
 #if os(macOS)
 private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map(\.id) }
 
-/// Compares every profile with its reviewed picture, 480 × 270 pt at one pixel per point.
+/// Compares every profile with its reviewed pictures, 480 × 270 pt at one pixel per point: the light and the dark theme,
+/// and the redundancy keys where the legend has any.
 /// Set `CHART_DIFFS` to a folder to receive the picture and the difference of every failure.
 @MainActor @Test(arguments: selectors()) func baseline(_ selector: String) throws {
     let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "Baselines/\(selector)")
-    for context in [ChartTheme.Context.standard, .midnight] {
-        let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(context))
+    var scenes = [("standard", try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard))),
+                  ("midnight", try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.midnight)))]
+    if scenes[0].1.plan.legend.contains(where: { $0.key != nil }) {
+        scenes.append(("keys", try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard), options: ChartOptions(redundancyKeys: true))))
+    }
+    for (name, scene) in scenes {
         let frame = scene.plan.sourceFrame.pointSize
         let image = try ChartExport.image(scene, size: CGSize(width: frame.width, height: frame.height))
-        let source = CGImageSourceCreateWithURL(folder.appending(path: "\(context.rawValue).png") as CFURL, nil)
-        let expected = try #require(source.flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }, "no baseline for \(selector) \(context)")
+        let source = CGImageSourceCreateWithURL(folder.appending(path: "\(name).png") as CFURL, nil)
+        let expected = try #require(source.flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }, "no baseline for \(selector) \(name)")
         let a = try Pixels(expected), b = try Pixels(image)
-        let share = a.difference(b)
-        #expect(share <= Pixels.allowedShare, "\(selector) \(context): \(share * 100) % of the pixels differ")
-        if share > Pixels.allowedShare, let target = ProcessInfo.processInfo.environment["CHART_DIFFS"] {
+        // The share alone would forgive one missing label.
+        let share = a.difference(b), lost = a.unmatched(b)
+        #expect(share <= Pixels.allowedShare, "\(selector) \(name): \(share * 100) % of the pixels differ")
+        #expect(lost <= PDFPicture.allowedPixels, "\(selector) \(name): \(lost) pixels have no counterpart")
+        if share > Pixels.allowedShare || lost > PDFPicture.allowedPixels, let target = ProcessInfo.processInfo.environment["CHART_DIFFS"] {
             let out = URL(fileURLWithPath: target).appending(path: selector)
             try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
-            try ChartExport.png(image).write(to: out.appending(path: "\(context.rawValue).png"))
+            try ChartExport.png(image).write(to: out.appending(path: "\(name).png"))
         }
     }
 }

@@ -274,6 +274,7 @@ struct PanelView: View {
         return ForEach(Array(result.placed.enumerated()), id: \.offset) { _, item in
             appearance.text(item.label.text, item.label.role, scene.color(item.label.paint))
                 .fixedSize()
+                .background(item.label.backed ? scene.color(.background) : .clear)
                 .position(x: item.frame.x + item.frame.width / 2, y: item.frame.y + item.frame.height / 2)
         }
     }

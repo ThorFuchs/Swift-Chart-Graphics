@@ -237,14 +237,12 @@ extension Planner {
             b.note("Labels show the absolute difference from the previous period")
             let names = try input.rows.map { b.text(try $0.number("period")) }, values = try input.rows.map { try $0.number("value") }
             guard Set(names).count == names.count else { throw ChartIssue(.range, "the periods are too close to label apart", path: "/data") }
-            var y = b.values(try input.text("unit"), values.min() ?? 0, values.max() ?? 0, zero: true)
-            // One more step leaves room for the labels.
-            if case .number(let low, let high) = y.scale { y.scale = .number(lower: values.contains { $0 < 0 } ? low - (high - low) * 0.1 : low, upper: high + (high - low) * 0.1) }
+            let y = Builder.roomy(b.values(try input.text("unit"), values.min() ?? 0, values.max() ?? 0, zero: true), below: values.contains { $0 < 0 } ? 0.16 : 0, above: 0.16)
             b.panel(x: b.categories("period", names), y: y)
             b.add(.bars(zip(names, values).enumerated().map { Layer.Bar(id: "row\($0)", category: $1.0, start: 0, end: $1.1, paint: Paint(.area)) }, horizontal: false))
             b.add(zeroRule())
             b.add(.labels((1..<max(1, values.count)).map { i in
-                Layer.Label(text: input.format.signed(values[i] - values[i - 1]), x: category(names[i]), y: at(values[i]), anchor: values[i] < 0 ? .below : .above, distance: 3)
+                Layer.Label(text: input.format.signed(values[i] - values[i - 1]), x: category(names[i]), y: at(values[i]), anchor: values[i] < 0 ? .below : .above, distance: 3, movable: false)
             }))
             for (i, row) in input.rows.enumerated() { b.item(row, x: category(names[i]), y: at(values[i]), extra: i == 0 ? nil : "change \(input.format.signed(values[i] - values[i - 1]))") }
             return b.done()

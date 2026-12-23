@@ -61,11 +61,21 @@
   },
   "keyed-measures/bar/horizontal-stacked-composition": {
    "limits": [],
-   "images": {}
+   "images": {
+    "editorial.png": "e58b2fabd412b4b4024e72bbca4db54e713c6a5f60cc460de3a930e7e9678904",
+    "keys.png": "1f4e2e3b41f0eacc2dc67da47a6f75ee9b923aeef6a90fb5c66c86f4f85d0ab5",
+    "midnight.png": "f0f8e5ac346450583a6b8c7474cb9ccb015c0b2c990416f0b1e2f2c8c935a80e",
+    "standard.png": "e58b2fabd412b4b4024e72bbca4db54e713c6a5f60cc460de3a930e7e9678904"
+   }
   },
   "keyed-measures/bar/horizontal-stacked-proportion": {
    "limits": [],
-   "images": {}
+   "images": {
+    "editorial.png": "deffe5f6361a158db83e1c6235e93eee9264474a2ba89d2cbe91e87469b66a54",
+    "keys.png": "29028aa0249e4361f090e09581a149e03db2b908c941c1406cf30a134dabadfd",
+    "midnight.png": "b1128837f34278f00486f424842be84a3468b3fc816b9843e2f9308c55e88541",
+    "standard.png": "deffe5f6361a158db83e1c6235e93eee9264474a2ba89d2cbe91e87469b66a54"
+   }
   },
   "keyed-measures/bar/overlapping-category-bars": {
    "limits": [],

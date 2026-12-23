@@ -73,6 +73,35 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
     }
 }
 
+/// Closing the seams of a stack moves none of its outer edges, in both directions and for negative values.
+/// A bar in a layer of its own has no neighbour, so it is drawn at its plain bounds. An edge that is one point off would change at least 60 pixels.
+@MainActor @Test func seamsKeepTheOuterEdges() throws {
+    let appearance = try GalleryStyles.appearance(.standard)
+    var negative = try ChartRequest.example("keyed-measures/bar/diverging-stacked-bar")
+    negative.data = .array(try #require(negative.data.arrayValue).map { row in
+        var fields = try #require(row.objectValue)
+        fields["value"] = .number(-abs(fields["value"]?.numberValue ?? 0))
+        return .object(fields)
+    })
+    for request in try [negative, .example("keyed-measures/bar/stacked-absolute-column"), .example("keyed-measures/bar/horizontal-stacked-composition")] {
+        let plan = try ChartPlan(request)
+        var panels = plan.panels
+        panels[0].layers = panels[0].layers.flatMap { layer -> [Layer] in
+            guard case .bars(let bars, let horizontal) = layer else { return [layer] }
+            return bars.map { .bars([$0], horizontal: horizontal) }
+        }
+        let plain = ChartPlan(selector: plan.selector, family: plan.family, sourceFrame: plan.sourceFrame, panels: panels, panelColumns: plan.panelColumns,
+                              legend: plan.legend, colorScale: plan.colorScale, notes: plan.notes, diagnostics: plan.diagnostics,
+                              items: plan.items, table: plan.table, summary: plan.summary)
+        let closed = try PDFPicture.both(ChartScene(plan: plan, appearance: appearance)), open = try PDFPicture.both(ChartScene(plan: plain, appearance: appearance))
+        for (a, b) in [(closed.page, open.page), (closed.picture, open.picture)] {
+            #expect(a.largestStep(b) > 0, "\(plan.selector): no seam was closed")
+            let change = a.paper - b.paper
+            #expect(abs(change) <= 40, "\(plan.selector): \(change) more pixels of paper")
+        }
+    }
+}
+
 @MainActor enum PDFPicture {
     /// Pixels without a counterpart that antialiasing alone may leave. The worst profile has 4, the smallest missing label 33.
     static let allowedPixels = 12
@@ -103,6 +132,11 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
 }
 
 extension Pixels {
+    /// The number of pixels with the colour of the corner.
+    var paper: Int {
+        stride(from: 0, to: bytes.count, by: 4).count { bytes[$0] == bytes[0] && bytes[$0 + 1] == bytes[1] && bytes[$0 + 2] == bytes[2] }
+    }
+
     /// The number of pixels, in either picture, whose colour lies outside the range of colours that the other picture has
     /// within one pixel of the same place. Edges and letters that are only smoothed in another way pass, moved or missing ones do not.
     /// The range is widened by two fifths of itself, because one renderer draws thin lines heavier than the other, and by 6 of 255

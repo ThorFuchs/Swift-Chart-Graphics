@@ -1,0 +1,124 @@
+// SPDX-License-Identifier: Apache-2.0
+import ChartGraphicsCore
+import Testing
+
+/// Expected values are worked out by hand from the contract examples, not taken from the planner.
+private struct Marks {
+    var bars: [Layer.Bar] = [], cells: [Layer.Cell] = [], blocks: [Layer.Block] = [], lines: [Layer.Line] = [], areas: [Layer.Area] = []
+    var points: [Layer.Point] = [], sectors: [Layer.Sector] = [], shapes: [Layer.Shape] = [], arrows: [Layer.Arrow] = []
+    var labels: [Layer.Label] = []
+
+    init(_ selector: String, _ change: (inout ChartRequest) -> Void = { _ in }) throws {
+        var request = try ChartRequest.example(selector)
+        change(&request)
+        for layer in try ChartPlan(request).panels.flatMap(\.layers) {
+            switch layer {
+            case .bars(let new, _): bars += new
+            case .cells(let new): cells += new
+            case .blocks(let new): blocks += new
+            case .lines(let new): lines += new
+            case .areas(let new): areas += new
+            case .points(let new): points += new
+            case .sectors(let new): sectors += new
+            case .shapes(let new): shapes += new
+            case .arrows(let new): arrows += new
+            case .labels(let new): labels += new
+            case .rules, .images: break
+            }
+        }
+    }
+}
+
+private func close(_ a: [Double], _ b: [Double]) -> Bool { a.count == b.count && zip(a, b).allSatisfy { abs($0 - $1) < 1e-9 } }
+private func numbers(_ values: [PlanValue]) -> [Double] { values.compactMap { if case .number(let v) = $0 { v } else { nil } } }
+
+@Test func sharesFillTheWhole() throws {
+    let marks = try Marks("keyed-measures/bar/stacked-proportion-column")
+    let north = marks.bars.filter { $0.category == "North" }.sorted { $0.start < $1.start }
+    #expect(close(north.flatMap { [$0.start, $0.end] }, [0, 14.0 / 23, 14.0 / 23, 1]))
+    let pie = try Marks("keyed-measures/composition/radial-part-to-whole")
+    #expect(pie.sectors.first?.start == 0 && pie.sectors.last?.end == 1)
+}
+
+@Test func signedStacksSplitAtZero() throws {
+    let a = try Marks("keyed-measures/bar/diverging-stacked-bar").bars.filter { $0.category == "A" }.sorted { min($0.start, $0.end) < min($1.start, $1.end) }
+    #expect(close(a.flatMap { [min($0.start, $0.end), max($0.start, $0.end)] }, [-2, 0, 0, 4]))
+}
+
+@Test func quartilesFollowR7AndTukey() throws {
+    let marks = try Marks("sample-populations/box/grouped-sample-boxplot")
+    #expect(close(marks.bars.flatMap { [min($0.start, $0.end), max($0.start, $0.end)] }, [5.5, 12, 7.5, 11.75]))
+    let medians = marks.cells.filter { $0.id.hasPrefix("median") }
+    #expect(close(numbers(medians.map(\.y)), [8, 10]))
+    // 19 lies above 11.75 + 1.5 * 4.25; the whisker of B ends at 12.
+    #expect(numbers(marks.points.map(\.y)) == [19])
+    #expect(Set(numbers(marks.cells.filter { $0.id.hasPrefix("cap") }.map(\.y))) == [3, 16, 6, 12])
+}
+
+@Test func distributionSteps() throws {
+    let cdf = try Marks("sample-populations/histogram/empirical-cdf")
+    let a = try #require(cdf.lines.first)
+    for (x, y) in [(1.0, 0.5), (3, 0.75), (5, 1)] { #expect(a.points.contains(PlanPoint(x, y))) }
+    // The step holds until the next value.
+    #expect(a.points.contains(PlanPoint(3, 0.5)))
+    let histogram = try Marks("sample-populations/histogram/sample-frequency-histogram")
+    #expect(close(histogram.blocks.map(\.y2), [2, 3, 5, 1]))
+    let density = try Marks("sample-populations/histogram/variable-width-density-histogram")
+    #expect(close(density.blocks.map(\.y2), [0.25, 0.25, 0.25]))
+}
+
+@Test func areaEncodesTheValue() throws {
+    let bubbles = try Marks("multivariate-observations/scatter/proportional-area-bubble").points
+    let small = try #require(bubbles.map(\.radius).min()), large = try #require(bubbles.map(\.radius).max())
+    #expect(abs(small / large - 1.0 / 3) < 1e-9)
+    let rose = try Marks("keyed-measures/polar-area/radial-rose-area")
+    let reach = rose.shapes.filter { $0.id.hasPrefix("row") }.map { shape in
+        shape.steps.map { step in
+            switch step {
+            case .move(let p), .line(let p), .curve(let p, _, _): (p.x * p.x + p.y * p.y).squareRoot()
+            case .close: 0
+            }
+        }.max() ?? 0
+    }
+    #expect(reach.count == 4 && close([reach[0] / reach[1], reach[2] / reach[1]], [2.0 / 3, (2.0 / 9).squareRoot()]))
+}
+
+@Test func derivedSeries() throws {
+    let total = try Marks("indexed-series/line/cumulative-sum-line")
+    #expect(close(numbers(total.points.map(\.y)), [5, 3, 9, 8]))
+    let change = try Marks("indexed-series/bar/consecutive-period-change")
+    #expect(close(change.bars.map(\.end), [2, 5, 4]))
+    #expect(change.labels.map(\.text) == ["+3", "\u{2212}1"])
+    let residual = try Marks("indexed-series/line/residual-over-time")
+    #expect(close(numbers(residual.points.map(\.y)), [1, -1, 1, 0]))
+    let stream = try Marks("indexed-series/area/centered-streamgraph")
+    let first = stream.areas.flatMap { $0.samples.filter { $0.x == 0 }.flatMap { [$0.low, $0.high] } }
+    #expect(abs((first.min() ?? 9) + 2.5) < 1e-9 && abs((first.max() ?? 9) - 2.5) < 1e-9)
+    let strip = try Marks("sample-populations/dot/grouped-strip-with-summary")
+    #expect(close(numbers(strip.cells.map(\.y)), [5, 2]))
+}
+
+@Test func differenceAreasMeetWhereTheCurvesCross() throws {
+    let areas = try Marks("indexed-series/difference/difference-area").areas
+    let ends = Set(areas.flatMap(\.samples).filter { abs($0.high - $0.low) < 1e-12 }.map { ($0.x * 1e6).rounded() / 1e6 })
+    #expect(ends == [0.5, 1.333333])
+}
+
+@Test func vectorsStartAtTheirSample() throws {
+    let arrows = try Marks("fields/vector-field/vector-field").arrows
+    #expect(arrows.map(\.toX) == [.number(1), .number(1), .number(-1), .number(-1)])
+    #expect(arrows.map(\.toY) == [.number(1), .number(2), .number(2), .number(1)])
+}
+
+@Test func colourScalesUseTheData() throws {
+    func positions(_ parameters: JSONValue) throws -> [Double] {
+        try Marks("fields/field-raster/sampled-field-raster") { $0.parameters = parameters }.blocks.compactMap {
+            if case .sequential(let t) = $0.paint.role { t } else { nil }
+        }
+    }
+    #expect(close(try positions([:]), [0, 2.0 / 7, 1.0 / 7, 1]))
+    // log(4/2) / log(9/2) = 0.460845…
+    #expect(abs(try positions(["colorScale": "log"])[1] - 0.46084542) < 1e-7)
+    let fine = try positions(["interpolation": "barycentric"])
+    #expect(fine.count > 4 && fine.allSatisfy { (0...1).contains($0) })
+}

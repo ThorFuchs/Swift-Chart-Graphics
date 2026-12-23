@@ -1,0 +1,93 @@
+{
+  "selector": "sample-populations/box/prepared-boxplot",
+  "batch": "CG07",
+  "origin": "local-draft",
+  "state": "qualified",
+  "checks": {
+    "contract": true,
+    "semantics": true,
+    "rendering": true,
+    "accessibility": true,
+    "export": true,
+    "style": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "context unit missing": "schema",
+      "context whiskers missing": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row repeated": "duplicate",
+      "group as number": "schema",
+      "group empty": "schema",
+      "group missing": "schema",
+      "high as text": "schema",
+      "high missing": "schema",
+      "high negative": "range",
+      "high zero": "range",
+      "low 1e308": "range",
+      "low as text": "schema",
+      "low missing": "schema",
+      "low one million": "range",
+      "median 1e308": "range",
+      "median as text": "schema",
+      "median missing": "schema",
+      "median negative": "range",
+      "median one million": "range",
+      "median zero": "range",
+      "no rows": "schema",
+      "q1 1e308": "range",
+      "q1 as text": "schema",
+      "q1 missing": "schema",
+      "q1 negative": "range",
+      "q1 one million": "range",
+      "q1 zero": "range",
+      "q3 1e308": "range",
+      "q3 as text": "schema",
+      "q3 missing": "schema",
+      "q3 negative": "range",
+      "q3 one million": "range",
+      "q3 zero": "range"
+    }
+  },
+  "rendering": {
+    "baselines": {
+      "standard": "4399cea8f80f907850a91f6f1919d87a58ff5190ac40944f2b70f6e154b806a9",
+      "midnight": "b828a1a3b00c86773a2175ecad78dfe61ed52de2d3e222225d1a07f4d472b1f3"
+    },
+    "axisDeviationPoints": 0.0,
+    "axisLabels": [
+      "horizontal"
+    ],
+    "diagnostics": []
+  },
+  "accessibility": {
+    "items": 2,
+    "audioGraph": true
+  },
+  "export": {
+    "pdf": {
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular"
+        }
+      ],
+      "height": 270,
+      "pages": 1,
+      "rasters": [],
+      "width": 480
+    },
+    "bytes": 30663,
+    "milliseconds": 6.1,
+    "renderKey": "b02bec1e80b579007d0aadd166aeae799b4e20a7e51bc8bb9568216ebd893dcb"
+  },
+  "limits": [],
+  "source": {
+    "commit": "5d64e6d5c131f798af9feb91c36e96c8ec67a096",
+    "run": "Local run on macOS 27.3 with Xcode 27.2: 43 of 43 tests in debug and in release, 41 of 41 in the iOS 27.2 simulator. CI: https://github.com/ThorFuchs/Swift-Chart-Graphics/pull/16/checks",
+    "system": "Version 27.3 (Build 26C5035r)",
+    "styleRevision": "f6da800cca63b3980b8afbb1976a565d8b7777fc",
+    "rendererVersion": "1"
+  }
+}

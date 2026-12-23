@@ -13,10 +13,10 @@ extension Planner {
             b.panel(x: try b.values(try input.text("unit"), try rows.map { try $0.number("value") }, zero: true, grid: input.flag("grid")), y: b.categories("", order))
             b.add(.bars(try rows.map { row in
                 let v = try row.number("value")
-                return Layer.Bar(id: "row\(row.index)", category: try row.text("category"), start: 0, end: v, paint: Paint(.categorical(v < 0 ? 2 : 0)))
+                return Layer.Bar(id: "row\(row.index)", category: try row.text("category"), start: 0, end: v, paint: Paint(.categorical(v < 0 ? 2 : 0)), key: v < 0 ? "\u{2212}" : "+")
             }, horizontal: true))
             if input.flag("showZeroRule") { b.add(zeroRule(.vertical)) }
-            b.legend = [LegendEntry(label: "Below zero", paint: Paint(.categorical(2)), swatch: .fill), LegendEntry(label: "Above zero", paint: Paint(.categorical(0)), swatch: .fill)]
+            b.legend = [LegendEntry(label: "Below zero", paint: Paint(.categorical(2)), swatch: .fill, key: "\u{2212}"), LegendEntry(label: "Above zero", paint: Paint(.categorical(0)), swatch: .fill, key: "+")]
             let zero = try rows.filter { try $0.number("value") == 0 }
             b.diagnose(.invisible, try zero.map { try $0.text("category") }, "zero is neutral and has no bar")
             for row in rows {
@@ -317,10 +317,12 @@ extension Planner {
     }
 
     /// Axes, items and coincidence report of a point cloud.
-    static func scatterPanel(_ b: inout Builder, _ input: Input, grid: Bool, include: PlanPoint? = nil, extra: ((Row) throws -> String)? = nil) throws {
+    static func scatterPanel(_ b: inout Builder, _ input: Input, grid: Bool, room: Double = 0.03, include: PlanPoint? = nil, extra: ((Row) throws -> String)? = nil) throws {
         let data = try points(input.rows, "x", "y")
         let all = data + [include].compactMap(\.self)
-        b.panel(x: try b.values(try input.text("xUnit"), all.map(\.x), grid: grid), y: try b.values(try input.text("yUnit"), all.map(\.y), grid: grid))
+        // Room for whole symbols beside the outermost ticks.
+        b.panel(x: Builder.roomy(try b.values(try input.text("xUnit"), all.map(\.x), grid: grid), below: room, above: room),
+                y: Builder.roomy(try b.values(try input.text("yUnit"), all.map(\.y), grid: grid), below: room * 1.6, above: room * 1.6))
         coincident(&b, data)
         for (row, p) in zip(input.rows, data) { b.item(row, x: at(p.x), y: at(p.y), extra: try extra?(row)) }
     }

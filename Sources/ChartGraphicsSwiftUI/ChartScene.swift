@@ -20,12 +20,17 @@ public struct ChartOptions: Hashable, Sendable, Codable {
 @MainActor
 public final class ChartLayoutLog {
     public struct PanelReport: Sendable {
+        /// The plot in the panel's own coordinates.
         public var plotFrame: PlanRect
+        /// The same rectangle in the coordinates of the whole drawing.
+        public var pageFrame: PlanRect
         /// Largest distance in points between Swift Charts' own positions and the shared transform.
         public var deviation: Double
         /// Direct labels left out because they had no free or large enough place.
         public var omittedLabels: [String]
         public var axisLabels: AxisLabelLayout
+        /// Names beside the plot that may end in an ellipsis, because two lines do not hold them.
+        public var shortenedNames: [String] = []
     }
     public internal(set) var panels: [Int: PanelReport] = [:]
     public init() {}

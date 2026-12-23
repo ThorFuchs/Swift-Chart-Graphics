@@ -1,0 +1,87 @@
+{
+  "selector": "indexed-series/area/rank-ribbon",
+  "batch": "CG08",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "contract": true,
+    "semantics": true,
+    "rendering": true,
+    "accessibility": true,
+    "export": true,
+    "style": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "context unit missing": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row missing": "incomplete",
+      "first row only": "incomplete",
+      "first row repeated": "duplicate",
+      "lower 1e308": "range",
+      "lower as text": "schema",
+      "lower missing": "schema",
+      "lower one million": "range",
+      "no rows": "schema",
+      "rows reversed": "order",
+      "series as number": "schema",
+      "series empty": "schema",
+      "series missing": "schema",
+      "series unknown": "incomplete",
+      "upper as text": "schema",
+      "upper missing": "schema",
+      "upper negative": "range",
+      "x 1e308": "order",
+      "x as text": "schema",
+      "x missing": "schema",
+      "x one million": "order"
+    }
+  },
+  "rendering": {
+    "baselines": {
+      "standard": "a92c3bfb81bb346ffac07a4b0706e18cfcb054a9db1b7b9297749f71e7128ec6",
+      "midnight": "43f7ed3613b4adcc2f6f0ea44a990188f453a33ab2d469abdea0ad7c9d56e080",
+      "keys": "94901212a62549679a32307c16b5a6a350e955b84ef588ef9d359becf0b4f29c"
+    },
+    "axisDeviationPoints": 0,
+    "axisLabels": [
+      "horizontal"
+    ],
+    "diagnostics": [
+      {
+        "kind": "convention",
+        "message": "where ribbons cross, the later series lies on top"
+      }
+    ]
+  },
+  "accessibility": {
+    "items": 4,
+    "audioGraph": true
+  },
+  "export": {
+    "pdf": {
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular"
+        }
+      ],
+      "height": 270,
+      "pages": 1,
+      "rasters": [],
+      "width": 480
+    },
+    "bytes": 30093,
+    "milliseconds": 6.9,
+    "renderKey": "b45fdfa5ef75578459891211c8ce5d29c7386fa436b26b4a5a6c8683999b60fc"
+  },
+  "limits": [],
+  "source": {
+    "commit": "5d64e6d5c131f798af9feb91c36e96c8ec67a096",
+    "run": "Local run on macOS 27.3 with Xcode 27.2: 43 of 43 tests in debug and in release, 41 of 41 in the iOS 27.2 simulator. CI: https://github.com/ThorFuchs/Swift-Chart-Graphics/pull/16/checks",
+    "system": "Version 27.3 (Build 26C5035r)",
+    "styleRevision": "f6da800cca63b3980b8afbb1976a565d8b7777fc",
+    "rendererVersion": "1"
+  }
+}

@@ -218,6 +218,13 @@ struct Builder {
     }
 
     mutating func add(_ layer: Layer) {
+        var layer = layer
+        if case .lines(let lines) = layer {
+            // One coordinate has a marker at most, but no line.
+            let drawn = lines.filter { $0.points.count > 1 }
+            diagnose(.invisible, lines.filter { $0.points.count < 2 }.map(\.id), "a single coordinate has no line")
+            layer = .lines(drawn)
+        }
         let empty: Bool = switch layer {
         case .bars(let i, _): i.isEmpty
         case .cells(let i): i.isEmpty
@@ -287,6 +294,14 @@ struct Builder {
         let last = Double(names.count - 1)
         return Axis(title, vertical ? .number(lower: -last - pad, upper: pad) : .number(lower: -pad, upper: last + pad),
                     ticks: names.enumerated().map { Tick(vertical ? (0.0 - Double($0)) : Double($0), $1) })
+    }
+
+    /// The same ticks with free room at both ends, as a share of the axis, for text beside the outermost marks.
+    static func roomy(_ axis: Axis, below: Double, above: Double) -> Axis {
+        guard case .number(let low, let high) = axis.scale else { return axis }
+        var axis = axis
+        axis.scale = .number(lower: low - (high - low) * below, upper: high + (high - low) * above)
+        return axis
     }
 
     static let blank = Axis("", .number(lower: 0, upper: 1), hidden: true)

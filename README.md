@@ -1,10 +1,10 @@
 # Swift-Chart-Graphics
 
-Native chart rendering with Swift Charts and SwiftUI, driven by Swift-Styles. Swift 6.4 · macOS 15+ · iOS 18+.
+Native charts for prepared data, drawn with Swift Charts and SwiftUI and styled by Swift-Styles. Swift 6.4 · macOS 15+ · iOS 18+.
 
-**Development scaffold.** One vertical column preview and 133 planned profiles. The 134 entries are implementation scope. No profile has passed production qualification yet.
+The package draws 134 chart profiles. Each one has an input contract, checks its data, and gives the same drawing on screen and in a PDF. [Evidence/report.json](Evidence/report.json) lists the state of every profile. There is no release yet, and iOS apps cannot be signed until Swift-Styles renames a folder, see [Limits](Documentation/Limits.md).
 
-[Implementation plan](Documentation/Plan.md) · [Architecture](Documentation/Architecture.md) · [Profile index](Documentation/Profiles.md) · [Codex handoff](Documentation/Codex.md)
+[Architecture](Documentation/Architecture.md) · [Profile index](Documentation/Profiles.md) · [Limits](Documentation/Limits.md) · [Plan](Documentation/Plan.md) · [Contracts](Contracts/README.md)
 
 ## First chart
 
@@ -12,21 +12,53 @@ Native chart rendering with Swift Charts and SwiftUI, driven by Swift-Styles. Sw
 import ChartGraphicsCore
 import ChartGraphicsStyles
 import ChartGraphicsSwiftUI
-import ChartGraphicsExport
-import Foundation
+import SwiftUI
 
-@MainActor
-func example() throws -> Data {
-    let plan = try ColumnPlan(
-        data: [.init(category: "North", value: 12), .init(category: "South", value: 18)],
-        unit: "items", categoryOrder: ["North", "South"]
-    )
-    let theme = try ChartTheme(profile: .v1, context: .editorial)
-    let view = CategoryColumns(plan: plan, appearance: try ChartAppearance(theme: theme))
-    return try ChartPDF.render(view, size: CGSize(width: 480, height: 270))
+let request = ChartRequest(
+    selector: "keyed-measures/bar/vertical-category-column",
+    data: [["category": "North", "value": 12], ["category": "South", "value": 18]],
+    context: ["unit": "items", "categoryOrder": ["North", "South"]]
+)
+
+@MainActor func chart() throws -> ChartView {
+    let plan = try ChartPlan(request)
+    let appearance = try ChartAppearance(theme: ChartTheme(profile: .v1, context: .editorial))
+    return ChartView(try ChartScene(plan: plan, appearance: appearance))
 }
 ```
 
-Use the same view in a SwiftUI hierarchy. Run `swift test` on macOS and `python3 Scripts/check-catalog.py` to verify the offline inventory. The portable core and style targets also support non-Apple development. The pinned development profile needs a compatible Swift-Styles release before distribution.
+`ChartRequest(json:)` reads the same request from JSON. `ChartView(scene, selection: $id)` adds selection by click, tap and arrow keys. `ChartTableView(plan)` shows the same data as a table.
 
-The [contract packs](Contracts/README.md) include all inputs for work in this repository. No other checkout is required.
+```swift
+import ChartGraphicsExport
+let pdf = try ChartExport.pdf(scene, size: CGSize(width: 480, height: 270)) // points
+```
+
+Resolve one `ChartAppearance` per style context and share it. All errors come from the initialisers, before anything is drawn:
+
+- `ChartIssue` names the rejected field, row and identity.
+- `ChartThemeError` covers a missing style role, a changed font file, a missing image and more categories than the palette has colours.
+
+`plan.diagnostics` tells what the reader should know about accepted data, for example missing or hidden values.
+
+## Products
+
+| Product | Content |
+| --- | --- |
+| ChartGraphicsCore | Contracts, validation, plans, layout. Runs on Linux too. |
+| ChartGraphicsStyles | Colours and scales of `diagram-v1`. Runs on Linux too. |
+| ChartGraphicsSwiftUI | `ChartView`, exact fonts, accessibility, table |
+| ChartGraphicsExport | PDF and image export, PDF inspection |
+| ChartGraphicsGallery | `GalleryView` with every profile, offline |
+
+## Commands
+
+```sh
+swift run chart-gallery                 # the gallery on macOS
+swift run chart-gallery render DIR      # every profile as PNG and PDF, with a report
+swift test                              # portable tests on Linux, all tests on macOS
+python3 Scripts/check-catalog.py        # registry, contracts and evidence
+swift run --package-path Examples/Consumer
+```
+
+A change of a drawing needs new pictures in `Tests/Baselines`, also for the variants `*.macOS-27.0.png` of the CI machine. Draw them with `chart-gallery render`, look at them, copy them, and increase `ChartScene.rendererVersion`.

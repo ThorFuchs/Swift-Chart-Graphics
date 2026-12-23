@@ -3,6 +3,15 @@ import ChartGraphicsCore
 import Charts
 import SwiftUI
 
+extension ColorRole {
+    var isQuantitative: Bool {
+        switch self {
+        case .sequential, .diverging: true
+        default: false
+        }
+    }
+}
+
 extension Extent {
     var dimension: MarkDimension {
         switch self {
@@ -16,6 +25,7 @@ extension Extent {
 }
 
 /// The native marks of one layer. Bounds are always explicit, so Swift Charts never stacks or interpolates.
+/// Marks are told apart by their position in the layer, because a plan may use one identifier for several marks of an item.
 struct MarkLayer: ChartContent {
     let scene: ChartScene
     let layer: Layer
@@ -25,7 +35,7 @@ struct MarkLayer: ChartContent {
         self.layer = layer
     }
 
-    var body: some ChartContent {
+    @ChartContentBuilder var body: some ChartContent {
         switch layer {
         case .bars(let bars, let horizontal): self.bars(bars, horizontal)
         case .cells(let cells): self.cells(cells)
@@ -34,12 +44,13 @@ struct MarkLayer: ChartContent {
         case .areas(let areas): self.areas(areas)
         case .points(let points): self.points(points)
         case .rules(let rules): self.rules(rules)
-        case .sectors, .labels, .shapes, .arrows, .images: Plot { }
+        // An empty Plot needs macOS 27 with the current SDK. No rules draw nothing either.
+        case .sectors, .labels, .shapes, .arrows, .images: self.rules([])
         }
     }
 
     @ChartContentBuilder private func bars(_ bars: [Layer.Bar], _ horizontal: Bool) -> some ChartContent {
-        ForEach(bars, id: \.id) { bar in
+        ForEach(Array(bars.enumerated()), id: \.offset) { _, bar in
             if horizontal {
                 if let dodge = bar.dodge {
                     BarMark(xStart: .value("Start", bar.start), xEnd: .value("End", bar.end), y: .value("Category", bar.category), height: bar.width.dimension)
@@ -61,7 +72,7 @@ struct MarkLayer: ChartContent {
     }
 
     @ChartContentBuilder private func cells(_ cells: [Layer.Cell]) -> some ChartContent {
-        ForEach(cells, id: \.id) { cell in
+        ForEach(Array(cells.enumerated()), id: \.offset) { _, cell in
             let w = cell.width.dimension, h = cell.height.dimension
             switch (cell.x, cell.y) {
             case (.category(let x), .category(let y)): RectangleMark(x: .value("x", x), y: .value("y", y), width: w, height: h).foregroundStyle(scene.color(cell.paint))
@@ -73,12 +84,12 @@ struct MarkLayer: ChartContent {
     }
 
     @ChartContentBuilder private func blocks(_ blocks: [Layer.Block]) -> some ChartContent {
-        ForEach(blocks, id: \.id) { block in
+        ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
             RectangleMark(xStart: .value("x", block.x1), xEnd: .value("x", block.x2), yStart: .value("y", block.y1), yEnd: .value("y", block.y2))
                 .foregroundStyle(scene.color(block.paint))
         }
         // Background lines separate neighbours without changing any extent.
-        ForEach(blocks.filter(\.outlined), id: \.id) { block in
+        ForEach(Array(blocks.filter(\.outlined).enumerated()), id: \.offset) { _, block in
             edges(block)
         }
     }
@@ -92,7 +103,7 @@ struct MarkLayer: ChartContent {
     }
 
     @ChartContentBuilder private func lines(_ lines: [Layer.Line]) -> some ChartContent {
-        ForEach(lines, id: \.id) { line in
+        ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
             ForEach(Array(line.points.enumerated()), id: \.offset) { _, p in
                 LineMark(x: .value("x", p.x), y: .value("y", p.y), series: .value("Series", line.id))
             }
@@ -103,7 +114,7 @@ struct MarkLayer: ChartContent {
     }
 
     @ChartContentBuilder private func areas(_ areas: [Layer.Area]) -> some ChartContent {
-        ForEach(areas, id: \.id) { area in
+        ForEach(Array(areas.enumerated()), id: \.offset) { _, area in
             ForEach(Array(area.samples.enumerated()), id: \.offset) { _, s in
                 AreaMark(x: .value("x", s.x), yStart: .value("Low", s.low), yEnd: .value("High", s.high), series: .value("Series", area.id))
             }
@@ -113,8 +124,10 @@ struct MarkLayer: ChartContent {
     }
 
     @ChartContentBuilder private func points(_ points: [Layer.Point]) -> some ChartContent {
-        ForEach(points, id: \.id) { point in
-            if point.outlined { mark(point, grow: 1, scene.color(.background)) }
+        ForEach(Array(points.enumerated()), id: \.offset) { _, point in
+            if point.outlined { mark(point, grow: point.paint.role.isQuantitative ? 2 : 1, scene.color(.background)) }
+            // The middle of a diverging scale is almost the colour of a light page, its ends that of a dark one.
+            if point.paint.role.isQuantitative { mark(point, grow: 1, scene.color(.muted)) }
             mark(point, grow: 0, scene.color(point.paint))
         }
     }

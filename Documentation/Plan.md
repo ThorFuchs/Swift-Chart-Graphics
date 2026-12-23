@@ -1,6 +1,8 @@
 # Native chart implementation plan
 
-Swift Charts handles the standard marks and scales. SwiftUI draws additional geometry when a profile needs it. Effort estimates assume a shared validator, style bridge, scene and export path. The estimate does not imply a profile is implemented.
+This page is the original plan and the definition of done. The result per profile is in [Evidence](../Evidence/report.json), the remaining limits are in [Limits.md](Limits.md).
+
+Swift Charts handles the standard marks and scales. SwiftUI draws additional geometry when a profile needs it. Effort estimates assume a shared validator, style bridge, scene and export path.
 
 | Scope | Profiles | Source evidence |
 | --- | ---: | --- |

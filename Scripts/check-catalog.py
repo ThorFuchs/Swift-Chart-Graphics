@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Check every local fixture without a sibling checkout. Add --schemas for jsonschema."""
+"""Check every local fixture without a sibling checkout. Add --schemas for jsonschema.
+
+--write regenerates the bundled contract resource from Contracts/CG*.json."""
 from collections import Counter
 import json
 from pathlib import Path
@@ -26,6 +28,21 @@ batches = {path.stem: read(path) for path in (root / "Contracts").glob("CG*.json
 require(set(batches) == {p["batch"] for p in profiles}, "batch files")
 for key, records in batches.items():
     require(set(records) == {p["id"] for p in profiles if p["batch"] == key}, key)
+
+# The package ships one merged copy of the contracts. It must not drift from the reviewed files.
+merged = {key: record for name in sorted(batches) for key, record in batches[name].items()}
+text = json.dumps(merged, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
+bundle = root / "Sources/ChartGraphicsCore/Contracts.json"
+if "--write" in sys.argv:
+    bundle.write_text(text, encoding="utf-8")
+require(bundle.read_text(encoding="utf-8") == text, "Contracts.json is stale, run with --write")
+
+# The render key names the style revision that Package.swift pins.
+theme = (root / "Sources/ChartGraphicsStyles/ChartTheme.swift").read_text(encoding="utf-8")
+manifest = (root / "Package.swift").read_text(encoding="utf-8")
+revision = theme.split('styleRevision = "')[1].split('"')[0]
+require(f'revision: "{revision}"' in manifest, "style revision differs from Package.swift")
+
 for p in profiles:
     key = p["id"]
     require(len(key.split("/")) == 3 and all(key.split("/")), key)

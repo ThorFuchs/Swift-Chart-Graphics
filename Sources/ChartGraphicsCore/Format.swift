@@ -14,6 +14,7 @@ public struct ChartNumberFormat: Hashable, Sendable, Codable {
 
     /// Up to six significant digits. Large and small magnitudes use scientific notation.
     public func string(_ value: Double) -> String {
+        guard value.isFinite else { return String(value) }
         if value == 0 { return "0" }
         let size = abs(value)
         if size >= 1e9 || size < 1e-4 {

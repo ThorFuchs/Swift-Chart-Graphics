@@ -30,7 +30,7 @@ let appleTargets: [Target] = [
     .executableTarget(name: "chart-gallery", dependencies: ["ChartGraphicsCore", "ChartGraphicsStyles", "ChartGraphicsSwiftUI", "ChartGraphicsExport", "ChartGraphicsGallery"]),
     .testTarget(name: "ChartGraphicsAppleTests", dependencies: [
         "ChartGraphicsCore", "ChartGraphicsStyles", "ChartGraphicsSwiftUI", "ChartGraphicsExport", "ChartGraphicsGallery",
-        .product(name: "DesignTokensCore", package: "Swift-Styles"),
+        .product(name: "DocumentStyleTokens", package: "Swift-Styles"),
     ]),
 ]
 #else
@@ -62,7 +62,7 @@ let package = Package(
         .testTarget(name: "ChartGraphicsTests", dependencies: [
             "ChartGraphicsCore", "ChartGraphicsStyles",
             .product(name: "DesignTokensCore", package: "Swift-Styles"),
-        ]),
+        ], resources: [.copy("Fixtures")]),
     ] + appleTargets,
     swiftLanguageModes: [.v6]
 )

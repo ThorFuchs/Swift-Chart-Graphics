@@ -1,0 +1,83 @@
+{
+  "selector": "sample-populations/model-diagnostic/empirical-theoretical-density",
+  "batch": "CG04",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "contract": true,
+    "semantics": true,
+    "rendering": true,
+    "accessibility": true,
+    "export": true,
+    "style": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "context estimator missing": "schema",
+      "context referenceModel missing": "schema",
+      "context unit missing": "schema",
+      "empirical as text": "schema",
+      "empirical missing": "schema",
+      "empirical negative": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row only": "incomplete",
+      "first row repeated": "order",
+      "no rows": "schema",
+      "reference as text": "schema",
+      "reference missing": "schema",
+      "reference negative": "schema",
+      "rows reversed": "order",
+      "x 1e308": "order",
+      "x as text": "schema",
+      "x missing": "schema",
+      "x negative": "order",
+      "x one million": "order",
+      "x zero": "order"
+    }
+  },
+  "rendering": {
+    "baselines": {
+      "standard": "f3b5a5d2bb739ac868871f027bddbfe99832b3f21b2bb5c7d111f2a35ba7496d",
+      "midnight": "667fc3a719b3a8ad602d26557395dc6dc4014491c0c1273423ce2657c75310fa"
+    },
+    "axisDeviationPoints": 0,
+    "axisLabels": [
+      "horizontal"
+    ],
+    "diagnostics": []
+  },
+  "accessibility": {
+    "items": 5,
+    "audioGraph": true
+  },
+  "export": {
+    "pdf": {
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular"
+        },
+        {
+          "embedded": true,
+          "name": "AAAAAC+SourceSans3-Regular"
+        }
+      ],
+      "height": 270,
+      "pages": 1,
+      "rasters": [],
+      "width": 480
+    },
+    "bytes": 55979,
+    "milliseconds": 8.3,
+    "renderKey": "b0d64980c093399be9a6ec5c414be4d612d4e82a6b8df5ffed31b30e430773b0"
+  },
+  "limits": [],
+  "source": {
+    "commit": "5d64e6d5c131f798af9feb91c36e96c8ec67a096",
+    "run": "Local run on macOS 27.3 with Xcode 27.2: 43 of 43 tests in debug and in release, 41 of 41 in the iOS 27.2 simulator. CI: https://github.com/ThorFuchs/Swift-Chart-Graphics/pull/16/checks",
+    "system": "Version 27.3 (Build 26C5035r)",
+    "styleRevision": "f6da800cca63b3980b8afbb1976a565d8b7777fc",
+    "rendererVersion": "1"
+  }
+}

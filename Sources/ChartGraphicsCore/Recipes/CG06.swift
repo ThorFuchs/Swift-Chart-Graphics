@@ -101,7 +101,10 @@ extension Planner {
                 b.legend.append(LegendEntry(label: "Capacity", paint: Paint(.missing), swatch: .fill))
             }
             b.add(.bars(try input.rows.map { Layer.Bar(id: "row\($0.index)", category: try $0.text("category"), start: 0, end: try $0.number("actual"), paint: Paint(.area), width: .ratio(0.35)) }, horizontal: true))
-            b.add(.cells(try input.rows.map { Layer.Cell(id: "target\($0.index)", x: at(try $0.number("target")), y: category(try $0.text("category")), width: .points(3), height: .ratio(0.6), paint: Paint(.label)) }))
+            // The target may cross the bar, so an edge of the background colour separates the two.
+            for (id, width, role) in [("halo", 6.0, ColorRole.background), ("target", 3, .label)] {
+                b.add(.cells(try input.rows.map { Layer.Cell(id: "\(id)\($0.index)", x: at(try $0.number("target")), y: category(try $0.text("category")), width: .points(width), height: .ratio(0.6), paint: Paint(role)) }))
+            }
             b.legend.append(LegendEntry(label: "Actual", paint: Paint(.area), swatch: .fill))
             b.legend.append(LegendEntry(label: "Target", paint: Paint(.label), swatch: .line(Stroke(width: 3))))
             for row in input.rows { b.item(row, x: at(try row.number("actual")), y: category(try row.text("category"))) }
@@ -140,7 +143,7 @@ extension Planner {
             var b = Builder(input, .interval)
             let slots = b.series(try input.names("measure"), as: .symbol)
             b.note("The line spans the displayed measures; it is not an uncertainty")
-            b.panel(x: try b.values(try input.text("unit"), try input.rows.map { try $0.number("value") }), y: b.categories("", try input.names("category")))
+            b.panel(x: Builder.roomy(try b.values(try input.text("unit"), try input.rows.map { try $0.number("value") }), below: 0.03, above: 0.03), y: b.categories("", try input.names("category")))
             for (name, rows) in try input.groups("category") {
                 guard rows.count >= 2 else { throw rows[0].issue(.incomplete, "'\(name)' needs at least two measures", "measure") }
                 let values = try rows.map { try $0.number("value") }

@@ -1,0 +1,48 @@
+# Decisions for the 30 local drafts
+
+The local drafts have no upstream specimen. This page fixes what their schemas leave open. The renderer enforces every rule below and reports the row that breaks it. It does not turn a local draft into an upstream contract.
+
+General rules for all 30: order in the input is order on the page. A supplied value is never changed, a missing value is never drawn as zero, and an interval, density or position is never computed from other rows unless the table says so.
+
+| Profile | Fixed by this package |
+| --- | --- |
+| `keyed-measures/bar/faceted-category-column` | One value axis and one category order for all panels. A category that a panel lacks keeps its empty place and is reported. |
+| `keyed-measures/bar/pictorial-magnitude-bar` | One full symbol per unit. `symbol` is circle, square, triangle or diamond. At most 2000 symbols. |
+| `keyed-measures/polar-area/directional-frequency-rose` | `encoding` is `radius` or `area`. Bins have equal widths, run clockwise from north and may cover part of the circle. The uncovered part is reported. |
+| `sample-populations/box/prepared-boxplot` | The five numbers are drawn as supplied. The whisker policy is shown as a note and is not checked against data. |
+| `sample-populations/density/violin-density` | One common density scale for all groups. The width of the widest density is 84 % of its lane. |
+| `sample-populations/estimate-interval/forest-effect-interval` | The no-effect reference is a dashed line. Level and interval type are shown as a note. |
+| `sample-populations/estimate-interval/mean-error-band` | Straight segments join supplied coordinates. No smoothing. |
+| `sample-populations/estimate-interval/point-interval-estimate` | Same rules as the forest profile. `groupID` identifies the row. |
+| `sample-populations/histogram/repeated-histograms` | One count axis and identical bins for all panels. |
+| `multivariate-observations/scatter/bounded-observation-zones` | A zone is `[x0, y0, x1, y1]`. The axes include every observation, inside or outside the zone. The edge belongs to the zone. |
+| `multivariate-observations/scatter/faceted-scatter` | Shared domains on both axes. |
+| `multivariate-observations/scatter/polar-position-scatter` | `zero` is north, east, south or west. `direction` is clockwise or counterclockwise. The radius starts at zero. |
+| `multivariate-observations/scatter/text-scatter` | The text is centred on its position and never moves. Text that would overlap is left out of the drawing and reported by the layout log. The table and the accessible items keep it. |
+| `indexed-series/area/faceted-area-series` | Shared domains. `baseline` is a number and all areas start there. |
+| `indexed-series/bar/consecutive-period-change` | Periods follow each other in steps of `stride`. The label shows the signed absolute difference, never a percentage. |
+| `indexed-series/bar/radial-seasonal-bars` | Bars start at an inner circle that stands for zero. Phases run clockwise from the top. Missing phases are reported. |
+| `indexed-series/difference/forecast-interval-bands` | The band shows supplied bounds only. |
+| `indexed-series/difference/interval-range-series` | No centre line. |
+| `indexed-series/funnel/ordered-stage-funnel` | Widths are centred. The connecting shapes carry no value. No conversion rate is derived. |
+| `indexed-series/funnel/stage-funnel-comparison` | Observed and reference widths share centre and scale. |
+| `indexed-series/line/faceted-series` | Shared domains. The baseline is a reference line. |
+| `indexed-series/line/weighted-series-path` | `segmentWeight` is `source`, `target` or `mean`. Width is linear in the weight, 9 pt at most. Weight zero has no line and is reported. |
+| `indexed-series/state-timing/state-timing-traces` | Intervals are half open, so touching intervals do not overlap. A gap stays empty. |
+| `indexed-series/timeline/ordered-event-timeline` | Only the ordinal domain is supported. Events with one position stack in input order. |
+| `indexed-grids/matrix-of-views/matrix-of-views` | The child view is a sparkline. All children share one value scale. A missing cell stays empty and is reported. |
+| `indexed-grids/seat-grid/seat-grid` | Positions without a seat are aisles. |
+| `graphs/network/positioned-network` | Links have no direction. Self loops are rejected. Nodes without links are drawn. |
+| `graphs/schematic-route/positioned-routes` | Stations are drawn at every position, transfer points where routes share one. |
+| `fields/planar-path/planar-route-paths` | A position is a vertex of the path, not a station. One unit has the same length on both axes. |
+| `fields/tile-map/tile-grid-map` | Tiles have equal size. Neither position nor size says anything about area on the ground. |
+
+## Decisions for upstream drafts
+
+Upstream constraints apply unchanged. Where they allow several readings, this package reads them as follows. Every reading that affects one drawing also appears in the notes or diagnostics of its plan.
+
+- Text parameters that carry a list are split at commas, or at semicolons with their index (`0: speed; 1: quality`). The index must match the position.
+- Bearings run clockwise from north. Another convention is rejected.
+- Areas of circles and polar sectors are proportional to the value, with a common maximum per chart.
+- A logarithmic colour scale needs positive values. `barycentric` splits each grid cell into two triangles and samples it in small steps.
+- Image assets are plain identifiers that the host resolves. Paths and URLs are rejected.

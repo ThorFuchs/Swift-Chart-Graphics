@@ -12,7 +12,8 @@ extension Planner {
             let inside = data.map { $0.x >= zone[0] && $0.x <= zone[2] && $0.y >= zone[1] && $0.y <= zone[3] }
             var b = Builder(input, .series)
             b.note("Zone: x from \(b.text(zone[0])) to \(b.text(zone[2])), y from \(b.text(zone[1])) to \(b.text(zone[3])), bounds included")
-            b.panel(x: try b.values("x", data.map(\.x) + [zone[0], zone[2]], grid: false), y: try b.values("y", data.map(\.y) + [zone[1], zone[3]], grid: false))
+            b.panel(x: Builder.roomy(try b.values("x", data.map(\.x) + [zone[0], zone[2]], grid: false), below: 0.03, above: 0.03),
+                    y: Builder.roomy(try b.values("y", data.map(\.y) + [zone[1], zone[3]], grid: false), below: 0.05, above: 0.05))
             b.add(.blocks([Layer.Block(id: "zone", x1: zone[0], x2: zone[2], y1: zone[1], y2: zone[3], paint: Paint(.missing))]))
             b.add(.points(zip(data, inside).enumerated().map { Layer.Point(id: "row\($0)", x: at($1.0.x), y: at($1.0.y), radius: 4, symbol: $1.1 ? .circle : .diamond, paint: Paint(.categorical($1.1 ? 0 : 2))) }))
             b.legend = [LegendEntry(label: "Zone", paint: Paint(.missing), swatch: .fill), LegendEntry(label: "Inside", paint: Paint(.categorical(0)), swatch: .symbol(.circle)), LegendEntry(label: "Outside", paint: Paint(.categorical(2)), swatch: .symbol(.diamond))]
@@ -38,7 +39,7 @@ extension Planner {
             b.note("All panels share both scales")
             b.panelColumns = columns(names.count)
             let data = try points(input.rows, "x", "y")
-            let x = try b.values("x", data.map(\.x), count: 4), y = try b.values("y", data.map(\.y))
+            let x = Builder.roomy(try b.values("x", data.map(\.x), count: 4), below: 0.04, above: 0.04), y = Builder.roomy(try b.values("y", data.map(\.y)), below: 0.05, above: 0.05)
             for name in names {
                 b.panel(name, x: x, y: y)
                 let rows = try input.rows.filter { try $0.text("panel") == name }

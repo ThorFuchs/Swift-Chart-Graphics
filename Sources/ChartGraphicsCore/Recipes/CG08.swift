@@ -35,7 +35,8 @@ extension Planner {
             let data = try points(rows, "x", "y")
             var b = Builder(input, .series)
             b.note("Path order: \(try input.text("orderMeaning"))")
-            b.panel(x: try b.values(try input.text("xUnit"), data.map(\.x)), y: try b.values(try input.text("yUnit"), data.map(\.y)))
+            b.panel(x: Builder.roomy(try b.values(try input.text("xUnit"), data.map(\.x)), below: 0.03, above: 0.03),
+                    y: Builder.roomy(try b.values(try input.text("yUnit"), data.map(\.y)), below: 0.06, above: 0.06))
             coincident(&b, data)
             b.add(.shapes([Layer.Shape(id: "path", steps: Geometry.polyline(data), line: Paint(.area))]))
             if input.flag("showMarkers") || data.count == 1 {
@@ -45,8 +46,11 @@ extension Planner {
             b.add(.arrows(zip(data, data.dropFirst()).enumerated().filter { $1.0 != $1.1 }.map {
                 Layer.Arrow(id: "step\($0)", fromX: at($1.0.x), fromY: at($1.0.y), toX: at($1.1.x), toY: at($1.1.y), paint: Paint(.area), head: 6, trim: 5)
             }))
-            b.add(.labels([Layer.Label(text: b.text(try rows[0].number("order")), x: at(data[0].x), y: at(data[0].y), role: .nodeLabel, anchor: .above, distance: 6)]
-                          + (rows.count > 1 ? [Layer.Label(text: b.text(try rows[rows.count - 1].number("order")), x: at(data[data.count - 1].x), y: at(data[data.count - 1].y), role: .nodeLabel, anchor: .below, distance: 6)] : [])))
+            // The first and the last number stand on the side that the path does not use.
+            let n = data.count - 1, left = n > 0 && data[1].x >= data[0].x, right = n > 0 && data[n].x >= data[n - 1].x
+            b.add(.labels(try (n > 0 ? [(0, left), (n, !right)] : [(0, false)]).map { i, leading in
+                Layer.Label(text: b.text(try rows[i].number("order")), x: at(data[i].x), y: at(data[i].y), role: .nodeLabel, anchor: leading ? .leading : .trailing, distance: 7)
+            }))
             for (row, p) in zip(rows, data) { b.item(row, x: at(p.x), y: at(p.y)) }
             return b.done()
         },
@@ -156,7 +160,7 @@ extension Planner {
             try input.covers(stages, "stageOrder", field: "stage")
             try input.complete(try input.names("entity"), "entity", stages, "stage")
             var b = Builder(input, .series)
-            b.panel(x: Axis("", .number(lower: -0.35, upper: 1.35), ticks: [Tick(0, stages[0]), Tick(1, stages[1])]), y: try b.values(try input.text("unit"), try input.rows.map { try $0.number("value") }))
+            b.panel(x: Axis("", .number(lower: -0.35, upper: 1.35), ticks: [Tick(0, stages[0]), Tick(1, stages[1])]), y: Builder.roomy(try b.values(try input.text("unit"), try input.rows.map { try $0.number("value") }), below: 0.06, above: 0.06))
             var ends: [Layer.Label] = []
             for (name, rows) in try input.groups("entity") {
                 let sorted = try rows.sorted { a, _ in try a.text("stage") == stages[0] }
@@ -237,14 +241,12 @@ extension Planner {
             b.note("Labels show the absolute difference from the previous period")
             let names = try input.rows.map { b.text(try $0.number("period")) }, values = try input.rows.map { try $0.number("value") }
             guard Set(names).count == names.count else { throw ChartIssue(.range, "the periods are too close to label apart", path: "/data") }
-            var y = b.values(try input.text("unit"), values.min() ?? 0, values.max() ?? 0, zero: true)
-            // One more step leaves room for the labels.
-            if case .number(let low, let high) = y.scale { y.scale = .number(lower: values.contains { $0 < 0 } ? low - (high - low) * 0.1 : low, upper: high + (high - low) * 0.1) }
+            let y = Builder.roomy(b.values(try input.text("unit"), values.min() ?? 0, values.max() ?? 0, zero: true), below: values.contains { $0 < 0 } ? 0.16 : 0, above: 0.16)
             b.panel(x: b.categories("period", names), y: y)
             b.add(.bars(zip(names, values).enumerated().map { Layer.Bar(id: "row\($0)", category: $1.0, start: 0, end: $1.1, paint: Paint(.area)) }, horizontal: false))
             b.add(zeroRule())
             b.add(.labels((1..<max(1, values.count)).map { i in
-                Layer.Label(text: input.format.signed(values[i] - values[i - 1]), x: category(names[i]), y: at(values[i]), anchor: values[i] < 0 ? .below : .above, distance: 3)
+                Layer.Label(text: input.format.signed(values[i] - values[i - 1]), x: category(names[i]), y: at(values[i]), anchor: values[i] < 0 ? .below : .above, distance: 3, movable: false)
             }))
             for (i, row) in input.rows.enumerated() { b.item(row, x: category(names[i]), y: at(values[i]), extra: i == 0 ? nil : "change \(input.format.signed(values[i] - values[i - 1]))") }
             return b.done()
@@ -272,11 +274,11 @@ extension Planner {
                     add(m, c)
                 } else { add(a, c) }
             }
-            b.add(.areas(above.enumerated().map { Layer.Area(id: "above\($0)", samples: $1, paint: Paint(.categorical(0), opacity: 0.45)) }
-                         + below.enumerated().map { Layer.Area(id: "below\($0)", samples: $1, paint: Paint(.categorical(2), opacity: 0.45)) }))
+            b.add(.areas(above.enumerated().map { Layer.Area(id: "above\($0)", samples: $1, paint: Paint(.categorical(0), opacity: 0.45), key: "+") }
+                         + below.enumerated().map { Layer.Area(id: "below\($0)", samples: $1, paint: Paint(.categorical(2), opacity: 0.45), key: "\u{2212}") }))
             if input.flag("showReference") { b.add(.lines([Layer.Line(id: "reference", points: target, paint: Paint(.label), stroke: .dashed)])) }
             b.add(.lines([Layer.Line(id: "actual", points: actual, paint: Paint(.label))]))
-            b.legend = [LegendEntry(label: "Above reference", paint: Paint(.categorical(0), opacity: 0.45), swatch: .fill), LegendEntry(label: "Below reference", paint: Paint(.categorical(2), opacity: 0.45), swatch: .fill),
+            b.legend = [LegendEntry(label: "Above reference", paint: Paint(.categorical(0), opacity: 0.45), swatch: .fill, key: "+"), LegendEntry(label: "Below reference", paint: Paint(.categorical(2), opacity: 0.45), swatch: .fill, key: "\u{2212}"),
                         LegendEntry(label: "Actual", paint: Paint(.label), swatch: .line(.theme))]
             if input.flag("showReference") { b.legend.append(LegendEntry(label: "Reference", paint: Paint(.label), swatch: .line(.dashed))) }
             for (row, p) in zip(input.rows, zip(actual, target)) { b.item(row, x: at(p.0.x), y: at(p.0.y), extra: "difference \(input.format.signed(p.0.y - p.1.y))") }

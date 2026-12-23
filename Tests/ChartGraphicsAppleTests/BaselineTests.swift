@@ -1,0 +1,132 @@
+// SPDX-License-Identifier: Apache-2.0
+import ChartGraphicsCore
+import ChartGraphicsExport
+import ChartGraphicsGallery
+import ChartGraphicsStyles
+import ChartGraphicsSwiftUI
+import CoreGraphics
+import Foundation
+import ImageIO
+import SwiftUI
+import Testing
+
+#if os(macOS)
+import AppKit
+
+private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map(\.id) }
+
+/// Compares every profile with its reviewed pictures, 480 × 270 pt at one pixel per point: the light and the dark theme,
+/// and the redundancy keys where the legend has any.
+/// macOS 27.0 rounds some layouts of a test process to other half points than 27.3. Those profiles have their own reviewed
+/// picture `NAME.macOS-27.0.png`, compared just as strictly. Every other system uses `NAME.png`.
+/// Set `CHART_DIFFS` to a folder to receive the picture and the difference of every failure.
+@MainActor @Test(arguments: selectors()) func baseline(_ selector: String) throws {
+    let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "Baselines/\(selector)")
+    var scenes = [("standard", try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard))),
+                  ("midnight", try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.midnight)))]
+    if scenes[0].1.plan.legend.contains(where: { $0.key != nil }) {
+        scenes.append(("keys", try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard), options: ChartOptions(redundancyKeys: true))))
+    }
+    let system = ProcessInfo.processInfo.operatingSystemVersion
+    for (name, scene) in scenes {
+        let own = folder.appending(path: "\(name).macOS-\(system.majorVersion).\(system.minorVersion).png")
+        let reference = FileManager.default.fileExists(atPath: own.path) ? own : folder.appending(path: "\(name).png")
+        let frame = scene.plan.sourceFrame.pointSize
+        let image = try ChartExport.image(scene, size: CGSize(width: frame.width, height: frame.height))
+        let source = CGImageSourceCreateWithURL(reference as CFURL, nil)
+        let expected = try #require(source.flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }, "no baseline for \(selector) \(name)")
+        let a = try Pixels(expected), b = try Pixels(image)
+        // The share alone would forgive one missing label.
+        let share = a.difference(b), lost = a.unmatched(b)
+        #expect(share <= Pixels.allowedShare, "\(selector) \(name): \(share * 100) % of the pixels differ, \(surroundings(scene))")
+        #expect(lost <= PDFPicture.allowedPixels, "\(selector) \(name): \(lost) pixels have no counterpart")
+        if share > Pixels.allowedShare || lost > PDFPicture.allowedPixels, let target = ProcessInfo.processInfo.environment["CHART_DIFFS"] {
+            let out = URL(fileURLWithPath: target).appending(path: selector)
+            try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+            try ChartExport.png(image).write(to: out.appending(path: "\(name).png"))
+        }
+    }
+}
+
+/// What a layout may depend on besides the plan. A failure on another machine names it, so nobody has to guess.
+@MainActor private func surroundings(_ scene: ChartScene) -> String {
+    let probe = ScaleProbe()
+    let renderer = ImageRenderer(content: probe)
+    _ = renderer.cgImage
+    let screens = NSScreen.screens.map { "\($0.frame.size) at \($0.backingScaleFactor)" }
+    let panels = scene.log.panels.sorted { $0.key < $1.key }.map { "\($0.value.pageFrame)" }
+    return "\(ProcessInfo.processInfo.operatingSystemVersionString), screens \(screens), layout scale \(probe.seen.scale), plots \(panels)"
+}
+
+private struct ScaleProbe: View {
+    @MainActor final class Seen { var scale: CGFloat = 0 }
+    @Environment(\.displayScale) private var scale
+    let seen = Seen()
+
+    var body: some View {
+        let _ = seen.scale = scale
+        SwiftUI.Color.clear.frame(width: 1, height: 1)
+    }
+}
+#endif
+
+/// The comparison itself notices a moved bar and forgives antialiasing.
+@MainActor @Test func comparisonIsSensitive() throws {
+    let name = "keyed-measures/bar/vertical-category-column"
+    let appearance = try GalleryStyles.appearance(.standard), size = CGSize(width: 480, height: 270)
+    var request = try ChartRequest.example(name)
+    let original = try Pixels(ChartExport.image(ChartScene(plan: ChartPlan(request), appearance: appearance), size: size))
+    #expect(original.difference(original) == 0)
+    var rows = try #require(request.data.arrayValue)
+    var first = try #require(rows[0].objectValue)
+    first["value"] = .number((first["value"]?.numberValue ?? 0) * 0.9)
+    rows[0] = .object(first)
+    request.data = .array(rows)
+    let moved = try Pixels(ChartExport.image(ChartScene(plan: ChartPlan(request), appearance: appearance), size: size))
+    #expect(original.difference(moved) > Pixels.allowedShare)
+}
+
+struct Pixels {
+    /// A pixel differs when one channel differs by more than this.
+    static let tolerance = 24
+    static let allowedShare = 0.001
+
+    let width: Int, height: Int
+    let bytes: [UInt8]
+
+    init(_ image: CGImage) throws {
+        (width, height) = (image.width, image.height)
+        var bytes = [UInt8](repeating: 0, count: width * height * 4)
+        let size = CGRect(x: 0, y: 0, width: width, height: height), row = width * 4, w = width, h = height
+        let drawn = bytes.withUnsafeMutableBytes { buffer -> Bool in
+            guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+                  let context = CGContext(data: buffer.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: row, space: space,
+                                          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            context.draw(image, in: size)
+            return true
+        }
+        guard drawn else { throw ChartExportError.missingContext }
+        self.bytes = bytes
+    }
+
+    /// The largest difference of any channel of any pixel, 255 for another size.
+    func largestStep(_ other: Pixels) -> Int {
+        guard width == other.width, height == other.height else { return 255 }
+        return zip(bytes, other.bytes).map { abs(Int($0) - Int($1)) }.max() ?? 0
+    }
+
+    func difference(_ other: Pixels) -> Double {
+        guard width == other.width, height == other.height else { return 1 }
+        var count = 0
+        bytes.withUnsafeBufferPointer { a in
+            other.bytes.withUnsafeBufferPointer { b in
+                for i in stride(from: 0, to: a.count, by: 4) {
+                    let far = abs(Int(a[i]) - Int(b[i])) > Self.tolerance || abs(Int(a[i + 1]) - Int(b[i + 1])) > Self.tolerance
+                        || abs(Int(a[i + 2]) - Int(b[i + 2])) > Self.tolerance || abs(Int(a[i + 3]) - Int(b[i + 3])) > Self.tolerance
+                    if far { count += 1 }
+                }
+            }
+        }
+        return Double(count) / Double(width * height)
+    }
+}

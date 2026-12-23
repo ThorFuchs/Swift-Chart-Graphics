@@ -23,7 +23,7 @@ jobs:
       - run: '"$RUNNER_TEMP/contract-env/bin/python" Scripts/check-catalog.py --schemas'
   apple:
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
@@ -34,13 +34,43 @@ jobs:
       - run: swift package show-dependencies
       - run: swift build --build-tests
       - name: Draw every profile
-        run: swift run chart-gallery render "$RUNNER_TEMP/render"
+        run: swift run chart-gallery render "$RUNNER_TEMP/out/render"
+      - name: Test
+        if: ${{ !cancelled() }}
+        env:
+          CHART_DIFFS: ${{ runner.temp }}/out/differences
+        run: swift test
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: render
-          path: ${{ runner.temp }}/render
+          path: ${{ runner.temp }}/out
           if-no-files-found: ignore
-      - run: swift test
-      - run: swift test -c release
-      - run: xcodebuild build -scheme ChartGraphicsGallery -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+      - name: Test the release build
+        if: ${{ !cancelled() }}
+        run: swift test -c release -Xswiftc -enable-testing
+      - name: Build an external consumer
+        if: ${{ !cancelled() }}
+        run: swift run --package-path Examples/Consumer
+      - name: Test on the iOS simulator
+        if: ${{ !cancelled() }}
+        # Unsigned, because codesign refuses the resource bundles of Swift-Styles for iOS. Their folder is called Resources.
+        # The test bundles run in a simulator of their own, which is deleted afterwards.
+        run: |
+          set -euo pipefail
+          derived="$RUNNER_TEMP/ios" devices="$RUNNER_TEMP/simulators"
+          xcodebuild build-for-testing -scheme Swift-Chart-Graphics-Package -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$derived" ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO
+          mkdir -p "$devices"
+          device=$(xcrun simctl --set "$devices" create chart-graphics 'iPhone 17')
+          trap 'xcrun simctl --set "$devices" shutdown "$device" || true; xcrun simctl --set "$devices" delete "$device"' EXIT
+          xcrun simctl --set "$devices" bootstatus "$device" -b
+          platform="$DEVELOPER_DIR/Platforms/iPhoneSimulator.platform/Developer"
+          products="$derived/Build/Products/Debug-iphonesimulator"
+          export SIMCTL_CHILD_DYLD_FRAMEWORK_PATH="$products:$products/PackageFrameworks:$platform/Library/Frameworks"
+          export SIMCTL_CHILD_DYLD_LIBRARY_PATH="$products:$platform/usr/lib"
+          for bundle in ChartGraphicsTests ChartGraphicsAppleTests; do
+            xcrun simctl --set "$devices" spawn "$device" "$platform/Library/Xcode/Agents/xctest" "$products/$bundle.xctest" 2>&1 | tee "$RUNNER_TEMP/$bundle.log"
+            # A bundle that runs no test would pass as well.
+            grep -Eq 'Test run with [1-9][0-9]* tests? .*passed' "$RUNNER_TEMP/$bundle.log"
+          done

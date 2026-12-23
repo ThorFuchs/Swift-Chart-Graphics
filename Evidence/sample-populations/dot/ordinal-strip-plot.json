@@ -1,0 +1,72 @@
+{
+  "selector": "sample-populations/dot/ordinal-strip-plot",
+  "batch": "CG04",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "contract": true,
+    "semantics": true,
+    "rendering": true,
+    "accessibility": true,
+    "export": true,
+    "style": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "category as number": "schema",
+      "category empty": "schema",
+      "category missing": "schema",
+      "context unit missing": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "no rows": "schema",
+      "value as text": "schema",
+      "value missing": "schema"
+    }
+  },
+  "rendering": {
+    "baselines": {
+      "standard": "590be72a37378320d53d6fb28fb59e5aeb9d909d88bd17584d2066a690e32101",
+      "midnight": "96ff23cee983b454d8b97c7803287035a022f75c02e06a8db35154112840973e"
+    },
+    "axisDeviationPoints": 0.0,
+    "axisLabels": [
+      "horizontal"
+    ],
+    "diagnostics": [
+      {
+        "kind": "convention",
+        "message": "categories follow their first appearance in the input"
+      }
+    ]
+  },
+  "accessibility": {
+    "items": 4,
+    "audioGraph": true
+  },
+  "export": {
+    "pdf": {
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular"
+        }
+      ],
+      "height": 270,
+      "pages": 1,
+      "rasters": [],
+      "width": 480
+    },
+    "bytes": 30047,
+    "milliseconds": 5.7,
+    "renderKey": "67bff8617fb29d9d8b14ab005802a52d707a153ddcf661e5d508ae1b03828088"
+  },
+  "limits": [],
+  "source": {
+    "commit": "5d64e6d5c131f798af9feb91c36e96c8ec67a096",
+    "run": "Local run on macOS 27.3 with Xcode 27.2: 43 of 43 tests in debug and in release, 41 of 41 in the iOS 27.2 simulator. CI: https://github.com/ThorFuchs/Swift-Chart-Graphics/pull/16/checks",
+    "system": "Version 27.3 (Build 26C5035r)",
+    "styleRevision": "f6da800cca63b3980b8afbb1976a565d8b7777fc",
+    "rendererVersion": "1"
+  }
+}

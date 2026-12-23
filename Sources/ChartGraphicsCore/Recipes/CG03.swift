@@ -68,8 +68,10 @@ extension Planner {
                 let start = sum / total
                 sum += values[i]
                 let middle = Geometry.polar((start + sum / total) * 180, 0.25 + hole / 4)
-                if values[i] > 0 {
-                    sectors.append(Layer.Sector(id: "row\(i)", start: start, end: i == input.rows.count - 1 ? 1 : sum / total,
+                let end = i == input.rows.count - 1 ? 1 : sum / total
+                if values[i] > 0, end <= start { b.diagnose(.invisible, "\(names[i]) is too small for a sector") }
+                if end > start, values[i] > 0 {
+                    sectors.append(Layer.Sector(id: "row\(i)", start: start, end: end,
                                                 inner: hole, outer: 1, paint: Paint(.categorical(i)), key: Builder.key(i)))
                 }
                 b.item(row, x: at(0.5 + middle.x), y: at(0.5 + middle.y), extra: "\(b.text((values[i] / total * 1000).rounded() / 10)) %")

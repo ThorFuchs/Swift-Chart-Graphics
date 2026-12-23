@@ -143,6 +143,11 @@ public enum Layer: Hashable, Sendable, Codable {
         public var symbol: PlanSymbol = .circle
         public var paint: Paint
         public var outlined = false
+
+        public init(id: String, x: PlanValue, y: PlanValue, radius: Double, symbol: PlanSymbol = .circle, paint: Paint, outlined: Bool = false) {
+            (self.id, self.x, self.y, self.radius) = (id, x, y, radius)
+            (self.symbol, self.paint, self.outlined) = (symbol, paint, outlined)
+        }
     }
     /// A straight mark parallel to an axis. `from`/`to` nil spans the plot.
     public struct Rule: Hashable, Sendable, Codable {
@@ -175,6 +180,17 @@ public enum Layer: Hashable, Sendable, Codable {
         public var distance: Double = 0
         /// Panel-space size the text must fit. Text that does not fit is reported and left out of the drawing.
         public var fit: PlanPoint?
+        /// Stands on a patch of the background colour, for text that crosses rings, spokes or fills.
+        public var backed = false
+        /// False when another side would put the text on its own mark. It is then left out and reported.
+        public var movable = true
+
+        public init(text: String, x: PlanValue, y: PlanValue, role: TextRole = .axisLabel, paint: Paint = Paint(.label),
+                    anchor: Anchor = .center, distance: Double = 0, fit: PlanPoint? = nil, backed: Bool = false, movable: Bool = true) {
+            (self.text, self.x, self.y, self.role) = (text, x, y, role)
+            (self.paint, self.anchor, self.distance, self.fit) = (paint, anchor, distance, fit)
+            (self.backed, self.movable) = (backed, movable)
+        }
     }
     public struct Shape: Hashable, Sendable, Codable {
         public var id: String

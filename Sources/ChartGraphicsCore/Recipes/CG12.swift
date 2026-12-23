@@ -82,7 +82,7 @@ extension Planner {
             let names = place.keys.sorted()
             if input.flag("showEndpointDots") { b.add(.points(names.compactMap { n in place[n].map { Layer.Point(id: "node:\(n)", x: at($0.x), y: at($0.y), radius: 3, paint: Paint(.area)) } })) }
             b.add(.labels(names.compactMap { n in
-                place[n].map { Layer.Label(text: n, x: at($0.x), y: at($0.y), role: .nodeLabel, anchor: !parents.contains(n) ? .trailing : roots.contains(n) ? .leading : .above, distance: 6) }
+                place[n].map { Layer.Label(text: n, x: at($0.x), y: at($0.y), role: .nodeLabel, anchor: roots.contains(n) ? .leading : .trailing, distance: 6, backed: parents.contains(n)) }
             }))
             for name in names {
                 guard let p = place[name] else { continue }

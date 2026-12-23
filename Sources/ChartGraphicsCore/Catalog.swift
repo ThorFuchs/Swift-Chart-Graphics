@@ -13,14 +13,14 @@ public struct ChartProfile: Decodable, Identifiable, Sendable, Equatable {
 
     public static func catalog() throws -> [ChartProfile] {
         guard let url = Bundle.module.url(forResource: "Profiles", withExtension: "json") else {
-            throw ChartInputError.missingCatalog
+            throw ChartIssue(.missingCatalog, "the profile inventory is missing")
         }
         let items = try JSONDecoder().decode([ChartProfile].self, from: Data(contentsOf: url))
         var seen = Set<String>()
         for item in items {
             let parts = item.id.split(separator: "/", omittingEmptySubsequences: false)
             guard parts.count == 3, parts.allSatisfy({ !$0.isEmpty }), seen.insert(item.id).inserted else {
-                throw ChartInputError.invalidSelector(item.id)
+                throw ChartIssue(.unknownSelector, "'\(item.id)' is not a unique qualified identity")
             }
         }
         return items

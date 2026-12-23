@@ -2,9 +2,13 @@ name: Chart Graphics
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   contracts:
@@ -28,6 +32,15 @@ jobs:
           persist-credentials: false
       - run: swift --version
       - run: swift package show-dependencies
+      - run: swift build --build-tests
+      - name: Draw every profile
+        run: swift run chart-gallery render "$RUNNER_TEMP/render"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: render
+          path: ${{ runner.temp }}/render
+          if-no-files-found: ignore
       - run: swift test
       - run: swift test -c release
-      - run: xcodebuild build -scheme ChartGraphicsExport -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+      - run: xcodebuild build -scheme ChartGraphicsGallery -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
+import ChartGraphicsCore
 import ChartGraphicsStyles
-import ColorKit
 import CoreText
 import DesignTokens
 import DocumentStyleTokens
@@ -9,16 +9,32 @@ import Foundation
 import SwiftUI
 import Typography
 
-/// Resolve once before constructing a view. Keep the provider's evidence for export checks.
+/// The resolved style of one profile and context. Resolve it once and share it between charts.
 @MainActor
 public struct ChartAppearance {
+    /// One verified face at its resolved size, with the metrics of its text role.
+    struct Face {
+        let font: CTFont
+        let tracking: Double
+        let lineHeight: Double
+
+        func size(_ text: String) -> (width: Double, height: Double) {
+            let run = NSAttributedString(string: text, attributes: [
+                NSAttributedString.Key(kCTFontAttributeName as String): font,
+                NSAttributedString.Key(kCTTrackingAttributeName as String): tracking,
+            ])
+            return (CTLineGetTypographicBounds(CTLineCreateWithAttributedString(run), nil, nil, nil), lineHeight)
+        }
+        /// Extra leading between wrapped lines.
+        var lineSpacing: Double {
+            max(0, lineHeight - Double(CTFontGetAscent(font) + CTFontGetDescent(font) + CTFontGetLeading(font)))
+        }
+    }
+
     public let theme: ChartTheme
+    /// Evidence of the face behind every typography role.
     public let runs: [ResolvedTypography]
-    let axisFont: SwiftUI.Font
-    let fill: Color
-    let label: Color
-    let stroke: Color
-    let background: Color
+    let faces: [TextRole: Face]
 
     public init(theme: ChartTheme) throws {
         let profile = theme.profile
@@ -27,38 +43,55 @@ public struct ChartAppearance {
             roles: theme.bindings.typographyRoles,
             bindings: profile.fontBindings(), resolver: FaceResolver.bundled()
         )
-        guard let labelPath = theme.bindings.roleBindings["label"],
-              let axis = runs.first(where: { $0.role == labelPath }) else {
-            throw ChartThemeError.invalidRole("label")
-        }
         let catalog = try FontCatalog.bundled()
-        let face = axis.face
-        guard let descriptor = catalog.runtimeFamilies.flatMap(\.faces).first(where: {
-            $0.faceID.rawValue == face.faceID
-        }) else { throw ChartThemeError.unverifiedFace(axis.role.description) }
-        let url = try catalog.url(of: descriptor)
-        let bytes = try Data(contentsOf: url)
-        guard ResourceDigest.sha256(bytes) == face.sha256,
-              let descriptors = CTFontManagerCreateFontDescriptorsFromURL(url as CFURL) as? [CTFontDescriptor],
-              descriptors.indices.contains(face.faceIndex) else {
-            throw ChartThemeError.unverifiedFace(axis.role.description)
-        }
-        let native = CTFontCreateWithFontDescriptor(descriptors[face.faceIndex], CGFloat(axis.sizePoints), nil)
-        guard CTFontCopyPostScriptName(native) as String == face.postScriptName else {
-            throw ChartThemeError.unverifiedFace(axis.role.description)
+        // Every role is verified. Roles that share a face share its bytes.
+        var files: [String: CTFontDescriptor] = [:]
+        var faces: [TextRole: Face] = [:]
+        for role in TextRole.allCases {
+            let path = ChartTheme.typographyPath(role)
+            guard let run = runs.first(where: { $0.role == path }) else { throw ChartThemeError.invalidRole(path.description) }
+            let face = run.face
+            let key = "\(face.sha256)#\(face.faceIndex)"
+            if files[key] == nil {
+                guard let entry = catalog.runtimeFamilies.flatMap(\.faces).first(where: { $0.faceID.rawValue == face.faceID }) else {
+                    throw ChartThemeError.unverifiedFace(path.description)
+                }
+                let url = try catalog.url(of: entry)
+                files[key] = try Self.descriptor(Data(contentsOf: url), url: url, sha256: face.sha256, index: face.faceIndex, role: path.description)
+            }
+            guard let descriptor = files[key] else { throw ChartThemeError.unverifiedFace(path.description) }
+            let native = CTFontCreateWithFontDescriptor(descriptor, CGFloat(run.sizePoints), nil)
+            guard CTFontCopyPostScriptName(native) as String == face.postScriptName else {
+                throw ChartThemeError.unverifiedFace(path.description)
+            }
+            faces[role] = Face(font: native, tracking: run.letterSpacingPoints, lineHeight: run.lineHeightPoints)
         }
         self.theme = theme
         self.runs = runs
-        self.axisFont = SwiftUI.Font(native)
-        self.fill = Color(chartRGB: theme.areaFill)
-        self.label = Color(chartRGB: theme.label)
-        self.stroke = Color(chartRGB: theme.stroke)
-        self.background = Color(chartRGB: theme.background)
+        self.faces = faces
+    }
+
+    /// The face in a font file, only if the bytes are the pinned ones.
+    static func descriptor(_ bytes: Data, url: URL, sha256: String, index: Int, role: String) throws -> CTFontDescriptor {
+        guard ResourceDigest.sha256(bytes) == sha256,
+              let all = CTFontManagerCreateFontDescriptorsFromURL(url as CFURL) as? [CTFontDescriptor],
+              all.indices.contains(index) else { throw ChartThemeError.unverifiedFace(role) }
+        return all[index]
+    }
+
+    func face(_ role: TextRole) -> Face {
+        guard let face = faces[role] else { preconditionFailure("init resolves every role") }
+        return face
+    }
+
+    func text(_ string: String, _ role: TextRole, _ color: SwiftUI.Color) -> some View {
+        let face = face(role)
+        return Text(verbatim: string).font(SwiftUI.Font(face.font)).tracking(face.tracking).lineSpacing(face.lineSpacing).foregroundStyle(color)
     }
 }
 
-private extension Color {
-    init(chartRGB value: RGBColor) {
+extension SwiftUI.Color {
+    init(chartRGB value: ChartRGB) {
         self.init(.sRGB, red: value.red, green: value.green, blue: value.blue, opacity: value.alpha)
     }
 }

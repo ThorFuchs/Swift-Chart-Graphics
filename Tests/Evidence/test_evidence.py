@@ -88,7 +88,7 @@ class Fixture:
             line("macOS", "accessibility-tree", selector)
             for target in lines:
                 line(target, "selection", selector)
-        faces = [f"role{i} SourceSans3-Regular {'0' * 64} 12.0 pt" for i in range(8)]
+        faces = [f"component.role{i}.typography SourceSans3-Regular {'0' * 64} 12.0 pt" for i in range(8)]
         self.review, self.lines = review, lines
         self.report = {"styleRevision": style, "rendererVersion": renderer, "faces": {c: list(faces) for c in evidence.CONTEXTS},
                        "peakMemoryBytes": 1, "entries": entries}

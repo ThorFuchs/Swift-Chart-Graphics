@@ -50,8 +50,12 @@ struct MarkLayer: ChartContent {
     }
 
     @ChartContentBuilder private func bars(_ bars: [Layer.Bar], _ horizontal: Bool) -> some ChartContent {
-        ForEach(Array(bars.enumerated()), id: \.offset) { _, bar in
-            if horizontal {
+        let seams = StackSeams.overlaps(bars)
+        ForEach(Array(bars.enumerated()), id: \.offset) { index, bar in
+            let seam = seams[index]
+            if seam != (0, 0) {
+                self.stacked(bar, seam, horizontal)
+            } else if horizontal {
                 if let dodge = bar.dodge {
                     BarMark(xStart: .value("Start", bar.start), xEnd: .value("End", bar.end), y: .value("Category", bar.category), height: bar.width.dimension)
                         .position(by: .value("Group", dodge)).foregroundStyle(scene.color(bar.paint))
@@ -68,6 +72,18 @@ struct MarkLayer: ChartContent {
                         .foregroundStyle(scene.color(bar.paint))
                 }
             }
+        }
+    }
+
+    /// A piece of a stack that continues for one point under its neighbour.
+    @ChartContentBuilder private func stacked(_ bar: Layer.Bar, _ seam: (start: Double, end: Double), _ horizontal: Bool) -> some ChartContent {
+        if horizontal {
+            BarMark(xStart: .value("Start", bar.start), xEnd: .value("End", bar.end), y: .value("Category", bar.category), height: bar.width.dimension)
+                .offset(xStart: seam.start, xEnd: seam.end).foregroundStyle(scene.color(bar.paint))
+        } else {
+            // Values grow upwards, points downwards.
+            BarMark(x: .value("Category", bar.category), yStart: .value("Start", bar.start), yEnd: .value("End", bar.end), width: bar.width.dimension)
+                .offset(yStart: -seam.start, yEnd: -seam.end).foregroundStyle(scene.color(bar.paint))
         }
     }
 

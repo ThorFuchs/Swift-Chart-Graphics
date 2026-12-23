@@ -203,7 +203,7 @@ def check_faces(run, context):
     faces = run.report["faces"].get(context, []) if isinstance(run.report["faces"], dict) else []
     if len(faces) != ROLES:
         return [f"{len(faces)} of {ROLES} typography roles have a verified face"]
-    wrong = [f for f in faces if not re.fullmatch(rf"\w+ {FACE} [0-9a-f]{{64}} [\d.]+ pt", f)]
+    wrong = [f for f in faces if not re.fullmatch(rf"[\w.]+ {FACE} [0-9a-f]{{64}} [\d.]+ pt", f)]
     return [f"unexpected face: {f}" for f in wrong]
 
 

@@ -185,6 +185,13 @@ extension Planner {
             b.note("Sampling: \(try input.text("sampling")); interpolation: \(input.choice("interpolation")); \(log ? "logarithmic" : "linear") colour scale")
             let scale = try b.scale(.sequential, try input.text("valueUnit"), values, log: log)
             let grid = try raster(&b, input, data)
+            if try input.text("sampling").lowercased() == "regular grid" {
+                for (field, positions) in [("x", grid.xs), ("y", grid.ys)] {
+                    if let after = Statements.unevenStep(positions) {
+                        throw input.declaration("sampling", "the \(field) positions are not evenly spaced after \(input.format.exact(after)); that is a rectilinear grid")
+                    }
+                }
+            }
             if smooth {
                 guard grid.xs.count > 1, grid.ys.count > 1 else { throw ChartIssue(.unsupported, "barycentric interpolation needs at least two rows and columns", path: "/parameters/interpolation") }
                 let table = Dictionary(uniqueKeysWithValues: zip(data, values))

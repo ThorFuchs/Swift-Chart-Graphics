@@ -397,6 +397,7 @@ enum Planner {
         guard let recipe = recipes[request.selector] else {
             throw ChartIssue(.unsupported, "'\(request.selector)' has a contract but no renderer yet")
         }
+        try Statements.check(input)
         return try recipe(input)
     }
 }

@@ -196,7 +196,14 @@ extension Planner {
         },
         "fields/function-curve/sampled-function-curve": { input in
             try input.increasing(input.rows, "x")
-            let data = try points(input.rows, "x", "value")
+            let data = try points(input.rows, "x", "value"), sampling = try input.text("sampling")
+            // The one form that names a number is compared with the samples.
+            if sampling.lowercased().hasPrefix("regular step ") {
+                guard let step = Double(sampling.dropFirst("regular step ".count)), step > 0 else { throw input.declaration("sampling", "'\(sampling)' names no step") }
+                if let after = Statements.unevenStep(data.map(\.x), step: step) {
+                    throw input.declaration("sampling", "the step after \(input.format.exact(after)) is not \(input.format.exact(step))")
+                }
+            }
             var b = Builder(input, .series)
             b.note("Function: \(try input.text("functionIdentity")); sampling: \(try input.text("sampling"))")
             b.diagnose(.convention, "straight segments join the samples; behaviour between them is not known")

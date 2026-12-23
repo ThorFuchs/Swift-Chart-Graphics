@@ -168,7 +168,6 @@ extension Planner {
             try input.unique("bearing")
             let width = try input.declaredNumber("sectorWidthDeg")
             guard width > 0, width <= 360, near(360 / width, (360 / width).rounded(), scale: 360) else { throw input.declaration("sectorWidthDeg", "sectors must divide a full circle") }
-            guard try input.text("bearingConvention").lowercased().hasPrefix("north clockwise") else { throw ChartIssue(.unsupported, "bearings are degrees clockwise from north", path: "/context/bearingConvention") }
             let origin = try input.rows[0].number("bearing")
             let bins = try input.rows.map { row -> Bin in
                 let a = try row.number("bearing"), step = (a - origin) / width
@@ -331,7 +330,6 @@ extension Planner {
         },
         "indexed-series/directional/directional-line-profile": { input in
             try input.increasing(input.rows, "bearing")
-            guard try input.text("bearingConvention").lowercased().hasPrefix("north clockwise") else { throw ChartIssue(.unsupported, "bearings are degrees clockwise from north", path: "/context/bearingConvention") }
             guard input.rows.count >= 3 else { throw ChartIssue(.incomplete, "a directional profile needs at least three bearings", path: "/data") }
             let bearings = try input.rows.map { try $0.number("bearing") }, unit = try input.text("unit")
             var b = Builder(input, .polar)
@@ -346,6 +344,10 @@ extension Planner {
             if joined.allSatisfy(\.self) {
                 b.add(.shapes([Layer.Shape(id: "profile", steps: Geometry.polyline(data, closed: true), fill: Paint(.area, opacity: 0.15), line: Paint(.area))]))
             } else {
+                guard try !input.text("missingPolicy").lowercased().hasPrefix("no missing") else {
+                    let gap = bearings[joined.firstIndex(of: false) ?? 0]
+                    throw input.declaration("missingPolicy", "bearings are missing after \(input.format.exact(gap))°")
+                }
                 b.diagnose(.missing, joined.indices.filter { !joined[$0] }.map { "after \(b.text(bearings[$0]))°" }, "missing bearings interrupt the line")
                 b.add(.shapes(joined.indices.filter { joined[$0] }.map { Layer.Shape(id: "piece\($0)", steps: Geometry.polyline([data[$0], data[($0 + 1) % data.count]]), line: Paint(.area)) }))
             }

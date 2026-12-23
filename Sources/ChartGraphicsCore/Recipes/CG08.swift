@@ -36,7 +36,7 @@ extension Planner {
             var b = Builder(input, .series)
             b.note("Path order: \(try input.text("orderMeaning"))")
             b.panel(x: Builder.roomy(try b.values(try input.text("xUnit"), data.map(\.x)), below: 0.03, above: 0.03),
-                    y: Builder.roomy(try b.values(try input.text("yUnit"), data.map(\.y)), below: 0.17, above: 0.17))
+                    y: Builder.roomy(try b.values(try input.text("yUnit"), data.map(\.y)), below: 0.06, above: 0.06))
             coincident(&b, data)
             b.add(.shapes([Layer.Shape(id: "path", steps: Geometry.polyline(data), line: Paint(.area))]))
             if input.flag("showMarkers") || data.count == 1 {
@@ -46,8 +46,11 @@ extension Planner {
             b.add(.arrows(zip(data, data.dropFirst()).enumerated().filter { $1.0 != $1.1 }.map {
                 Layer.Arrow(id: "step\($0)", fromX: at($1.0.x), fromY: at($1.0.y), toX: at($1.1.x), toY: at($1.1.y), paint: Paint(.area), head: 6, trim: 5)
             }))
-            b.add(.labels([Layer.Label(text: b.text(try rows[0].number("order")), x: at(data[0].x), y: at(data[0].y), role: .nodeLabel, anchor: .above, distance: 6)]
-                          + (rows.count > 1 ? [Layer.Label(text: b.text(try rows[rows.count - 1].number("order")), x: at(data[data.count - 1].x), y: at(data[data.count - 1].y), role: .nodeLabel, anchor: .below, distance: 6)] : [])))
+            // The first and the last number stand on the side that the path does not use.
+            let n = data.count - 1, left = n > 0 && data[1].x >= data[0].x, right = n > 0 && data[n].x >= data[n - 1].x
+            b.add(.labels(try (n > 0 ? [(0, left), (n, !right)] : [(0, false)]).map { i, leading in
+                Layer.Label(text: b.text(try rows[i].number("order")), x: at(data[i].x), y: at(data[i].y), role: .nodeLabel, anchor: leading ? .leading : .trailing, distance: 7)
+            }))
             for (row, p) in zip(rows, data) { b.item(row, x: at(p.x), y: at(p.y)) }
             return b.done()
         },

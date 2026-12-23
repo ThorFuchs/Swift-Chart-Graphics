@@ -23,16 +23,17 @@ extension Planner {
         .labels(rings.filter { $0.radius > 0 }.map { let p = Geometry.polar(bearing, $0.radius); return Layer.Label(text: $0.label, x: at(p.x), y: at(p.y), anchor: .center, backed: true) })
     }
 
-    /// A bearing for ring labels: outside every drawn sector or on an edge between two, and as far from the named spokes as possible.
-    static func freeBearing(_ bins: [Bin], named: [Double]) -> Double {
+    /// A bearing for ring labels well outside every drawn sector, as far from the named spokes as possible. `nil` when the sectors leave no gap.
+    static func freeBearing(_ bins: [Bin], named: [Double]) -> Double? {
         func apart(_ a: Double, _ b: Double) -> Double { abs((a - b).remainder(dividingBy: 360)) }
-        func rank(_ a: Double) -> (Int, Double) {
-            let covered = bins.contains { $0.value > 0 && apart(a, ($0.start + $0.end) / 2) < ($0.end - $0.start) / 2 - 1e-6 }
-            return (covered ? 0 : 1, min(45, named.map { apart(a, $0) }.min() ?? 45))
-        }
-        let candidates = stride(from: 22.5, to: 360, by: 22.5) + bins.map(\.end)
-        return candidates.reduce(45) { rank($1) > rank($0) ? $1 : $0 }
+        func distance(_ a: Double) -> Double { min(45, named.map { apart(a, $0) }.min() ?? 45) }
+        return stride(from: 22.5, to: 360, by: 22.5).filter { a in
+            !bins.contains { $0.value > 0 && apart(a, ($0.start + $0.end) / 2) < ($0.end - $0.start) / 2 + 20 }
+        }.reduce(nil) { best, a in best.map { distance(a) > distance($0) } ?? true ? a : best }
     }
+
+    /// Ring values as text, where numbers on the rings would cover the data.
+    static func ringNote(_ rings: [(radius: Double, label: String)]) -> String { "rings at \(rings.map(\.label).joined(separator: ", "))" }
 
     static let compass: [(bearing: Double, label: String)] = [(0, "N"), (45, ""), (90, "E"), (135, ""), (180, "S"), (225, ""), (270, "W"), (315, "")]
 }
@@ -51,11 +52,12 @@ extension Planner {
 
     static func rose(_ b: inout Builder, _ input: Input, _ bins: [Bin], area: Bool, unit: String, spokes: [(bearing: Double, label: String)]) {
         let scale = rings(b, bins.map(\.value).max() ?? 0, area: area, unit: unit)
-        b.note(area ? "Area shows \(unit); rings mark equal values" : "Radius shows \(unit)")
+        let gap = freeBearing(bins, named: spokes.filter { !$0.label.isEmpty }.map(\.bearing))
+        b.note((area ? "Area" : "Radius") + " shows \(unit)" + (gap == nil ? "; " + ringNote(scale.rings) : ""))
         polarFrame(&b, rings: scale.rings, spokes: spokes)
         let radius = { (v: Double) in area ? (v / scale.limit).squareRoot() : v / scale.limit }
         b.add(.shapes(bins.filter { $0.value > 0 }.map { Layer.Shape(id: $0.id, steps: Geometry.wedge(from: $0.start, to: $0.end, outer: radius($0.value)), fill: Paint(.area, opacity: 0.75), line: Paint(.background)) }))
-        b.add(scaleLabels(scale.rings, bearing: freeBearing(bins, named: spokes.filter { !$0.label.isEmpty }.map(\.bearing))))
+        if let gap { b.add(scaleLabels(scale.rings, bearing: gap)) }
         b.diagnose(.invisible, bins.filter { $0.value == 0 }.map(\.label), "zero has no sector")
         for bin in bins {
             let p = Geometry.polar((bin.start + bin.end) / 2, max(0.08, radius(bin.value) / 2))
@@ -201,6 +203,7 @@ extension Planner {
             b.note("Normalization: \(try input.text("normalization")); the enclosed area has no meaning")
             let slots = b.series(groups.map(\.name), as: .line)
             let turn = 360 / Double(axes.count), rings = [0.25, 0.5, 0.75, 1].map { (radius: $0, label: b.text($0)) }
+            b.note(ringNote(rings))
             polarFrame(&b, rings: rings, spokes: axes.enumerated().map { (Double($0) * turn, $1) }, straight: true)
             for (name, rows) in groups {
                 let slot = slots[name] ?? 0
@@ -209,10 +212,6 @@ extension Planner {
                 if input.flag("showMarkers") { b.add(.points(markers(data, id: name, radius: 3, symbol: .categorical(slot), role: .categorical(slot)))) }
                 for (row, p) in zip(rows, data) { b.item("\(name), \(axes[try row.integer("axis")])", b.text(try row.number("value")), x: at(p.x), y: at(p.y)) }
             }
-            // Beside the spoke with the smallest values, where the fewest lines cross. Between spokes the straight rings lie closer to the centre.
-            let peaks = try axes.indices.map { axis in try groups.map { try $0.rows[axis].number("value") }.max() ?? 0 }
-            let quiet = Double(peaks.indices.min { peaks[$0] < peaks[$1] } ?? 0) * turn
-            b.add(.labels(rings.map { let p = Geometry.polar(quiet, $0.radius); return Layer.Label(text: $0.label, x: at(p.x), y: at(p.y), anchor: sin(quiet * .pi / 180) > 0.3 ? .above : .leading, distance: 3) }))
             return b.done()
         },
         "multivariate-observations/scatter/image-scatter": { input in

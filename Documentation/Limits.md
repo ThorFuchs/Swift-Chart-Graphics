@@ -3,7 +3,7 @@
 ## Not verified
 
 - **VoiceOver by ear.** Tests read the accessibility tree, the summaries, the items and the audio graph. Nobody has listened to VoiceOver or used the charts with a braille display.
-- **Real devices and older systems.** The tests run on the CI machine and in the iOS simulator. The deployment floor of macOS 15 and iOS 18 is checked by the compiler only.
+- **Real devices and older systems.** The tests run on macOS and, built without a signature, in the iOS simulator. The picture comparison and the accessibility tree are tested on macOS only. The deployment floor of macOS 15 and iOS 18 is checked by the compiler only.
 - **Colour vision.** Swift-Color marks its palettes as candidates without a colour vision review. Dashes, symbols and letters repeat the category, so colour is never the only sign.
 - **Statistical fitness.** The package checks the form of prepared data. It cannot tell whether an estimate, density or interval was computed well.
 
@@ -15,11 +15,14 @@
 - Text keeps the size of the style, 12 pt. It does not follow Dynamic Type. `ChartTableView` does.
 - Quantitative colours stay the same on a dark background, so dark steps have little contrast to it.
 - Direct labels are left out when they would overlap or do not fit. The layout log names them.
+- Category names beside a plot take at most 35 % of the width and two lines. The layout log names those that may be shortened.
+- Rings of a polar chart carry numbers only where no data lies. Otherwise the note lists their values.
 - No layout of graphs or trees, no routing, no map projection, no network access.
 - PDF files have no accessibility tags. Host images stay raster images in them.
 - No animation.
 
 ## Before a release
 
+- **iOS apps cannot be signed yet.** `codesign` refuses the bundles `Swift-Styles_DesignTokensCore` and `Swift-Styles_DesignTokens` with "bundle format unrecognized, invalid, or unsuitable", because they contain a folder named `Resources` next to `Info.plist`. The folder has to be renamed in Swift-Styles. macOS is not affected.
 - Swift-Styles is pinned to a revision, because no tagged release contains `diagram-v1`. SwiftPM does not let a tagged package depend on a revision, so a release needs a Swift-Styles tag first.
 - `Contracts` for the 30 local drafts are proposals of this repository. See [Decisions.md](../Contracts/Decisions.md).

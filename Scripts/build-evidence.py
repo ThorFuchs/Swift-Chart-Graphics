@@ -46,7 +46,7 @@ def main():
     for profile in profiles:
         key = profile["id"]
         entry = drawn.get(key)
-        baselines = {name: digest(root / "Tests/Baselines" / key / f"{name}.png") for name in ("standard", "midnight")}
+        baselines = {name: digest(root / "Tests/Baselines" / key / f"{name}.png") for name in ("standard", "midnight") + (("keys",) if entry and entry["redundancyKeys"] else ())}
         rejected = rejections.get(key, {})
         looked = review["profiles"].get(key, {})
         images = 0
@@ -66,6 +66,8 @@ def main():
         limits = list(looked.get("limits", []))
         if entry and entry["omittedLabels"]:
             limits.append("Direct labels without room at 480 × 270 pt: " + ", ".join(entry["omittedLabels"]))
+        if entry and entry["shortenedNames"]:
+            limits.append("Names that may end in an ellipsis: " + ", ".join(entry["shortenedNames"]))
         if images:
             limits.append("Host images stay raster images in the PDF.")
         if entry and not entry["audioGraph"]:

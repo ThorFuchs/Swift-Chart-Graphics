@@ -212,6 +212,8 @@ struct Builder {
     }
 
     func text(_ value: Double) -> String { input.format.string(value) }
+    /// A supplied value, with every digit.
+    func exact(_ value: Double) -> String { input.format.exact(value) }
 
     mutating func panel(_ title: String? = nil, x: Axis, y: Axis, equalUnits: Bool = false) {
         panels.append(Panel(title: title, x: x, y: y, equalUnits: equalUnits, layers: []))
@@ -265,7 +267,7 @@ struct Builder {
         for field in input.contract.fields {
             switch row.values[field] {
             case .string(let s): labels.append(s)
-            case .number(let n): values.append("\(field) \(text(n))")
+            case .number(let n): values.append("\(field) \(exact(n))")
             case .null: values.append("\(field) missing")
             default: break
             }
@@ -359,8 +361,8 @@ struct Builder {
             fields.map { field in
                 switch row.values[field] {
                 case .string(let s): s
-                case .number(let n): text(n)
-                case .array(let a): a.compactMap(\.numberValue).map(text).joined(separator: " ")
+                case .number(let n): exact(n)
+                case .array(let a): a.compactMap(\.numberValue).map(exact).joined(separator: " ")
                 default: ""
                 }
             }

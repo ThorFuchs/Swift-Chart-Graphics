@@ -248,7 +248,7 @@ extension Planner {
             if still > 0 { b.diagnose(.invisible, "\(still) zero vector\(still == 1 ? " is" : "s are") drawn as an open circle") }
             for (row, p) in zip(input.rows, data) {
                 let u = try row.number("u"), v = try row.number("v")
-                b.item(row, x: at(p.x), y: at(p.y), extra: "magnitude \(b.text((hypot(u, v) * 1000).rounded() / 1000))")
+                b.item(row, x: at(p.x), y: at(p.y), extra: "magnitude \(b.text(hypot(u, v)))")
             }
             return b.done()
         },

@@ -313,7 +313,7 @@ extension Planner {
         // The edges themselves, thinned when there are many.
         let all = edges.map(\.0) + [high]
         let step = (all.count + 9) / 10
-        return Axis(title, .number(lower: low, upper: high), ticks: stride(from: 0, to: all.count, by: step).map { Tick(all[$0], b.text(all[$0])) })
+        return Axis(title, .number(lower: low, upper: high), ticks: stride(from: 0, to: all.count, by: step).map { Tick(all[$0], b.exact(all[$0])) })
     }
 
     /// Axes, items and coincidence report of a point cloud.

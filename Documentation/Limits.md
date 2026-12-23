@@ -13,6 +13,8 @@
 
 - At most three categories by colour. More need a central extension in Swift-Styles.
 - At most 10 000 rows per chart, 2000 pictorial symbols, 64 child charts and 1000 rows or columns in a grid.
+- The table, the items and the axes show supplied numbers with every digit. Computed numbers that do not end, such as a third, have six significant digits and at least two decimals. Other drawn numbers are cut in the same way when they have more than twelve digits. From 10⁹ and below 10⁻⁴ numbers use scientific notation.
+- Shares are spoken with one decimal and period lengths in days with three.
 - At most 500 items as single accessibility elements. The table holds all rows.
 - Text keeps the size of the style, 12 pt. It does not follow Dynamic Type. `ChartTableView` does.
 - Quantitative colours stay the same on a dark background, so dark steps have little contrast to it.

@@ -12,31 +12,45 @@ public struct ChartNumberFormat: Hashable, Sendable, Codable {
     public static let posix = ChartNumberFormat()
     public static let german = ChartNumberFormat(decimalSeparator: ",", groupingSeparator: ".")
 
-    /// Up to six significant digits. Large and small magnitudes use scientific notation.
-    public func string(_ value: Double) -> String {
+    /// Every digit that tells the value from its neighbours, for supplied values and axis ticks.
+    /// Magnitudes from 10⁹ and below 10⁻⁴ use scientific notation, with the same digits.
+    public func exact(_ value: Double) -> String {
         guard value.isFinite else { return String(value) }
         if value == 0 { return "0" }
-        let size = abs(value)
-        if size >= 1e9 || size < 1e-4 {
-            let text = String(format: "%.4e", value).split(separator: "e")
-            guard text.count == 2, let exponent = Int(text[1]) else { return String(value) }
-            return localized(trimmed(String(text[0]))) + "e\(exponent)"
+        let (digits, exponent) = Self.decimal(value)
+        let sign = value < 0 ? "-" : ""
+        if exponent >= 9 || exponent < -4 {
+            return localized(sign + digits.prefix(1) + (digits.count > 1 ? "." + digits.dropFirst() : "")) + "e\(exponent)"
         }
-        // Whole numbers keep every digit.
-        if value == value.rounded() { return localized(String(format: "%.0f", value)) }
-        let decimals = max(0, 5 - Int(floor(log10(size))))
-        return localized(trimmed(String(format: "%.\(decimals)f", value)))
+        if exponent < 0 { return localized(sign + "0." + String(repeating: "0", count: -exponent - 1) + digits) }
+        let whole = digits.prefix(exponent + 1), rest = digits.dropFirst(exponent + 1)
+        return localized(sign + whole + String(repeating: "0", count: exponent + 1 - whole.count) + (rest.isEmpty ? "" : "." + rest))
+    }
+
+    /// For values that may be the result of a calculation. A number of at most twelve digits keeps them all.
+    /// A longer one, such as a third, is cut to six significant digits, but never above the second decimal place.
+    public func string(_ value: Double) -> String {
+        guard value.isFinite, value != 0 else { return exact(value) }
+        // The sixteenth digit only shows how binary fractions add up: 0.1 + 0.2 is 0.3.
+        let clean = Double(String(format: "%.15g", value)) ?? value
+        let (digits, exponent) = Self.decimal(clean)
+        if digits.count <= 12 { return exact(clean) }
+        let kept = exponent >= 9 ? 12 : max(6, exponent + 3)
+        return exact(Double(String(format: "%.\(kept - 1)e", value)) ?? value)
+    }
+
+    /// The shortest digits that give the same number again, without zeros at the end, and the power of ten of the first one.
+    private static func decimal(_ value: Double) -> (digits: String, exponent: Int) {
+        let parts = "\(abs(value))".split(separator: "e")
+        let number = parts[0].split(separator: ".", omittingEmptySubsequences: false)
+        let whole = String(number[0]), all = whole + (number.count > 1 ? String(number[1]) : "")
+        let zeros = all.prefix { $0 == "0" }.count
+        var digits = String(all.dropFirst(zeros))
+        while digits.count > 1, digits.hasSuffix("0") { digits.removeLast() }
+        return (digits, whole.count - 1 - zeros + (parts.count > 1 ? Int(parts[1]) ?? 0 : 0))
     }
 
     public func signed(_ value: Double) -> String { value > 0 ? "+" + string(value) : string(value) }
-
-    private func trimmed(_ text: String) -> String {
-        guard text.contains(".") else { return text }
-        var text = text
-        while text.hasSuffix("0") { text.removeLast() }
-        if text.hasSuffix(".") { text.removeLast() }
-        return text
-    }
 
     private func localized(_ text: String) -> String {
         let negative = text.hasPrefix("-")
@@ -74,19 +88,19 @@ enum Ticks {
         let power = pow(10, floor(log10(raw)))
         let unit = raw / power
         let step = (unit <= 1 ? 1 : unit <= 2 ? 2 : unit <= 5 ? 5 : 10) * power
-        guard step.isFinite, step > 0 else { return (low, high, [Tick(low, format.string(low)), Tick(high, format.string(high))]) }
+        guard step.isFinite, step > 0 else { return (low, high, [Tick(low, format.exact(low)), Tick(high, format.exact(high))]) }
         let slack = 1e-9
         let first = extend ? floor(low / step + slack) : ceil(low / step - slack)
         let last = extend ? ceil(high / step - slack) : floor(high / step + slack)
         guard last - first < 1000, first.isFinite, last.isFinite else {
-            return (low, high, [Tick(low, format.string(low)), Tick(high, format.string(high))])
+            return (low, high, [Tick(low, format.exact(low)), Tick(high, format.exact(high))])
         }
         // Round to the step's own precision so 0.1 * 3 is written as 0.3.
         let digits = max(0, -Int(floor(log10(step))))
         let scale = digits <= 15 ? pow(10, Double(digits)) : 1
         let ticks = stride(from: first, through: last, by: 1).map { i -> Tick in
-            let v = digits <= 15 ? (i * step * scale).rounded() / scale : i * step
-            return Tick(v == 0 ? 0 : v, format.string(v))
+            let v = digits <= 15 ? (i * step * scale).rounded() / scale : Double(String(format: "%.15g", i * step)) ?? i * step
+            return Tick(v == 0 ? 0 : v, format.exact(v))
         }
         return (extend ? (ticks.first?.value ?? low) : low, extend ? (ticks.last?.value ?? high) : high, ticks)
     }

@@ -49,6 +49,26 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
     }
 }
 
+/// Long numbers on both axes stay readable in the picture and the PDF. The picture is kept for a look at it, there is no baseline.
+@MainActor @Test(arguments: ["multivariate-observations/scatter/xy-scatter", "keyed-measures/bar/vertical-category-column"]) func longNumbersFitTheAxis(_ selector: String) throws {
+    var request = try ChartRequest.example(selector)
+    let rows = try #require(request.data.arrayValue)
+    request.data = .array(rows.map { row in
+        .object((row.objectValue ?? [:]).mapValues { value in value.numberValue.map { .number(1_000_000.25 + $0 / 100) } ?? value })
+    })
+    let scene = try ChartScene(plan: ChartPlan(request), appearance: GalleryStyles.appearance(.standard))
+    let size = CGSize(width: 480, height: 270)
+    let image = try ChartExport.image(scene, size: size)
+    try keep(image, "long-numbers/" + selector, "standard")
+    let text = try PDFInspection(ChartExport.pdf(scene, size: size)).text
+    let ticks = scene.plan.panels[0].y.ticks.map(\.label)
+    #expect(Set(ticks).count == ticks.count)
+    #expect(ticks.allSatisfy { text.contains($0) }, "\(ticks) in \(text)")
+    let pixels = try Pixels(image)
+    let cut = (0..<pixels.height).filter { y in (0..<3).contains { pixels.bytes[y * pixels.width * 4 + $0] != pixels.bytes[$0] } }
+    #expect(cut.isEmpty, "\(selector): something touches the left edge")
+}
+
 @MainActor private func keep(_ image: CGImage, _ selector: String, _ name: String) throws {
     guard let target = ProcessInfo.processInfo.environment["CHART_DIFFS"] else { return }
     let out = URL(fileURLWithPath: target).appending(path: selector)

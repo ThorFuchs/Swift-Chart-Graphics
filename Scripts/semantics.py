@@ -4,6 +4,7 @@ Nothing here comes from the Swift planner. `drawn` compares the marks of a plan 
 example, `spoken` compares the summary, the items and the table. Both return a list of problems; an empty list passes."""
 from collections import defaultdict
 from datetime import date
+from decimal import Decimal
 import json
 import math
 import re
@@ -1005,7 +1006,11 @@ def cell(value):
         return ""
     if isinstance(value, list):
         return " ".join(map(cell, value))
-    return f"{value:g}" if number(value) else str(value)
+    if not number(value):
+        return str(value)
+    # Every digit of the input. The examples have no number that needs an exponent.
+    text = format(Decimal(repr(value)), "f")
+    return text.rstrip("0").rstrip(".") if "." in text else text
 
 
 def plain(text):
@@ -1019,7 +1024,7 @@ def tells(item, row, silent):
     for field, value in row.items():
         if field in silent:
             continue
-        if number(value) and not any(close(n, value) for n in found):
+        if number(value) and value not in found:
             return False
         if isinstance(value, str) and value not in text:
             return False

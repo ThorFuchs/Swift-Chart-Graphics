@@ -23,7 +23,7 @@ jobs:
       - run: '"$RUNNER_TEMP/contract-env/bin/python" Scripts/check-catalog.py --schemas'
   apple:
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
@@ -34,13 +34,26 @@ jobs:
       - run: swift package show-dependencies
       - run: swift build --build-tests
       - name: Draw every profile
-        run: swift run chart-gallery render "$RUNNER_TEMP/render"
+        run: swift run chart-gallery render "$RUNNER_TEMP/out/render"
+      - name: Test
+        if: ${{ !cancelled() }}
+        env:
+          CHART_DIFFS: ${{ runner.temp }}/out/differences
+        run: swift test
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: render
-          path: ${{ runner.temp }}/render
+          path: ${{ runner.temp }}/out
           if-no-files-found: ignore
-      - run: swift test
-      - run: swift test -c release
-      - run: xcodebuild build -scheme ChartGraphicsGallery -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+      - name: Test the release build
+        if: ${{ !cancelled() }}
+        run: swift test -c release -Xswiftc -enable-testing
+      - name: Build an external consumer
+        if: ${{ !cancelled() }}
+        run: swift run --package-path Examples/Consumer
+      - name: Test on the iOS simulator
+        if: ${{ !cancelled() }}
+        run: |
+          xcodebuild -list
+          xcodebuild test -scheme Swift-Chart-Graphics-Package -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGNING_ALLOWED=NO

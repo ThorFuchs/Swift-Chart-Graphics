@@ -143,6 +143,11 @@ public enum Layer: Hashable, Sendable, Codable {
         public var symbol: PlanSymbol = .circle
         public var paint: Paint
         public var outlined = false
+
+        public init(id: String, x: PlanValue, y: PlanValue, radius: Double, symbol: PlanSymbol = .circle, paint: Paint, outlined: Bool = false) {
+            (self.id, self.x, self.y, self.radius) = (id, x, y, radius)
+            (self.symbol, self.paint, self.outlined) = (symbol, paint, outlined)
+        }
     }
     /// A straight mark parallel to an axis. `from`/`to` nil spans the plot.
     public struct Rule: Hashable, Sendable, Codable {

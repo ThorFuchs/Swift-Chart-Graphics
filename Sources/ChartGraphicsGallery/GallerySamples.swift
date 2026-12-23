@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: Apache-2.0
+import ChartGraphicsCore
+import ChartGraphicsStyles
+import ChartGraphicsSwiftUI
+import CoreGraphics
+import Foundation
+
+/// Offline material for the gallery, the tests and the evidence run.
+@MainActor
+public enum GallerySamples {
+    /// The contract's own example, ready to draw.
+    public static func scene(_ selector: String, appearance: ChartAppearance, options: ChartOptions = .init()) throws -> ChartScene {
+        let plan = try ChartPlan(ChartRequest.example(selector))
+        return try ChartScene(plan: plan, appearance: appearance, options: options, assets: assets(for: plan))
+    }
+
+    /// Neutral drawn placeholders under the identifiers that the example asks for.
+    public static func assets(for plan: ChartPlan) -> [String: CGImage] {
+        Dictionary(uniqueKeysWithValues: plan.assets.sorted().enumerated().compactMap { i, name in placeholder(i).map { (name, $0) } })
+    }
+
+    private static func placeholder(_ index: Int) -> CGImage? {
+        guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(data: nil, width: 96, height: 96, bitsPerComponent: 8, bytesPerRow: 0, space: space,
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        let gray = 0.3 + 0.15 * Double(index % 3)
+        context.setFillColor(CGColor(srgbRed: gray, green: gray, blue: gray, alpha: 1))
+        context.fillEllipse(in: CGRect(x: 4, y: 4, width: 88, height: 88))
+        context.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
+        for i in 0...(index % 4) { context.fill(CGRect(x: 26 + i * 12, y: 30, width: 7, height: 36)) }
+        return context.makeImage()
+    }
+}

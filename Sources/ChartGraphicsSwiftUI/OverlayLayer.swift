@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: Apache-2.0
+import ChartGraphicsCore
+import SwiftUI
+
+/// Vector geometry in the plot's coordinates.
+struct OverlayLayer: View {
+    let scene: ChartScene
+    let layer: Layer
+    let transform: PlotTransform
+
+    var body: some View {
+        switch layer {
+        case .shapes(let shapes):
+            ForEach(Array(shapes.enumerated()), id: \.offset) { _, shape in
+                let path = path(shape.steps)
+                if let fill = shape.fill { path.fill(scene.color(fill)) }
+                if let line = shape.line { path.stroke(scene.color(line), style: scene.style(shape.stroke)) }
+            }
+        case .arrows(let arrows):
+            ForEach(Array(arrows.enumerated()), id: \.offset) { _, arrow in self.arrow(arrow) }
+        case .images(let images):
+            ForEach(Array(images.enumerated()), id: \.offset) { _, image in
+                if let asset = scene.assets[image.asset], let p = transform.point(PlanPoint(image.x, image.y)) {
+                    Image(decorative: asset, scale: 1).resizable().interpolation(.high).aspectRatio(contentMode: .fit)
+                        .frame(width: image.size, height: image.size).position(x: p.x, y: p.y)
+                }
+            }
+        default: EmptyView()
+        }
+    }
+
+    private func place(_ p: PlanPoint) -> CGPoint {
+        transform.point(p).map { CGPoint(x: $0.x, y: $0.y) } ?? .zero
+    }
+
+    private func path(_ steps: [PathStep]) -> Path {
+        Path { path in
+            for step in steps {
+                switch step {
+                case .move(let p): path.move(to: place(p))
+                case .line(let p): path.addLine(to: place(p))
+                case .curve(let p, let a, let b): path.addCurve(to: place(p), control1: place(a), control2: place(b))
+                case .close: path.closeSubpath()
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func arrow(_ arrow: Layer.Arrow) -> some View {
+        if let a = transform.point(arrow.fromX, arrow.fromY), let b = transform.point(arrow.toX, arrow.toY),
+           let geometry = ArrowGeometry(from: a, to: b, head: arrow.head, trim: arrow.trim) {
+            let color = scene.color(arrow.paint)
+            Path { $0.move(to: CGPoint(geometry.start)); $0.addLine(to: CGPoint(geometry.neck)) }.stroke(color, style: scene.style(.theme))
+            Path { path in
+                path.addLines([geometry.tip, geometry.left, geometry.right].map { CGPoint($0) })
+                path.closeSubpath()
+            }.fill(color)
+        }
+    }
+}
+
+extension CGPoint {
+    init(_ p: PlanPoint) { self.init(x: p.x, y: p.y) }
+}
+
+/// Redundant marks for filled areas, shown when colour must not carry a series alone.
+struct KeyLetters: View {
+    let scene: ChartScene
+    let panel: Panel
+    let transform: PlotTransform
+
+    var body: some View {
+        ForEach(Array(KeyPlacement.places(panel, transform) { scene.appearance.face(.legendLabel).size($0) }.enumerated()), id: \.offset) { _, place in
+            scene.appearance.text(place.key, .legendLabel, scene.color(.label))
+                .padding(.horizontal, 1)
+                .background(scene.color(.background).opacity(0.8))
+                .fixedSize()
+                .position(x: place.center.x, y: place.center.y)
+        }
+    }
+}

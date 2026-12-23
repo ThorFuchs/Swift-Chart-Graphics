@@ -1,12 +1,18 @@
 // SPDX-License-Identifier: Apache-2.0
+import ChartGraphicsCore
 import ColorKit
 import DesignTokensCore
+
+/// Swift-Color's sRGB codec under a name that cannot collide with the platform's `RGBColor`.
+public typealias ChartRGB = ColorKit.RGBColor
 
 public enum ChartThemeError: Error, Equatable, Sendable {
     case invalidRole(String)
     case incompletePalette
     case paletteOverflow(requested: Int, available: Int)
     case unverifiedFace(String)
+    case invalidScale(String)
+    case missingAsset(String)
 }
 
 /// Every request makes a profile choice. No local theme defaults or palette cycling.
@@ -22,17 +28,28 @@ public struct ChartTheme: Sendable {
     public let context: Context
     public let bindings: StyleBindings
     public let theme: PortableTheme
-    public let background: RGBColor
-    public let label: RGBColor
-    public let stroke: RGBColor
-    public let areaFill: RGBColor
+    public let background: ChartRGB
+    public let label: ChartRGB
+    public let stroke: ChartRGB
+    public let areaFill: ChartRGB
+    /// Theme tokens that `StyleBindings` does not bind yet, read by their explicit path.
+    public let muted: ChartRGB
+    public let missing: ChartRGB
     public let strokeWidthPoints: Double
-    private let colors: [RGBColor]
+    private let colors: [ChartRGB]
+    private let sequential: ColorGradient
+    private let diverging: ColorGradient
+
+    /// The Swift-Styles revision in `Package.swift`. It belongs to every render key.
+    public static let styleRevision = "f6da800cca63b3980b8afbb1976a565d8b7777fc"
+    /// Swift-Color palettes behind the quantitative scales. A theme context never changes them.
+    public static let sequentialPalette = "sequential.teal"
+    public static let divergingPalette = "diverging.blue-orange"
 
     public init(profile: DiagramProfile, context: Context) throws {
         let map = try profile.styleBindings()
         let tokens = try profile.resolver().resolveStrict(context: context.modifiers)
-        func color(_ role: String) throws -> RGBColor {
+        func color(_ role: String) throws -> ChartRGB {
             guard let path = map.roleBindings[role], let value = tokens.color(path) else {
                 throw ChartThemeError.invalidRole(role)
             }
@@ -55,14 +72,72 @@ public struct ChartTheme: Sendable {
         self.label = try color("labelColor")
         self.stroke = try color("stroke")
         self.areaFill = try color("areaFill")
+        func token(_ path: TokenPath) throws -> ChartRGB {
+            guard let value = tokens.color(path) else { throw ChartThemeError.invalidRole(path.description) }
+            return value
+        }
+        self.muted = try token("semantic.color.muted")
+        self.missing = try token("semantic.color.missing")
+        self.sequential = try Self.gradient(Self.sequentialPalette, .sequential)
+        self.diverging = try Self.gradient(Self.divergingPalette, .diverging)
         self.strokeWidthPoints = px * 72 / 96
         self.colors = resolved
     }
 
-    public func categorical(count: Int) throws -> [RGBColor] {
+    public func categorical(count: Int) throws -> [ChartRGB] {
         guard (0...colors.count).contains(count) else {
             throw ChartThemeError.paletteOverflow(requested: count, available: colors.count)
         }
         return Array(colors.prefix(count))
     }
+
+    private static func gradient(_ id: String, _ kind: ColorPalette.Kind) throws -> ColorGradient {
+        let palette = try PaletteCatalog.bundled().palette(id)
+        let values = try palette.values(in: ColorCatalog.bundled()).compactMap(\.srgb)
+        guard palette.kind == kind, values.count == palette.members.count, values.count >= 2,
+              kind != .diverging || palette.centerIndex == values.count / 2 else { throw ChartThemeError.invalidScale(id) }
+        return try ColorGradient(stops: values.enumerated().map {
+            .init(ColorKit.Color($1), at: Double($0) / Double(values.count - 1))
+        })
+    }
+
+    private static func sample(_ gradient: ColorGradient, _ position: Double) throws -> ChartRGB {
+        // Straight lines between sRGB colours in OKLab can leave sRGB by rounding only.
+        let color = gradient.sample(at: position).color
+        let c = color.components(in: .srgb).map { min(1, max(0, $0)) }
+        return ChartRGB(red: c[0], green: c[1], blue: c[2])
+    }
+
+    /// The colour of one plan role. Unknown slots fail; nothing is repeated or invented.
+    public func color(_ role: ColorRole) throws -> ChartRGB {
+        switch role {
+        case .area: areaFill
+        case .label: label
+        case .stroke: stroke
+        case .background: background
+        case .muted: muted
+        case .missing: missing
+        case .categorical(let slot): try categorical(count: slot + 1)[slot]
+        case .sequential(let t): try Self.sample(sequential, t)
+        case .diverging(let t): try Self.sample(diverging, (t + 1) / 2)
+        case .contrast(let fill):
+            try Self.contrast(label, color(fill)) >= Self.contrast(background, color(fill)) ? label : background
+        }
+    }
+
+    /// WCAG contrast ratio of two opaque colours.
+    public static func contrast(_ a: ChartRGB, _ b: ChartRGB) -> Double {
+        ColorDifference.contrastRatio(ColorKit.Color(a), ColorKit.Color(b))
+    }
+
+    /// Resolves every colour of a plan before anything is drawn.
+    public func palette(for plan: ChartPlan) throws -> [ColorRole: ChartRGB] {
+        _ = try categorical(count: plan.categoricalCount)
+        var out: [ColorRole: ChartRGB] = [:]
+        for role in plan.colorRoles.union([.area, .label, .stroke, .background, .muted, .missing]) { out[role] = try color(role) }
+        return out
+    }
+
+    /// The theme path of a text role.
+    public static func typographyPath(_ role: TextRole) -> TokenPath { TokenPath("component.\(role.rawValue).typography") }
 }

@@ -13,6 +13,8 @@ let appleDependencies: [Package.Dependency] = [
 let appleProducts: [Product] = [
     .library(name: "ChartGraphicsSwiftUI", targets: ["ChartGraphicsSwiftUI"]),
     .library(name: "ChartGraphicsExport", targets: ["ChartGraphicsExport"]),
+    .library(name: "ChartGraphicsGallery", targets: ["ChartGraphicsGallery"]),
+    .executable(name: "chart-gallery", targets: ["chart-gallery"]),
 ]
 let appleTargets: [Target] = [
     .target(name: "ChartGraphicsSwiftUI", dependencies: [
@@ -24,8 +26,10 @@ let appleTargets: [Target] = [
         .product(name: "ColorKit", package: "Swift-Color"),
     ]),
     .target(name: "ChartGraphicsExport", dependencies: ["ChartGraphicsSwiftUI"]),
+    .target(name: "ChartGraphicsGallery", dependencies: ["ChartGraphicsCore", "ChartGraphicsStyles", "ChartGraphicsSwiftUI"]),
+    .executableTarget(name: "chart-gallery", dependencies: ["ChartGraphicsCore", "ChartGraphicsStyles", "ChartGraphicsSwiftUI", "ChartGraphicsExport", "ChartGraphicsGallery"]),
     .testTarget(name: "ChartGraphicsAppleTests", dependencies: [
-        "ChartGraphicsCore", "ChartGraphicsStyles", "ChartGraphicsSwiftUI", "ChartGraphicsExport",
+        "ChartGraphicsCore", "ChartGraphicsStyles", "ChartGraphicsSwiftUI", "ChartGraphicsExport", "ChartGraphicsGallery",
         .product(name: "DesignTokensCore", package: "Swift-Styles"),
     ]),
 ]
@@ -51,6 +55,7 @@ let package = Package(
     targets: [
         .target(name: "ChartGraphicsCore", resources: [.copy("Profiles.json"), .copy("Contracts.json")]),
         .target(name: "ChartGraphicsStyles", dependencies: [
+            "ChartGraphicsCore",
             .product(name: "DesignTokensCore", package: "Swift-Styles"),
             .product(name: "ColorKit", package: "Swift-Color"),
         ]),

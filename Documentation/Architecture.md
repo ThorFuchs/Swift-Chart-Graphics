@@ -10,8 +10,9 @@ Development baseline for Swift 6.4, macOS 15+ and iOS 18+. Use one semantic plan
 | ChartGraphicsStyles | Portable resolution of the chosen Swift-Styles profile. Semantic roles, protected data, palette order and physical dimensions. |
 | ChartGraphicsSwiftUI | Exact face lookup, Swift Charts marks, custom SwiftUI geometry and interaction. |
 | ChartGraphicsExport | Static projection through ImageRenderer into a PDF context. Export fidelity needs separate verification. |
+| ChartGraphicsGallery | Offline gallery of every registered profile. Also material for tests and evidence. |
 
-The initial implementation handles one prepared column plan. Extend it with reusable typed plan families for categorical, interval, series, grid, statistical and prepared geometry projections. Model optional capabilities explicitly. Avoid one universal dictionary or 134 independent renderers. Validation is portable. Resolve the appearance once per revision outside repeated view evaluation. Apple view construction and PDF drawing use the main actor.
+One `ChartPlan` type carries all profiles. It holds panels with explicit axes and ticks, twelve kinds of typed layer, a legend, notes, diagnostics, accessible items and the data table. Each profile has a planner in `Sources/ChartGraphicsCore/Recipes`, and one renderer draws every plan. There is no universal dictionary after planning and there are no 134 renderers. Validation is portable. Resolve the appearance once per revision outside repeated view evaluation. Apple view construction and PDF drawing use the main actor.
 
 ## Input and ownership
 
@@ -32,7 +33,7 @@ Use [Swift-Styles at f6da800](https://github.com/ThorFuchs/Swift-Styles/blob/f6d
 - Read background, labelColor, areaFill, stroke and strokeWidth through StyleBindings. The sample uses the bound area fill for one measure. Keep axisLabel, legendLabel and chartTitle independent even when their faces coincide. Bind the required roles explicitly as the renderer grows. Do not synthesize bold titles.
 - Categorical order is supplied by the binding. This revision has three slots. Reject overflow without a separately qualified central extension. Require a dedicated continuous or diverging scale and explicit missing-data policy where needed. Never cycle colors silently or use a categorical palette as a numeric ramp. Preserve protected colors, scale domains, civil time and geographical identity.
 - Use the resolved point size, letter spacing and line height. Typography already converts the diagram profile's 16 CSS px to 12 pt. Convert dimension tokens once only. Keep source pixel parameters distinct from the explicit physical export frame. Validate each mapping before registering a recipe.
-- Verify the digest, face index, variation and actual drawn glyph runs. A matching display name cannot establish identity. The starter handles the static axis face only. Font substitution, PDF embedding or outlines, line metrics and title/legend routing need separate evidence.
+- Verify the digest, face index, variation and actual drawn glyph runs. A matching display name cannot establish identity. `ChartAppearance` checks all eight roles against the pinned digest before it creates a font. `PDFInspection` checks that the PDF embeds them.
 - A render key should cover selector, normalized data and context, parameters, frame, locale, accessibility settings, style profile and revision, resolved palette, exact faces, text features, renderer version and output. A theme change cannot alter the quantitative input.
 
 ## Integration and verification
@@ -40,3 +41,22 @@ Use [Swift-Styles at f6da800](https://github.com/ThorFuchs/Swift-Styles/blob/f6d
 Keep the development revision until a compatible released Swift-Styles tag includes this profile. A revision requirement may conflict with a host's semver selection. Check a fresh consumer resolving one Swift-Styles, Swift-Color, Swift-Typography and Swift-Fonts graph before promotion. Preserve portability when the Apple host condition is false. Plan the handoff as a downstream adapter with the host owning registration. No upstream dependency on the adapter.
 
 Test the actual SwiftUI view, not only the data model. Inspect PDF geometry, clipping, scales, accessibility and fonts at small and large sizes. A successful PDF page decode proves container validity only. Record rasterized portions and unsupported features. Keep image baselines reproducible with pinned environments, declared scales and no remote assets.
+
+## How a chart is drawn
+
+1. `ChartRequest` holds selector, data, context and parameters. `JSONValue` bounds size, depth and value count.
+2. `SchemaValidator` checks the three payloads against the bundled contract. An unknown schema keyword is an error, so a contract cannot carry a rule that nobody checks.
+3. The planner checks the semantics and builds the plan. It owns stacking, steps, bins, domains, ticks and number text. Swift Charts never sees an automatic scale, a stack or an interpolation.
+4. `ChartScene` resolves every colour, face and image once. After that, drawing cannot fail.
+5. `ChartView` draws bars, cells, areas, lines, points, rules and sectors as Swift Charts marks. Shapes, arrows, images and direct labels use `PlotTransform` on the measured plot frame. Tests compare this transform with `ChartProxy` for every profile.
+6. `LabelLayout` places direct labels without overlap. A label without room is left out and listed in `ChartScene.log`. The items and the table keep its data.
+
+Shapes lie behind marks, unless they follow bars, areas, lines or cells in the plan. Text is always in front.
+
+Source pixels become points once, in the planner, at 96 px to 72 pt. The export frame is a separate decision of the caller.
+
+## Colour
+
+Categories use the three slots of the style binding. A fourth category is an error. Lines and symbols also differ in dash and shape. Filled marks show letters when the system asks to differentiate without colour or when `ChartOptions.redundancyKeys` is set.
+
+Quantities use `sequential.teal` and `diverging.blue-orange` from Swift-Color, sampled in OKLab. The style context does not change them, so one value has one colour in every theme. Missing cells use `semantic.color.missing`. That token and `semantic.color.muted` are read by path, because the style binding has no role for them.

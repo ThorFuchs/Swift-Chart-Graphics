@@ -1,0 +1,63 @@
+// swift-tools-version: 6.4
+// SPDX-License-Identifier: Apache-2.0
+import PackageDescription
+
+// The development revision provides DiagramProfile.v1. Qualify a compatible
+// tagged release before publishing the consumer. Apple builds require exact faces.
+#if os(macOS)
+let styleTraits: Set<Package.Dependency.Trait> = ["FontResolution"]
+let appleDependencies: [Package.Dependency] = [
+    .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", "0.3.2"..<"0.4.0"),
+    .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", "0.3.1"..<"0.4.0"),
+]
+let appleProducts: [Product] = [
+    .library(name: "ChartGraphicsSwiftUI", targets: ["ChartGraphicsSwiftUI"]),
+    .library(name: "ChartGraphicsExport", targets: ["ChartGraphicsExport"]),
+]
+let appleTargets: [Target] = [
+    .target(name: "ChartGraphicsSwiftUI", dependencies: [
+        "ChartGraphicsCore", "ChartGraphicsStyles",
+        .product(name: "DesignTokens", package: "Swift-Styles"),
+        .product(name: "DocumentStyleTokens", package: "Swift-Styles"),
+        .product(name: "Typography", package: "Swift-Typography"),
+        .product(name: "Fonts", package: "Swift-Fonts"),
+        .product(name: "ColorKit", package: "Swift-Color"),
+    ]),
+    .target(name: "ChartGraphicsExport", dependencies: ["ChartGraphicsSwiftUI"]),
+    .testTarget(name: "ChartGraphicsAppleTests", dependencies: [
+        "ChartGraphicsCore", "ChartGraphicsStyles", "ChartGraphicsSwiftUI", "ChartGraphicsExport",
+        .product(name: "DesignTokensCore", package: "Swift-Styles"),
+    ]),
+]
+#else
+let styleTraits: Set<Package.Dependency.Trait> = []
+let appleDependencies: [Package.Dependency] = []
+let appleProducts: [Product] = []
+let appleTargets: [Target] = []
+#endif
+
+let package = Package(
+    name: "Swift-Chart-Graphics",
+    platforms: [.macOS(.v15), .iOS(.v18)],
+    products: [
+        .library(name: "ChartGraphicsCore", targets: ["ChartGraphicsCore"]),
+        .library(name: "ChartGraphicsStyles", targets: ["ChartGraphicsStyles"]),
+    ] + appleProducts,
+    dependencies: [
+        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git",
+                 revision: "f6da800cca63b3980b8afbb1976a565d8b7777fc", traits: styleTraits),
+        .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
+    ] + appleDependencies,
+    targets: [
+        .target(name: "ChartGraphicsCore", resources: [.copy("Profiles.json")]),
+        .target(name: "ChartGraphicsStyles", dependencies: [
+            .product(name: "DesignTokensCore", package: "Swift-Styles"),
+            .product(name: "ColorKit", package: "Swift-Color"),
+        ]),
+        .testTarget(name: "ChartGraphicsTests", dependencies: [
+            "ChartGraphicsCore", "ChartGraphicsStyles",
+            .product(name: "DesignTokensCore", package: "Swift-Styles"),
+        ]),
+    ] + appleTargets,
+    swiftLanguageModes: [.v6]
+)

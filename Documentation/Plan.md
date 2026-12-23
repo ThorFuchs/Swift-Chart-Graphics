@@ -1,0 +1,36 @@
+# Native chart implementation plan
+
+Swift Charts handles the standard marks and scales. SwiftUI draws additional geometry when a profile needs it. Effort estimates assume a shared validator, style bridge, scene and export path. The estimate does not imply a profile is implemented.
+
+| Scope | Profiles | Source evidence |
+| --- | ---: | --- |
+| A · lower effort | 42 | Includes the eight-profile pilot |
+| B · moderate effort | 92 | Includes 26 custom drawing profiles |
+| All | 134 | 104 upstream drafts and 30 local contract drafts |
+
+## Ordered work packages
+
+| Issue | Work | Profiles | Local drafts | Contracts |
+| --- | --- | ---: | ---: | --- |
+| [CG01](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/1) | Build the qualified profile runtime and validation boundary | — | — | Shared |
+| [CG02](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/2) | Qualify Swift-Styles, exact faces, data protection and palette limits | — | — | Shared |
+| [CG03](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/3) | Deliver the eight-profile Apple Charts pilot | 8 | 0 | [JSON](../Contracts/CG03.json) |
+| [CG04](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/4) | Complete low-effort category, sample and observation profiles | 19 | 1 | [JSON](../Contracts/CG04.json) |
+| [CG05](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/5) | Complete low-effort series, grids and sampled curves | 15 | 1 | [JSON](../Contracts/CG05.json) |
+| [CG06](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/6) | Implement moderate category and composition views | 11 | 1 | [JSON](../Contracts/CG06.json) |
+| [CG07](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/7) | Implement moderate distributions and uncertainty | 16 | 4 | [JSON](../Contracts/CG07.json) |
+| [CG08](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/8) | Implement moderate indexed and temporal series | 24 | 6 | [JSON](../Contracts/CG08.json) |
+| [CG09](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/9) | Implement moderate scatter panels and grids | 8 | 5 | [JSON](../Contracts/CG09.json) |
+| [CG10](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/10) | Project prepared hierarchies, tiles and network matrices | 7 | 2 | [JSON](../Contracts/CG10.json) |
+| [CG11](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/11) | Draw custom polar, comparison and distribution overlays | 17 | 8 | [JSON](../Contracts/CG11.json) |
+| [CG12](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/12) | Draw prepared graph, hierarchy and field overlays | 9 | 2 | [JSON](../Contracts/CG12.json) |
+| [CG13](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/13) | Qualify SwiftUI interaction, accessibility, static PDF and gallery | — | — | Shared |
+| [CG14](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/14) | Audit all 134 selectors and prepare the consumer handoff | — | — | Shared |
+
+CG01 and CG02 establish the package interfaces. Complete the CG03 pilot before expanding. CG04 and CG05 finish class A. CG06–10 cover the 66 class B profiles without custom overlays. CG11 and CG12 cover the 26 with custom drawing. Begin CG13 alongside the pilot, then extend the gallery to every batch. CG14 reconciles all selectors and test results.
+
+## Definition of done
+
+A selector moves from planned to preview with a real renderer, then to qualified only after verification. Require local input, domain checks, a negative example, a deterministic plan, style tests, live and static rendering, accessibility, the tested targets and an export inspection. Record checked commands and evidence in `Evidence/<model>/<family>/<profile>.json`. Keep unsupported data or output explicit. Gallery presence and schema conformance alone do not qualify a profile.
+
+[Complete selector index](Profiles.md) · [Architecture](Architecture.md) · [Implementation session](Codex.md)

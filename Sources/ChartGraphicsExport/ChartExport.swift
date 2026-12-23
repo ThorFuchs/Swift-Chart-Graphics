@@ -60,11 +60,7 @@ public enum ChartExport {
               size.width <= largestSide, size.height <= largestSide else { throw ChartExportError.invalidFrame }
     }
 
-    /// SwiftUI rounds positions to the pixels of the display that the process sees. An export must not depend on that display,
-    /// so every layout is rounded to half points, whatever the output scale.
-    private static let layoutScale = 2.0
-
     private static func renderer(_ scene: ChartScene, _ size: CGSize) -> ImageRenderer<some View> {
-        ImageRenderer(content: ChartView(scene).frame(width: size.width, height: size.height).environment(\.displayScale, layoutScale))
+        ImageRenderer(content: ChartView(scene).frame(width: size.width, height: size.height))
     }
 }

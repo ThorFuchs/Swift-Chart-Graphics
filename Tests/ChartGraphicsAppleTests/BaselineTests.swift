@@ -7,9 +7,12 @@ import ChartGraphicsSwiftUI
 import CoreGraphics
 import Foundation
 import ImageIO
+import SwiftUI
 import Testing
 
 #if os(macOS)
+import AppKit
+
 private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map(\.id) }
 
 /// Compares every profile with its reviewed pictures, 480 × 270 pt at one pixel per point: the light and the dark theme,
@@ -30,13 +33,34 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
         let a = try Pixels(expected), b = try Pixels(image)
         // The share alone would forgive one missing label.
         let share = a.difference(b), lost = a.unmatched(b)
-        #expect(share <= Pixels.allowedShare, "\(selector) \(name): \(share * 100) % of the pixels differ")
+        #expect(share <= Pixels.allowedShare, "\(selector) \(name): \(share * 100) % of the pixels differ, \(surroundings(scene))")
         #expect(lost <= PDFPicture.allowedPixels, "\(selector) \(name): \(lost) pixels have no counterpart")
         if share > Pixels.allowedShare || lost > PDFPicture.allowedPixels, let target = ProcessInfo.processInfo.environment["CHART_DIFFS"] {
             let out = URL(fileURLWithPath: target).appending(path: selector)
             try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
             try ChartExport.png(image).write(to: out.appending(path: "\(name).png"))
         }
+    }
+}
+
+/// What a layout may depend on besides the plan. A failure on another machine names it, so nobody has to guess.
+@MainActor private func surroundings(_ scene: ChartScene) -> String {
+    let probe = ScaleProbe()
+    let renderer = ImageRenderer(content: probe)
+    _ = renderer.cgImage
+    let screens = NSScreen.screens.map { "\($0.frame.size) at \($0.backingScaleFactor)" }
+    let panels = scene.log.panels.sorted { $0.key < $1.key }.map { "\($0.value.pageFrame)" }
+    return "\(ProcessInfo.processInfo.operatingSystemVersionString), screens \(screens), layout scale \(probe.seen.scale), plots \(panels)"
+}
+
+private struct ScaleProbe: View {
+    @MainActor final class Seen { var scale: CGFloat = 0 }
+    @Environment(\.displayScale) private var scale
+    let seen = Seen()
+
+    var body: some View {
+        let _ = seen.scale = scale
+        SwiftUI.Color.clear.frame(width: 1, height: 1)
     }
 }
 #endif

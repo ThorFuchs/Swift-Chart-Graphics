@@ -368,6 +368,13 @@ struct Builder {
         let frame = PixelFrame(width: Int(input.parameters["width"]?.numberValue ?? 640), height: Int(input.parameters["height"]?.numberValue ?? 360))
         var parts = [input.contract.purpose]
         parts.append(panels.count > 1 ? "\(panels.count) panels, \(items.count) data items." : "\(items.count) data item\(items.count == 1 ? "" : "s").")
+        // The titles carry the units, which the items leave out.
+        for (name, axes) in [("Horizontal axis", panels.map(\.x)), ("Vertical axis", panels.map(\.y))] {
+            var titles: [String] = []
+            for axis in axes where !axis.hidden && !axis.title.isEmpty && !titles.contains(axis.title) { titles.append(axis.title) }
+            if !titles.isEmpty { parts.append("\(name): \(titles.joined(separator: ", ")).") }
+        }
+        if let colorScale { parts.append("Colour shows \(colorScale.title), \(text(colorScale.lower)) to \(text(colorScale.upper)).") }
         parts += notes.map { $0.hasSuffix(".") ? $0 : $0 + "." }
         parts += diagnostics.filter { $0.kind != .convention }.map { $0.message.prefix(1).uppercased() + $0.message.dropFirst() + "." }
         return ChartPlan(selector: input.selector, family: family, sourceFrame: frame, panels: panels, panelColumns: panelColumns,

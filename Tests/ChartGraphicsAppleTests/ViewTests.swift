@@ -95,10 +95,22 @@ private let columns = "keyed-measures/bar/vertical-category-column"
     #expect(ChartSelection.step(items, items.last?.id, by: 1) == items.last?.id)
     #expect(ChartSelection.step([], nil, by: 1) == nil)
 
-    // A click on an item's own position selects that item.
-    let frame = try #require(scene.log.panels[0]).plotFrame
-    let t = PlotTransform(panel: scene.plan.panels[0], frame: frame)
-    for item in items { #expect(t.nearest(items, to: try #require(t.point(item.x, item.y)))?.id == item.id) }
+}
+
+/// A click on an item's own position selects that item, or another one at exactly the same place.
+@MainActor @Test(arguments: selectors()) func everyItemCanBeSelected(_ selector: String) throws {
+    let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard))
+    let size = scene.plan.sourceFrame.pointSize
+    _ = try ChartExport.image(scene, size: CGSize(width: size.width, height: size.height))
+    var passed = !scene.plan.items.isEmpty
+    for item in scene.plan.items {
+        let t = PlotTransform(panel: scene.plan.panels[item.panel], frame: try #require(scene.log.panels[item.panel]).plotFrame)
+        let hit = t.nearest(scene.plan.items.filter { $0.panel == item.panel }, to: try #require(t.point(item.x, item.y)))
+        let right = hit?.id == item.id || (hit?.x == item.x && hit?.y == item.y)
+        #expect(right, "\(item) selects \(String(describing: hit))")
+        passed = passed && right
+    }
+    EvidenceLog.record("selection", selector, passed: passed)
 }
 
 @MainActor @Test func renderKeySeesEveryInput() throws {
@@ -142,7 +154,7 @@ private let columns = "keyed-measures/bar/vertical-category-column"
 import AppKit
 
 /// The hosted view exposes the summary and one element per item to assistive technology.
-@MainActor @Test(.serialized, arguments: [columns, "sample-populations/box/prepared-boxplot", "keyed-measures/composition/radial-part-to-whole"])
+@MainActor @Test(.serialized, arguments: selectors())
 func hostedAccessibilityTree(_ selector: String) async throws {
     let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard))
     let host = NSHostingView(rootView: ChartView(scene, selection: .constant(nil)).frame(width: 480, height: 270))
@@ -175,5 +187,7 @@ func hostedAccessibilityTree(_ selector: String) async throws {
     #expect(nodes.first?.label == scene.plan.summary, "\(nodes)")
     #expect(nodes.dropFirst().map(\.label) == scene.plan.items.map(\.label), "\(nodes)")
     #expect(nodes.dropFirst().map(\.value) == scene.plan.items.map(\.value), "\(nodes)")
+    EvidenceLog.record("accessibility-tree", selector, passed: nodes.first?.label == scene.plan.summary && nodes.dropFirst().map(\.label) == scene.plan.items.map(\.label)
+        && nodes.dropFirst().map(\.value) == scene.plan.items.map(\.value))
 }
 #endif

@@ -12,11 +12,14 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
 
 /// The PDF page shows what the picture of the same scene shows. Set `CHART_PDF_COUNTS` to print the number for every profile.
 @MainActor @Test(arguments: selectors()) func pdfShowsThePicture(_ selector: String) throws {
-    let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard))
-    let (page, picture) = try PDFPicture.both(scene)
-    let lost = page.unmatched(picture)
-    if ProcessInfo.processInfo.environment["CHART_PDF_COUNTS"] != nil { print("pdf-count \(lost) \(selector)") }
-    #expect(lost <= PDFPicture.allowedPixels, "\(selector): \(lost) pixels of the PDF and the picture have no counterpart")
+    for context in ChartTheme.Context.allCases {
+        let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(context))
+        let (page, picture) = try PDFPicture.both(scene)
+        let lost = page.unmatched(picture)
+        if ProcessInfo.processInfo.environment["CHART_PDF_COUNTS"] != nil { print("pdf-count \(lost) \(selector) \(context)") }
+        #expect(lost <= PDFPicture.allowedPixels, "\(selector) \(context): \(lost) pixels of the PDF and the picture have no counterpart")
+        EvidenceLog.record("pdf-picture", selector, context, passed: lost <= PDFPicture.allowedPixels)
+    }
 }
 
 /// The comparison notices a bar that is 3 % off, one missing label, one missing digit of an axis and content cut at the edge.

@@ -15,15 +15,14 @@ import AppKit
 
 private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map(\.id) }
 
-/// Compares every profile with its reviewed pictures, 480 × 270 pt at one pixel per point: the light and the dark theme,
+/// Compares every profile with its reviewed pictures, 480 × 270 pt at one pixel per point: every theme,
 /// and the redundancy keys where the legend has any.
 /// macOS 27.0 rounds some layouts of a test process to other half points than 27.3. Those profiles have their own reviewed
 /// picture `NAME.macOS-27.0.png`, compared just as strictly. Every other system uses `NAME.png`.
 /// Set `CHART_DIFFS` to a folder to receive the picture and the difference of every failure.
 @MainActor @Test(arguments: selectors()) func baseline(_ selector: String) throws {
     let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "Baselines/\(selector)")
-    var scenes = [("standard", try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard))),
-                  ("midnight", try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.midnight)))]
+    var scenes = try ChartTheme.Context.allCases.map { ($0.rawValue, try GallerySamples.scene(selector, appearance: GalleryStyles.appearance($0))) }
     if scenes[0].1.plan.legend.contains(where: { $0.key != nil }) {
         scenes.append(("keys", try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard), options: ChartOptions(redundancyKeys: true))))
     }
@@ -34,18 +33,27 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
         let frame = scene.plan.sourceFrame.pointSize
         let image = try ChartExport.image(scene, size: CGSize(width: frame.width, height: frame.height))
         let source = CGImageSourceCreateWithURL(reference as CFURL, nil)
-        let expected = try #require(source.flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }, "no baseline for \(selector) \(name)")
+        guard let expected = source.flatMap({ CGImageSourceCreateImageAtIndex($0, 0, nil) }) else {
+            Issue.record("no baseline for \(selector) \(name)")
+            try keep(image, selector, name)
+            continue
+        }
         let a = try Pixels(expected), b = try Pixels(image)
         // The share alone would forgive one missing label.
         let share = a.difference(b), lost = a.unmatched(b)
         #expect(share <= Pixels.allowedShare, "\(selector) \(name): \(share * 100) % of the pixels differ, \(surroundings(scene))")
         #expect(lost <= PDFPicture.allowedPixels, "\(selector) \(name): \(lost) pixels have no counterpart")
-        if share > Pixels.allowedShare || lost > PDFPicture.allowedPixels, let target = ProcessInfo.processInfo.environment["CHART_DIFFS"] {
-            let out = URL(fileURLWithPath: target).appending(path: selector)
-            try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
-            try ChartExport.png(image).write(to: out.appending(path: "\(name).png"))
-        }
+        let passed = share <= Pixels.allowedShare && lost <= PDFPicture.allowedPixels
+        if !passed { try keep(image, selector, name) }
+        EvidenceLog.record("baseline", selector, picture: name, passed: passed, file: reference)
     }
+}
+
+@MainActor private func keep(_ image: CGImage, _ selector: String, _ name: String) throws {
+    guard let target = ProcessInfo.processInfo.environment["CHART_DIFFS"] else { return }
+    let out = URL(fileURLWithPath: target).appending(path: selector)
+    try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+    try ChartExport.png(image).write(to: out.appending(path: "\(name).png"))
 }
 
 /// What a layout may depend on besides the plan. A failure on another machine names it, so nobody has to guess.

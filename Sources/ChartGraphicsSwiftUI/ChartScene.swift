@@ -92,7 +92,7 @@ public struct ChartScene {
     }
 
     /// Increase with every intended change of the drawing.
-    public static let rendererVersion = "1"
+    public static let rendererVersion = "2"
 
     private static func hex(_ data: Data) -> String {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()

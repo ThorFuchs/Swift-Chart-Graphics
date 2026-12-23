@@ -119,7 +119,7 @@ extension Planner {
             var b = Builder(input, .polar)
             let slots = b.series(categories, legend: input.flag("showLegend"), as: .fill)
             b.note("Rings from inside to outside: \(rings.joined(separator: ", "))")
-            b.note("Angle shows the share within one ring; the ring's area has no meaning")
+            b.note("Angle shows the share within one ring, unit \(try input.text("unit")); the ring's area has no meaning")
             b.panel(x: Builder.blank, y: Builder.blank, equalUnits: true)
             let width = 0.7 / Double(rings.count)
             for (i, ring) in rings.enumerated() {

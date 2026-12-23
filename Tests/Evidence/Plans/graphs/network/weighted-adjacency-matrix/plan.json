@@ -1,0 +1,368 @@
+{
+  "colorScale" : {
+    "kind" : "sequential",
+    "logarithmic" : false,
+    "lower" : 0,
+    "ticks" : [
+      {
+        "label" : "0",
+        "value" : 0
+      },
+      {
+        "label" : "5",
+        "value" : 5
+      }
+    ],
+    "title" : "edge weight",
+    "upper" : 5
+  },
+  "diagnostics" : [
+
+  ],
+  "family" : "grid",
+  "items" : [
+    {
+      "id" : 0,
+      "label" : "A to A",
+      "panel" : 0,
+      "value" : "no edge",
+      "x" : {
+        "category" : {
+          "_0" : "A"
+        }
+      },
+      "y" : {
+        "category" : {
+          "_0" : "A"
+        }
+      }
+    },
+    {
+      "id" : 1,
+      "label" : "A to B",
+      "panel" : 0,
+      "value" : "weight 5",
+      "x" : {
+        "category" : {
+          "_0" : "B"
+        }
+      },
+      "y" : {
+        "category" : {
+          "_0" : "A"
+        }
+      }
+    },
+    {
+      "id" : 2,
+      "label" : "B to A",
+      "panel" : 0,
+      "value" : "weight 2",
+      "x" : {
+        "category" : {
+          "_0" : "A"
+        }
+      },
+      "y" : {
+        "category" : {
+          "_0" : "B"
+        }
+      }
+    },
+    {
+      "id" : 3,
+      "label" : "B to B",
+      "panel" : 0,
+      "value" : "no edge",
+      "x" : {
+        "category" : {
+          "_0" : "B"
+        }
+      },
+      "y" : {
+        "category" : {
+          "_0" : "B"
+        }
+      }
+    }
+  ],
+  "legend" : [
+
+  ],
+  "notes" : [
+    "Rows are sources, columns are targets; a blank cell is an explicit zero, no edge"
+  ],
+  "panelColumns" : 1,
+  "panels" : [
+    {
+      "equalUnits" : false,
+      "layers" : [
+        {
+          "cells" : {
+            "_0" : [
+              {
+                "height" : {
+                  "ratio" : {
+                    "_0" : 1
+                  }
+                },
+                "id" : "row0",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "background" : {
+
+                    }
+                  }
+                },
+                "width" : {
+                  "ratio" : {
+                    "_0" : 1
+                  }
+                },
+                "x" : {
+                  "category" : {
+                    "_0" : "A"
+                  }
+                },
+                "y" : {
+                  "category" : {
+                    "_0" : "A"
+                  }
+                }
+              },
+              {
+                "height" : {
+                  "ratio" : {
+                    "_0" : 1
+                  }
+                },
+                "id" : "row1",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "sequential" : {
+                      "_0" : 1
+                    }
+                  }
+                },
+                "width" : {
+                  "ratio" : {
+                    "_0" : 1
+                  }
+                },
+                "x" : {
+                  "category" : {
+                    "_0" : "B"
+                  }
+                },
+                "y" : {
+                  "category" : {
+                    "_0" : "A"
+                  }
+                }
+              },
+              {
+                "height" : {
+                  "ratio" : {
+                    "_0" : 1
+                  }
+                },
+                "id" : "row2",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "sequential" : {
+                      "_0" : 0.4
+                    }
+                  }
+                },
+                "width" : {
+                  "ratio" : {
+                    "_0" : 1
+                  }
+                },
+                "x" : {
+                  "category" : {
+                    "_0" : "A"
+                  }
+                },
+                "y" : {
+                  "category" : {
+                    "_0" : "B"
+                  }
+                }
+              },
+              {
+                "height" : {
+                  "ratio" : {
+                    "_0" : 1
+                  }
+                },
+                "id" : "row3",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "background" : {
+
+                    }
+                  }
+                },
+                "width" : {
+                  "ratio" : {
+                    "_0" : 1
+                  }
+                },
+                "x" : {
+                  "category" : {
+                    "_0" : "B"
+                  }
+                },
+                "y" : {
+                  "category" : {
+                    "_0" : "B"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "labels" : {
+            "_0" : [
+              {
+                "anchor" : "center",
+                "backed" : false,
+                "distance" : 0,
+                "movable" : true,
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "contrast" : {
+                      "on" : {
+                        "sequential" : {
+                          "_0" : 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "role" : "axisLabel",
+                "text" : "5",
+                "x" : {
+                  "category" : {
+                    "_0" : "B"
+                  }
+                },
+                "y" : {
+                  "category" : {
+                    "_0" : "A"
+                  }
+                }
+              },
+              {
+                "anchor" : "center",
+                "backed" : false,
+                "distance" : 0,
+                "movable" : true,
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "contrast" : {
+                      "on" : {
+                        "sequential" : {
+                          "_0" : 0.4
+                        }
+                      }
+                    }
+                  }
+                },
+                "role" : "axisLabel",
+                "text" : "2",
+                "x" : {
+                  "category" : {
+                    "_0" : "A"
+                  }
+                },
+                "y" : {
+                  "category" : {
+                    "_0" : "B"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "x" : {
+        "grid" : false,
+        "hidden" : false,
+        "role" : "axisLabel",
+        "scale" : {
+          "category" : {
+            "_0" : [
+              "A",
+              "B"
+            ]
+          }
+        },
+        "ticks" : [
+
+        ],
+        "title" : "target"
+      },
+      "y" : {
+        "grid" : false,
+        "hidden" : false,
+        "role" : "axisLabel",
+        "scale" : {
+          "category" : {
+            "_0" : [
+              "A",
+              "B"
+            ]
+          }
+        },
+        "ticks" : [
+
+        ],
+        "title" : "source"
+      }
+    }
+  ],
+  "selector" : "graphs/network/weighted-adjacency-matrix",
+  "sourceFrame" : {
+    "height" : 360,
+    "width" : 640
+  },
+  "summary" : "Expose directed relational incidence and edge weights through matrix cells. 4 data items. Horizontal axis: target. Vertical axis: source. Colour shows edge weight, 0 to 5. Rows are sources, columns are targets; a blank cell is an explicit zero, no edge.",
+  "table" : {
+    "columns" : [
+      "source",
+      "target",
+      "weight"
+    ],
+    "rows" : [
+      [
+        "A",
+        "A",
+        "0"
+      ],
+      [
+        "A",
+        "B",
+        "5"
+      ],
+      [
+        "B",
+        "A",
+        "2"
+      ],
+      [
+        "B",
+        "B",
+        "0"
+      ]
+    ]
+  }
+}

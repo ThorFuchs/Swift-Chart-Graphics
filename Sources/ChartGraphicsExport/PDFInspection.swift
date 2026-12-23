@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 import CoreGraphics
 import Foundation
+import PDFKit
 
-/// What a chart PDF really contains: pages, embedded fonts and any raster images.
+/// What a chart PDF really contains: pages, embedded fonts, readable text and any raster images.
 public struct PDFInspection: Hashable, Sendable, Codable {
     public struct Font: Hashable, Sendable, Codable {
         public var name: String
         public var embedded: Bool
+        /// Length of the embedded font program. Zero when the file only names the font.
+        public var programBytes: Int
     }
     public struct Raster: Hashable, Sendable, Codable {
         public var width: Int
@@ -17,6 +20,8 @@ public struct PDFInspection: Hashable, Sendable, Codable {
     public private(set) var height: Double
     public private(set) var fonts: [Font] = []
     public private(set) var rasters: [Raster] = []
+    /// The text of the first page as a reader extracts it. Text drawn as outlines or pixels is missing here.
+    public private(set) var text = ""
 
     public init(_ data: Data) throws {
         guard let provider = CGDataProvider(data: data as CFData), let document = CGPDFDocument(provider),
@@ -26,6 +31,7 @@ public struct PDFInspection: Hashable, Sendable, Codable {
         var resources: CGPDFDictionaryRef?
         if CGPDFDictionaryGetDictionary(dictionary, "Resources", &resources), let resources { visit(resources, depth: 0) }
         fonts = Array(Set(fonts)).sorted { $0.name < $1.name }
+        text = PDFDocument(data: data)?.page(at: 0)?.string ?? ""
     }
 
     private mutating func visit(_ resources: CGPDFDictionaryRef, depth: Int) {
@@ -33,7 +39,9 @@ public struct PDFInspection: Hashable, Sendable, Codable {
         for font in Self.members(resources, "Font") {
             var value: CGPDFDictionaryRef?
             guard CGPDFObjectGetValue(font, .dictionary, &value), let value else { continue }
-            fonts.append(Font(name: Self.name(value, "BaseFont") ?? "?", embedded: Self.embedded(value)))
+            // A Type 3 font holds drawings instead of a font program, so its glyphs cannot be traced to a face.
+            let bytes = Self.programBytes(value)
+            fonts.append(Font(name: Self.name(value, "BaseFont") ?? "?", embedded: bytes > 0, programBytes: bytes))
         }
         for object in Self.members(resources, "XObject") {
             var stream: CGPDFStreamRef?
@@ -63,18 +71,18 @@ public struct PDFInspection: Hashable, Sendable, Codable {
         return String(cString: value)
     }
 
-    private static func embedded(_ font: CGPDFDictionaryRef) -> Bool {
-        if name(font, "Subtype") == "Type3" { return true }
+    private static func programBytes(_ font: CGPDFDictionaryRef) -> Int {
         var carrier = font
         var descendants: CGPDFArrayRef?
         var first: CGPDFDictionaryRef?
         if CGPDFDictionaryGetArray(font, "DescendantFonts", &descendants), let descendants,
            CGPDFArrayGetDictionary(descendants, 0, &first), let first { carrier = first }
         var descriptor: CGPDFDictionaryRef?
-        guard CGPDFDictionaryGetDictionary(carrier, "FontDescriptor", &descriptor), let descriptor else { return false }
-        return ["FontFile", "FontFile2", "FontFile3"].contains { key in
-            var stream: CGPDFStreamRef?
-            return CGPDFDictionaryGetStream(descriptor, key, &stream)
+        guard CGPDFDictionaryGetDictionary(carrier, "FontDescriptor", &descriptor), let descriptor else { return 0 }
+        for key in ["FontFile", "FontFile2", "FontFile3"] {
+            var stream: CGPDFStreamRef?, format = CGPDFDataFormat.raw
+            if CGPDFDictionaryGetStream(descriptor, key, &stream), let stream, let data = CGPDFStreamCopyData(stream, &format) { return CFDataGetLength(data) }
         }
+        return 0
     }
 }

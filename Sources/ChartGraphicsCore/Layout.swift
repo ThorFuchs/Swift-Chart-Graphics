@@ -202,6 +202,29 @@ public struct ArrowGeometry: Hashable, Sendable {
     }
 }
 
+/// Pieces of a stack that meet between two pixels would let the background shine through as a thin line.
+/// Therefore a piece reaches a little under the piece that is drawn over its edge. What can be seen of it keeps its exact bounds.
+public enum StackSeams {
+    /// For every bar, in which direction of the value axis its start and its end continue under a later bar: -1, 0 or 1.
+    public static func overlaps(_ bars: [Layer.Bar]) -> [(start: Double, end: Double)] {
+        let values = bars.flatMap { [$0.start, $0.end] }
+        let span = (values.max() ?? 0) - (values.min() ?? 0)
+        return bars.indices.map { i in
+            let bar = bars[i]
+            var out = (start: 0.0, end: 0.0)
+            guard bar.paint.opacity == 1, bar.start != bar.end else { return out }
+            let direction = bar.end > bar.start ? 1.0 : -1.0
+            for cover in bars[(i + 1)...] where cover.category == bar.category && cover.dodge == nil && bar.dodge == nil && cover.width == bar.width {
+                // A piece that is thinner than the overlap would not hide it.
+                guard cover.paint.opacity == 1, abs(cover.end - cover.start) >= span * 0.02 else { continue }
+                if abs(cover.start - bar.end) <= span * 1e-9, (cover.end - cover.start) * direction > 0 { out.end = direction }
+                if abs(cover.end - bar.start) <= span * 1e-9, (cover.end - cover.start) * direction > 0 { out.start = -direction }
+            }
+            return out
+        }
+    }
+}
+
 /// Positions of the redundant keys of filled marks.
 public enum KeyPlacement {
     public static func places(_ panel: Panel, _ t: PlotTransform, measure: (String) -> (width: Double, height: Double)) -> [(key: String, center: PlanPoint)] {

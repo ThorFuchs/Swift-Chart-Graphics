@@ -1,0 +1,239 @@
+{
+  "diagnostics" : [
+
+  ],
+  "family" : "categorical",
+  "items" : [
+    {
+      "id" : 0,
+      "label" : "Research",
+      "panel" : 0,
+      "value" : "value 27",
+      "x" : {
+        "category" : {
+          "_0" : "Research"
+        }
+      },
+      "y" : {
+        "number" : {
+          "_0" : 27
+        }
+      }
+    },
+    {
+      "id" : 1,
+      "label" : "Design",
+      "panel" : 0,
+      "value" : "value 18",
+      "x" : {
+        "category" : {
+          "_0" : "Design"
+        }
+      },
+      "y" : {
+        "number" : {
+          "_0" : 18
+        }
+      }
+    },
+    {
+      "id" : 2,
+      "label" : "Delivery",
+      "panel" : 0,
+      "value" : "value 34",
+      "x" : {
+        "category" : {
+          "_0" : "Delivery"
+        }
+      },
+      "y" : {
+        "number" : {
+          "_0" : 34
+        }
+      }
+    }
+  ],
+  "legend" : [
+
+  ],
+  "notes" : [
+
+  ],
+  "panelColumns" : 1,
+  "panels" : [
+    {
+      "equalUnits" : false,
+      "layers" : [
+        {
+          "bars" : {
+            "_0" : [
+              {
+                "category" : "Research",
+                "end" : 27,
+                "id" : "row0",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "area" : {
+
+                    }
+                  }
+                },
+                "start" : 0,
+                "width" : {
+                  "ratio" : {
+                    "_0" : 0.7
+                  }
+                }
+              },
+              {
+                "category" : "Design",
+                "end" : 18,
+                "id" : "row1",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "area" : {
+
+                    }
+                  }
+                },
+                "start" : 0,
+                "width" : {
+                  "ratio" : {
+                    "_0" : 0.7
+                  }
+                }
+              },
+              {
+                "category" : "Delivery",
+                "end" : 34,
+                "id" : "row2",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "area" : {
+
+                    }
+                  }
+                },
+                "start" : 0,
+                "width" : {
+                  "ratio" : {
+                    "_0" : 0.7
+                  }
+                }
+              }
+            ],
+            "horizontal" : false
+          }
+        },
+        {
+          "rules" : {
+            "_0" : [
+              {
+                "at" : {
+                  "number" : {
+                    "_0" : 0
+                  }
+                },
+                "direction" : "horizontal",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "muted" : {
+
+                    }
+                  }
+                },
+                "stroke" : {
+                  "dash" : [
+
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "x" : {
+        "grid" : false,
+        "hidden" : false,
+        "role" : "axisLabel",
+        "scale" : {
+          "category" : {
+            "_0" : [
+              "Research",
+              "Design",
+              "Delivery"
+            ]
+          }
+        },
+        "ticks" : [
+
+        ],
+        "title" : ""
+      },
+      "y" : {
+        "grid" : true,
+        "hidden" : false,
+        "role" : "axisLabel",
+        "scale" : {
+          "number" : {
+            "lower" : 0,
+            "upper" : 40
+          }
+        },
+        "ticks" : [
+          {
+            "label" : "0",
+            "value" : 0
+          },
+          {
+            "label" : "10",
+            "value" : 10
+          },
+          {
+            "label" : "20",
+            "value" : 20
+          },
+          {
+            "label" : "30",
+            "value" : 30
+          },
+          {
+            "label" : "40",
+            "value" : 40
+          }
+        ],
+        "title" : "count"
+      }
+    }
+  ],
+  "selector" : "keyed-measures/bar/vertical-category-column",
+  "sourceFrame" : {
+    "height" : 360,
+    "width" : 640
+  },
+  "summary" : "Compare discrete categories or externally ordered stages on a horizontal domain. 3 data items. Vertical axis: count.",
+  "table" : {
+    "columns" : [
+      "category",
+      "value"
+    ],
+    "rows" : [
+      [
+        "Research",
+        "27"
+      ],
+      [
+        "Design",
+        "18"
+      ],
+      [
+        "Delivery",
+        "34"
+      ]
+    ]
+  }
+}

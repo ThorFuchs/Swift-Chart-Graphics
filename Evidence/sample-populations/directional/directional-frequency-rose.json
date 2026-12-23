@@ -4,12 +4,108 @@
   "origin": "upstream-draft",
   "state": "qualified",
   "checks": {
+    "run": true,
     "contract": true,
     "semantics": true,
-    "rendering": true,
     "accessibility": true,
-    "export": true,
-    "style": true
+    "rendering/standard": true,
+    "renderingIOS/standard": true,
+    "export/standard": true,
+    "style/standard": true,
+    "rendering/editorial": true,
+    "renderingIOS/editorial": true,
+    "export/editorial": true,
+    "style/editorial": true,
+    "rendering/midnight": true,
+    "renderingIOS/midnight": true,
+    "export/midnight": true,
+    "style/midnight": true
+  },
+  "problems": {},
+  "input": "4b1d991a973f40d4e72e4c10e0748b9900f6f90708d9bb2d363817bed56369b0",
+  "plan": "f494ee3fc0180273d3535f0ca56ccea16a495489cef9ba2e15be47dab2970807",
+  "contexts": {
+    "standard": {
+      "baseline": {
+        "file": "standard.png",
+        "sha256": "7dfd45ffdd2ec08344c61c34bfcb881cf0f349e71df2fa62d5f694bc8ffe531d"
+      },
+      "png": "7dfd45ffdd2ec08344c61c34bfcb881cf0f349e71df2fa62d5f694bc8ffe531d",
+      "pdf": "520afcf808631f496cc271e5c43bc54db76dbe5f7c29aafcc02eb104ac94ab47",
+      "renderKey": "b660c3615c4144758dae511cc2a63cae9903435e4a20f9794f604c26c8df07f5",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30329
+        }
+      ],
+      "rasters": [],
+      "words": 19,
+      "pdfBytes": 31173
+    },
+    "editorial": {
+      "baseline": {
+        "file": "editorial.png",
+        "sha256": "7dfd45ffdd2ec08344c61c34bfcb881cf0f349e71df2fa62d5f694bc8ffe531d"
+      },
+      "png": "7dfd45ffdd2ec08344c61c34bfcb881cf0f349e71df2fa62d5f694bc8ffe531d",
+      "pdf": "04e21f8c16a9b76d3df194e42abc7ddc019810ed20a9f94affe0049789e724fb",
+      "renderKey": "b5a67f09c75da649d4d7e62f889060564cdc8c866d65bab7fdcc113ea2356ade",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30329
+        }
+      ],
+      "rasters": [],
+      "words": 19,
+      "pdfBytes": 31173
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.png",
+        "sha256": "0da77076eebadb9daee7796fe91a1dd765e1ffd4a8b81f0d439c176631dc4f81"
+      },
+      "png": "62cf3eb15d6ed864d37bde9d6330ac9a105d838f31e5150b846f48d9a2ff982d",
+      "pdf": "1866855f08e68321b15f21770702373c5380055904bdfc989cddee0dcc5e200f",
+      "renderKey": "c9df1d5477584a7fae7458f4de882eb0c85020bea1ac895da335c8bacf0c9052",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30329
+        }
+      ],
+      "rasters": [],
+      "words": 19,
+      "pdfBytes": 31174
+    }
+  },
+  "keys": null,
+  "review": {
+    "by": "Claude, from the pictures at 480 × 270 px",
+    "kind": "model",
+    "date": "2026-12-23",
+    "human": null
+  },
+  "accessibility": {
+    "items": 4,
+    "tableRows": 4,
+    "audioGraph": false
   },
   "contract": {
     "rejectedChanges": {
@@ -33,46 +129,19 @@
       "no rows": "schema"
     }
   },
-  "rendering": {
-    "baselines": {
-      "standard": "7dfd45ffdd2ec08344c61c34bfcb881cf0f349e71df2fa62d5f694bc8ffe531d",
-      "midnight": "0da77076eebadb9daee7796fe91a1dd765e1ffd4a8b81f0d439c176631dc4f81"
-    },
-    "axisDeviationPoints": 0,
-    "axisLabels": [
-      "horizontal"
-    ],
-    "diagnostics": []
-  },
-  "accessibility": {
-    "items": 4,
-    "audioGraph": false
-  },
-  "export": {
-    "pdf": {
-      "fonts": [
-        {
-          "embedded": true,
-          "name": "AAAAAB+SourceSans3-Regular"
-        }
-      ],
-      "height": 270,
-      "pages": 1,
-      "rasters": [],
-      "width": 480
-    },
-    "bytes": 31173,
-    "milliseconds": 4.3,
-    "renderKey": "2f4ec64f86cda2064330ad8d7d9b2044cfe0252fd414a3e54effd2efca4e29aa"
-  },
+  "diagnostics": [],
   "limits": [
     "No audio graph, because the vertical axis is not one measured quantity."
   ],
   "source": {
-    "commit": "5d64e6d5c131f798af9feb91c36e96c8ec67a096",
-    "run": "Local run on macOS 27.3 with Xcode 27.2: 43 of 43 tests in debug and in release, 41 of 41 in the iOS 27.2 simulator. CI: https://github.com/ThorFuchs/Swift-Chart-Graphics/pull/16/checks",
-    "system": "Version 27.3 (Build 26C5035r)",
+    "commit": "7f390781421f94475443aee6119c7e6d020f64b6",
+    "sources": "1828ef8c431bf055885fb37e0c218b69bc9eb16c2064730f115612f0b2935e33",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51400474362",
+    "systems": {
+      "macOS": "Version 27.0.1 (Build 26A434)",
+      "iOS simulator": "Version 27.2 (Build 24B8117)"
+    },
     "styleRevision": "f6da800cca63b3980b8afbb1976a565d8b7777fc",
-    "rendererVersion": "1"
+    "rendererVersion": "2"
   }
 }

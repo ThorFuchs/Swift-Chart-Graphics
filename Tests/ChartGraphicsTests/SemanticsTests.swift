@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import ChartGraphicsCore
+@testable import ChartGraphicsCore
 import Testing
 
 /// Expected values are worked out by hand from the contract examples, not taken from the planner.
@@ -121,4 +121,27 @@ private func numbers(_ values: [PlanValue]) -> [Double] { values.compactMap { if
     #expect(abs(try positions(["colorScale": "log"])[1] - 0.46084542) < 1e-7)
     let fine = try positions(["interpolation": "barycentric"])
     #expect(fine.count > 4 && fine.allSatisfy { (0...1).contains($0) })
+}
+
+/// Only pieces of the same stack overlap, never below a piece that is too thin or see-through to hide it.
+@Test func stackedPiecesReachUnderTheNextOne() throws {
+    func bar(_ start: Double, _ end: Double, category: String = "A", opacity: Double = 1) -> Layer.Bar {
+        Layer.Bar(id: "\(start)", category: category, start: start, end: end, paint: Paint(.categorical(0), opacity: opacity))
+    }
+    func overlaps(_ bars: [Layer.Bar]) -> [[Double]] { StackSeams.overlaps(bars).map { [$0.start, $0.end] } }
+    #expect(overlaps([bar(0, 4), bar(4, 9), bar(9, 10)]) == [[0, 1], [0, 1], [0, 0]])
+    #expect(overlaps([bar(0, -4), bar(-4, -9)]) == [[0, -1], [0, 0]])
+    #expect(overlaps([bar(4, 9), bar(0, 4)]) == [[-1, 0], [0, 0]])
+    #expect(overlaps([bar(0, 4), bar(4, 9, category: "B")]) == [[0, 0], [0, 0]])
+    #expect(overlaps([bar(0, 4), bar(0, -4)]) == [[0, 0], [0, 0]])
+    #expect(overlaps([bar(0, 100), bar(100, 101)]) == [[0, 0], [0, 0]])
+    #expect(overlaps([bar(0, 4), bar(4, 9, opacity: 0.5)]) == [[0, 0], [0, 0]])
+    for selector in ["stacked-absolute-column", "stacked-proportion-column", "horizontal-stacked-composition", "horizontal-stacked-proportion"] {
+        let plan = try ChartPlan(.example("keyed-measures/bar/" + selector))
+        let found = plan.panels.flatMap(\.layers).flatMap { layer -> [(start: Double, end: Double)] in
+            guard case .bars(let bars, _) = layer else { return [] }
+            return StackSeams.overlaps(bars)
+        }
+        #expect(found.contains { $0.end == 1 }, "\(selector)")
+    }
 }

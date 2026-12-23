@@ -1,6 +1,6 @@
 # Native chart implementation plan
 
-This page is the original plan and the definition of done. The result per profile is in [Evidence](../Evidence/report.json), the remaining limits are in [Limits.md](Limits.md).
+This page is the original plan and the definition of done. How a profile is qualified is described in [Evidence.md](Evidence.md), the remaining limits are in [Limits.md](Limits.md).
 
 Swift Charts handles the standard marks and scales. SwiftUI draws additional geometry when a profile needs it. Effort estimates assume a shared validator, style bridge, scene and export path.
 

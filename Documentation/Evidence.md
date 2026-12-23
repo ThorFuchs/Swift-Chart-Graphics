@@ -1,0 +1,40 @@
+# Evidence
+
+A profile is `qualified` only if every check below passes. A check without evidence fails. One failed profile does not stop the others.
+
+| Check | What is compared | Source |
+| --- | --- | --- |
+| `run` | The run drew exactly these sources, with this style revision and renderer version | `source.json`, every result |
+| `contract` | At least five wrong inputs are refused | `Tests/ChartGraphicsTests/Fixtures/Rejections.json` |
+| `semantics` | Every mark, unit and order against positions worked out again from the input | `Scripts/semantics.py`, `plan.json` |
+| `accessibility` | Summary, units, items and table against the input; the accessibility tree of the real view on macOS; selection of every item on both targets | `Scripts/semantics.py`, tests |
+| `rendering/<theme>` | Drawing, axis positions, free page edge, and the reviewed picture | Report, tests, `review.json` |
+| `rendering/keys` | The picture with letters beside colour, where the legend has them | Tests, `review.json` |
+| `renderingIOS/<theme>` | Drawing and PDF in the iOS simulator | Tests |
+| `export/<theme>` | Every expected word can be read from the PDF, the only face is Source Sans 3 and embedded, pictures only from the host, page equals picture | Report, tests |
+| `style/<theme>` | Eight typography roles with the digest of their font file | Report |
+
+`semantics.py` does not use the Swift planner. Its rules are written per profile. `Tests/Evidence` takes away or moves every data mark once and expects a failure, and it feeds empty fonts, missing themes, changed pictures and other wrong evidence to the script.
+
+## Review of the pictures
+
+The tests compare pictures automatically. `Tests/Baselines/review.json` says who has looked at them, bound to the digest of each file. A changed picture has to be looked at again. The field `kind` is `model` for a review by Claude. A review by a person goes into the field `human` of a profile. None exists yet, and `qualified` does not claim one.
+
+## New evidence
+
+1. The Apple job in CI draws all profiles, runs the tests on macOS and in the simulator, and stores everything in the artifact `render`.
+2. Look at new or changed pictures in `differences/`, copy them to `Tests/Baselines` and enter their digests in `review.json`.
+3. When the run passes, build the evidence from its artifact and commit it:
+
+```sh
+python3 Scripts/build-evidence.py build DIR --run URL
+python3 Scripts/build-evidence.py verify
+```
+
+`verify` also runs in CI. It fails when a qualified profile has no evidence, or evidence for another example, picture, style revision or renderer version. Other changes of the sources only give a note, because the tests of the same CI run check the drawing.
+
+## Not covered
+
+- The outlines of single glyphs. The face is checked by its file digest before drawing, and by name, embedding and readable text in the PDF.
+- The accessibility tree in the iOS simulator. It is read on macOS only.
+- See [Limits](Limits.md) for the rest.

@@ -1,0 +1,546 @@
+{
+  "diagnostics" : [
+
+  ],
+  "family" : "statistical",
+  "items" : [
+    {
+      "id" : 0,
+      "label" : "Batch A",
+      "panel" : 0,
+      "value" : "low 3, q1 5.5, median 8, q3 12, high 16",
+      "x" : {
+        "category" : {
+          "_0" : "Batch A"
+        }
+      },
+      "y" : {
+        "number" : {
+          "_0" : 8
+        }
+      }
+    },
+    {
+      "id" : 1,
+      "label" : "Batch B",
+      "panel" : 0,
+      "value" : "low 6, q1 7.5, median 10, q3 11.75, high 12, outliers 19",
+      "x" : {
+        "category" : {
+          "_0" : "Batch B"
+        }
+      },
+      "y" : {
+        "number" : {
+          "_0" : 10
+        }
+      }
+    }
+  ],
+  "legend" : [
+
+  ],
+  "notes" : [
+    "Quartiles: linear-r7; whiskers: tukey-1.5-iqr"
+  ],
+  "panelColumns" : 1,
+  "panels" : [
+    {
+      "equalUnits" : false,
+      "layers" : [
+        {
+          "rules" : {
+            "_0" : [
+              {
+                "at" : {
+                  "category" : {
+                    "_0" : "Batch A"
+                  }
+                },
+                "direction" : "vertical",
+                "from" : 3,
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "label" : {
+
+                    }
+                  }
+                },
+                "stroke" : {
+                  "dash" : [
+
+                  ]
+                },
+                "to" : 5.5
+              },
+              {
+                "at" : {
+                  "category" : {
+                    "_0" : "Batch A"
+                  }
+                },
+                "direction" : "vertical",
+                "from" : 12,
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "label" : {
+
+                    }
+                  }
+                },
+                "stroke" : {
+                  "dash" : [
+
+                  ]
+                },
+                "to" : 16
+              },
+              {
+                "at" : {
+                  "category" : {
+                    "_0" : "Batch B"
+                  }
+                },
+                "direction" : "vertical",
+                "from" : 6,
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "label" : {
+
+                    }
+                  }
+                },
+                "stroke" : {
+                  "dash" : [
+
+                  ]
+                },
+                "to" : 7.5
+              },
+              {
+                "at" : {
+                  "category" : {
+                    "_0" : "Batch B"
+                  }
+                },
+                "direction" : "vertical",
+                "from" : 11.75,
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "label" : {
+
+                    }
+                  }
+                },
+                "stroke" : {
+                  "dash" : [
+
+                  ]
+                },
+                "to" : 12
+              }
+            ]
+          }
+        },
+        {
+          "cells" : {
+            "_0" : [
+              {
+                "height" : {
+                  "points" : {
+                    "_0" : 1.5
+                  }
+                },
+                "id" : "cap-low:Batch A",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "label" : {
+
+                    }
+                  }
+                },
+                "width" : {
+                  "ratio" : {
+                    "_0" : 0.25
+                  }
+                },
+                "x" : {
+                  "category" : {
+                    "_0" : "Batch A"
+                  }
+                },
+                "y" : {
+                  "number" : {
+                    "_0" : 3
+                  }
+                }
+              },
+              {
+                "height" : {
+                  "points" : {
+                    "_0" : 1.5
+                  }
+                },
+                "id" : "cap-high:Batch A",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "label" : {
+
+                    }
+                  }
+                },
+                "width" : {
+                  "ratio" : {
+                    "_0" : 0.25
+                  }
+                },
+                "x" : {
+                  "category" : {
+                    "_0" : "Batch A"
+                  }
+                },
+                "y" : {
+                  "number" : {
+                    "_0" : 16
+                  }
+                }
+              },
+              {
+                "height" : {
+                  "points" : {
+                    "_0" : 1.5
+                  }
+                },
+                "id" : "cap-low:Batch B",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "label" : {
+
+                    }
+                  }
+                },
+                "width" : {
+                  "ratio" : {
+                    "_0" : 0.25
+                  }
+                },
+                "x" : {
+                  "category" : {
+                    "_0" : "Batch B"
+                  }
+                },
+                "y" : {
+                  "number" : {
+                    "_0" : 6
+                  }
+                }
+              },
+              {
+                "height" : {
+                  "points" : {
+                    "_0" : 1.5
+                  }
+                },
+                "id" : "cap-high:Batch B",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "label" : {
+
+                    }
+                  }
+                },
+                "width" : {
+                  "ratio" : {
+                    "_0" : 0.25
+                  }
+                },
+                "x" : {
+                  "category" : {
+                    "_0" : "Batch B"
+                  }
+                },
+                "y" : {
+                  "number" : {
+                    "_0" : 12
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "bars" : {
+            "_0" : [
+              {
+                "category" : "Batch A",
+                "end" : 12,
+                "id" : "box:Batch A",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "area" : {
+
+                    }
+                  }
+                },
+                "start" : 5.5,
+                "width" : {
+                  "ratio" : {
+                    "_0" : 0.5
+                  }
+                }
+              },
+              {
+                "category" : "Batch B",
+                "end" : 11.75,
+                "id" : "box:Batch B",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "area" : {
+
+                    }
+                  }
+                },
+                "start" : 7.5,
+                "width" : {
+                  "ratio" : {
+                    "_0" : 0.5
+                  }
+                }
+              }
+            ],
+            "horizontal" : false
+          }
+        },
+        {
+          "cells" : {
+            "_0" : [
+              {
+                "height" : {
+                  "points" : {
+                    "_0" : 2.5
+                  }
+                },
+                "id" : "median:Batch A",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "contrast" : {
+                      "on" : {
+                        "area" : {
+
+                        }
+                      }
+                    }
+                  }
+                },
+                "width" : {
+                  "ratio" : {
+                    "_0" : 0.5
+                  }
+                },
+                "x" : {
+                  "category" : {
+                    "_0" : "Batch A"
+                  }
+                },
+                "y" : {
+                  "number" : {
+                    "_0" : 8
+                  }
+                }
+              },
+              {
+                "height" : {
+                  "points" : {
+                    "_0" : 2.5
+                  }
+                },
+                "id" : "median:Batch B",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "contrast" : {
+                      "on" : {
+                        "area" : {
+
+                        }
+                      }
+                    }
+                  }
+                },
+                "width" : {
+                  "ratio" : {
+                    "_0" : 0.5
+                  }
+                },
+                "x" : {
+                  "category" : {
+                    "_0" : "Batch B"
+                  }
+                },
+                "y" : {
+                  "number" : {
+                    "_0" : 10
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "points" : {
+            "_0" : [
+              {
+                "id" : "outlier:Batch B#0",
+                "outlined" : false,
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "area" : {
+
+                    }
+                  }
+                },
+                "radius" : 3,
+                "symbol" : "ring",
+                "x" : {
+                  "category" : {
+                    "_0" : "Batch B"
+                  }
+                },
+                "y" : {
+                  "number" : {
+                    "_0" : 19
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "x" : {
+        "grid" : false,
+        "hidden" : false,
+        "role" : "axisLabel",
+        "scale" : {
+          "category" : {
+            "_0" : [
+              "Batch A",
+              "Batch B"
+            ]
+          }
+        },
+        "ticks" : [
+
+        ],
+        "title" : ""
+      },
+      "y" : {
+        "grid" : true,
+        "hidden" : false,
+        "role" : "axisLabel",
+        "scale" : {
+          "number" : {
+            "lower" : 0,
+            "upper" : 20
+          }
+        },
+        "ticks" : [
+          {
+            "label" : "0",
+            "value" : 0
+          },
+          {
+            "label" : "5",
+            "value" : 5
+          },
+          {
+            "label" : "10",
+            "value" : 10
+          },
+          {
+            "label" : "15",
+            "value" : 15
+          },
+          {
+            "label" : "20",
+            "value" : 20
+          }
+        ],
+        "title" : "mm"
+      }
+    }
+  ],
+  "selector" : "sample-populations/box/grouped-sample-boxplot",
+  "sourceFrame" : {
+    "height" : 360,
+    "width" : 640
+  },
+  "summary" : "Compare location, spread and outliers of quantitative observations across groups. 2 data items. Vertical axis: mm. Quartiles: linear-r7; whiskers: tukey-1.5-iqr.",
+  "table" : {
+    "columns" : [
+      "group",
+      "value"
+    ],
+    "rows" : [
+      [
+        "Batch A",
+        "3"
+      ],
+      [
+        "Batch A",
+        "5"
+      ],
+      [
+        "Batch A",
+        "7"
+      ],
+      [
+        "Batch A",
+        "9"
+      ],
+      [
+        "Batch A",
+        "13"
+      ],
+      [
+        "Batch A",
+        "16"
+      ],
+      [
+        "Batch B",
+        "6"
+      ],
+      [
+        "Batch B",
+        "7"
+      ],
+      [
+        "Batch B",
+        "9"
+      ],
+      [
+        "Batch B",
+        "11"
+      ],
+      [
+        "Batch B",
+        "12"
+      ],
+      [
+        "Batch B",
+        "19"
+      ]
+    ]
+  }
+}

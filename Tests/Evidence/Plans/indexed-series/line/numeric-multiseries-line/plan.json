@@ -1,0 +1,500 @@
+{
+  "diagnostics" : [
+
+  ],
+  "family" : "series",
+  "items" : [
+    {
+      "id" : 0,
+      "label" : "Amber",
+      "panel" : 0,
+      "value" : "x 1, y 6",
+      "x" : {
+        "number" : {
+          "_0" : 1
+        }
+      },
+      "y" : {
+        "number" : {
+          "_0" : 6
+        }
+      }
+    },
+    {
+      "id" : 1,
+      "label" : "Amber",
+      "panel" : 0,
+      "value" : "x 2, y 9",
+      "x" : {
+        "number" : {
+          "_0" : 2
+        }
+      },
+      "y" : {
+        "number" : {
+          "_0" : 9
+        }
+      }
+    },
+    {
+      "id" : 2,
+      "label" : "Amber",
+      "panel" : 0,
+      "value" : "x 3, y 8",
+      "x" : {
+        "number" : {
+          "_0" : 3
+        }
+      },
+      "y" : {
+        "number" : {
+          "_0" : 8
+        }
+      }
+    },
+    {
+      "id" : 3,
+      "label" : "Slate",
+      "panel" : 0,
+      "value" : "x 1, y 11",
+      "x" : {
+        "number" : {
+          "_0" : 1
+        }
+      },
+      "y" : {
+        "number" : {
+          "_0" : 11
+        }
+      }
+    },
+    {
+      "id" : 4,
+      "label" : "Slate",
+      "panel" : 0,
+      "value" : "x 2, y 10",
+      "x" : {
+        "number" : {
+          "_0" : 2
+        }
+      },
+      "y" : {
+        "number" : {
+          "_0" : 10
+        }
+      }
+    },
+    {
+      "id" : 5,
+      "label" : "Slate",
+      "panel" : 0,
+      "value" : "x 3, y 14",
+      "x" : {
+        "number" : {
+          "_0" : 3
+        }
+      },
+      "y" : {
+        "number" : {
+          "_0" : 14
+        }
+      }
+    }
+  ],
+  "legend" : [
+    {
+      "label" : "Amber",
+      "paint" : {
+        "opacity" : 1,
+        "role" : {
+          "categorical" : {
+            "_0" : 0
+          }
+        }
+      },
+      "swatch" : {
+        "line" : {
+          "_0" : {
+            "dash" : [
+
+            ]
+          }
+        }
+      }
+    },
+    {
+      "label" : "Slate",
+      "paint" : {
+        "opacity" : 1,
+        "role" : {
+          "categorical" : {
+            "_0" : 1
+          }
+        }
+      },
+      "swatch" : {
+        "line" : {
+          "_0" : {
+            "dash" : [
+              4,
+              2
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "notes" : [
+
+  ],
+  "panelColumns" : 1,
+  "panels" : [
+    {
+      "equalUnits" : false,
+      "layers" : [
+        {
+          "lines" : {
+            "_0" : [
+              {
+                "id" : "Amber",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "categorical" : {
+                      "_0" : 0
+                    }
+                  }
+                },
+                "points" : [
+                  {
+                    "x" : 1,
+                    "y" : 6
+                  },
+                  {
+                    "x" : 2,
+                    "y" : 9
+                  },
+                  {
+                    "x" : 3,
+                    "y" : 8
+                  }
+                ],
+                "stroke" : {
+                  "dash" : [
+
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "points" : {
+            "_0" : [
+              {
+                "id" : "Amber#0",
+                "outlined" : false,
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "categorical" : {
+                      "_0" : 0
+                    }
+                  }
+                },
+                "radius" : 2.5,
+                "symbol" : "circle",
+                "x" : {
+                  "number" : {
+                    "_0" : 1
+                  }
+                },
+                "y" : {
+                  "number" : {
+                    "_0" : 6
+                  }
+                }
+              },
+              {
+                "id" : "Amber#1",
+                "outlined" : false,
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "categorical" : {
+                      "_0" : 0
+                    }
+                  }
+                },
+                "radius" : 2.5,
+                "symbol" : "circle",
+                "x" : {
+                  "number" : {
+                    "_0" : 2
+                  }
+                },
+                "y" : {
+                  "number" : {
+                    "_0" : 9
+                  }
+                }
+              },
+              {
+                "id" : "Amber#2",
+                "outlined" : false,
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "categorical" : {
+                      "_0" : 0
+                    }
+                  }
+                },
+                "radius" : 2.5,
+                "symbol" : "circle",
+                "x" : {
+                  "number" : {
+                    "_0" : 3
+                  }
+                },
+                "y" : {
+                  "number" : {
+                    "_0" : 8
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "lines" : {
+            "_0" : [
+              {
+                "id" : "Slate",
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "categorical" : {
+                      "_0" : 1
+                    }
+                  }
+                },
+                "points" : [
+                  {
+                    "x" : 1,
+                    "y" : 11
+                  },
+                  {
+                    "x" : 2,
+                    "y" : 10
+                  },
+                  {
+                    "x" : 3,
+                    "y" : 14
+                  }
+                ],
+                "stroke" : {
+                  "dash" : [
+                    4,
+                    2
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "points" : {
+            "_0" : [
+              {
+                "id" : "Slate#0",
+                "outlined" : false,
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "categorical" : {
+                      "_0" : 1
+                    }
+                  }
+                },
+                "radius" : 2.5,
+                "symbol" : "square",
+                "x" : {
+                  "number" : {
+                    "_0" : 1
+                  }
+                },
+                "y" : {
+                  "number" : {
+                    "_0" : 11
+                  }
+                }
+              },
+              {
+                "id" : "Slate#1",
+                "outlined" : false,
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "categorical" : {
+                      "_0" : 1
+                    }
+                  }
+                },
+                "radius" : 2.5,
+                "symbol" : "square",
+                "x" : {
+                  "number" : {
+                    "_0" : 2
+                  }
+                },
+                "y" : {
+                  "number" : {
+                    "_0" : 10
+                  }
+                }
+              },
+              {
+                "id" : "Slate#2",
+                "outlined" : false,
+                "paint" : {
+                  "opacity" : 1,
+                  "role" : {
+                    "categorical" : {
+                      "_0" : 1
+                    }
+                  }
+                },
+                "radius" : 2.5,
+                "symbol" : "square",
+                "x" : {
+                  "number" : {
+                    "_0" : 3
+                  }
+                },
+                "y" : {
+                  "number" : {
+                    "_0" : 14
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "x" : {
+        "grid" : false,
+        "hidden" : false,
+        "role" : "axisLabel",
+        "scale" : {
+          "number" : {
+            "lower" : 1,
+            "upper" : 3
+          }
+        },
+        "ticks" : [
+          {
+            "label" : "1",
+            "value" : 1
+          },
+          {
+            "label" : "1.5",
+            "value" : 1.5
+          },
+          {
+            "label" : "2",
+            "value" : 2
+          },
+          {
+            "label" : "2.5",
+            "value" : 2.5
+          },
+          {
+            "label" : "3",
+            "value" : 3
+          }
+        ],
+        "title" : "day-index"
+      },
+      "y" : {
+        "grid" : true,
+        "hidden" : false,
+        "role" : "axisLabel",
+        "scale" : {
+          "number" : {
+            "lower" : 6,
+            "upper" : 14
+          }
+        },
+        "ticks" : [
+          {
+            "label" : "6",
+            "value" : 6
+          },
+          {
+            "label" : "8",
+            "value" : 8
+          },
+          {
+            "label" : "10",
+            "value" : 10
+          },
+          {
+            "label" : "12",
+            "value" : 12
+          },
+          {
+            "label" : "14",
+            "value" : 14
+          }
+        ],
+        "title" : "count"
+      }
+    }
+  ],
+  "selector" : "indexed-series/line/numeric-multiseries-line",
+  "sourceFrame" : {
+    "height" : 360,
+    "width" : 640
+  },
+  "summary" : "Compare trajectories of multiple series on a shared independent domain. 6 data items. Horizontal axis: day-index. Vertical axis: count.",
+  "table" : {
+    "columns" : [
+      "series",
+      "x",
+      "y"
+    ],
+    "rows" : [
+      [
+        "Amber",
+        "1",
+        "6"
+      ],
+      [
+        "Amber",
+        "2",
+        "9"
+      ],
+      [
+        "Amber",
+        "3",
+        "8"
+      ],
+      [
+        "Slate",
+        "1",
+        "11"
+      ],
+      [
+        "Slate",
+        "2",
+        "10"
+      ],
+      [
+        "Slate",
+        "3",
+        "14"
+      ]
+    ]
+  }
+}

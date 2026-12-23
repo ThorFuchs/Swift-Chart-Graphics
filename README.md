@@ -2,9 +2,9 @@
 
 Native charts for prepared data, drawn with Swift Charts and SwiftUI and styled by Swift-Styles. Swift 6.4 · macOS 15+ · iOS 18+.
 
-The package draws 134 chart profiles. Each one has an input contract, checks its data, and gives the same drawing on screen and in a PDF. [Evidence/report.json](Evidence/report.json) lists the state of every profile. There is no release yet, and iOS apps cannot be signed until Swift-Styles renames a folder, see [Limits](Documentation/Limits.md).
+The package draws 134 chart profiles. Each one has an input contract, checks its data, and gives the same drawing on screen and in a PDF. All of them are qualified by [automatic evidence](Documentation/Evidence.md), listed in the [report](Evidence/report.json). The pictures were reviewed by Claude, not yet by a person. There is no release yet, and iOS apps cannot be signed until Swift-Styles renames a folder, see [Limits](Documentation/Limits.md).
 
-[Architecture](Documentation/Architecture.md) · [Profile index](Documentation/Profiles.md) · [Limits](Documentation/Limits.md) · [Plan](Documentation/Plan.md) · [Contracts](Contracts/README.md)
+[Architecture](Documentation/Architecture.md) · [Profile index](Documentation/Profiles.md) · [Evidence](Documentation/Evidence.md) · [Limits](Documentation/Limits.md) · [Plan](Documentation/Plan.md) · [Contracts](Contracts/README.md)
 
 ## First chart
 
@@ -57,8 +57,10 @@ Resolve one `ChartAppearance` per style context and share it. All errors come fr
 swift run chart-gallery                 # the gallery on macOS
 swift run chart-gallery render DIR      # every profile as PNG and PDF, with a report
 swift test                              # portable tests on Linux, all tests on macOS
-python3 Scripts/check-catalog.py        # registry, contracts and evidence
+python3 Scripts/check-catalog.py        # registry and contracts
+python3 Scripts/build-evidence.py verify # is the evidence still about these files?
+python3 -m unittest discover -s Tests/Evidence
 swift run --package-path Examples/Consumer
 ```
 
-A change of a drawing needs new pictures in `Tests/Baselines`, also for the variants `*.macOS-27.0.png` of the CI machine. Draw them with `chart-gallery render`, look at them, copy them, and increase `ChartScene.rendererVersion`.
+A change of a drawing needs new pictures in `Tests/Baselines`, also for the variants `*.macOS-27.0.png` of the CI machine. Draw them with `chart-gallery render`, look at them, copy them, enter their digests in `review.json`, and increase `ChartScene.rendererVersion`.

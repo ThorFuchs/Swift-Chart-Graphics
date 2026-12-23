@@ -50,8 +50,12 @@ struct MarkLayer: ChartContent {
     }
 
     @ChartContentBuilder private func bars(_ bars: [Layer.Bar], _ horizontal: Bool) -> some ChartContent {
-        ForEach(Array(bars.enumerated()), id: \.offset) { _, bar in
-            if horizontal {
+        let seams = StackSeams.overlaps(bars)
+        ForEach(Array(bars.enumerated()), id: \.offset) { index, bar in
+            let seam = seams[index]
+            if seam != (0, 0) {
+                self.stacked(bar, seam, horizontal)
+            } else if horizontal {
                 if let dodge = bar.dodge {
                     BarMark(xStart: .value("Start", bar.start), xEnd: .value("End", bar.end), y: .value("Category", bar.category), height: bar.width.dimension)
                         .position(by: .value("Group", dodge)).foregroundStyle(scene.color(bar.paint))
@@ -68,6 +72,20 @@ struct MarkLayer: ChartContent {
                         .foregroundStyle(scene.color(bar.paint))
                 }
             }
+        }
+    }
+
+    /// A piece of a stack that continues for one point under its neighbour.
+    /// The offsets of Swift Charts belong to the edges on the screen, left and right or top and bottom, not to the first and second value.
+    @ChartContentBuilder private func stacked(_ bar: Layer.Bar, _ seam: (start: Double, end: Double), _ horizontal: Bool) -> some ChartContent {
+        let (low, high) = bar.start <= bar.end ? (seam.start, seam.end) : (seam.end, seam.start)
+        if horizontal {
+            BarMark(xStart: .value("Start", bar.start), xEnd: .value("End", bar.end), y: .value("Category", bar.category), height: bar.width.dimension)
+                .offset(xStart: low, xEnd: high).foregroundStyle(scene.color(bar.paint))
+        } else {
+            // Values grow upwards, points downwards.
+            BarMark(x: .value("Category", bar.category), yStart: .value("Start", bar.start), yEnd: .value("End", bar.end), width: bar.width.dimension)
+                .offset(yStart: -high, yEnd: -low).foregroundStyle(scene.color(bar.paint))
         }
     }
 

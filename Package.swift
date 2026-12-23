@@ -49,7 +49,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
     ] + appleDependencies,
     targets: [
-        .target(name: "ChartGraphicsCore", resources: [.copy("Profiles.json")]),
+        .target(name: "ChartGraphicsCore", resources: [.copy("Profiles.json"), .copy("Contracts.json")]),
         .target(name: "ChartGraphicsStyles", dependencies: [
             .product(name: "DesignTokensCore", package: "Swift-Styles"),
             .product(name: "ColorKit", package: "Swift-Color"),

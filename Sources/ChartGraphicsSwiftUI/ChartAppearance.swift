@@ -15,10 +15,10 @@ public struct ChartAppearance {
     public let theme: ChartTheme
     public let runs: [ResolvedTypography]
     let axisFont: SwiftUI.Font
-    let fill: Color
-    let label: Color
-    let stroke: Color
-    let background: Color
+    let fill: SwiftUI.Color
+    let label: SwiftUI.Color
+    let stroke: SwiftUI.Color
+    let background: SwiftUI.Color
 
     public init(theme: ChartTheme) throws {
         let profile = theme.profile
@@ -50,14 +50,14 @@ public struct ChartAppearance {
         self.theme = theme
         self.runs = runs
         self.axisFont = SwiftUI.Font(native)
-        self.fill = Color(chartRGB: theme.areaFill)
-        self.label = Color(chartRGB: theme.label)
-        self.stroke = Color(chartRGB: theme.stroke)
-        self.background = Color(chartRGB: theme.background)
+        self.fill = SwiftUI.Color(chartRGB: theme.areaFill)
+        self.label = SwiftUI.Color(chartRGB: theme.label)
+        self.stroke = SwiftUI.Color(chartRGB: theme.stroke)
+        self.background = SwiftUI.Color(chartRGB: theme.background)
     }
 }
 
-private extension Color {
+private extension SwiftUI.Color {
     init(chartRGB value: RGBColor) {
         self.init(.sRGB, red: value.red, green: value.green, blue: value.blue, opacity: value.alpha)
     }

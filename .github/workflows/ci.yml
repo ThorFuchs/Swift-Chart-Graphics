@@ -2,9 +2,13 @@ name: Chart Graphics
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   contracts:
@@ -31,3 +35,18 @@ jobs:
       - run: swift test
       - run: swift test -c release
       - run: xcodebuild build -scheme ChartGraphicsExport -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+      - name: Record the Swift Charts interface used for qualification
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          xcrun simctl list devices available > "$RUNNER_TEMP/out/simulators.txt"
+          sw_vers > "$RUNNER_TEMP/out/os.txt"
+          for sdk in macosx iphonesimulator; do
+            root=$(xcrun --sdk $sdk --show-sdk-path)
+            find "$root/System/Library/Frameworks/Charts.framework" -name '*.swiftinterface' | head -1 | xargs -I{} cp {} "$RUNNER_TEMP/out/Charts-$sdk.swiftinterface"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe
+          path: ${{ runner.temp }}/out

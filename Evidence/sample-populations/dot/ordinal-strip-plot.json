@@ -1,0 +1,141 @@
+{
+  "selector": "sample-populations/dot/ordinal-strip-plot",
+  "batch": "CG04",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "run": true,
+    "contract": true,
+    "semantics": true,
+    "accessibility": true,
+    "rendering/standard": true,
+    "renderingIOS/standard": true,
+    "export/standard": true,
+    "style/standard": true,
+    "rendering/editorial": true,
+    "renderingIOS/editorial": true,
+    "export/editorial": true,
+    "style/editorial": true,
+    "rendering/midnight": true,
+    "renderingIOS/midnight": true,
+    "export/midnight": true,
+    "style/midnight": true
+  },
+  "problems": {},
+  "input": "8e926452ec74bc5403c2e03d22b63dab356fb1707bf32f419827e2486ae038d9",
+  "plan": "9003d5afb7814cc6e835c6b52bce7dfc0612f1095bfb97820866f3d2fd88d187",
+  "contexts": {
+    "standard": {
+      "baseline": {
+        "file": "standard.png",
+        "sha256": "590be72a37378320d53d6fb28fb59e5aeb9d909d88bd17584d2066a690e32101"
+      },
+      "png": "590be72a37378320d53d6fb28fb59e5aeb9d909d88bd17584d2066a690e32101",
+      "pdf": "4d4d75172df2338470ca21027d1c33364967bbdee395bf54411e013f676ad0ed",
+      "renderKey": "c66d28f94725d4cec3fdd6f16b5cce6feaeb5732ae46cf9589f358ba5d6adeab",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30078
+        }
+      ],
+      "rasters": [],
+      "words": 9,
+      "pdfBytes": 30084
+    },
+    "editorial": {
+      "baseline": {
+        "file": "editorial.png",
+        "sha256": "590be72a37378320d53d6fb28fb59e5aeb9d909d88bd17584d2066a690e32101"
+      },
+      "png": "590be72a37378320d53d6fb28fb59e5aeb9d909d88bd17584d2066a690e32101",
+      "pdf": "df8a05a97133d6a88fcf59e777a6c0099f38477a805733473a39dcc49de6761f",
+      "renderKey": "cb99b56268eb44c915667fef7ab28c696e1d320700b0509ad71b2edddce965b8",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30078
+        }
+      ],
+      "rasters": [],
+      "words": 9,
+      "pdfBytes": 30084
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.png",
+        "sha256": "96ff23cee983b454d8b97c7803287035a022f75c02e06a8db35154112840973e"
+      },
+      "png": "96ff23cee983b454d8b97c7803287035a022f75c02e06a8db35154112840973e",
+      "pdf": "56137fefe77da8c414e7a40f76adbc1927ab4138c744ae721cf42985630c3864",
+      "renderKey": "c6a653d8108bbbbffa2869cc7e40e797fd96ce7b5ba883e15771c4ccc7389b45",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30078
+        }
+      ],
+      "rasters": [],
+      "words": 9,
+      "pdfBytes": 30091
+    }
+  },
+  "keys": null,
+  "review": {
+    "by": "Claude, from the pictures at 480 × 270 px",
+    "kind": "model",
+    "date": "2026-12-23",
+    "human": null
+  },
+  "accessibility": {
+    "items": 4,
+    "tableRows": 4,
+    "audioGraph": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "category as number": "schema",
+      "category empty": "schema",
+      "category missing": "schema",
+      "context unit missing": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "no rows": "schema",
+      "value as text": "schema",
+      "value missing": "schema"
+    }
+  },
+  "diagnostics": [
+    {
+      "kind": "convention",
+      "message": "categories follow their first appearance in the input"
+    }
+  ],
+  "limits": [],
+  "source": {
+    "commit": "3d7509119f4c72ef7ed4a4f80f2382e3886b0b70",
+    "sources": "a64042b53edf2b60e608b2b71f767bd4c7b0ff03c94b788dac35879baadfbef0",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51415694866",
+    "systems": {
+      "macOS": "Version 27.0.1 (Build 26A434)",
+      "iOS simulator": "Version 27.2 (Build 24B8117)"
+    },
+    "styleRevision": "97ef93e4a77dd6d27c8fa0210e838748645e915f",
+    "rendererVersion": "2"
+  }
+}

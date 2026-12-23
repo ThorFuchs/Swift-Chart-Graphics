@@ -1,0 +1,137 @@
+{
+  "selector": "multivariate-observations/scatter/xy-scatter",
+  "batch": "CG04",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "run": true,
+    "contract": true,
+    "semantics": true,
+    "accessibility": true,
+    "rendering/standard": true,
+    "renderingIOS/standard": true,
+    "export/standard": true,
+    "style/standard": true,
+    "rendering/editorial": true,
+    "renderingIOS/editorial": true,
+    "export/editorial": true,
+    "style/editorial": true,
+    "rendering/midnight": true,
+    "renderingIOS/midnight": true,
+    "export/midnight": true,
+    "style/midnight": true
+  },
+  "problems": {},
+  "input": "20f035e890f523ab4fa68deb72613552840974edafdf665bebcb4dbcfe876c63",
+  "plan": "4dc0463634b6d9e22290b7e278792fd4cd4a3620927e05d921953363e094a1c8",
+  "contexts": {
+    "standard": {
+      "baseline": {
+        "file": "standard.png",
+        "sha256": "c22c48f2b74656c9cf03161b33a0213de027e961ef7d670c0d168cdffd5ee83b"
+      },
+      "png": "c22c48f2b74656c9cf03161b33a0213de027e961ef7d670c0d168cdffd5ee83b",
+      "pdf": "ad16add616a9c173d8ef4a792477395b2c6dc2dae6ed0288520250d0e0dcf30a",
+      "renderKey": "62d81f5aa219e2e34304a7917252c413f73ee75ce678d6581feda472794e23c0",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 29811
+        }
+      ],
+      "rasters": [],
+      "words": 12,
+      "pdfBytes": 30140
+    },
+    "editorial": {
+      "baseline": {
+        "file": "editorial.png",
+        "sha256": "c22c48f2b74656c9cf03161b33a0213de027e961ef7d670c0d168cdffd5ee83b"
+      },
+      "png": "c22c48f2b74656c9cf03161b33a0213de027e961ef7d670c0d168cdffd5ee83b",
+      "pdf": "eed1ab44e2711d77132effc9a8251dd93ba7056adf517def407ca3c8670cb6b2",
+      "renderKey": "6c14449724edc526f20e5b7ea0e6babd8791b7fd1c62992b67fb41eb43621251",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 29811
+        }
+      ],
+      "rasters": [],
+      "words": 12,
+      "pdfBytes": 30135
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.png",
+        "sha256": "239124d08b1f9b492dae0ceeea10ff71b9e0687c2b84356c60b9b63f78b8eea8"
+      },
+      "png": "239124d08b1f9b492dae0ceeea10ff71b9e0687c2b84356c60b9b63f78b8eea8",
+      "pdf": "753865229df860f91ed5dfb417928106829b0c9a586b200cd1141851fd25a7fb",
+      "renderKey": "31cdaf5cc0b711e1948adbcc1f376af8548c23db19e74e2dc5f0b5a8f788c9fd",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 29811
+        }
+      ],
+      "rasters": [],
+      "words": 12,
+      "pdfBytes": 30148
+    }
+  },
+  "keys": null,
+  "review": {
+    "by": "Claude, from the pictures at 480 × 270 px",
+    "kind": "model",
+    "date": "2026-12-23",
+    "human": null
+  },
+  "accessibility": {
+    "items": 6,
+    "tableRows": 6,
+    "audioGraph": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "context xUnit missing": "schema",
+      "context yUnit missing": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row only": "schema",
+      "no rows": "schema",
+      "x as text": "schema",
+      "x missing": "schema",
+      "y as text": "schema",
+      "y missing": "schema"
+    }
+  },
+  "diagnostics": [],
+  "limits": [],
+  "source": {
+    "commit": "3d7509119f4c72ef7ed4a4f80f2382e3886b0b70",
+    "sources": "a64042b53edf2b60e608b2b71f767bd4c7b0ff03c94b788dac35879baadfbef0",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51415694866",
+    "systems": {
+      "macOS": "Version 27.0.1 (Build 26A434)",
+      "iOS simulator": "Version 27.2 (Build 24B8117)"
+    },
+    "styleRevision": "97ef93e4a77dd6d27c8fa0210e838748645e915f",
+    "rendererVersion": "2"
+  }
+}

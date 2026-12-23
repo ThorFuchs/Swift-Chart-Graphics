@@ -1,0 +1,161 @@
+{
+  "selector": "indexed-series/financial/renko-price-chart",
+  "batch": "CG08",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "run": true,
+    "contract": true,
+    "semantics": true,
+    "accessibility": true,
+    "rendering/standard": true,
+    "renderingIOS/standard": true,
+    "export/standard": true,
+    "style/standard": true,
+    "rendering/editorial": true,
+    "renderingIOS/editorial": true,
+    "export/editorial": true,
+    "style/editorial": true,
+    "rendering/midnight": true,
+    "renderingIOS/midnight": true,
+    "export/midnight": true,
+    "style/midnight": true,
+    "rendering/keys": true
+  },
+  "problems": {},
+  "input": "52e54467e81de088a3555b80c01ee295cec329bed5f49df3b10bcc5335c8c766",
+  "plan": "df298c46a103c7096597e46978e0f79bf5600557c5314597ca0f5fd18877cd86",
+  "contexts": {
+    "standard": {
+      "baseline": {
+        "file": "standard.png",
+        "sha256": "0d5b239bcac17bb18d4ab68b8d6b9e7f7b6cf9ab05a78c0da5577b398f39ad9a"
+      },
+      "png": "0d5b239bcac17bb18d4ab68b8d6b9e7f7b6cf9ab05a78c0da5577b398f39ad9a",
+      "pdf": "9bf825f4beb63ee215bad30602796bd6a9c4511061f4487423bfcea1e0639d77",
+      "renderKey": "2cbbdb1c6754460ac5b6999dec929ad2a9192e523c1aa1522a45e0696b65f3f3",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30329
+        }
+      ],
+      "rasters": [],
+      "words": 31,
+      "pdfBytes": 30674
+    },
+    "editorial": {
+      "baseline": {
+        "file": "editorial.png",
+        "sha256": "0d5b239bcac17bb18d4ab68b8d6b9e7f7b6cf9ab05a78c0da5577b398f39ad9a"
+      },
+      "png": "0d5b239bcac17bb18d4ab68b8d6b9e7f7b6cf9ab05a78c0da5577b398f39ad9a",
+      "pdf": "1f0a4a3d9d6850ed3cb4fe28f51e41608b24e40140cadf47bb1baa5e7c421f13",
+      "renderKey": "edcca3f497ca28958da85038bd911405456882531652e661ff68f899edd63616",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30329
+        }
+      ],
+      "rasters": [],
+      "words": 31,
+      "pdfBytes": 30685
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.png",
+        "sha256": "cc3cbccf2c0fc94eedaa4277622cef4b827b1634787bcf458717c26dfda0ae75"
+      },
+      "png": "cc3cbccf2c0fc94eedaa4277622cef4b827b1634787bcf458717c26dfda0ae75",
+      "pdf": "f50b78ba54f8b9f06539a6822fc3e189d13764077ca8e49e1d1f0095edf0e901",
+      "renderKey": "1870039e7f0e0b15e82e59b4cf5bb3f9f97862e7a446d9acd22a08d19ab7d6fa",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30329
+        }
+      ],
+      "rasters": [],
+      "words": 31,
+      "pdfBytes": 30686
+    }
+  },
+  "keys": {
+    "file": "keys.png",
+    "sha256": "c444682de19b408bc9c0cead46a741e86145c21f0bd1570da42514289e025875"
+  },
+  "review": {
+    "by": "Claude, from the pictures at 480 × 270 px",
+    "kind": "model",
+    "date": "2026-12-23",
+    "human": null
+  },
+  "accessibility": {
+    "items": 4,
+    "tableRows": 4,
+    "audioGraph": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "brick 1e308": "schema",
+      "brick as text": "schema",
+      "brick missing": "schema",
+      "brick negative": "schema",
+      "brick one million": "order",
+      "brick plus one half": "schema",
+      "close 1e308": "range",
+      "close as text": "schema",
+      "close missing": "schema",
+      "close negative": "range",
+      "close one million": "range",
+      "close plus one half": "range",
+      "close zero": "range",
+      "context brickSize missing": "schema",
+      "context brickSize other text": "declaration",
+      "context priceBasis missing": "schema",
+      "context reversalRule missing": "schema",
+      "context unit missing": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row repeated": "order",
+      "no rows": "schema",
+      "open 1e308": "range",
+      "open as text": "schema",
+      "open missing": "schema",
+      "open negative": "range",
+      "open one million": "range",
+      "open plus one half": "range",
+      "open zero": "range",
+      "rows reversed": "order"
+    }
+  },
+  "diagnostics": [],
+  "limits": [],
+  "source": {
+    "commit": "3d7509119f4c72ef7ed4a4f80f2382e3886b0b70",
+    "sources": "a64042b53edf2b60e608b2b71f767bd4c7b0ff03c94b788dac35879baadfbef0",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51415694866",
+    "systems": {
+      "macOS": "Version 27.0.1 (Build 26A434)",
+      "iOS simulator": "Version 27.2 (Build 24B8117)"
+    },
+    "styleRevision": "97ef93e4a77dd6d27c8fa0210e838748645e915f",
+    "rendererVersion": "2"
+  }
+}

@@ -387,9 +387,13 @@ private struct AxisTitles: ViewModifier {
     let y: AnyView?
 
     /// Even an empty title takes room from the plot, so there is none without text.
+    /// Swift Charts draws two native titles in a random order. The upper one therefore only keeps its room,
+    /// and its text is drawn after the chart at the same place. So the text of a PDF always has the same order.
     func body(content: Content) -> some View {
         switch (x, y) {
-        case (let x?, let y?): content.chartXAxisLabel(position: .bottom, alignment: .center) { x }.chartYAxisLabel(position: .top, alignment: .leading) { y }
+        case (let x?, let y?):
+            content.chartXAxisLabel(position: .bottom, alignment: .center) { x }.chartYAxisLabel(position: .top, alignment: .leading) { y.hidden() }
+                .overlay(alignment: .topLeading) { y.allowsHitTesting(false) }
         case (let x?, nil): content.chartXAxisLabel(position: .bottom, alignment: .center) { x }
         case (nil, let y?): content.chartYAxisLabel(position: .top, alignment: .leading) { y }
         case (nil, nil): content

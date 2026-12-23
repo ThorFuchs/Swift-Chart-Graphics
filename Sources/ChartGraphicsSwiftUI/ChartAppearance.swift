@@ -37,13 +37,20 @@ public struct ChartAppearance {
     let faces: [TextRole: Face]
 
     public init(theme: ChartTheme) throws {
+        let catalog = try FontCatalog.bundled()
+        try self.init(theme: theme, bindings: theme.profile.fontBindings()) { id in
+            try catalog.runtimeFamilies.flatMap(\.faces).first { $0.faceID.rawValue == id }.map { try catalog.url(of: $0) }
+        }
+    }
+
+    /// `file` finds the file of a face, or nothing when its pack is not installed. Tests leave faces out.
+    init(theme: ChartTheme, bindings: FontBindings, file: (String) throws -> URL?) throws {
         let profile = theme.profile
         let rich = try profile.resolver().resolve(context: theme.context.modifiers)
         let runs = try rich.resolveTypography(
             roles: theme.bindings.typographyRoles,
-            bindings: profile.fontBindings(), resolver: FaceResolver.bundled()
+            bindings: bindings, resolver: FaceResolver.bundled()
         )
-        let catalog = try FontCatalog.bundled()
         // Every role is verified. Roles that share a face share its bytes.
         var files: [String: CTFontDescriptor] = [:]
         var faces: [TextRole: Face] = [:]
@@ -53,10 +60,7 @@ public struct ChartAppearance {
             let face = run.face
             let key = "\(face.sha256)#\(face.faceIndex)"
             if files[key] == nil {
-                guard let entry = catalog.runtimeFamilies.flatMap(\.faces).first(where: { $0.faceID.rawValue == face.faceID }) else {
-                    throw ChartThemeError.unverifiedFace(path.description)
-                }
-                let url = try catalog.url(of: entry)
+                guard let url = try file(face.faceID) else { throw ChartThemeError.unverifiedFace(path.description) }
                 files[key] = try Self.descriptor(Data(contentsOf: url), url: url, sha256: face.sha256, index: Int(face.faceIndex), role: path.description)
             }
             guard let descriptor = files[key] else { throw ChartThemeError.unverifiedFace(path.description) }

@@ -1,0 +1,4718 @@
+{
+  "entries" : [
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 3.552713678800501e-15,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 19.281584,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 55837,
+      "pdfMilliseconds" : 71.865542,
+      "planMilliseconds" : 33.60725,
+      "renderKey" : "febed5ca76f61bef3790e04654032a51ed076861c8a05825d4eefe3048b5af17",
+      "selector" : "keyed-measures/bar/diverging-bar"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.371666,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 56066,
+      "pdfMilliseconds" : 6.510292,
+      "planMilliseconds" : 1.655083,
+      "renderKey" : "9c1631783b4ff8214c572a4cf9c6e82b91acaa405353595b0d052b48278829c9",
+      "selector" : "keyed-measures/bar/diverging-stacked-bar"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal",
+        "horizontal"
+      ],
+      "deviation" : 1.4210854715202004e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 10.986708,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30193,
+      "pdfMilliseconds" : 9.649209,
+      "planMilliseconds" : 0.173916,
+      "renderKey" : "966ec2028f3675ede98f7077216b3b973ee6a4f55bef26ab463354d784eb6e8e",
+      "selector" : "keyed-measures/bar/faceted-category-column"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.702541,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30666,
+      "pdfMilliseconds" : 6.6405,
+      "planMilliseconds" : 0.311166,
+      "renderKey" : "707240d3190c5d48412720624b1f7a80994fad50a10dc33969cd8efe0ed2c5a4",
+      "selector" : "keyed-measures/bar/grouped-column"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.974333,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30610,
+      "pdfMilliseconds" : 5.707542,
+      "planMilliseconds" : 0.177458,
+      "renderKey" : "17ab940761d355bc237fbc49b54db3e4c44eb50e27a9558f29924adf397bd032",
+      "selector" : "keyed-measures/bar/horizontal-ranked-bar"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.273208,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30941,
+      "pdfMilliseconds" : 6.086666,
+      "planMilliseconds" : 0.237292,
+      "renderKey" : "f99c6ac462b22cbc3d12752696e578dd932f33a6e48db8376277f8e1fc374530",
+      "selector" : "keyed-measures/bar/horizontal-stacked-composition"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.08275,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30939,
+      "pdfMilliseconds" : 5.894458,
+      "planMilliseconds" : 0.281,
+      "renderKey" : "1a9da245a33fa83604f1958877e73f906ad73816c4f35bf5923b34400536480e",
+      "selector" : "keyed-measures/bar/horizontal-stacked-proportion"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.276833,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31288,
+      "pdfMilliseconds" : 6.116458,
+      "planMilliseconds" : 0.212834,
+      "renderKey" : "5586dd62e9510dc2642952e774ac4160491414df4543eedec0c3a57a7d2360fe",
+      "selector" : "keyed-measures/bar/overlapping-category-bars"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.925,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30358,
+      "pdfMilliseconds" : 7.032583,
+      "planMilliseconds" : 0.28925,
+      "renderKey" : "d604966fff37711fb81bb45deea7464dcbdecfa25c1c187607c52b7a65b88fe5",
+      "selector" : "keyed-measures/bar/pictorial-magnitude-bar"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.531709,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 56052,
+      "pdfMilliseconds" : 7.427708,
+      "planMilliseconds" : 0.251334,
+      "renderKey" : "2ab4725fee9dfcf3519319cdd0f39641880492daff71337d300f398ddf1a9653",
+      "selector" : "keyed-measures/bar/population-pyramid"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.734792,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30687,
+      "pdfMilliseconds" : 5.633708,
+      "planMilliseconds" : 0.268166,
+      "renderKey" : "9f3ca394b63aec5012ab88cd8934d7d518d159907d2f00a1db5b130941ac4ec5",
+      "selector" : "keyed-measures/bar/stacked-absolute-column"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.239375,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31163,
+      "pdfMilliseconds" : 6.053541,
+      "planMilliseconds" : 0.258542,
+      "renderKey" : "aa07f5eb2c73e6200e06bc7d9d9b8882426ca9260c182c7135164005618b1967",
+      "selector" : "keyed-measures/bar/stacked-proportion-column"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.880166,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30582,
+      "pdfMilliseconds" : 5.805625,
+      "planMilliseconds" : 0.182083,
+      "renderKey" : "7ad413a8d6ab029dc811de2982063840121a5d9ee68ed861de3291e54c69ddb6",
+      "selector" : "keyed-measures/bar/vertical-category-column"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.573875,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31009,
+      "pdfMilliseconds" : 6.589875,
+      "planMilliseconds" : 0.214958,
+      "renderKey" : "7b087aa28745e5ab998fa5d3470a4977e7d6fe7113093814a677328d31831113",
+      "selector" : "keyed-measures/bullet/target-bullet"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 6.4065,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30690,
+      "pdfMilliseconds" : 4.368667,
+      "planMilliseconds" : 0.281292,
+      "renderKey" : "84d8b9264054164a8566b4d1be2366c7a6753cb1316fdf052c5834ec20407177",
+      "selector" : "keyed-measures/composition/concentric-ring-composition"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 5.723083,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 29928,
+      "pdfMilliseconds" : 2.976709,
+      "planMilliseconds" : 0.235166,
+      "renderKey" : "0c41210eb3c832d3edcd81e802322eb5b57015fad077e1f562896d6f357f1a6f",
+      "selector" : "keyed-measures/composition/radial-part-to-whole"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 3.552713678800501e-15,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 10.097584,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 55714,
+      "pdfMilliseconds" : 8.840917,
+      "planMilliseconds" : 0.285125,
+      "renderKey" : "d825bc58e8a613464558cdf285c1e519c53859f94039a529d37af43a371f609e",
+      "selector" : "keyed-measures/dot/category-change-arrow"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.945375,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 29962,
+      "pdfMilliseconds" : 5.597667,
+      "planMilliseconds" : 0.177625,
+      "renderKey" : "428dcdc10275e7be2145b33208078de47266de724bdd0673423ffb6cb481909d",
+      "selector" : "keyed-measures/dot/category-dot"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.3275,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30387,
+      "pdfMilliseconds" : 6.118458,
+      "planMilliseconds" : 0.238209,
+      "renderKey" : "8afb5efe7d410506c949dd2c76dc533806e49c9964fa58d08a8d7f5536d9215c",
+      "selector" : "keyed-measures/dot/category-range-comparison"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.092166,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30025,
+      "pdfMilliseconds" : 5.891208,
+      "planMilliseconds" : 0.164125,
+      "renderKey" : "acda1cd5f8bd29065f7e48b24ddfd64dc69771a06249d0137c8a59d0fad8dc02",
+      "selector" : "keyed-measures/dot/lollipop-comparison"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 3.552713678800501e-15,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.849792,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30225,
+      "pdfMilliseconds" : 5.490375,
+      "planMilliseconds" : 0.244417,
+      "renderKey" : "a410e04314ba72b752ef162065745651973c9e5ce24b4cac86bad3a85aeca96e",
+      "selector" : "keyed-measures/dot/point-interval-estimate"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.374375,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30437,
+      "pdfMilliseconds" : 6.674208,
+      "planMilliseconds" : 0.37975,
+      "renderKey" : "5c1361647466dd1952dbb0daa2f1ae6bbac2921e2f5d89c9e4425a95b0815d64",
+      "selector" : "keyed-measures/marimekko/marimekko"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+        {
+          "kind" : "missing",
+          "message" : "the bins cover 180 of 360 degrees; the rest is not supplied"
+        }
+      ],
+      "imageMilliseconds" : 7.472917,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30515,
+      "pdfMilliseconds" : 5.27625,
+      "planMilliseconds" : 0.332459,
+      "renderKey" : "46169c59c6e9b6276cf355237d4c6103c616219adf77b693723d177a98f666d6",
+      "selector" : "keyed-measures/polar-area/directional-frequency-rose"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.42625,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31000,
+      "pdfMilliseconds" : 5.017125,
+      "planMilliseconds" : 0.267917,
+      "renderKey" : "92c013b11f5ae44eff8b5528c8adf1a47145b3b8d7852f7cc8dab8a288fbbb05",
+      "selector" : "keyed-measures/polar-area/radial-rose-area"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 6.55175,
+      "items" : 6,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31091,
+      "pdfMilliseconds" : 4.100708,
+      "planMilliseconds" : 0.400958,
+      "renderKey" : "238a16551c4bb2df34ede5d241d5b250fcdc1a54b8934ebbbe62119191233eb3",
+      "selector" : "keyed-measures/seat-layout/prepared-semicircular-seat-map"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.502042,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 29627,
+      "pdfMilliseconds" : 5.272959,
+      "planMilliseconds" : 0.218875,
+      "renderKey" : "31927d6bcd57be3e7d03271e78c2205aaf50858a94ffdf71c0a9f03d9a317f22",
+      "selector" : "keyed-measures/unit/isotype-unit"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 6.043125,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 29771,
+      "pdfMilliseconds" : 3.311458,
+      "planMilliseconds" : 0.174708,
+      "renderKey" : "8d6b1912307a1c57f9d6153205af562d178dbdccb5802b40cccdb38cb181aa10",
+      "selector" : "keyed-measures/unit/waffle-composition"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.914083,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31672,
+      "pdfMilliseconds" : 5.521959,
+      "planMilliseconds" : 0.226666,
+      "renderKey" : "8486749f276533007df7e6e918c7d2b6c80e73f15b00cbed833e3085abe763ca",
+      "selector" : "keyed-measures/unit-subset/count-proportion-unit-strip"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.154,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30863,
+      "pdfMilliseconds" : 5.939625,
+      "planMilliseconds" : 0.376167,
+      "renderKey" : "7bd6467dbf8480237dd9ba83a9d0d61d8ff6a05f142590be0fe3b9206d8e00d7",
+      "selector" : "sample-populations/box/grouped-sample-boxplot"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 1.4210854715202004e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.4735,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30663,
+      "pdfMilliseconds" : 6.145125,
+      "planMilliseconds" : 0.222292,
+      "renderKey" : "61710d9e9685d7872f5456303b47a94f79b9962f633c32a4056978d8a1a1d1c1",
+      "selector" : "sample-populations/box/prepared-boxplot"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.671375,
+      "items" : 6,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30253,
+      "pdfMilliseconds" : 7.42625,
+      "planMilliseconds" : 0.419417,
+      "renderKey" : "ed5830ffe86f44b844ed29a078471826ac0ce47d93ce00b2ca1c97b360ddce37",
+      "selector" : "sample-populations/density/overlapping-density-curves"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.023125,
+      "items" : 6,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 32063,
+      "pdfMilliseconds" : 5.58375,
+      "planMilliseconds" : 0.335083,
+      "renderKey" : "58b2c4fef6c8ec2cb8a5871a4787be77a24eeac759d14aec86158a4d4f309b2d",
+      "selector" : "sample-populations/density/ridgeline-density"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.540792,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30112,
+      "pdfMilliseconds" : 5.218666,
+      "planMilliseconds" : 0.206291,
+      "renderKey" : "cddcfd6137122864167fbdea56d41bf1581831b2d4d94fdd092bb507fdc0c4bb",
+      "selector" : "sample-populations/density/violin-density"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.304417,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31554,
+      "pdfMilliseconds" : 4.864083,
+      "planMilliseconds" : 0.22775,
+      "renderKey" : "cb1f1bbaf736c1d6dc49d1f486114f70954184cfbf0a02565d98c73b69b8077a",
+      "selector" : "sample-populations/directional/directional-frequency-rose"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 1.4210854715202004e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.468208,
+      "items" : 8,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30639,
+      "pdfMilliseconds" : 6.424375,
+      "planMilliseconds" : 0.2665,
+      "renderKey" : "76c3d0dedcb22b50df3952e9bab05f1b6c68dfe42df31a8978907309b8701a5a",
+      "selector" : "sample-populations/dot/grouped-strip-with-summary"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+        {
+          "kind" : "convention",
+          "message" : "categories follow their first appearance in the input"
+        }
+      ],
+      "imageMilliseconds" : 8.371333,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30047,
+      "pdfMilliseconds" : 5.841917,
+      "planMilliseconds" : 0.199084,
+      "renderKey" : "67bff8617fb29d9d8b14ab005802a52d707a153ddcf661e5d508ae1b03828088",
+      "selector" : "sample-populations/dot/ordinal-strip-plot"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.649875,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30306,
+      "pdfMilliseconds" : 6.128083,
+      "planMilliseconds" : 0.209583,
+      "renderKey" : "aeeafae5151bdf144d892355fab274fa6930fa8ff9470ab42aafc82df8105314",
+      "selector" : "sample-populations/estimate-interval/forest-effect-interval"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 1.4210854715202004e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.005417,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30556,
+      "pdfMilliseconds" : 6.78275,
+      "planMilliseconds" : 0.277708,
+      "renderKey" : "29f6ccd1899738e96061df38140b313bed3d4796b1dfec2863f3c9e89c5f7d09",
+      "selector" : "sample-populations/estimate-interval/mean-error-band"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.953208,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30313,
+      "pdfMilliseconds" : 5.764167,
+      "planMilliseconds" : 0.198125,
+      "renderKey" : "708fe9c35639c1f75bd07b5ea75da2079dfef59e252141c5ffe987b20198de2c",
+      "selector" : "sample-populations/estimate-interval/point-interval-estimate"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.763458,
+      "items" : 5,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31783,
+      "pdfMilliseconds" : 5.461167,
+      "planMilliseconds" : 0.207375,
+      "renderKey" : "b68bf2971aade45f2b0a7303d9dcfa4f97e7f5aa8293289b5c3a50b59d143760",
+      "selector" : "sample-populations/histogram/barcode-distribution"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+        {
+          "kind" : "convention",
+          "message" : "a fraction holds until the next threshold; nothing is interpolated between thresholds"
+        }
+      ],
+      "imageMilliseconds" : 8.326958,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30238,
+      "pdfMilliseconds" : 6.109791,
+      "planMilliseconds" : 0.243834,
+      "renderKey" : "0b3d463b64650342141139ae8342e5787f7c49d11b5370616e7143f761f1dcac",
+      "selector" : "sample-populations/histogram/cumulative-distribution"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 10.077458,
+      "items" : 6,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30839,
+      "pdfMilliseconds" : 7.978167,
+      "planMilliseconds" : 0.317541,
+      "renderKey" : "75fda95b37e0ef6e4da02b7753ed6e7e3250c1acf1d5be5b1b6c2d93618e3ec9",
+      "selector" : "sample-populations/histogram/empirical-cdf"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 1.4210854715202004e-14,
+      "diagnostics" : [
+        {
+          "kind" : "comparability",
+          "message" : "group totals differ (A 6, B 7); compare counts with care"
+        }
+      ],
+      "imageMilliseconds" : 9.108583,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30625,
+      "pdfMilliseconds" : 7.30675,
+      "planMilliseconds" : 0.417458,
+      "renderKey" : "f5615a2ca26b2738a166fc7a146ea8f1d7c61c2b2989cee8379eb940c90ce144",
+      "selector" : "sample-populations/histogram/overlapping-frequency-histogram"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.133917,
+      "items" : 5,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 55575,
+      "pdfMilliseconds" : 7.6575,
+      "planMilliseconds" : 0.2475,
+      "renderKey" : "ab7e14cebc4943e96601eea9f80ab569581d8bf82f7f6fd65ba46a6a825778b9",
+      "selector" : "sample-populations/histogram/prebinned-frequency"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 1.4210854715202004e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.094041,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30759,
+      "pdfMilliseconds" : 6.961125,
+      "planMilliseconds" : 0.3165,
+      "renderKey" : "c986b4427234ff75ac1c8ddf8f7687a254fa4dab6bc061a77918c79f0e001ffd",
+      "selector" : "sample-populations/histogram/relative-frequency-histogram"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal",
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 11.54475,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 55376,
+      "pdfMilliseconds" : 10.1525,
+      "planMilliseconds" : 0.268708,
+      "renderKey" : "d4f62086e3aa7912d8b97f768f0bbe0cc299c26cf2567bc6cd27493ac8a596b2",
+      "selector" : "sample-populations/histogram/repeated-histograms"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.136709,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 55708,
+      "pdfMilliseconds" : 7.66075,
+      "planMilliseconds" : 0.291541,
+      "renderKey" : "13deefca773c4baa571ece64277d9bfc3f29ae19046783d33f6cb47e35886217",
+      "selector" : "sample-populations/histogram/sample-frequency-histogram"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.641833,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30114,
+      "pdfMilliseconds" : 7.623666,
+      "planMilliseconds" : 0.333125,
+      "renderKey" : "026d0fd24d5d7948e9113038b1ef6c85f41ab6aec2deefad2f0a93ab5f55d2c1",
+      "selector" : "sample-populations/histogram/stacked-frequency-histogram"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.815875,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30344,
+      "pdfMilliseconds" : 6.758792,
+      "planMilliseconds" : 0.318292,
+      "renderKey" : "3d60fc532f4aafc08bf4201efd040761fce6cf6f40ffc5ea4d1201e7c25bcac3",
+      "selector" : "sample-populations/histogram/variable-width-density-histogram"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.779334,
+      "items" : 5,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 55971,
+      "pdfMilliseconds" : 8.239708,
+      "planMilliseconds" : 0.338167,
+      "renderKey" : "b0d64980c093399be9a6ec5c414be4d612d4e82a6b8df5ffed31b30e430773b0",
+      "selector" : "sample-populations/model-diagnostic/empirical-theoretical-density"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.307375,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 32016,
+      "pdfMilliseconds" : 7.167583,
+      "planMilliseconds" : 0.223042,
+      "renderKey" : "6f47aa2efe04373db6e6e8daf5c75ca4a65d93b31be19f5d955909482d561d24",
+      "selector" : "sample-populations/quantile/quantile-quantile"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.61275,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 55819,
+      "pdfMilliseconds" : 7.059291,
+      "planMilliseconds" : 0.3285,
+      "renderKey" : "697d38f29fc411083de7db010810075acf7d8f2474c6c921b2bee7df355d5049",
+      "selector" : "sample-populations/scatter/rectangular-binned-bubble"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.372834,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30021,
+      "pdfMilliseconds" : 5.959875,
+      "planMilliseconds" : 0.204958,
+      "renderKey" : "bb885fe41207f9516687edea7ed3b48773e635495458fc955500a98fddd0c0b7",
+      "selector" : "sample-populations/unit/stacked-observation-dots"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.140916,
+      "items" : 6,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31395,
+      "pdfMilliseconds" : 7.227584,
+      "planMilliseconds" : 0.328875,
+      "renderKey" : "3aa83940eb982cec5276ea6506894da75e8ec92508fc194c3145eb13daa41f67",
+      "selector" : "multivariate-observations/parallel-coordinates/parallel-coordinate-profile"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.91275,
+      "items" : 6,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31165,
+      "pdfMilliseconds" : 5.636125,
+      "planMilliseconds" : 0.347042,
+      "renderKey" : "61f9589d7ffd2aa6d43a21ef5ca50accbc4066eabbb2d7fc9210d1989d19f5e3",
+      "selector" : "multivariate-observations/radar/radar-profile"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.762542,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30276,
+      "pdfMilliseconds" : 6.828833,
+      "planMilliseconds" : 0.23925,
+      "renderKey" : "48ef3f11defb6bef2fca759aa28f247cfaafbb57028977bd55cf9bedbc8d721e",
+      "selector" : "multivariate-observations/scatter/bounded-observation-zones"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.317625,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 60995,
+      "pdfMilliseconds" : 8.342208,
+      "planMilliseconds" : 0.328,
+      "renderKey" : "93a342ea0254a2e3c8879d43d94056781019905febcfa6802ddbeecc842bc58e",
+      "selector" : "multivariate-observations/scatter/diverging-color-scatter"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal",
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 11.249458,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30190,
+      "pdfMilliseconds" : 9.740167,
+      "planMilliseconds" : 0.176375,
+      "renderKey" : "1a80971512d052a38bd8da20d31773c943f65bd26a826ef43a41339a774d7bc9",
+      "selector" : "multivariate-observations/scatter/faceted-scatter"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.069792,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30023,
+      "pdfMilliseconds" : 6.960834,
+      "planMilliseconds" : 0.233541,
+      "renderKey" : "bf08e218cfc0741cbb3b4f12d4fdf3ca06c8e16989ea0e256d88d83dd9e36347",
+      "selector" : "multivariate-observations/scatter/grouped-scatter"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.297458,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+          {
+            "height" : 96,
+            "width" : 96
+          },
+          {
+            "height" : 96,
+            "width" : 96
+          }
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 35477,
+      "pdfMilliseconds" : 7.462542,
+      "planMilliseconds" : 0.470459,
+      "renderKey" : "dc5317cc67cf7bbad468a10140455bf13162cb2adb8995ac85aa1dc845b700a6",
+      "selector" : "multivariate-observations/scatter/image-scatter"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.234708,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30932,
+      "pdfMilliseconds" : 4.696958,
+      "planMilliseconds" : 0.252208,
+      "renderKey" : "753363672e0750eecd482715b4e419fd11a28ad99f033d8738e02be5580290a6",
+      "selector" : "multivariate-observations/scatter/polar-position-scatter"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.322959,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30933,
+      "pdfMilliseconds" : 7.461916,
+      "planMilliseconds" : 0.260417,
+      "renderKey" : "59b652035e2adf260279948a1935843e98f7731c1cb24b811e95e4ea3bd54872",
+      "selector" : "multivariate-observations/scatter/proportional-area-bubble"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+        {
+          "kind" : "convention",
+          "message" : "a value equal to its reference counts as above it"
+        }
+      ],
+      "imageMilliseconds" : 9.075458,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30197,
+      "pdfMilliseconds" : 7.194959,
+      "planMilliseconds" : 0.250542,
+      "renderKey" : "813e4ec8663e052c7b8f6075cb053835b1ae24550a0f45f474d2678358e56d49",
+      "selector" : "multivariate-observations/scatter/quadrant-reference-scatter"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.310292,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 29466,
+      "pdfMilliseconds" : 6.872,
+      "planMilliseconds" : 0.2395,
+      "renderKey" : "1d5f5e29f5a5686f692a37fc2fd905425726533b7a9be23dd6d5ec5fb96070be",
+      "selector" : "multivariate-observations/scatter/text-scatter"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.755583,
+      "items" : 6,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30028,
+      "pdfMilliseconds" : 6.41625,
+      "planMilliseconds" : 0.241125,
+      "renderKey" : "ca9384b3f43c696a46921ee3926613115af35e405fe1683ea8d315d963c95e82",
+      "selector" : "multivariate-observations/scatter/xy-scatter"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.241792,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30286,
+      "pdfMilliseconds" : 4.656917,
+      "planMilliseconds" : 0.284292,
+      "renderKey" : "85288df264bd6e24889fc8fdb3de6b5b68b511212dc0de265690951437f63437",
+      "selector" : "multivariate-observations/ternary/ternary-composition"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.029875,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 55690,
+      "pdfMilliseconds" : 7.401583,
+      "planMilliseconds" : 0.2475,
+      "renderKey" : "4005c41e01ada608d4e6870c0833e2a695c60b8597c12622e82168b12066d226",
+      "selector" : "multivariate-observations/vector-arrows/paired-displacement-arrows"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 1.4210854715202004e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.337333,
+      "items" : 6,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31940,
+      "pdfMilliseconds" : 4.984292,
+      "planMilliseconds" : 0.38175,
+      "renderKey" : "70f2af223e77bd8e1a003a613c687223fc40fc256e8a49754ce90ea480906cbf",
+      "selector" : "indexed-series/area/centered-streamgraph"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal",
+        "horizontal"
+      ],
+      "deviation" : 1.4210854715202004e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 12.290542,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30749,
+      "pdfMilliseconds" : 10.792458,
+      "planMilliseconds" : 0.264792,
+      "renderKey" : "32bf0f563f50bd1577623f7793cb36fb155284bdc97fb1234996b590aef9cb3a",
+      "selector" : "indexed-series/area/faceted-area-series"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+        {
+          "kind" : "missing",
+          "message" : "no observation, drawn as a gap at: 2"
+        }
+      ],
+      "imageMilliseconds" : 9.169,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 29956,
+      "pdfMilliseconds" : 6.289875,
+      "planMilliseconds" : 0.344125,
+      "renderKey" : "5f38766dfeacdfeee683aed0997e01a11db4fc7f56e4ceb48e70f24909ffdec3",
+      "selector" : "indexed-series/area/gapped-area"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.232709,
+      "items" : 6,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30410,
+      "pdfMilliseconds" : 7.947209,
+      "planMilliseconds" : 0.313833,
+      "renderKey" : "7861de50676cf7ebc230a1730889855d25bc4bb602e4fcb83fc595c6a85fad3c",
+      "selector" : "indexed-series/area/overlapping-area-series"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+        {
+          "kind" : "convention",
+          "message" : "where ribbons cross, the later series lies on top"
+        }
+      ],
+      "imageMilliseconds" : 8.995375,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30093,
+      "pdfMilliseconds" : 6.768709,
+      "planMilliseconds" : 0.308625,
+      "renderKey" : "b45fdfa5ef75578459891211c8ce5d29c7386fa436b26b4a5a6c8683999b60fc",
+      "selector" : "indexed-series/area/rank-ribbon"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.511125,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30033,
+      "pdfMilliseconds" : 6.351083,
+      "planMilliseconds" : 0.280166,
+      "renderKey" : "0faca36cdeb7fff8224bb1922fe1f4bff9cd85029b9475c82a5d68e4e4b1405d",
+      "selector" : "indexed-series/area/stacked-absolute-area"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.793375,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30213,
+      "pdfMilliseconds" : 6.759334,
+      "planMilliseconds" : 0.256208,
+      "renderKey" : "f6f4057ab7ee291bf7d0df186b2a15877e2c8045677d56081146844403860951",
+      "selector" : "indexed-series/area/stacked-proportion-area"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.52725,
+      "items" : 5,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30344,
+      "pdfMilliseconds" : 6.279666,
+      "planMilliseconds" : 0.238,
+      "renderKey" : "425eaee7f2edaa4541a956a56e6eb240de524eb368808c13a923fc1599c68774",
+      "selector" : "indexed-series/area/zero-baseline-area"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.777459,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 56230,
+      "pdfMilliseconds" : 7.370958,
+      "planMilliseconds" : 0.250875,
+      "renderKey" : "60e6ce405ec58f558e53c5da16f504a2b83c3bd211b25426e3923b362841ed7c",
+      "selector" : "indexed-series/bar/consecutive-period-change"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.829917,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30755,
+      "pdfMilliseconds" : 5.617791,
+      "planMilliseconds" : 0.170666,
+      "renderKey" : "4940b60c25758f6cf928755824f11c20203f351213e98d00630ea707ccda20c6",
+      "selector" : "indexed-series/bar/ordinal-period-column"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.788958,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31112,
+      "pdfMilliseconds" : 5.167083,
+      "planMilliseconds" : 0.317375,
+      "renderKey" : "e2663a8a48d8c773baa07ef10b3f351554c4f22749c6d6a6907acb4c110f82b3",
+      "selector" : "indexed-series/bar/radial-seasonal-bars"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.159459,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30502,
+      "pdfMilliseconds" : 7.38325,
+      "planMilliseconds" : 0.323709,
+      "renderKey" : "aff117db32541593363cda9607f4b06ce3e94809fe89bef5e18288de3fadc420",
+      "selector" : "indexed-series/connected-scatter/connected-scatter"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+        {
+          "kind" : "convention",
+          "message" : "straight segments join the values; colour changes exactly where they cross"
+        }
+      ],
+      "imageMilliseconds" : 9.005583,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30399,
+      "pdfMilliseconds" : 6.811083,
+      "planMilliseconds" : 0.281833,
+      "renderKey" : "4dbce09e362f4b5ada950b4e92273832c51ee5559179adde286d075a30d54a3f",
+      "selector" : "indexed-series/difference/difference-area"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 1.4210854715202004e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.882042,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30523,
+      "pdfMilliseconds" : 6.858834,
+      "planMilliseconds" : 0.223583,
+      "renderKey" : "e0e3eedf7d4ef0b8849d40de624eeaf27d4c9cbb765a0cb1edc87d4d0afb8af2",
+      "selector" : "indexed-series/difference/forecast-interval-bands"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.576542,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30298,
+      "pdfMilliseconds" : 6.250375,
+      "planMilliseconds" : 0.18025,
+      "renderKey" : "98eb31b38be93c739330b4f6b2dab33e86ee97b947d30b8c85afc224dc4e99af",
+      "selector" : "indexed-series/difference/interval-range-series"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.888958,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30379,
+      "pdfMilliseconds" : 6.825584,
+      "planMilliseconds" : 0.295417,
+      "renderKey" : "f3eaa2ab6ffe0d837c3ad7e9b2a031e4d9ba3165f6419bf84efa891dcf06b898",
+      "selector" : "indexed-series/difference/line-with-band"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 1.4210854715202004e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.222458,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30869,
+      "pdfMilliseconds" : 4.742417,
+      "planMilliseconds" : 0.253166,
+      "renderKey" : "100625a0cd39db7e5fcd7dab4e777ef095c918c3f3a30f3e504c3fcf3f23a606",
+      "selector" : "indexed-series/directional/directional-line-profile"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.269916,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30754,
+      "pdfMilliseconds" : 6.271417,
+      "planMilliseconds" : 0.27575,
+      "renderKey" : "b7c8b946c852f90a103de5ce248afdbd1c6a99f09840b40cfa9a47fe5218ddaf",
+      "selector" : "indexed-series/financial/ohlc-candlestick"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.970875,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30630,
+      "pdfMilliseconds" : 7.03,
+      "planMilliseconds" : 0.240833,
+      "renderKey" : "649f678d1117fa47156ac6c3330df0fa19a2faf80a23243cbcac502edb6d0ca8",
+      "selector" : "indexed-series/financial/renko-price-chart"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 6.783833,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31676,
+      "pdfMilliseconds" : 4.446042,
+      "planMilliseconds" : 0.174166,
+      "renderKey" : "db619f11785ade819cc7e622c32a40b760aa44d1b2a0c48ee18e23e97ff0e210",
+      "selector" : "indexed-series/funnel/ordered-stage-funnel"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.279791,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31976,
+      "pdfMilliseconds" : 4.91675,
+      "planMilliseconds" : 0.18875,
+      "renderKey" : "554b9cfdccfa20f954e08f415a523bb62c1bf5e4bd0fe3aeea0ed93215e3d738",
+      "selector" : "indexed-series/funnel/stage-funnel-comparison"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.202292,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30432,
+      "pdfMilliseconds" : 7.401708,
+      "planMilliseconds" : 0.320792,
+      "renderKey" : "c73973b1cce7a62e3e16b249c2ca7605f8b65c18090027db2cf1d8cee2a216d2",
+      "selector" : "indexed-series/index/relative-index-line"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.509542,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30263,
+      "pdfMilliseconds" : 6.530625,
+      "planMilliseconds" : 0.220875,
+      "renderKey" : "54c02a8d97c9c662b864fe22a2894de2792a1292a95276c97bba33786d031a56",
+      "selector" : "indexed-series/line/cumulative-sum-line"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal",
+        "horizontal"
+      ],
+      "deviation" : 1.4210854715202004e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 12.894167,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30512,
+      "pdfMilliseconds" : 11.443125,
+      "planMilliseconds" : 0.2655,
+      "renderKey" : "417635eac6c95501e1e59de8f102a99731be8f2fa43105befe00a6e654e7b9aa",
+      "selector" : "indexed-series/line/faceted-series"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+        {
+          "kind" : "missing",
+          "message" : "no observation, drawn as a gap at: 2"
+        }
+      ],
+      "imageMilliseconds" : 8.598417,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30126,
+      "pdfMilliseconds" : 6.334542,
+      "planMilliseconds" : 0.235375,
+      "renderKey" : "d05226178f3c053603573ef51a4ec92877eda5e16a5a1bbd198fb205c4403650",
+      "selector" : "indexed-series/line/gapped-line"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.568417,
+      "items" : 5,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30043,
+      "pdfMilliseconds" : 6.278958,
+      "planMilliseconds" : 0.220833,
+      "renderKey" : "0e3f4184d1e759ee1aba2221e65cc03f212b4262f848166aed42a719004d32c5",
+      "selector" : "indexed-series/line/numeric-line"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.149292,
+      "items" : 6,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30304,
+      "pdfMilliseconds" : 7.003959,
+      "planMilliseconds" : 0.363083,
+      "renderKey" : "3f181fad49d36f7b9278f58ff139b15b9d9efcb9e7c07d12e7eeab4928bb72c4",
+      "selector" : "indexed-series/line/numeric-multiseries-line"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.533833,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 56371,
+      "pdfMilliseconds" : 6.748125,
+      "planMilliseconds" : 0.25125,
+      "renderKey" : "69edb160bd9ce8684345b3f79a638f8f424b6cfb9f46eec541727e860bb02299",
+      "selector" : "indexed-series/line/residual-over-time"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.644625,
+      "items" : 6,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30666,
+      "pdfMilliseconds" : 6.358208,
+      "planMilliseconds" : 0.344917,
+      "renderKey" : "2f3959a1260791f8df0e878de0f236753548f9d2e555e9a283f8d16afd85f103",
+      "selector" : "indexed-series/line/seasonal-cycle-plot"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.429166,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30171,
+      "pdfMilliseconds" : 6.382042,
+      "planMilliseconds" : 0.229375,
+      "renderKey" : "36dac07bc9660434cf0159fd7f8462d77c388622ea638011a588d1b3b0bafccc",
+      "selector" : "indexed-series/line/series-with-reference"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.5775,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30212,
+      "pdfMilliseconds" : 7.052166,
+      "planMilliseconds" : 0.2655,
+      "renderKey" : "f06e81cc70e2cbbaedee06be54780e3be8db0b8a4e9937862b329ea120ac0c9b",
+      "selector" : "indexed-series/line/weighted-series-path"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.544084,
+      "items" : 5,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 32417,
+      "pdfMilliseconds" : 7.527209,
+      "planMilliseconds" : 0.319834,
+      "renderKey" : "4b192bef56037a426826f29ecb5877413933f03d2c80087adff31be88b8ccf9d",
+      "selector" : "indexed-series/model-diagnostic/roc-curve"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 1.4210854715202004e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.778792,
+      "items" : 9,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 55780,
+      "pdfMilliseconds" : 7.123792,
+      "planMilliseconds" : 0.412209,
+      "renderKey" : "68207851125658b66c25e81106495970cc2bf7464a203faf415c0309e027e0a3",
+      "selector" : "indexed-series/rank-change/rank-bump-series"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.027,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 55091,
+      "pdfMilliseconds" : 6.575125,
+      "planMilliseconds" : 0.272583,
+      "renderKey" : "b23eac5d57890a68a703025831c1e0945442aaa6d32f74154ce33590a3053bc2",
+      "selector" : "indexed-series/rank-change/slope-comparison"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.185209,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30863,
+      "pdfMilliseconds" : 6.041458,
+      "planMilliseconds" : 0.272291,
+      "renderKey" : "ca633df7a32a8aaac6d7625cb2897bb9fe6166e4d9b52c53ef26da91e43d3cf8",
+      "selector" : "indexed-series/rank-frames/ranked-bar-sequence"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+        {
+          "kind" : "coincident",
+          "message" : "amplitudes up to 1.3 reach into the next lane"
+        }
+      ],
+      "imageMilliseconds" : 8.024083,
+      "items" : 9,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 57235,
+      "pdfMilliseconds" : 6.449041,
+      "planMilliseconds" : 0.47675,
+      "renderKey" : "ba8addaa684855c14e26b1a19cdd33c034dcf81a80e4e07a2c43a5963bd77dd7",
+      "selector" : "indexed-series/signal-ridge/ordered-signal-ridgeline"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.89575,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 56973,
+      "pdfMilliseconds" : 6.392541,
+      "planMilliseconds" : 0.245667,
+      "renderKey" : "22cb9fb76c1afcecb77c7d1eaef2b3747cb8ce69ec4b7f2ed3c595c620af4635",
+      "selector" : "indexed-series/state-timing/state-timing-traces"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.072292,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 60448,
+      "pdfMilliseconds" : 5.5325,
+      "planMilliseconds" : 0.220709,
+      "renderKey" : "e3cd4de76e2ca00a365cbee2346492feea3c8bb43f36a7247e3f9b09f138a3a5",
+      "selector" : "indexed-series/tensor-heatmap/diverging-value-stripes"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.5395,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31893,
+      "pdfMilliseconds" : 5.270917,
+      "planMilliseconds" : 0.273,
+      "renderKey" : "6cc480a8feb3d02d5eae6eb2323f0a2cd8560f7dd43dea6299c8cc44a370b609",
+      "selector" : "indexed-series/timeline/interval-timeline"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 6.971375,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 29781,
+      "pdfMilliseconds" : 4.537166,
+      "planMilliseconds" : 0.194167,
+      "renderKey" : "619f97772e4d0038f1f88d8b2d3dbfdd6a73a9d150fbd715bfb36766e612bc67",
+      "selector" : "indexed-series/timeline/ordered-event-timeline"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.444667,
+      "items" : 6,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30308,
+      "pdfMilliseconds" : 7.279,
+      "planMilliseconds" : 0.296792,
+      "renderKey" : "eb2b791c7c87818ef7d74963a842c0bd02b50734088617d81d119c4e4947a20b",
+      "selector" : "indexed-series/timeline/route-time-diagram"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.116541,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31749,
+      "pdfMilliseconds" : 6.921709,
+      "planMilliseconds" : 0.30175,
+      "renderKey" : "76424af5cb4b0fcd5d59fab8a08b98e130cfcbb97ba97af4c81d0001f21465cf",
+      "selector" : "indexed-series/timeline/temporal-period-column"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.432833,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 56599,
+      "pdfMilliseconds" : 8.087416,
+      "planMilliseconds" : 0.258334,
+      "renderKey" : "97283b4a6af97271401a55dce5ca61997f191bf7e6a9f935ec7270d0c1eb18f9",
+      "selector" : "indexed-series/waterfall/waterfall-contributions"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.226625,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 34340,
+      "pdfMilliseconds" : 5.045584,
+      "planMilliseconds" : 0.218875,
+      "renderKey" : "0a1f6428c5e135c0b73151ef2400885b8468e3f6fc8003ad3a88989ff17b2d40",
+      "selector" : "indexed-grids/heatmap-records/categorical-heatmap"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.676875,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 34785,
+      "pdfMilliseconds" : 5.661208,
+      "planMilliseconds" : 0.277459,
+      "renderKey" : "ac1598b670f39dbb378e693a11f7f365f50df988a549a48f53c2d2913b77a20f",
+      "selector" : "indexed-grids/heatmap-records/temporal-heatmap"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal",
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.357875,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 32583,
+      "pdfMilliseconds" : 7.562459,
+      "planMilliseconds" : 0.216209,
+      "renderKey" : "1aead423b1d9ec44c8f3ea230acb5e9e94f9c7426e62217eae551c50f49ec3dc",
+      "selector" : "indexed-grids/matrix-of-views/matrix-of-views"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.810542,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 34475,
+      "pdfMilliseconds" : 6.982416,
+      "planMilliseconds" : 0.335292,
+      "renderKey" : "4f455309717b3d7e978a141cf7988382806b050354e492e25eae70b0cc665317",
+      "selector" : "indexed-grids/raster-grid/continuous-grid-heatmap"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+        {
+          "kind" : "missing",
+          "message" : "no value supplied, position left empty: Y · B"
+        }
+      ],
+      "imageMilliseconds" : 6.909917,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30717,
+      "pdfMilliseconds" : 4.410834,
+      "planMilliseconds" : 0.188,
+      "renderKey" : "71cc9b464d87fc869bc6e95a4ce9839d50984346d8cfacfb619f07cf53893045",
+      "selector" : "indexed-grids/scatter/ordinal-bubble-matrix"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 5.684341886080802e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.648708,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31505,
+      "pdfMilliseconds" : 5.4875,
+      "planMilliseconds" : 0.166833,
+      "renderKey" : "0c600e1ac9d7a3599f1197892a6436b589dacbab17394ea490be2df4e5eb22cc",
+      "selector" : "indexed-grids/seat-grid/seat-grid"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.643,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 60582,
+      "pdfMilliseconds" : 7.185083,
+      "planMilliseconds" : 0.3275,
+      "renderKey" : "4ef97f90b87280ac34ed39fbd358e6778f9f19c1376583675d1a74a9e67ab1c0",
+      "selector" : "indexed-grids/tensor-heatmap/correlation-matrix"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 6.384833,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30890,
+      "pdfMilliseconds" : 3.725542,
+      "planMilliseconds" : 0.326042,
+      "renderKey" : "6e10957288dccfa8a13d08f237fc9767bb04b724dfa133e7efcb52c5f131f1c6",
+      "selector" : "trees/hierarchy-layout/prepared-circle-packing"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.016625,
+      "items" : 5,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30316,
+      "pdfMilliseconds" : 4.441875,
+      "planMilliseconds" : 0.325459,
+      "renderKey" : "de20f14b36a7087c01eb5e651888fe7d0c17c38635a21cda9dc0337ee12c209f",
+      "selector" : "trees/hierarchy-layout/prepared-icicle"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 6.871333,
+      "items" : 5,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 29947,
+      "pdfMilliseconds" : 4.148792,
+      "planMilliseconds" : 0.354375,
+      "renderKey" : "fe5d62e94e58eab9eabcdf5c8b5565ab5df20e228e5d6fa1f2b860be7a844fa7",
+      "selector" : "trees/hierarchy-layout/prepared-treemap"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 6.680584,
+      "items" : 5,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30052,
+      "pdfMilliseconds" : 4.135958,
+      "planMilliseconds" : 0.312292,
+      "renderKey" : "dd37884531e3dfa3149615d33a370754025e4052f95c272e69a19c6024049c7c",
+      "selector" : "trees/tree/cluster-dendrogram"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 6.683542,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30233,
+      "pdfMilliseconds" : 4.188416,
+      "planMilliseconds" : 1.262625,
+      "renderKey" : "14832c6778c9a76aac0fe3bda1be3d5b574ea493233ae78caf5057464b4f2b0f",
+      "selector" : "graphs/network/arc-network"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 6.80425,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 29778,
+      "pdfMilliseconds" : 3.818708,
+      "planMilliseconds" : 0.170042,
+      "renderKey" : "42ea49e3df95f166ad9e48ceb9fe702dd409316ac1728c64dbc19097e78fd04d",
+      "selector" : "graphs/network/positioned-network"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+        {
+          "kind" : "convention",
+          "message" : "nodes without edges cannot be expressed in this input"
+        }
+      ],
+      "imageMilliseconds" : 6.641958,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30016,
+      "pdfMilliseconds" : 3.778708,
+      "planMilliseconds" : 0.232125,
+      "renderKey" : "bd73b058c9654085eb2e8568d60c8644297314aaffbe6a46565613504caa22db",
+      "selector" : "graphs/network/prepared-directed-network"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.17275,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 34830,
+      "pdfMilliseconds" : 6.205167,
+      "planMilliseconds" : 0.217875,
+      "renderKey" : "4a63b6498ac09aee59bb370228ee6f7ad913cf67a09b892a8b6b35e0d8d80076",
+      "selector" : "graphs/network/weighted-adjacency-matrix"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.933833,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 32775,
+      "pdfMilliseconds" : 6.858042,
+      "planMilliseconds" : 0.298875,
+      "renderKey" : "ed2bd9c56b8e0624090e0372fa89ac9deebce2bcd9728d37d10b6a8a520b6c04",
+      "selector" : "graphs/schematic-route/positioned-routes"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 7.108792,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 34759,
+      "pdfMilliseconds" : 4.672375,
+      "planMilliseconds" : 0.221708,
+      "renderKey" : "366956ae515d04b4ba48343dae52c96ef0f4b0b8be71b38f7600248d063efe7c",
+      "selector" : "geography/choropleth/grid-choropleth"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.448541,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 56981,
+      "pdfMilliseconds" : 8.085125,
+      "planMilliseconds" : 0.327708,
+      "renderKey" : "f1af220680e8a4e0f12825325e7c74c75aed6565f86be716d897b9a6ecad0473",
+      "selector" : "fields/field-raster/categorical-field-raster"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.172,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 61788,
+      "pdfMilliseconds" : 7.87975,
+      "planMilliseconds" : 0.336334,
+      "renderKey" : "247f55921cbce3ca00930910795c4d24639a3dda06b7fbdc237f2534b2256086",
+      "selector" : "fields/field-raster/sampled-field-raster"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+        {
+          "kind" : "convention",
+          "message" : "straight segments join the samples; behaviour between them is not known"
+        }
+      ],
+      "imageMilliseconds" : 8.966458,
+      "items" : 5,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 30493,
+      "pdfMilliseconds" : 6.664292,
+      "planMilliseconds" : 0.249625,
+      "renderKey" : "0454ccbbdf7b477538310c527a596deb0308a357fd818ad974a11076afec6e43",
+      "selector" : "fields/function-curve/sampled-function-curve"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 2.842170943040401e-14,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.182709,
+      "items" : 3,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 31851,
+      "pdfMilliseconds" : 7.007833,
+      "planMilliseconds" : 0.23575,
+      "renderKey" : "c764b2e369c91510e62a2351b1dae7715c94cf35bee798c6486c58b460e43df6",
+      "selector" : "fields/planar-path/planar-route-paths"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 8.650917,
+      "items" : 6,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 32270,
+      "pdfMilliseconds" : 6.657875,
+      "planMilliseconds" : 0.299708,
+      "renderKey" : "e18ecbeec2ef79361b8349438c8f34caa82b7f37305c034294efd56114d00c28",
+      "selector" : "fields/tessellation/group-convex-hull"
+    },
+    {
+      "audioGraph" : false,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 6.8695,
+      "items" : 2,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 34688,
+      "pdfMilliseconds" : 4.42875,
+      "planMilliseconds" : 0.185625,
+      "renderKey" : "bb1fd6ca724fc0662f92b41539677eb9128da01fd17cb175479756a7990a376b",
+      "selector" : "fields/tile-map/tile-grid-map"
+    },
+    {
+      "audioGraph" : true,
+      "axisLabels" : [
+        "horizontal"
+      ],
+      "deviation" : 0,
+      "diagnostics" : [
+
+      ],
+      "imageMilliseconds" : 9.239583,
+      "items" : 4,
+      "omittedLabels" : [
+
+      ],
+      "pdf" : {
+        "fonts" : [
+          {
+            "embedded" : true,
+            "name" : "AAAAAB+SourceSans3-Regular"
+          },
+          {
+            "embedded" : true,
+            "name" : "AAAAAC+SourceSans3-Regular"
+          }
+        ],
+        "height" : 270,
+        "pages" : 1,
+        "rasters" : [
+
+        ],
+        "width" : 480
+      },
+      "pdfBytes" : 57268,
+      "pdfMilliseconds" : 7.560875,
+      "planMilliseconds" : 0.316375,
+      "renderKey" : "7b2b245fca1f948e6a4362c5a4736dd7248878adac906d2b3809535ac1782f7a",
+      "selector" : "fields/vector-field/vector-field"
+    }
+  ],
+  "faces" : [
+    "component.axisLabel.typography SourceSans3-Regular 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6 12.0 pt",
+    "component.legendLabel.typography SourceSans3-Regular 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6 12.0 pt",
+    "component.nodeLabel.typography SourceSans3-Regular 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6 12.0 pt",
+    "component.edgeLabel.typography SourceSans3-Regular 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6 12.0 pt",
+    "component.dayLabel.typography SourceSans3-Regular 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6 12.0 pt",
+    "component.mapLabel.typography SourceSans3-Regular 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6 12.0 pt",
+    "component.swatchCaption.typography SourceSans3-Regular 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6 12.0 pt",
+    "component.chartTitle.typography SourceSans3-Regular 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6 12.0 pt"
+  ],
+  "peakMemoryBytes" : 64552960,
+  "rendererVersion" : "1",
+  "styleRevision" : "f6da800cca63b3980b8afbb1976a565d8b7777fc",
+  "system" : "Version 27.3 (Build 26C5035r)"
+}

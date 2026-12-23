@@ -41,7 +41,7 @@ public struct ChartTheme: Sendable {
     private let diverging: ColorGradient
 
     /// The Swift-Styles revision in `Package.swift`. It belongs to every render key.
-    public static let styleRevision = "f6da800cca63b3980b8afbb1976a565d8b7777fc"
+    public static let styleRevision = "97ef93e4a77dd6d27c8fa0210e838748645e915f"
     /// Swift-Color palettes behind the quantitative scales. A theme context never changes them.
     public static let sequentialPalette = "sequential.teal"
     public static let divergingPalette = "diverging.blue-orange"

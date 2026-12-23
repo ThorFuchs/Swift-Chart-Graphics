@@ -3,7 +3,7 @@
 ## Not verified
 
 - **VoiceOver by ear.** Tests read the accessibility tree, the summaries, the items and the audio graph. Nobody has listened to VoiceOver or used the charts with a braille display.
-- **Real devices and older systems.** The tests run on macOS and, built without a signature, in the iOS simulator. The picture comparison and the accessibility tree are tested for every profile, on macOS only. The deployment floor of macOS 15 and iOS 18 is checked by the compiler only.
+- **Real devices and older systems.** The tests run on macOS and, with a local signature, in the iOS simulator. Nothing was installed on a device. The picture comparison and the accessibility tree are tested for every profile, on macOS only. The deployment floor of macOS 15 and iOS 18 is checked by the compiler only.
 - **Colour vision.** Swift-Color marks its palettes as candidates without a colour vision review. Dashes, symbols and letters repeat the category, so colour is never the only sign.
 - **A third look.** The contexts `standard` and `editorial` of `diagram-v1` have the same values, so their pictures are equal. Only `midnight` looks different.
 - **Statistical fitness.** The package checks the form of prepared data. It cannot tell whether an estimate, density or interval was computed well.
@@ -25,6 +25,5 @@
 
 ## Before a release
 
-- **iOS apps cannot be signed yet.** `codesign` refuses the bundles `Swift-Styles_DesignTokensCore` and `Swift-Styles_DesignTokens` with "bundle format unrecognized, invalid, or unsuitable", because they contain a folder named `Resources` next to `Info.plist`. The folder has to be renamed in Swift-Styles. macOS is not affected.
 - Swift-Styles is pinned to a revision, because no tagged release contains `diagram-v1`. SwiftPM does not let a tagged package depend on a revision, so a release needs a Swift-Styles tag first.
 - `Contracts` for the 30 local drafts are proposals of this repository. See [Decisions.md](../Contracts/Decisions.md).

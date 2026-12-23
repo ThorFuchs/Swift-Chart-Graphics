@@ -4,12 +4,11 @@
  "date": "2026-12-23",
  "notCovered": [
   "VoiceOver was not listened to; the accessibility tree was read on macOS only.",
-  "No real iPhone or iPad. The iOS tests ran unsigned in the simulator, without picture comparison and accessibility tree.",
+  "No real iPhone or iPad. The iOS tests ran in the simulator, without picture comparison and accessibility tree.",
   "macOS 15 and iOS 18 are checked by the compiler only.",
   "The test process on macOS 27.0.1 draws 18 profiles up to half a point away from macOS 27.3. They have a second reviewed baseline; the cause is not known.",
   "No colour vision review of the palettes.",
   "The contexts standard and editorial of diagram-v1 have the same values, so their pictures are equal. Only midnight looks different.",
-  "iOS apps cannot be signed until Swift-Styles renames a resource folder.",
   "No person has approved the pictures yet."
  ],
  "profiles": {

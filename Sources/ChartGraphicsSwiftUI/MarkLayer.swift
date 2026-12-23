@@ -3,6 +3,15 @@ import ChartGraphicsCore
 import Charts
 import SwiftUI
 
+extension ColorRole {
+    var isQuantitative: Bool {
+        switch self {
+        case .sequential, .diverging: true
+        default: false
+        }
+    }
+}
+
 extension Extent {
     var dimension: MarkDimension {
         switch self {
@@ -116,7 +125,9 @@ struct MarkLayer: ChartContent {
 
     @ChartContentBuilder private func points(_ points: [Layer.Point]) -> some ChartContent {
         ForEach(Array(points.enumerated()), id: \.offset) { _, point in
-            if point.outlined { mark(point, grow: 1, scene.color(.background)) }
+            if point.outlined { mark(point, grow: point.paint.role.isQuantitative ? 2 : 1, scene.color(.background)) }
+            // The middle of a diverging scale is almost the colour of a light page, its ends that of a dark one.
+            if point.paint.role.isQuantitative { mark(point, grow: 1, scene.color(.muted)) }
             mark(point, grow: 0, scene.color(point.paint))
         }
     }

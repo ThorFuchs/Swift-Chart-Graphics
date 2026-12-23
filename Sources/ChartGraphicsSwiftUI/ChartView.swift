@@ -119,7 +119,8 @@ struct LegendView: View {
         let color = scene.color(entry.paint)
         switch entry.swatch {
         case .fill:
-            Rectangle().fill(color).frame(width: 14, height: 14).overlay {
+            // A key needs a wider swatch, or it would hide the colour.
+            Rectangle().fill(color).frame(width: keys && entry.key != nil ? 26 : 14, height: 14).overlay {
                 if keys, let key = entry.key { scene.appearance.text(key, .legendLabel, scene.color(.label)).background(scene.color(.background).opacity(0.8)) }
             }
         case .line(let stroke):
@@ -139,12 +140,10 @@ struct ColorScaleView: View {
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
             VStack(spacing: 2) {
-                HStack(spacing: 0) {
-                    ForEach(0..<steps, id: \.self) { i in
-                        let t = (Double(i) + 0.5) / Double(steps)
-                        Rectangle().fill(color(t))
-                    }
-                }
+                LinearGradient(stops: (0...steps).map { i in
+                    let t = Double(i) / Double(steps)
+                    return Gradient.Stop(color: color(t), location: t)
+                }, startPoint: .leading, endPoint: .trailing)
                 .frame(height: 10)
                 ZStack {
                     ForEach(Array(scale.ticks.enumerated()), id: \.offset) { i, tick in

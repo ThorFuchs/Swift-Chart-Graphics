@@ -44,6 +44,42 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
     }
 }
 
+/// The names of a category axis stand outside the plot, each at the middle of its band.
+@MainActor @Test(arguments: selectors()) func categoryNamesMeetTheirBands(_ selector: String) throws {
+    let plan = try ChartPlan(.example(selector))
+    for (index, panel) in plan.panels.enumerated() {
+        let drawn = try MarkProbe.draw(plan, panel: index, layer: nil, content: nil)
+        let frame = try #require(drawn.scene.log.panels[index]).pageFrame
+        if case .category(let names) = panel.y.scale, !panel.y.hidden {
+            let band = frame.height / Double(names.count)
+            for (i, name) in names.enumerated() where name.contains(where: \.isLetter) {
+                let row = PlanRect(x: 0, y: frame.y + Double(i) * band, width: frame.x - 2, height: band)
+                let ink = try #require(drawn.pixels.ink(in: row), "\(name) is missing")
+                #expect(abs(ink.y + ink.height / 2 - row.y - band / 2) <= 3, "\(name) at \(ink), band \(row)")
+                #expect(ink.maxX <= frame.x - 4 && ink.x >= 4, "\(name) at \(ink), plot \(frame)")
+            }
+        }
+        if case .category(let names) = panel.x.scale, !panel.x.hidden, drawn.scene.log.panels[index]?.axisLabels == .horizontal {
+            let band = frame.width / Double(names.count)
+            for (i, name) in names.enumerated() where name.contains(where: \.isLetter) {
+                let column = PlanRect(x: frame.x + Double(i) * band, y: frame.maxY + 2, width: band, height: 14)
+                let ink = try #require(drawn.pixels.ink(in: column), "\(name) is missing")
+                #expect(abs(ink.x + ink.width / 2 - column.x - band / 2) <= 1.5, "\(name) at \(ink), band \(column)")
+            }
+        }
+    }
+}
+
+/// Nothing but the background may touch the edge of the page. A cut label would.
+@MainActor @Test(arguments: selectors()) func nothingIsCutAtTheEdge(_ selector: String) throws {
+    for size in [CGSize(width: 480, height: 270), CGSize(width: 300, height: 220)] {
+        let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard))
+        let pixels = try Pixels(ChartExport.image(scene, size: size, scale: MarkProbe.scale))
+        let ink = try #require(pixels.ink(in: PlanRect(x: 0, y: 0, width: size.width, height: size.height)))
+        #expect(ink.x >= 2 && ink.y >= 2 && ink.maxX <= size.width - 2 && ink.maxY <= size.height - 2, "\(size) \(ink)")
+    }
+}
+
 /// A single mark in the darkest colour, and where it belongs.
 @MainActor
 private struct MarkProbe {
@@ -179,6 +215,23 @@ private struct MarkProbe {
 }
 
 @MainActor private extension Pixels {
+    /// Bounds in points of everything inside `area` that is not the background, which the first pixel shows.
+    func ink(in area: PlanRect) -> PlanRect? {
+        let s = MarkProbe.scale
+        let rows = max(0, Int((area.y * s).rounded(.up)))..<max(0, min(height, Int(area.maxY * s)))
+        let columns = max(0, Int((area.x * s).rounded(.up)))..<max(0, min(width, Int(area.maxX * s)))
+        var x0 = Int.max, x1 = -1, y0 = Int.max, y1 = -1
+        bytes.withUnsafeBufferPointer { a in
+            for y in rows {
+                for x in columns where abs(Int(a[(y * width + x) * 4]) - Int(a[0])) > 60 {
+                    (x0, x1, y0, y1) = (min(x0, x), max(x1, x), min(y0, y), max(y1, y))
+                }
+            }
+        }
+        guard x1 >= 0 else { return nil }
+        return PlanRect(x: Double(x0) / s, y: Double(y0) / s, width: Double(x1 - x0 + 1) / s, height: Double(y1 - y0 + 1) / s)
+    }
+
     /// Bounds in points of everything that differs by at least half of the full contrast.
     func changed(_ other: Pixels) -> PlanRect? {
         var x0 = Int.max, x1 = -1, y0 = Int.max, y1 = -1

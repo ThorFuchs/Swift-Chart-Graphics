@@ -50,7 +50,8 @@ struct PanelView: View {
 
     private func chart(width: Double) -> some View {
         let layers = overlayLayers
-        let labelLayout = xLabels(width)
+        let insets = insets(width)
+        let labelLayout = xLabels(width - insets.leading - insets.trailing)
         return Chart {
             ForEach(Array(native.enumerated()), id: \.offset) { _, layer in
                 MarkLayer(scene: scene, layer: layer)
@@ -76,6 +77,7 @@ struct PanelView: View {
                 overlay(plot: plot, page: page, layers: layers.above, front: true)
             }
         }
+        .padding(insets)
     }
 
     private func measured<Content: View>(_ proxy: ChartProxy, @ViewBuilder content: @escaping (CGRect, CGRect, CGPoint) -> Content) -> some View {
@@ -144,7 +146,7 @@ struct PanelView: View {
     private func xLabels(_ width: Double) -> AxisLabelLayout {
         let face = appearance.face(panel.x.role)
         let texts: [String] = if case .category(let names) = panel.x.scale { names } else { panel.x.ticks.map(\.label) }
-        return .choose(panel.x, widths: texts.map { face.size($0).width }, plotWidth: max(1, width - yLabelWidth(width) - 8))
+        return .choose(panel.x, widths: texts.map { face.size($0).width }, plotWidth: max(1, width - yLabelWidth(width) - Self.labelGap))
     }
 
     private func yLabelWidth(_ width: Double) -> Double {
@@ -155,7 +157,7 @@ struct PanelView: View {
     }
 
     private func label(_ text: String, _ axis: ChartGraphicsCore.Axis) -> some View {
-        appearance.text(text, axis.role, scene.color(.label))
+        appearance.text(text, axis.role, scene.color(.label)).multilineTextAlignment(.center)
     }
 
     @AxisContentBuilder private func xAxis(_ layout: AxisLabelLayout) -> some AxisContent {
@@ -169,7 +171,6 @@ struct PanelView: View {
             }
         case .number:
             AxisMarks(preset: .aligned, position: .bottom, values: panel.x.ticks.map(\.value)) { mark in
-                if panel.x.grid { AxisGridLine(stroke: scene.style(.hairline)).foregroundStyle(scene.color(.stroke)) }
                 if let i = tick(mark, panel.x), shows(i, layout) {
                     AxisValueLabel(centered: false, anchor: vertical ? nil : .top, collisionResolution: .disabled, offsetsMarks: false, orientation: vertical ? .vertical : .horizontal) {
                         label(panel.x.ticks[i].label, panel.x)
@@ -183,24 +184,72 @@ struct PanelView: View {
         let limit = yLabelWidth(width)
         switch panel.y.scale {
         case .category(let names):
-            AxisMarks(preset: .aligned, position: .leading, values: names) { mark in
-                // `offsetsMarks` would put these names inside the plot and push every mark down by 10 points.
-                AxisValueLabel(centered: false, anchor: .trailing, collisionResolution: .disabled, offsetsMarks: false) {
-                    if let name = mark.as(String.self) { wrapped(name, limit) }
+            // The native label only keeps the room free. Its vertical place within a band depends on the linked SDK,
+            // so `categoryNames` draws the names at the middle of the bands.
+            AxisMarks(preset: .aligned, position: .leading, values: names) { _ in
+                AxisValueLabel(centered: false, anchor: .trailing, collisionResolution: .disabled, offsetsMarks: false, horizontalSpacing: Self.labelGap) {
+                    Color.clear.frame(width: limit, height: 1)
                 }
             }
         case .number:
             AxisMarks(preset: .aligned, position: .leading, values: panel.y.ticks.map(\.value)) { mark in
-                if panel.y.grid { AxisGridLine(stroke: scene.style(.hairline)).foregroundStyle(scene.color(.stroke)) }
                 if let i = tick(mark, panel.y) {
-                    AxisValueLabel(centered: false, anchor: .trailing, collisionResolution: .disabled, offsetsMarks: false) { wrapped(panel.y.ticks[i].label, limit) }
+                    AxisValueLabel(centered: false, anchor: .trailing, collisionResolution: .disabled, offsetsMarks: false, horizontalSpacing: Self.labelGap) { wrapped(panel.y.ticks[i].label, limit) }
                 }
             }
         }
     }
 
+    /// Native grid lines would lie in front of shapes and arrows, so the grid is drawn behind them.
+    private func grid(_ t: PlotTransform) -> some View {
+        Path { path in
+            for tick in panel.x.ticks where panel.x.grid && !panel.x.hidden {
+                guard let x = t.x(.number(tick.value)) else { continue }
+                path.move(to: CGPoint(x: x, y: t.frame.y))
+                path.addLine(to: CGPoint(x: x, y: t.frame.maxY))
+            }
+            for tick in panel.y.ticks where panel.y.grid && !panel.y.hidden {
+                guard let y = t.y(.number(tick.value)) else { continue }
+                path.move(to: CGPoint(x: t.frame.x, y: y))
+                path.addLine(to: CGPoint(x: t.frame.maxX, y: y))
+            }
+        }
+        .stroke(scene.color(.stroke), style: scene.style(.hairline))
+    }
+
+    @ViewBuilder private func categoryNames(_ t: PlotTransform) -> some View {
+        if case .category(let names) = panel.y.scale, !panel.y.hidden {
+            let limit = yLabelWidth(t.frame.maxX)
+            ForEach(names, id: \.self) { name in
+                if let y = t.y(.category(name)) {
+                    wrapped(name, limit).position(x: t.frame.x - Self.labelGap - limit / 2, y: y)
+                }
+            }
+        }
+    }
+
+    /// Between tick labels and the plot. Symbols on the edge of the plot need it.
+    private static let labelGap = 6.0
+
+    /// Room for labels that reach beyond the ends of the axes.
+    private func insets(_ width: Double) -> EdgeInsets {
+        let line = appearance.face(panel.y.role).lineHeight / 2
+        var out = EdgeInsets()
+        if case .number = panel.y.scale, !panel.y.hidden {
+            if panel.x.hidden { out.bottom = line }
+            if panel.y.title.isEmpty { out.top = line }
+        }
+        if case .number(let a, let b) = panel.x.scale, !panel.x.hidden, let first = panel.x.ticks.first, let last = panel.x.ticks.last {
+            let face = appearance.face(panel.x.role), beside = panel.y.hidden ? 0 : yLabelWidth(width) + Self.labelGap
+            func half(_ tick: Tick) -> Double { face.size(tick.label).width / 2 }
+            out.leading = max(0, half(first) - (first.value - a) / (b - a) * (width - beside) - beside)
+            out.trailing = max(0, half(last) - (b - last.value) / (b - a) * (width - beside))
+        }
+        return out
+    }
+
     private func wrapped(_ text: String, _ limit: Double) -> some View {
-        label(text, panel.y).multilineTextAlignment(.trailing).lineLimit(2).frame(width: limit, alignment: .trailing)
+        appearance.text(text, panel.y.role, scene.color(.label)).multilineTextAlignment(.trailing).lineLimit(2).frame(width: limit, alignment: .trailing)
     }
 
     private func tick(_ mark: AxisValue, _ axis: ChartGraphicsCore.Axis) -> Int? {
@@ -251,10 +300,13 @@ struct PanelView: View {
     private func overlay(plot: CGRect, page: CGRect, layers: [Layer], front: Bool) -> some View {
         let t = transform(plot), size = page.size
         return ZStack(alignment: .topLeading) {
+            if !front { grid(t) }
+            if front, rings.isEmpty { categoryNames(t) }
             ForEach(Array(layers.enumerated()), id: \.offset) { _, layer in OverlayLayer(scene: scene, layer: layer, transform: t) }
             if front {
-                if keys { KeyLetters(scene: scene, panel: panel, transform: t) }
-                texts(t, size)
+                let labels = directLabels(t, size)
+                if keys { KeyLetters(scene: scene, panel: panel, transform: t, taken: labels.map(\.frame)) }
+                texts(labels)
                 if interactive { selectionLayer(t) }
             }
         }
@@ -262,7 +314,7 @@ struct PanelView: View {
         .allowsHitTesting(front && interactive)
     }
 
-    private func texts(_ t: PlotTransform, _ size: CGSize) -> some View {
+    private func directLabels(_ t: PlotTransform, _ size: CGSize) -> [LabelLayout.Placed] {
         let labels = panel.layers.flatMap { layer -> [Layer.Label] in if case .labels(let labels) = layer { labels } else { [] } }
         // Direct labels must not run into tick labels, so they stay within the plot when there are axes.
         let whole = PlanRect(x: 0, y: 0, width: Double(size.width), height: Double(size.height))
@@ -271,7 +323,11 @@ struct PanelView: View {
         if !labels.isEmpty {
             scene.log.panels[index]?.omittedLabels = result.omitted.map(\.text)
         }
-        return ForEach(Array(result.placed.enumerated()), id: \.offset) { _, item in
+        return result.placed
+    }
+
+    private func texts(_ labels: [LabelLayout.Placed]) -> some View {
+        ForEach(Array(labels.enumerated()), id: \.offset) { _, item in
             appearance.text(item.label.text, item.label.role, scene.color(item.label.paint))
                 .fixedSize()
                 .background(item.label.backed ? scene.color(.background) : .clear)

@@ -69,13 +69,27 @@ struct KeyLetters: View {
     let panel: Panel
     let transform: PlotTransform
 
+    /// Direct labels that are already drawn. A key moves aside for them.
+    let taken: [PlanRect]
+
     var body: some View {
-        ForEach(Array(KeyPlacement.places(panel, transform) { scene.appearance.face(.legendLabel).size($0) }.enumerated()), id: \.offset) { _, place in
+        ForEach(Array(places.enumerated()), id: \.offset) { _, place in
             scene.appearance.text(place.key, .legendLabel, scene.color(.label))
                 .padding(.horizontal, 1)
                 .background(scene.color(.background).opacity(0.8))
                 .fixedSize()
                 .position(x: place.center.x, y: place.center.y)
+        }
+    }
+
+    private var places: [(key: String, center: PlanPoint)] {
+        let face = scene.appearance.face(.legendLabel)
+        return KeyPlacement.places(panel, transform) { face.size($0) }.map { place in
+            let size = face.size(place.key), width = size.width + 2
+            let own = PlanRect(x: place.center.x - width / 2, y: place.center.y - size.height / 2, width: width, height: size.height)
+            guard let label = taken.first(where: { $0.intersects(own) }) else { return place }
+            // Beside the label the key stays inside flat bars too.
+            return (place.key, PlanPoint(label.x - width / 2 - 3, label.y + label.height / 2))
         }
     }
 }

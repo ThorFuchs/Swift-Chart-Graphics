@@ -185,7 +185,7 @@ extension Planner {
         var b = Builder(input, .grid)
         notes.forEach { b.note($0) }
         func name(_ row: Row, _ field: String) throws -> String {
-            try row.values[field]?.stringValue ?? input.format.string(row.number(field))
+            try row.values[field]?.stringValue ?? input.format.exact(row.number(field))
         }
         let used = Set(try input.rows.map { [try name($0, rowField), try name($0, columnField)] })
         let gaps = rows.flatMap { r in columns.compactMap { used.contains([r, $0]) ? nil : (r, $0) } }
@@ -198,7 +198,7 @@ extension Planner {
         if labels {
             b.add(.labels(try input.rows.map {
                 let v = try $0.number(value)
-                return Layer.Label(text: b.text(v), x: category(try name($0, columnField)), y: category(try name($0, rowField)), paint: Paint(.contrast(on: scale.role(v))))
+                return Layer.Label(text: b.exact(v), x: category(try name($0, columnField)), y: category(try name($0, rowField)), paint: Paint(.contrast(on: scale.role(v))))
             }))
         }
         for row in input.rows { b.item(row, x: category(try name(row, columnField)), y: category(try name(row, rowField))) }

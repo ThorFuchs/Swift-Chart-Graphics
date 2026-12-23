@@ -5,14 +5,14 @@
     "planned": 0
   },
   "failures": {},
-  "commit": "7f390781421f94475443aee6119c7e6d020f64b6",
-  "sources": "1828ef8c431bf055885fb37e0c218b69bc9eb16c2064730f115612f0b2935e33",
-  "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51400474362",
+  "commit": "3d7509119f4c72ef7ed4a4f80f2382e3886b0b70",
+  "sources": "a64042b53edf2b60e608b2b71f767bd4c7b0ff03c94b788dac35879baadfbef0",
+  "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51415694866",
   "systems": {
     "macOS": "Version 27.0.1 (Build 26A434)",
     "iOS simulator": "Version 27.2 (Build 24B8117)"
   },
-  "styleRevision": "f6da800cca63b3980b8afbb1976a565d8b7777fc",
+  "styleRevision": "97ef93e4a77dd6d27c8fa0210e838748645e915f",
   "rendererVersion": "2",
   "faces": {
     "editorial": [
@@ -48,9 +48,9 @@
   },
   "pdfMilliseconds": {
     "median": 12.0,
-    "largest": 182.6
+    "largest": 225.1
   },
-  "peakMemoryMegabytes": 111.4,
+  "peakMemoryMegabytes": 111.0,
   "review": {
     "by": "Claude, from the pictures at 480 × 270 px",
     "kind": "model",
@@ -58,12 +58,11 @@
   },
   "notCovered": [
     "VoiceOver was not listened to; the accessibility tree was read on macOS only.",
-    "No real iPhone or iPad. The iOS tests ran unsigned in the simulator, without picture comparison and accessibility tree.",
+    "No real iPhone or iPad. The iOS tests ran in the simulator, without picture comparison and accessibility tree.",
     "macOS 15 and iOS 18 are checked by the compiler only.",
     "The test process on macOS 27.0.1 draws 18 profiles up to half a point away from macOS 27.3. They have a second reviewed baseline; the cause is not known.",
     "No colour vision review of the palettes.",
     "The contexts standard and editorial of diagram-v1 have the same values, so their pictures are equal. Only midnight looks different.",
-    "iOS apps cannot be signed until Swift-Styles renames a resource folder.",
     "No person has approved the pictures yet."
   ],
   "profiles": [

@@ -60,13 +60,13 @@ jobs:
         run: swift run --package-path Examples/Consumer
       - name: Test on the iOS simulator
         if: ${{ !cancelled() }}
-        # Unsigned, because codesign refuses the resource bundles of Swift-Styles for iOS. Their folder is called Resources.
+        # Signed for local use, so a resource bundle that codesign refuses fails here.
         # The test bundles run in a simulator of their own, which is deleted afterwards.
         run: |
           set -euo pipefail
           derived="$RUNNER_TEMP/ios" devices="$RUNNER_TEMP/simulators"
           xcodebuild build-for-testing -scheme Swift-Chart-Graphics-Package -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath "$derived" ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO
+            -derivedDataPath "$derived" ARCHS=arm64 ONLY_ACTIVE_ARCH=NO
           mkdir -p "$devices"
           device=$(xcrun simctl --set "$devices" create chart-graphics 'iPhone 17')
           trap 'xcrun simctl --set "$devices" shutdown "$device" || true; xcrun simctl --set "$devices" delete "$device"' EXIT

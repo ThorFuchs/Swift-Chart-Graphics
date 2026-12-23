@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import ChartGraphicsCore
+@testable import ChartGraphicsCore
 import Foundation
 import Testing
 
@@ -70,13 +70,66 @@ private func code(_ body: () throws -> Void) -> ChartIssue.Code? {
 
 @Test func numberTextFollowsTheRequestOnly() throws {
     let german = ChartNumberFormat.german
-    #expect(german.string(1234567.5) == "1.234.570" || german.string(1234567.5).hasPrefix("1.234.56"))
+    #expect(german.string(1234567.5) == "1.234.567,5")
     #expect(german.string(-0.25) == "\u{2212}0,25")
     #expect(ChartNumberFormat.posix.string(1234) == "1234")
     #expect(ChartNumberFormat.posix.string(0.1 + 0.2) == "0.3")
     let request = try ChartRequest.example("sample-populations/histogram/empirical-cdf")
     let plan = try ChartPlan(request, format: .german)
     #expect(plan.panels[0].y.ticks.contains { $0.label.contains(",") } || plan.panels[0].y.ticks.contains { $0.label.contains("%") })
+}
+
+@Test func numbersKeepTheirDigits() {
+    let format = ChartNumberFormat.posix
+    // Supplied values, also those that six digits cannot tell apart.
+    for (value, text) in [(12345.67, "12345.67"), (123456.78, "123456.78"), (100.0001, "100.0001"), (100.0002, "100.0002"), (0.1234567890123456, "0.1234567890123456"),
+                          (1234567890, "1.23456789e9"), (1234567891, "1.234567891e9"), (999_999_999, "999999999"), (1e9, "1e9"), (0.0001, "0.0001"), (0.00001234, "1.234e-5"),
+                          (-1500, "\u{2212}1500"), (5e-324, "5e-324"), (1e300, "1e300")] {
+        #expect(format.exact(value) == text)
+    }
+    // Results of a calculation. A number that ends is kept, one that does not is cut.
+    for (value, text) in [(0.1 + 0.2, "0.3"), (100000.5 + 23456.28, "123456.78"), (1.0 / 3, "0.333333"), (1_000_000.0 / 3, "333333.33"), (20_000_000_000.0 / 3, "6.66666666667e9")] {
+        #expect(format.string(value) == text)
+    }
+    for (low, high) in [(1_000_000.2, 1_000_000.6), (1e12, 1e12 + 0.01), (-0.30000001, -0.3), (1e-20, 7e-20)] {
+        let labels = Ticks.nice(low, high, format: format).ticks.map(\.label)
+        #expect(labels.count > 2 && Set(labels).count == labels.count, "\(labels)")
+    }
+}
+
+/// Every example again with its numbers far from zero and with more digits. Whatever a profile accepts, it repeats exactly in the table,
+/// and no axis shows one number twice.
+@Test func movedExamplesKeepTheirDigits() throws {
+    var accepted = 0
+    for profile in try ChartProfile.catalog() {
+        for shift in [1_000_000.25, 0.00012345] {
+            var request = try ChartRequest.example(profile.id)
+            guard let rows = request.data.arrayValue else { continue }
+            request.data = .array(rows.map { row in
+                .object((row.objectValue ?? [:]).mapValues { value in value.numberValue.map { .number($0 + shift) } ?? value })
+            })
+            guard let plan = try? ChartPlan(request) else { continue }
+            accepted += 1
+            for (row, cells) in zip(request.data.arrayValue ?? [], plan.table.rows) {
+                for (column, cell) in zip(plan.table.columns, cells) {
+                    guard let value = row.objectValue?[column]?.numberValue else { continue }
+                    #expect(Double(cell.replacingOccurrences(of: "\u{2212}", with: "-")) == value, "\(profile.id) \(column): \(cell)")
+                }
+            }
+            for panel in plan.panels {
+                for axis in [panel.x, panel.y] where !axis.hidden {
+                    // A pyramid counts away from zero on both sides.
+                    let mirrored = profile.id == "keyed-measures/bar/population-pyramid"
+                    let places = Set(axis.ticks.map { mirrored ? abs($0.value) : $0.value })
+                    #expect(Set(axis.ticks.map(\.label)).count == places.count, "\(profile.id): \(axis.ticks.map(\.label))")
+                }
+            }
+        }
+    }
+    #expect(accepted > 100, "\(accepted)")
+    var request = try ChartRequest.example("keyed-measures/bar/vertical-category-column")
+    request.data = .array([["category": "Research", "value": 123456.78], ["category": "Design", "value": 1234567891], ["category": "Delivery", "value": 0.1234567890123456]])
+    #expect(try ChartPlan(request).items.map(\.value) == ["value 123456.78", "value 1.234567891e9", "value 0.1234567890123456"])
 }
 
 @Test func transformRunsBothWays() throws {

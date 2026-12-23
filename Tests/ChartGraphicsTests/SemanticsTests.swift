@@ -145,3 +145,84 @@ private func numbers(_ values: [PlanValue]) -> [Double] { values.compactMap { if
         #expect(found.contains { $0.end == 1 }, "\(selector)")
     }
 }
+
+private func set(_ request: inout ChartRequest, row: Int, _ field: String, _ value: JSONValue) {
+    guard var rows = request.data.arrayValue, var fields = rows[row].objectValue else { return }
+    fields[field] = value
+    rows[row] = .object(fields)
+    request.data = .array(rows)
+}
+private func set(_ part: inout JSONValue, _ field: String, _ value: JSONValue) {
+    var fields = part.objectValue ?? [:]
+    fields[field] = value
+    part = .object(fields)
+}
+
+/// The clocks of Berlin change on 29 March and 25 October 2026. Those days have 23 and 25 hours.
+@Test(arguments: [("Europe/Berlin", 23.0, 25.0), ("UTC", 24.0, 24.0)]) func periodsAreElapsedTime(_ zone: String, _ spring: Double, _ autumn: Double) throws {
+    let marks = try Marks("indexed-series/timeline/temporal-period-column") { request in
+        set(&request.context, "timeZone", .string(zone))
+        for (row, day, next) in [(0, "2026-03-29", "2026-03-30"), (1, "2026-10-25", "2026-10-26")] {
+            set(&request, row: row, "start", .string(day))
+            set(&request, row: row, "end", .string(next))
+        }
+    }
+    #expect(marks.blocks.count == 2)
+    #expect(zip(marks.blocks, [spring, autumn]).allSatisfy { abs(($0.x2 - $0.x1) * 24 - $1) < 1e-6 }, "\(marks.blocks.map { ($0.x2 - $0.x1) * 24 })")
+}
+
+@Test func tiesKeepTheirDeclaredOrder() throws {
+    func names(_ selector: String, _ change: (inout ChartRequest) -> Void) throws -> [String] {
+        var request = try ChartRequest.example(selector)
+        change(&request)
+        guard case .category(let names) = try ChartPlan(request).panels[0].y.scale else { return [] }
+        return names
+    }
+    for order in ["ascending", "descending"] {
+        let ranked = try names("keyed-measures/bar/horizontal-ranked-bar") { request in
+            for row in 0..<3 { set(&request, row: row, "value", .number(5)) }
+            set(&request.parameters, "order", .string(order))
+        }
+        #expect(ranked == ["Research", "Design", "Delivery"])
+    }
+    let frame = try names("indexed-series/rank-frames/ranked-bar-sequence") { request in
+        for row in 3..<6 { set(&request, row: row, "value", .number(5)) }
+    }
+    #expect(frame == ["Birch", "Cedar", "Pine"])
+}
+
+/// The samples 1, 2, 9 have the median 2 and the mean 4.
+@Test(arguments: [("median", [5.0, 2.0]), ("mean", [13.0 / 3, 4.0])]) func summaryIsTheDeclaredOne(_ summary: String, _ expected: [Double]) throws {
+    let marks = try Marks("sample-populations/dot/grouped-strip-with-summary") { set(&$0.context, "summary", .string(summary)) }
+    #expect(close(numbers(marks.cells.map(\.y)), expected), "\(marks.cells.map(\.y))")
+}
+
+/// The corners are 2, 4, 3 and 9. The cell is split along the diagonal from the lower left to the upper right corner.
+@Test func interpolationUsesTheTriangleOfThePoint() throws {
+    let marks = try Marks("fields/field-raster/sampled-field-raster") { set(&$0.parameters, "interpolation", .string("barycentric")) }
+    func value(_ x: Double, _ y: Double) -> Double? {
+        guard let block = marks.blocks.first(where: { $0.x1 < x && x < $0.x2 && $0.y1 < y && y < $0.y2 }), case .sequential(let t) = block.paint.role else { return nil }
+        return 2 + t * 7
+    }
+    // 2 + 2x + 5y below the diagonal, 2 + 6x + y above it, at the middle of a twelfth.
+    let below = try #require(value(23.0 / 24, 1.0 / 24)), above = try #require(value(1.0 / 24, 23.0 / 24))
+    #expect(close([below, above], [4.125, 3.0 + 5.0 / 24]))
+}
+
+@Test func arrowsScaleAndZeroVectorsAreReported() throws {
+    let marks = try Marks("fields/vector-field/vector-field") { set(&$0.parameters, "vectorScale", .number(0.5)) }
+    #expect(close(numbers(marks.arrows.flatMap { [$0.toX, $0.toY] }), [0.5, 0.5, 1, 1, -0.5, 1.5, 0, 1]))
+    var request = try ChartRequest.example("fields/vector-field/vector-field")
+    set(&request, row: 0, "u", .number(0))
+    set(&request, row: 0, "v", .number(0))
+    let plan = try ChartPlan(request)
+    #expect(plan.diagnostics.contains { $0.kind == .invisible && $0.message.contains("1 zero vector") }, "\(plan.diagnostics)")
+}
+
+@Test func arcsNeedTwoNodes() throws {
+    var request = try ChartRequest.example("graphs/network/arc-network")
+    set(&request, row: 0, "target", .string("A"))
+    set(&request, row: 0, "b", .number(0))
+    let loop = request
+    #expect(throws: ChartIssue.self) { try ChartPlan(loop) }
+}

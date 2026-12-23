@@ -9,7 +9,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 19.281584,
+      "imageMilliseconds" : 19.572875,
       "items" : 3,
       "omittedLabels" : [
 
@@ -33,10 +33,14 @@
         "width" : 480
       },
       "pdfBytes" : 55837,
-      "pdfMilliseconds" : 71.865542,
-      "planMilliseconds" : 33.60725,
-      "renderKey" : "febed5ca76f61bef3790e04654032a51ed076861c8a05825d4eefe3048b5af17",
-      "selector" : "keyed-measures/bar/diverging-bar"
+      "pdfMilliseconds" : 70.048625,
+      "planMilliseconds" : 28.412208,
+      "redundancyKeys" : true,
+      "renderKey" : "eb5bac28f712ba9dfe70f6cb0ef05925364d6c23903660f73b6f88e8fca40ada",
+      "selector" : "keyed-measures/bar/diverging-bar",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -47,7 +51,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.371666,
+      "imageMilliseconds" : 8.744875,
       "items" : 4,
       "omittedLabels" : [
 
@@ -71,10 +75,14 @@
         "width" : 480
       },
       "pdfBytes" : 56066,
-      "pdfMilliseconds" : 6.510292,
-      "planMilliseconds" : 1.655083,
+      "pdfMilliseconds" : 7.647708,
+      "planMilliseconds" : 0.465084,
+      "redundancyKeys" : true,
       "renderKey" : "9c1631783b4ff8214c572a4cf9c6e82b91acaa405353595b0d052b48278829c9",
-      "selector" : "keyed-measures/bar/diverging-stacked-bar"
+      "selector" : "keyed-measures/bar/diverging-stacked-bar",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -86,7 +94,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 10.986708,
+      "imageMilliseconds" : 11.620625,
       "items" : 2,
       "omittedLabels" : [
 
@@ -106,10 +114,14 @@
         "width" : 480
       },
       "pdfBytes" : 30193,
-      "pdfMilliseconds" : 9.649209,
-      "planMilliseconds" : 0.173916,
+      "pdfMilliseconds" : 10.017875,
+      "planMilliseconds" : 0.192208,
+      "redundancyKeys" : false,
       "renderKey" : "966ec2028f3675ede98f7077216b3b973ee6a4f55bef26ab463354d784eb6e8e",
-      "selector" : "keyed-measures/bar/faceted-category-column"
+      "selector" : "keyed-measures/bar/faceted-category-column",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -120,7 +132,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.702541,
+      "imageMilliseconds" : 9.025042,
       "items" : 4,
       "omittedLabels" : [
 
@@ -140,10 +152,14 @@
         "width" : 480
       },
       "pdfBytes" : 30666,
-      "pdfMilliseconds" : 6.6405,
-      "planMilliseconds" : 0.311166,
+      "pdfMilliseconds" : 7.236125,
+      "planMilliseconds" : 0.310875,
+      "redundancyKeys" : true,
       "renderKey" : "707240d3190c5d48412720624b1f7a80994fad50a10dc33969cd8efe0ed2c5a4",
-      "selector" : "keyed-measures/bar/grouped-column"
+      "selector" : "keyed-measures/bar/grouped-column",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -154,7 +170,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.974333,
+      "imageMilliseconds" : 8.95125,
       "items" : 3,
       "omittedLabels" : [
 
@@ -174,10 +190,14 @@
         "width" : 480
       },
       "pdfBytes" : 30610,
-      "pdfMilliseconds" : 5.707542,
-      "planMilliseconds" : 0.177458,
+      "pdfMilliseconds" : 6.381458,
+      "planMilliseconds" : 0.203291,
+      "redundancyKeys" : false,
       "renderKey" : "17ab940761d355bc237fbc49b54db3e4c44eb50e27a9558f29924adf397bd032",
-      "selector" : "keyed-measures/bar/horizontal-ranked-bar"
+      "selector" : "keyed-measures/bar/horizontal-ranked-bar",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -188,7 +208,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.273208,
+      "imageMilliseconds" : 9.185917,
       "items" : 4,
       "omittedLabels" : [
 
@@ -208,10 +228,14 @@
         "width" : 480
       },
       "pdfBytes" : 30941,
-      "pdfMilliseconds" : 6.086666,
-      "planMilliseconds" : 0.237292,
+      "pdfMilliseconds" : 6.995041,
+      "planMilliseconds" : 0.27875,
+      "redundancyKeys" : true,
       "renderKey" : "f99c6ac462b22cbc3d12752696e578dd932f33a6e48db8376277f8e1fc374530",
-      "selector" : "keyed-measures/bar/horizontal-stacked-composition"
+      "selector" : "keyed-measures/bar/horizontal-stacked-composition",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -222,7 +246,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.08275,
+      "imageMilliseconds" : 8.394917,
       "items" : 4,
       "omittedLabels" : [
 
@@ -242,10 +266,14 @@
         "width" : 480
       },
       "pdfBytes" : 30939,
-      "pdfMilliseconds" : 5.894458,
-      "planMilliseconds" : 0.281,
+      "pdfMilliseconds" : 6.471125,
+      "planMilliseconds" : 0.278834,
+      "redundancyKeys" : true,
       "renderKey" : "1a9da245a33fa83604f1958877e73f906ad73816c4f35bf5923b34400536480e",
-      "selector" : "keyed-measures/bar/horizontal-stacked-proportion"
+      "selector" : "keyed-measures/bar/horizontal-stacked-proportion",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -256,7 +284,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.276833,
+      "imageMilliseconds" : 8.597875,
       "items" : 4,
       "omittedLabels" : [
 
@@ -276,10 +304,14 @@
         "width" : 480
       },
       "pdfBytes" : 31288,
-      "pdfMilliseconds" : 6.116458,
-      "planMilliseconds" : 0.212834,
+      "pdfMilliseconds" : 6.627792,
+      "planMilliseconds" : 0.2705,
+      "redundancyKeys" : true,
       "renderKey" : "5586dd62e9510dc2642952e774ac4160491414df4543eedec0c3a57a7d2360fe",
-      "selector" : "keyed-measures/bar/overlapping-category-bars"
+      "selector" : "keyed-measures/bar/overlapping-category-bars",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -290,7 +322,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.925,
+      "imageMilliseconds" : 9.04375,
       "items" : 2,
       "omittedLabels" : [
 
@@ -310,10 +342,14 @@
         "width" : 480
       },
       "pdfBytes" : 30358,
-      "pdfMilliseconds" : 7.032583,
-      "planMilliseconds" : 0.28925,
+      "pdfMilliseconds" : 7.839166,
+      "planMilliseconds" : 0.382125,
+      "redundancyKeys" : false,
       "renderKey" : "d604966fff37711fb81bb45deea7464dcbdecfa25c1c187607c52b7a65b88fe5",
-      "selector" : "keyed-measures/bar/pictorial-magnitude-bar"
+      "selector" : "keyed-measures/bar/pictorial-magnitude-bar",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -324,7 +360,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.531709,
+      "imageMilliseconds" : 9.409333,
       "items" : 4,
       "omittedLabels" : [
 
@@ -348,10 +384,14 @@
         "width" : 480
       },
       "pdfBytes" : 56052,
-      "pdfMilliseconds" : 7.427708,
-      "planMilliseconds" : 0.251334,
+      "pdfMilliseconds" : 8.317875,
+      "planMilliseconds" : 0.304042,
+      "redundancyKeys" : true,
       "renderKey" : "2ab4725fee9dfcf3519319cdd0f39641880492daff71337d300f398ddf1a9653",
-      "selector" : "keyed-measures/bar/population-pyramid"
+      "selector" : "keyed-measures/bar/population-pyramid",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -362,7 +402,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.734792,
+      "imageMilliseconds" : 8.845041,
       "items" : 4,
       "omittedLabels" : [
 
@@ -382,10 +422,14 @@
         "width" : 480
       },
       "pdfBytes" : 30687,
-      "pdfMilliseconds" : 5.633708,
-      "planMilliseconds" : 0.268166,
+      "pdfMilliseconds" : 6.786333,
+      "planMilliseconds" : 0.370042,
+      "redundancyKeys" : true,
       "renderKey" : "9f3ca394b63aec5012ab88cd8934d7d518d159907d2f00a1db5b130941ac4ec5",
-      "selector" : "keyed-measures/bar/stacked-absolute-column"
+      "selector" : "keyed-measures/bar/stacked-absolute-column",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -396,7 +440,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.239375,
+      "imageMilliseconds" : 8.633041,
       "items" : 4,
       "omittedLabels" : [
 
@@ -416,10 +460,14 @@
         "width" : 480
       },
       "pdfBytes" : 31163,
-      "pdfMilliseconds" : 6.053541,
-      "planMilliseconds" : 0.258542,
+      "pdfMilliseconds" : 6.735041,
+      "planMilliseconds" : 0.29325,
+      "redundancyKeys" : true,
       "renderKey" : "aa07f5eb2c73e6200e06bc7d9d9b8882426ca9260c182c7135164005618b1967",
-      "selector" : "keyed-measures/bar/stacked-proportion-column"
+      "selector" : "keyed-measures/bar/stacked-proportion-column",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -430,7 +478,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.880166,
+      "imageMilliseconds" : 8.743,
       "items" : 3,
       "omittedLabels" : [
 
@@ -450,10 +498,14 @@
         "width" : 480
       },
       "pdfBytes" : 30582,
-      "pdfMilliseconds" : 5.805625,
-      "planMilliseconds" : 0.182083,
+      "pdfMilliseconds" : 6.7685,
+      "planMilliseconds" : 0.235958,
+      "redundancyKeys" : false,
       "renderKey" : "7ad413a8d6ab029dc811de2982063840121a5d9ee68ed861de3291e54c69ddb6",
-      "selector" : "keyed-measures/bar/vertical-category-column"
+      "selector" : "keyed-measures/bar/vertical-category-column",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -464,7 +516,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.573875,
+      "imageMilliseconds" : 8.956916,
       "items" : 2,
       "omittedLabels" : [
 
@@ -483,11 +535,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 31009,
-      "pdfMilliseconds" : 6.589875,
-      "planMilliseconds" : 0.214958,
-      "renderKey" : "7b087aa28745e5ab998fa5d3470a4977e7d6fe7113093814a677328d31831113",
-      "selector" : "keyed-measures/bullet/target-bullet"
+      "pdfBytes" : 31040,
+      "pdfMilliseconds" : 6.962583,
+      "planMilliseconds" : 0.298167,
+      "redundancyKeys" : false,
+      "renderKey" : "cc53b6c1479cf924fd7f21d37c883f9e249fb09ce3f1db1108c5390d93278c6a",
+      "selector" : "keyed-measures/bullet/target-bullet",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -498,7 +554,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 6.4065,
+      "imageMilliseconds" : 6.492584,
       "items" : 4,
       "omittedLabels" : [
 
@@ -518,10 +574,14 @@
         "width" : 480
       },
       "pdfBytes" : 30690,
-      "pdfMilliseconds" : 4.368667,
-      "planMilliseconds" : 0.281292,
+      "pdfMilliseconds" : 4.617958,
+      "planMilliseconds" : 0.315333,
+      "redundancyKeys" : true,
       "renderKey" : "84d8b9264054164a8566b4d1be2366c7a6753cb1316fdf052c5834ec20407177",
-      "selector" : "keyed-measures/composition/concentric-ring-composition"
+      "selector" : "keyed-measures/composition/concentric-ring-composition",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -532,7 +592,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 5.723083,
+      "imageMilliseconds" : 5.801334,
       "items" : 3,
       "omittedLabels" : [
 
@@ -552,21 +612,25 @@
         "width" : 480
       },
       "pdfBytes" : 29928,
-      "pdfMilliseconds" : 2.976709,
-      "planMilliseconds" : 0.235166,
+      "pdfMilliseconds" : 3.07725,
+      "planMilliseconds" : 0.239917,
+      "redundancyKeys" : true,
       "renderKey" : "0c41210eb3c832d3edcd81e802322eb5b57015fad077e1f562896d6f357f1a6f",
-      "selector" : "keyed-measures/composition/radial-part-to-whole"
+      "selector" : "keyed-measures/composition/radial-part-to-whole",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
       "axisLabels" : [
         "horizontal"
       ],
-      "deviation" : 3.552713678800501e-15,
+      "deviation" : 5.684341886080802e-14,
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 10.097584,
+      "imageMilliseconds" : 9.548666,
       "items" : 3,
       "omittedLabels" : [
 
@@ -589,11 +653,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 55714,
-      "pdfMilliseconds" : 8.840917,
-      "planMilliseconds" : 0.285125,
-      "renderKey" : "d825bc58e8a613464558cdf285c1e519c53859f94039a529d37af43a371f609e",
-      "selector" : "keyed-measures/dot/category-change-arrow"
+      "pdfBytes" : 55726,
+      "pdfMilliseconds" : 8.825,
+      "planMilliseconds" : 0.28925,
+      "redundancyKeys" : false,
+      "renderKey" : "38b2f771b3268f19a7838bf684d067900b6195324f72d24648e10975e5d08437",
+      "selector" : "keyed-measures/dot/category-change-arrow",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -604,7 +672,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.945375,
+      "imageMilliseconds" : 8.545791,
       "items" : 3,
       "omittedLabels" : [
 
@@ -624,21 +692,25 @@
         "width" : 480
       },
       "pdfBytes" : 29962,
-      "pdfMilliseconds" : 5.597667,
-      "planMilliseconds" : 0.177625,
+      "pdfMilliseconds" : 6.026292,
+      "planMilliseconds" : 0.189209,
+      "redundancyKeys" : false,
       "renderKey" : "428dcdc10275e7be2145b33208078de47266de724bdd0673423ffb6cb481909d",
-      "selector" : "keyed-measures/dot/category-dot"
+      "selector" : "keyed-measures/dot/category-dot",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
       "axisLabels" : [
         "horizontal"
       ],
-      "deviation" : 0,
+      "deviation" : 5.684341886080802e-14,
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.3275,
+      "imageMilliseconds" : 9.46625,
       "items" : 4,
       "omittedLabels" : [
 
@@ -657,11 +729,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30387,
-      "pdfMilliseconds" : 6.118458,
-      "planMilliseconds" : 0.238209,
-      "renderKey" : "8afb5efe7d410506c949dd2c76dc533806e49c9964fa58d08a8d7f5536d9215c",
-      "selector" : "keyed-measures/dot/category-range-comparison"
+      "pdfBytes" : 30390,
+      "pdfMilliseconds" : 6.812458,
+      "planMilliseconds" : 0.298125,
+      "redundancyKeys" : false,
+      "renderKey" : "bd544c46b51062428655495c3d24a6a27e84c1f292cea72a7c890a96c22ab80e",
+      "selector" : "keyed-measures/dot/category-range-comparison",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -672,7 +748,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.092166,
+      "imageMilliseconds" : 8.533083,
       "items" : 3,
       "omittedLabels" : [
 
@@ -692,10 +768,14 @@
         "width" : 480
       },
       "pdfBytes" : 30025,
-      "pdfMilliseconds" : 5.891208,
-      "planMilliseconds" : 0.164125,
+      "pdfMilliseconds" : 6.297166,
+      "planMilliseconds" : 0.174708,
+      "redundancyKeys" : false,
       "renderKey" : "acda1cd5f8bd29065f7e48b24ddfd64dc69771a06249d0137c8a59d0fad8dc02",
-      "selector" : "keyed-measures/dot/lollipop-comparison"
+      "selector" : "keyed-measures/dot/lollipop-comparison",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -706,7 +786,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.849792,
+      "imageMilliseconds" : 8.654375,
       "items" : 3,
       "omittedLabels" : [
 
@@ -726,10 +806,14 @@
         "width" : 480
       },
       "pdfBytes" : 30225,
-      "pdfMilliseconds" : 5.490375,
-      "planMilliseconds" : 0.244417,
+      "pdfMilliseconds" : 5.980375,
+      "planMilliseconds" : 0.295209,
+      "redundancyKeys" : false,
       "renderKey" : "a410e04314ba72b752ef162065745651973c9e5ce24b4cac86bad3a85aeca96e",
-      "selector" : "keyed-measures/dot/point-interval-estimate"
+      "selector" : "keyed-measures/dot/point-interval-estimate",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -740,7 +824,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.374375,
+      "imageMilliseconds" : 8.5715,
       "items" : 4,
       "omittedLabels" : [
 
@@ -760,24 +844,28 @@
         "width" : 480
       },
       "pdfBytes" : 30437,
-      "pdfMilliseconds" : 6.674208,
-      "planMilliseconds" : 0.37975,
+      "pdfMilliseconds" : 7.046958,
+      "planMilliseconds" : 0.422458,
+      "redundancyKeys" : true,
       "renderKey" : "5c1361647466dd1952dbb0daa2f1ae6bbac2921e2f5d89c9e4425a95b0815d64",
-      "selector" : "keyed-measures/marimekko/marimekko"
+      "selector" : "keyed-measures/marimekko/marimekko",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
       "axisLabels" : [
         "horizontal"
       ],
-      "deviation" : 2.842170943040401e-14,
+      "deviation" : 0,
       "diagnostics" : [
         {
           "kind" : "missing",
           "message" : "the bins cover 180 of 360 degrees; the rest is not supplied"
         }
       ],
-      "imageMilliseconds" : 7.472917,
+      "imageMilliseconds" : 7.232625,
       "items" : 2,
       "omittedLabels" : [
 
@@ -796,11 +884,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30515,
-      "pdfMilliseconds" : 5.27625,
-      "planMilliseconds" : 0.332459,
-      "renderKey" : "46169c59c6e9b6276cf355237d4c6103c616219adf77b693723d177a98f666d6",
-      "selector" : "keyed-measures/polar-area/directional-frequency-rose"
+      "pdfBytes" : 30420,
+      "pdfMilliseconds" : 4.97875,
+      "planMilliseconds" : 0.434167,
+      "redundancyKeys" : false,
+      "renderKey" : "493a13d3df2288419a245afb8296f43c4df79e28c86d227fbcf91e55c602b649",
+      "selector" : "keyed-measures/polar-area/directional-frequency-rose",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -811,7 +903,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.42625,
+      "imageMilliseconds" : 7.818084,
       "items" : 4,
       "omittedLabels" : [
 
@@ -830,11 +922,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 31000,
-      "pdfMilliseconds" : 5.017125,
-      "planMilliseconds" : 0.267917,
-      "renderKey" : "92c013b11f5ae44eff8b5528c8adf1a47145b3b8d7852f7cc8dab8a288fbbb05",
-      "selector" : "keyed-measures/polar-area/radial-rose-area"
+      "pdfBytes" : 30880,
+      "pdfMilliseconds" : 5.382208,
+      "planMilliseconds" : 0.327667,
+      "redundancyKeys" : false,
+      "renderKey" : "e85a8c09a7519d0a40b45f491389267d6eee75bda0d6f140a8a9f29c2e1a352d",
+      "selector" : "keyed-measures/polar-area/radial-rose-area",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -845,7 +941,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 6.55175,
+      "imageMilliseconds" : 7.120125,
       "items" : 6,
       "omittedLabels" : [
 
@@ -865,10 +961,14 @@
         "width" : 480
       },
       "pdfBytes" : 31091,
-      "pdfMilliseconds" : 4.100708,
-      "planMilliseconds" : 0.400958,
+      "pdfMilliseconds" : 4.736333,
+      "planMilliseconds" : 0.425583,
+      "redundancyKeys" : true,
       "renderKey" : "238a16551c4bb2df34ede5d241d5b250fcdc1a54b8934ebbbe62119191233eb3",
-      "selector" : "keyed-measures/seat-layout/prepared-semicircular-seat-map"
+      "selector" : "keyed-measures/seat-layout/prepared-semicircular-seat-map",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -879,7 +979,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.502042,
+      "imageMilliseconds" : 7.851208,
       "items" : 2,
       "omittedLabels" : [
 
@@ -899,10 +999,14 @@
         "width" : 480
       },
       "pdfBytes" : 29627,
-      "pdfMilliseconds" : 5.272959,
-      "planMilliseconds" : 0.218875,
+      "pdfMilliseconds" : 5.965583,
+      "planMilliseconds" : 0.249125,
+      "redundancyKeys" : false,
       "renderKey" : "31927d6bcd57be3e7d03271e78c2205aaf50858a94ffdf71c0a9f03d9a317f22",
-      "selector" : "keyed-measures/unit/isotype-unit"
+      "selector" : "keyed-measures/unit/isotype-unit",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -913,7 +1017,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 6.043125,
+      "imageMilliseconds" : 6.528083,
       "items" : 2,
       "omittedLabels" : [
 
@@ -933,10 +1037,14 @@
         "width" : 480
       },
       "pdfBytes" : 29771,
-      "pdfMilliseconds" : 3.311458,
-      "planMilliseconds" : 0.174708,
+      "pdfMilliseconds" : 3.648333,
+      "planMilliseconds" : 0.170375,
+      "redundancyKeys" : true,
       "renderKey" : "8d6b1912307a1c57f9d6153205af562d178dbdccb5802b40cccdb38cb181aa10",
-      "selector" : "keyed-measures/unit/waffle-composition"
+      "selector" : "keyed-measures/unit/waffle-composition",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -947,7 +1055,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.914083,
+      "imageMilliseconds" : 8.2425,
       "items" : 3,
       "omittedLabels" : [
 
@@ -967,10 +1075,14 @@
         "width" : 480
       },
       "pdfBytes" : 31672,
-      "pdfMilliseconds" : 5.521959,
-      "planMilliseconds" : 0.226666,
+      "pdfMilliseconds" : 5.813375,
+      "planMilliseconds" : 0.240334,
+      "redundancyKeys" : false,
       "renderKey" : "8486749f276533007df7e6e918c7d2b6c80e73f15b00cbed833e3085abe763ca",
-      "selector" : "keyed-measures/unit-subset/count-proportion-unit-strip"
+      "selector" : "keyed-measures/unit-subset/count-proportion-unit-strip",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -981,7 +1093,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.154,
+      "imageMilliseconds" : 8.683917,
       "items" : 2,
       "omittedLabels" : [
 
@@ -1001,10 +1113,14 @@
         "width" : 480
       },
       "pdfBytes" : 30863,
-      "pdfMilliseconds" : 5.939625,
-      "planMilliseconds" : 0.376167,
-      "renderKey" : "7bd6467dbf8480237dd9ba83a9d0d61d8ff6a05f142590be0fe3b9206d8e00d7",
-      "selector" : "sample-populations/box/grouped-sample-boxplot"
+      "pdfMilliseconds" : 6.6735,
+      "planMilliseconds" : 0.45525,
+      "redundancyKeys" : false,
+      "renderKey" : "ba0c55ca0700433c852684c8bc4017df1194f350437e087731b6031c898eaed0",
+      "selector" : "sample-populations/box/grouped-sample-boxplot",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1015,7 +1131,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.4735,
+      "imageMilliseconds" : 8.39275,
       "items" : 2,
       "omittedLabels" : [
 
@@ -1035,10 +1151,14 @@
         "width" : 480
       },
       "pdfBytes" : 30663,
-      "pdfMilliseconds" : 6.145125,
-      "planMilliseconds" : 0.222292,
-      "renderKey" : "61710d9e9685d7872f5456303b47a94f79b9962f633c32a4056978d8a1a1d1c1",
-      "selector" : "sample-populations/box/prepared-boxplot"
+      "pdfMilliseconds" : 6.235,
+      "planMilliseconds" : 0.217834,
+      "redundancyKeys" : false,
+      "renderKey" : "b02bec1e80b579007d0aadd166aeae799b4e20a7e51bc8bb9568216ebd893dcb",
+      "selector" : "sample-populations/box/prepared-boxplot",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1049,7 +1169,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.671375,
+      "imageMilliseconds" : 9.520167,
       "items" : 6,
       "omittedLabels" : [
 
@@ -1068,11 +1188,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30253,
-      "pdfMilliseconds" : 7.42625,
-      "planMilliseconds" : 0.419417,
+      "pdfBytes" : 30249,
+      "pdfMilliseconds" : 7.489791,
+      "planMilliseconds" : 0.443125,
+      "redundancyKeys" : false,
       "renderKey" : "ed5830ffe86f44b844ed29a078471826ac0ce47d93ce00b2ca1c97b360ddce37",
-      "selector" : "sample-populations/density/overlapping-density-curves"
+      "selector" : "sample-populations/density/overlapping-density-curves",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -1083,7 +1207,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.023125,
+      "imageMilliseconds" : 8.074334,
       "items" : 6,
       "omittedLabels" : [
 
@@ -1103,10 +1227,14 @@
         "width" : 480
       },
       "pdfBytes" : 32063,
-      "pdfMilliseconds" : 5.58375,
-      "planMilliseconds" : 0.335083,
+      "pdfMilliseconds" : 5.844875,
+      "planMilliseconds" : 0.465958,
+      "redundancyKeys" : false,
       "renderKey" : "58b2c4fef6c8ec2cb8a5871a4787be77a24eeac759d14aec86158a4d4f309b2d",
-      "selector" : "sample-populations/density/ridgeline-density"
+      "selector" : "sample-populations/density/ridgeline-density",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1117,7 +1245,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.540792,
+      "imageMilliseconds" : 7.720292,
       "items" : 3,
       "omittedLabels" : [
 
@@ -1137,10 +1265,14 @@
         "width" : 480
       },
       "pdfBytes" : 30112,
-      "pdfMilliseconds" : 5.218666,
-      "planMilliseconds" : 0.206291,
+      "pdfMilliseconds" : 5.33225,
+      "planMilliseconds" : 0.246375,
+      "redundancyKeys" : false,
       "renderKey" : "cddcfd6137122864167fbdea56d41bf1581831b2d4d94fdd092bb507fdc0c4bb",
-      "selector" : "sample-populations/density/violin-density"
+      "selector" : "sample-populations/density/violin-density",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -1151,7 +1283,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.304417,
+      "imageMilliseconds" : 7.823167,
       "items" : 4,
       "omittedLabels" : [
 
@@ -1170,11 +1302,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 31554,
-      "pdfMilliseconds" : 4.864083,
-      "planMilliseconds" : 0.22775,
-      "renderKey" : "cb1f1bbaf736c1d6dc49d1f486114f70954184cfbf0a02565d98c73b69b8077a",
-      "selector" : "sample-populations/directional/directional-frequency-rose"
+      "pdfBytes" : 31414,
+      "pdfMilliseconds" : 5.211417,
+      "planMilliseconds" : 0.32375,
+      "redundancyKeys" : false,
+      "renderKey" : "4d3695cb547a86ef79654311ea22a71563ecd8dfc2244ec5e6a6954c50d36e79",
+      "selector" : "sample-populations/directional/directional-frequency-rose",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1185,7 +1321,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.468208,
+      "imageMilliseconds" : 8.991125,
       "items" : 8,
       "omittedLabels" : [
 
@@ -1205,10 +1341,14 @@
         "width" : 480
       },
       "pdfBytes" : 30639,
-      "pdfMilliseconds" : 6.424375,
-      "planMilliseconds" : 0.2665,
+      "pdfMilliseconds" : 7.08875,
+      "planMilliseconds" : 0.319625,
+      "redundancyKeys" : false,
       "renderKey" : "76c3d0dedcb22b50df3952e9bab05f1b6c68dfe42df31a8978907309b8701a5a",
-      "selector" : "sample-populations/dot/grouped-strip-with-summary"
+      "selector" : "sample-populations/dot/grouped-strip-with-summary",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1222,7 +1362,7 @@
           "message" : "categories follow their first appearance in the input"
         }
       ],
-      "imageMilliseconds" : 8.371333,
+      "imageMilliseconds" : 7.952959,
       "items" : 4,
       "omittedLabels" : [
 
@@ -1242,10 +1382,14 @@
         "width" : 480
       },
       "pdfBytes" : 30047,
-      "pdfMilliseconds" : 5.841917,
-      "planMilliseconds" : 0.199084,
+      "pdfMilliseconds" : 5.744417,
+      "planMilliseconds" : 0.182208,
+      "redundancyKeys" : false,
       "renderKey" : "67bff8617fb29d9d8b14ab005802a52d707a153ddcf661e5d508ae1b03828088",
-      "selector" : "sample-populations/dot/ordinal-strip-plot"
+      "selector" : "sample-populations/dot/ordinal-strip-plot",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -1256,7 +1400,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.649875,
+      "imageMilliseconds" : 8.319208,
       "items" : 2,
       "omittedLabels" : [
 
@@ -1276,10 +1420,14 @@
         "width" : 480
       },
       "pdfBytes" : 30306,
-      "pdfMilliseconds" : 6.128083,
-      "planMilliseconds" : 0.209583,
+      "pdfMilliseconds" : 6.100459,
+      "planMilliseconds" : 0.221917,
+      "redundancyKeys" : false,
       "renderKey" : "aeeafae5151bdf144d892355fab274fa6930fa8ff9470ab42aafc82df8105314",
-      "selector" : "sample-populations/estimate-interval/forest-effect-interval"
+      "selector" : "sample-populations/estimate-interval/forest-effect-interval",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1290,7 +1438,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.005417,
+      "imageMilliseconds" : 9.823,
       "items" : 2,
       "omittedLabels" : [
 
@@ -1310,10 +1458,14 @@
         "width" : 480
       },
       "pdfBytes" : 30556,
-      "pdfMilliseconds" : 6.78275,
-      "planMilliseconds" : 0.277708,
+      "pdfMilliseconds" : 7.374125,
+      "planMilliseconds" : 0.317583,
+      "redundancyKeys" : false,
       "renderKey" : "29f6ccd1899738e96061df38140b313bed3d4796b1dfec2863f3c9e89c5f7d09",
-      "selector" : "sample-populations/estimate-interval/mean-error-band"
+      "selector" : "sample-populations/estimate-interval/mean-error-band",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -1324,7 +1476,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.953208,
+      "imageMilliseconds" : 8.773166,
       "items" : 2,
       "omittedLabels" : [
 
@@ -1344,10 +1496,14 @@
         "width" : 480
       },
       "pdfBytes" : 30313,
-      "pdfMilliseconds" : 5.764167,
-      "planMilliseconds" : 0.198125,
+      "pdfMilliseconds" : 6.75525,
+      "planMilliseconds" : 0.261084,
+      "redundancyKeys" : false,
       "renderKey" : "708fe9c35639c1f75bd07b5ea75da2079dfef59e252141c5ffe987b20198de2c",
-      "selector" : "sample-populations/estimate-interval/point-interval-estimate"
+      "selector" : "sample-populations/estimate-interval/point-interval-estimate",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -1358,7 +1514,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.763458,
+      "imageMilliseconds" : 7.899417,
       "items" : 5,
       "omittedLabels" : [
 
@@ -1378,10 +1534,14 @@
         "width" : 480
       },
       "pdfBytes" : 31783,
-      "pdfMilliseconds" : 5.461167,
-      "planMilliseconds" : 0.207375,
+      "pdfMilliseconds" : 5.557,
+      "planMilliseconds" : 0.21775,
+      "redundancyKeys" : false,
       "renderKey" : "b68bf2971aade45f2b0a7303d9dcfa4f97e7f5aa8293289b5c3a50b59d143760",
-      "selector" : "sample-populations/histogram/barcode-distribution"
+      "selector" : "sample-populations/histogram/barcode-distribution",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1395,7 +1555,7 @@
           "message" : "a fraction holds until the next threshold; nothing is interpolated between thresholds"
         }
       ],
-      "imageMilliseconds" : 8.326958,
+      "imageMilliseconds" : 8.334208,
       "items" : 4,
       "omittedLabels" : [
 
@@ -1414,11 +1574,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30238,
-      "pdfMilliseconds" : 6.109791,
-      "planMilliseconds" : 0.243834,
+      "pdfBytes" : 30240,
+      "pdfMilliseconds" : 6.134958,
+      "planMilliseconds" : 0.249917,
+      "redundancyKeys" : false,
       "renderKey" : "0b3d463b64650342141139ae8342e5787f7c49d11b5370616e7143f761f1dcac",
-      "selector" : "sample-populations/histogram/cumulative-distribution"
+      "selector" : "sample-populations/histogram/cumulative-distribution",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1429,7 +1593,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 10.077458,
+      "imageMilliseconds" : 9.678041,
       "items" : 6,
       "omittedLabels" : [
 
@@ -1448,11 +1612,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30839,
-      "pdfMilliseconds" : 7.978167,
-      "planMilliseconds" : 0.317541,
+      "pdfBytes" : 30832,
+      "pdfMilliseconds" : 7.772833,
+      "planMilliseconds" : 0.2915,
+      "redundancyKeys" : false,
       "renderKey" : "75fda95b37e0ef6e4da02b7753ed6e7e3250c1acf1d5be5b1b6c2d93618e3ec9",
-      "selector" : "sample-populations/histogram/empirical-cdf"
+      "selector" : "sample-populations/histogram/empirical-cdf",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1466,7 +1634,7 @@
           "message" : "group totals differ (A 6, B 7); compare counts with care"
         }
       ],
-      "imageMilliseconds" : 9.108583,
+      "imageMilliseconds" : 9.738334,
       "items" : 4,
       "omittedLabels" : [
 
@@ -1486,10 +1654,14 @@
         "width" : 480
       },
       "pdfBytes" : 30625,
-      "pdfMilliseconds" : 7.30675,
-      "planMilliseconds" : 0.417458,
+      "pdfMilliseconds" : 7.735709,
+      "planMilliseconds" : 0.469125,
+      "redundancyKeys" : true,
       "renderKey" : "f5615a2ca26b2738a166fc7a146ea8f1d7c61c2b2989cee8379eb940c90ce144",
-      "selector" : "sample-populations/histogram/overlapping-frequency-histogram"
+      "selector" : "sample-populations/histogram/overlapping-frequency-histogram",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1500,7 +1672,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.133917,
+      "imageMilliseconds" : 9.43825,
       "items" : 5,
       "omittedLabels" : [
 
@@ -1524,10 +1696,14 @@
         "width" : 480
       },
       "pdfBytes" : 55575,
-      "pdfMilliseconds" : 7.6575,
-      "planMilliseconds" : 0.2475,
+      "pdfMilliseconds" : 7.880084,
+      "planMilliseconds" : 0.269708,
+      "redundancyKeys" : false,
       "renderKey" : "ab7e14cebc4943e96601eea9f80ab569581d8bf82f7f6fd65ba46a6a825778b9",
-      "selector" : "sample-populations/histogram/prebinned-frequency"
+      "selector" : "sample-populations/histogram/prebinned-frequency",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1538,7 +1714,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.094041,
+      "imageMilliseconds" : 9.671209,
       "items" : 4,
       "omittedLabels" : [
 
@@ -1557,11 +1733,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30759,
-      "pdfMilliseconds" : 6.961125,
-      "planMilliseconds" : 0.3165,
+      "pdfBytes" : 30767,
+      "pdfMilliseconds" : 8.851833,
+      "planMilliseconds" : 0.5585,
+      "redundancyKeys" : true,
       "renderKey" : "c986b4427234ff75ac1c8ddf8f7687a254fa4dab6bc061a77918c79f0e001ffd",
-      "selector" : "sample-populations/histogram/relative-frequency-histogram"
+      "selector" : "sample-populations/histogram/relative-frequency-histogram",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1573,7 +1753,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 11.54475,
+      "imageMilliseconds" : 11.608042,
       "items" : 4,
       "omittedLabels" : [
 
@@ -1597,10 +1777,14 @@
         "width" : 480
       },
       "pdfBytes" : 55376,
-      "pdfMilliseconds" : 10.1525,
-      "planMilliseconds" : 0.268708,
+      "pdfMilliseconds" : 10.464875,
+      "planMilliseconds" : 0.262208,
+      "redundancyKeys" : false,
       "renderKey" : "d4f62086e3aa7912d8b97f768f0bbe0cc299c26cf2567bc6cd27493ac8a596b2",
-      "selector" : "sample-populations/histogram/repeated-histograms"
+      "selector" : "sample-populations/histogram/repeated-histograms",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1611,7 +1795,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.136709,
+      "imageMilliseconds" : 9.728375,
       "items" : 4,
       "omittedLabels" : [
 
@@ -1635,10 +1819,14 @@
         "width" : 480
       },
       "pdfBytes" : 55708,
-      "pdfMilliseconds" : 7.66075,
-      "planMilliseconds" : 0.291541,
+      "pdfMilliseconds" : 8.852667,
+      "planMilliseconds" : 0.557792,
+      "redundancyKeys" : false,
       "renderKey" : "13deefca773c4baa571ece64277d9bfc3f29ae19046783d33f6cb47e35886217",
-      "selector" : "sample-populations/histogram/sample-frequency-histogram"
+      "selector" : "sample-populations/histogram/sample-frequency-histogram",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1649,7 +1837,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.641833,
+      "imageMilliseconds" : 9.203291,
       "items" : 4,
       "omittedLabels" : [
 
@@ -1669,10 +1857,14 @@
         "width" : 480
       },
       "pdfBytes" : 30114,
-      "pdfMilliseconds" : 7.623666,
-      "planMilliseconds" : 0.333125,
+      "pdfMilliseconds" : 7.348709,
+      "planMilliseconds" : 0.3115,
+      "redundancyKeys" : true,
       "renderKey" : "026d0fd24d5d7948e9113038b1ef6c85f41ab6aec2deefad2f0a93ab5f55d2c1",
-      "selector" : "sample-populations/histogram/stacked-frequency-histogram"
+      "selector" : "sample-populations/histogram/stacked-frequency-histogram",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1683,7 +1875,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.815875,
+      "imageMilliseconds" : 8.902,
       "items" : 3,
       "omittedLabels" : [
 
@@ -1702,11 +1894,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30344,
-      "pdfMilliseconds" : 6.758792,
-      "planMilliseconds" : 0.318292,
+      "pdfBytes" : 30342,
+      "pdfMilliseconds" : 6.809666,
+      "planMilliseconds" : 0.302917,
+      "redundancyKeys" : false,
       "renderKey" : "3d60fc532f4aafc08bf4201efd040761fce6cf6f40ffc5ea4d1201e7c25bcac3",
-      "selector" : "sample-populations/histogram/variable-width-density-histogram"
+      "selector" : "sample-populations/histogram/variable-width-density-histogram",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1717,7 +1913,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.779334,
+      "imageMilliseconds" : 10.180333,
       "items" : 5,
       "omittedLabels" : [
 
@@ -1741,10 +1937,14 @@
         "width" : 480
       },
       "pdfBytes" : 55971,
-      "pdfMilliseconds" : 8.239708,
-      "planMilliseconds" : 0.338167,
+      "pdfMilliseconds" : 8.637042,
+      "planMilliseconds" : 0.361042,
+      "redundancyKeys" : false,
       "renderKey" : "b0d64980c093399be9a6ec5c414be4d612d4e82a6b8df5ffed31b30e430773b0",
-      "selector" : "sample-populations/model-diagnostic/empirical-theoretical-density"
+      "selector" : "sample-populations/model-diagnostic/empirical-theoretical-density",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1755,7 +1955,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.307375,
+      "imageMilliseconds" : 9.645167,
       "items" : 3,
       "omittedLabels" : [
 
@@ -1775,10 +1975,14 @@
         "width" : 480
       },
       "pdfBytes" : 32016,
-      "pdfMilliseconds" : 7.167583,
-      "planMilliseconds" : 0.223042,
+      "pdfMilliseconds" : 7.405541,
+      "planMilliseconds" : 0.230625,
+      "redundancyKeys" : false,
       "renderKey" : "6f47aa2efe04373db6e6e8daf5c75ca4a65d93b31be19f5d955909482d561d24",
-      "selector" : "sample-populations/quantile/quantile-quantile"
+      "selector" : "sample-populations/quantile/quantile-quantile",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1789,7 +1993,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.61275,
+      "imageMilliseconds" : 9.35475,
       "items" : 4,
       "omittedLabels" : [
 
@@ -1813,10 +2017,14 @@
         "width" : 480
       },
       "pdfBytes" : 55819,
-      "pdfMilliseconds" : 7.059291,
-      "planMilliseconds" : 0.3285,
+      "pdfMilliseconds" : 7.959459,
+      "planMilliseconds" : 0.351958,
+      "redundancyKeys" : false,
       "renderKey" : "697d38f29fc411083de7db010810075acf7d8f2474c6c921b2bee7df355d5049",
-      "selector" : "sample-populations/scatter/rectangular-binned-bubble"
+      "selector" : "sample-populations/scatter/rectangular-binned-bubble",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1827,7 +2035,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.372834,
+      "imageMilliseconds" : 9.107625,
       "items" : 3,
       "omittedLabels" : [
 
@@ -1846,11 +2054,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30021,
-      "pdfMilliseconds" : 5.959875,
-      "planMilliseconds" : 0.204958,
+      "pdfBytes" : 30019,
+      "pdfMilliseconds" : 9.029333,
+      "planMilliseconds" : 0.58175,
+      "redundancyKeys" : false,
       "renderKey" : "bb885fe41207f9516687edea7ed3b48773e635495458fc955500a98fddd0c0b7",
-      "selector" : "sample-populations/unit/stacked-observation-dots"
+      "selector" : "sample-populations/unit/stacked-observation-dots",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1861,7 +2073,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.140916,
+      "imageMilliseconds" : 9.153958,
       "items" : 6,
       "omittedLabels" : [
 
@@ -1881,21 +2093,25 @@
         "width" : 480
       },
       "pdfBytes" : 31395,
-      "pdfMilliseconds" : 7.227584,
-      "planMilliseconds" : 0.328875,
+      "pdfMilliseconds" : 6.80675,
+      "planMilliseconds" : 0.317583,
+      "redundancyKeys" : false,
       "renderKey" : "3aa83940eb982cec5276ea6506894da75e8ec92508fc194c3145eb13daa41f67",
-      "selector" : "multivariate-observations/parallel-coordinates/parallel-coordinate-profile"
+      "selector" : "multivariate-observations/parallel-coordinates/parallel-coordinate-profile",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
       "axisLabels" : [
         "horizontal"
       ],
-      "deviation" : 2.842170943040401e-14,
+      "deviation" : 0,
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.91275,
+      "imageMilliseconds" : 8.139917,
       "items" : 6,
       "omittedLabels" : [
 
@@ -1914,22 +2130,26 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 31165,
-      "pdfMilliseconds" : 5.636125,
-      "planMilliseconds" : 0.347042,
-      "renderKey" : "61f9589d7ffd2aa6d43a21ef5ca50accbc4066eabbb2d7fc9210d1989d19f5e3",
-      "selector" : "multivariate-observations/radar/radar-profile"
+      "pdfBytes" : 31792,
+      "pdfMilliseconds" : 6.383584,
+      "planMilliseconds" : 0.380125,
+      "redundancyKeys" : false,
+      "renderKey" : "7ee087a8d709e40d5ac8210c4a8fa2e79674a3d1e9a3e4f6629b72e9024b7aed",
+      "selector" : "multivariate-observations/radar/radar-profile",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
       "axisLabels" : [
         "horizontal"
       ],
-      "deviation" : 0,
+      "deviation" : 5.684341886080802e-14,
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.762542,
+      "imageMilliseconds" : 8.823125,
       "items" : 2,
       "omittedLabels" : [
 
@@ -1948,22 +2168,26 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30276,
-      "pdfMilliseconds" : 6.828833,
-      "planMilliseconds" : 0.23925,
-      "renderKey" : "48ef3f11defb6bef2fca759aa28f247cfaafbb57028977bd55cf9bedbc8d721e",
-      "selector" : "multivariate-observations/scatter/bounded-observation-zones"
+      "pdfBytes" : 30310,
+      "pdfMilliseconds" : 7.109291,
+      "planMilliseconds" : 0.257959,
+      "redundancyKeys" : false,
+      "renderKey" : "f3b9c7757119211aa2a6e78dcc96ab01045c0f7ffb7e0b9a2bb2fd93af54e593",
+      "selector" : "multivariate-observations/scatter/bounded-observation-zones",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
       "axisLabels" : [
         "horizontal"
       ],
-      "deviation" : 0,
+      "deviation" : 5.684341886080802e-14,
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.317625,
+      "imageMilliseconds" : 9.888417,
       "items" : 3,
       "omittedLabels" : [
 
@@ -1986,11 +2210,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 60995,
-      "pdfMilliseconds" : 8.342208,
-      "planMilliseconds" : 0.328,
-      "renderKey" : "93a342ea0254a2e3c8879d43d94056781019905febcfa6802ddbeecc842bc58e",
-      "selector" : "multivariate-observations/scatter/diverging-color-scatter"
+      "pdfBytes" : 61050,
+      "pdfMilliseconds" : 9.113,
+      "planMilliseconds" : 0.338709,
+      "redundancyKeys" : false,
+      "renderKey" : "9dba984c1f49dc27aeed30f0f3c68dd48cef11a281e2dfa667196ff052830bef",
+      "selector" : "multivariate-observations/scatter/diverging-color-scatter",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -1998,11 +2226,11 @@
         "horizontal",
         "horizontal"
       ],
-      "deviation" : 0,
+      "deviation" : 1.4210854715202004e-14,
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 11.249458,
+      "imageMilliseconds" : 11.738792,
       "items" : 2,
       "omittedLabels" : [
 
@@ -2021,22 +2249,26 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30190,
-      "pdfMilliseconds" : 9.740167,
-      "planMilliseconds" : 0.176375,
-      "renderKey" : "1a80971512d052a38bd8da20d31773c943f65bd26a826ef43a41339a774d7bc9",
-      "selector" : "multivariate-observations/scatter/faceted-scatter"
+      "pdfBytes" : 30284,
+      "pdfMilliseconds" : 10.041834,
+      "planMilliseconds" : 0.207417,
+      "redundancyKeys" : false,
+      "renderKey" : "af71af219171721801eb040259907b4fb88b5f8b0cf70ab1060a60712097a1e7",
+      "selector" : "multivariate-observations/scatter/faceted-scatter",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
       "axisLabels" : [
         "horizontal"
       ],
-      "deviation" : 2.842170943040401e-14,
+      "deviation" : 5.684341886080802e-14,
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.069792,
+      "imageMilliseconds" : 9.995084,
       "items" : 4,
       "omittedLabels" : [
 
@@ -2055,22 +2287,26 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30023,
-      "pdfMilliseconds" : 6.960834,
-      "planMilliseconds" : 0.233541,
-      "renderKey" : "bf08e218cfc0741cbb3b4f12d4fdf3ca06c8e16989ea0e256d88d83dd9e36347",
-      "selector" : "multivariate-observations/scatter/grouped-scatter"
+      "pdfBytes" : 30103,
+      "pdfMilliseconds" : 7.147417,
+      "planMilliseconds" : 0.273709,
+      "redundancyKeys" : false,
+      "renderKey" : "c26e3b64606caad74292e16055a953e9f157892af997eb6264d763672a950ea3",
+      "selector" : "multivariate-observations/scatter/grouped-scatter",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
       "axisLabels" : [
         "horizontal"
       ],
-      "deviation" : 0,
+      "deviation" : 2.842170943040401e-14,
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.297458,
+      "imageMilliseconds" : 8.944,
       "items" : 2,
       "omittedLabels" : [
 
@@ -2096,22 +2332,26 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 35477,
-      "pdfMilliseconds" : 7.462542,
-      "planMilliseconds" : 0.470459,
-      "renderKey" : "dc5317cc67cf7bbad468a10140455bf13162cb2adb8995ac85aa1dc845b700a6",
-      "selector" : "multivariate-observations/scatter/image-scatter"
+      "pdfBytes" : 35536,
+      "pdfMilliseconds" : 7.045417,
+      "planMilliseconds" : 0.424125,
+      "redundancyKeys" : false,
+      "renderKey" : "360ee0d3c494d5c11af8b8a079698a56d3535a7bc628b80352647c1ec0f9629f",
+      "selector" : "multivariate-observations/scatter/image-scatter",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
       "axisLabels" : [
         "horizontal"
       ],
-      "deviation" : 2.842170943040401e-14,
+      "deviation" : 0,
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.234708,
+      "imageMilliseconds" : 7.743875,
       "items" : 2,
       "omittedLabels" : [
 
@@ -2130,22 +2370,26 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30932,
-      "pdfMilliseconds" : 4.696958,
-      "planMilliseconds" : 0.252208,
-      "renderKey" : "753363672e0750eecd482715b4e419fd11a28ad99f033d8738e02be5580290a6",
-      "selector" : "multivariate-observations/scatter/polar-position-scatter"
+      "pdfBytes" : 30788,
+      "pdfMilliseconds" : 5.30575,
+      "planMilliseconds" : 0.309042,
+      "redundancyKeys" : false,
+      "renderKey" : "fb28c835c73fa8f5174c99ae6c70d07d3354e9318a39dec115d7889304232915",
+      "selector" : "multivariate-observations/scatter/polar-position-scatter",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
       "axisLabels" : [
         "horizontal"
       ],
-      "deviation" : 2.842170943040401e-14,
+      "deviation" : 5.684341886080802e-14,
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.322959,
+      "imageMilliseconds" : 9.944292,
       "items" : 4,
       "omittedLabels" : [
 
@@ -2164,11 +2408,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30933,
-      "pdfMilliseconds" : 7.461916,
-      "planMilliseconds" : 0.260417,
-      "renderKey" : "59b652035e2adf260279948a1935843e98f7731c1cb24b811e95e4ea3bd54872",
-      "selector" : "multivariate-observations/scatter/proportional-area-bubble"
+      "pdfBytes" : 30977,
+      "pdfMilliseconds" : 8.210208,
+      "planMilliseconds" : 0.353334,
+      "redundancyKeys" : false,
+      "renderKey" : "80dcceb4d80b0aca40739a51ead651b6ffc7e92d40062cc91ccad5203542ddcb",
+      "selector" : "multivariate-observations/scatter/proportional-area-bubble",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2182,7 +2430,7 @@
           "message" : "a value equal to its reference counts as above it"
         }
       ],
-      "imageMilliseconds" : 9.075458,
+      "imageMilliseconds" : 9.259542,
       "items" : 4,
       "omittedLabels" : [
 
@@ -2201,11 +2449,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30197,
-      "pdfMilliseconds" : 7.194959,
-      "planMilliseconds" : 0.250542,
-      "renderKey" : "813e4ec8663e052c7b8f6075cb053835b1ae24550a0f45f474d2678358e56d49",
-      "selector" : "multivariate-observations/scatter/quadrant-reference-scatter"
+      "pdfBytes" : 30255,
+      "pdfMilliseconds" : 7.456458,
+      "planMilliseconds" : 0.26525,
+      "redundancyKeys" : false,
+      "renderKey" : "455e8f77905a080a420181b2bd78a83e8305d23529c1380cc82bb072ba8d9075",
+      "selector" : "multivariate-observations/scatter/quadrant-reference-scatter",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2216,7 +2468,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.310292,
+      "imageMilliseconds" : 8.847375,
       "items" : 2,
       "omittedLabels" : [
 
@@ -2236,10 +2488,14 @@
         "width" : 480
       },
       "pdfBytes" : 29466,
-      "pdfMilliseconds" : 6.872,
-      "planMilliseconds" : 0.2395,
+      "pdfMilliseconds" : 6.871083,
+      "planMilliseconds" : 0.231375,
+      "redundancyKeys" : false,
       "renderKey" : "1d5f5e29f5a5686f692a37fc2fd905425726533b7a9be23dd6d5ec5fb96070be",
-      "selector" : "multivariate-observations/scatter/text-scatter"
+      "selector" : "multivariate-observations/scatter/text-scatter",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2250,7 +2506,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.755583,
+      "imageMilliseconds" : 9.077,
       "items" : 6,
       "omittedLabels" : [
 
@@ -2269,11 +2525,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30028,
-      "pdfMilliseconds" : 6.41625,
-      "planMilliseconds" : 0.241125,
-      "renderKey" : "ca9384b3f43c696a46921ee3926613115af35e405fe1683ea8d315d963c95e82",
-      "selector" : "multivariate-observations/scatter/xy-scatter"
+      "pdfBytes" : 30095,
+      "pdfMilliseconds" : 6.984916,
+      "planMilliseconds" : 0.244583,
+      "redundancyKeys" : false,
+      "renderKey" : "a00ab17c9c40d1db77488b00b2eccd0a5609141576cc251e0fbcd66aa767b8bd",
+      "selector" : "multivariate-observations/scatter/xy-scatter",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -2284,7 +2544,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.241792,
+      "imageMilliseconds" : 7.591042,
       "items" : 3,
       "omittedLabels" : [
 
@@ -2304,21 +2564,25 @@
         "width" : 480
       },
       "pdfBytes" : 30286,
-      "pdfMilliseconds" : 4.656917,
-      "planMilliseconds" : 0.284292,
+      "pdfMilliseconds" : 4.808708,
+      "planMilliseconds" : 0.289125,
+      "redundancyKeys" : false,
       "renderKey" : "85288df264bd6e24889fc8fdb3de6b5b68b511212dc0de265690951437f63437",
-      "selector" : "multivariate-observations/ternary/ternary-composition"
+      "selector" : "multivariate-observations/ternary/ternary-composition",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
       "axisLabels" : [
         "horizontal"
       ],
-      "deviation" : 2.842170943040401e-14,
+      "deviation" : 0,
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.029875,
+      "imageMilliseconds" : 10.885625,
       "items" : 2,
       "omittedLabels" : [
 
@@ -2341,11 +2605,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 55690,
-      "pdfMilliseconds" : 7.401583,
-      "planMilliseconds" : 0.2475,
-      "renderKey" : "4005c41e01ada608d4e6870c0833e2a695c60b8597c12622e82168b12066d226",
-      "selector" : "multivariate-observations/vector-arrows/paired-displacement-arrows"
+      "pdfBytes" : 55689,
+      "pdfMilliseconds" : 8.483041,
+      "planMilliseconds" : 0.29075,
+      "redundancyKeys" : false,
+      "renderKey" : "5e1b52b1266c7f467fc08885598ce1930c57574fb694ab031cecd40eb97bc1c5",
+      "selector" : "multivariate-observations/vector-arrows/paired-displacement-arrows",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -2356,7 +2624,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.337333,
+      "imageMilliseconds" : 8.641083,
       "items" : 6,
       "omittedLabels" : [
 
@@ -2376,10 +2644,14 @@
         "width" : 480
       },
       "pdfBytes" : 31940,
-      "pdfMilliseconds" : 4.984292,
-      "planMilliseconds" : 0.38175,
+      "pdfMilliseconds" : 5.741875,
+      "planMilliseconds" : 0.459666,
+      "redundancyKeys" : true,
       "renderKey" : "70f2af223e77bd8e1a003a613c687223fc40fc256e8a49754ce90ea480906cbf",
-      "selector" : "indexed-series/area/centered-streamgraph"
+      "selector" : "indexed-series/area/centered-streamgraph",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2391,7 +2663,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 12.290542,
+      "imageMilliseconds" : 14.313209,
       "items" : 4,
       "omittedLabels" : [
 
@@ -2411,10 +2683,14 @@
         "width" : 480
       },
       "pdfBytes" : 30749,
-      "pdfMilliseconds" : 10.792458,
-      "planMilliseconds" : 0.264792,
+      "pdfMilliseconds" : 14.679292,
+      "planMilliseconds" : 0.6155,
+      "redundancyKeys" : false,
       "renderKey" : "32bf0f563f50bd1577623f7793cb36fb155284bdc97fb1234996b590aef9cb3a",
-      "selector" : "indexed-series/area/faceted-area-series"
+      "selector" : "indexed-series/area/faceted-area-series",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2428,7 +2704,7 @@
           "message" : "no observation, drawn as a gap at: 2"
         }
       ],
-      "imageMilliseconds" : 9.169,
+      "imageMilliseconds" : 9.474625,
       "items" : 4,
       "omittedLabels" : [
 
@@ -2448,10 +2724,14 @@
         "width" : 480
       },
       "pdfBytes" : 29956,
-      "pdfMilliseconds" : 6.289875,
-      "planMilliseconds" : 0.344125,
+      "pdfMilliseconds" : 7.55875,
+      "planMilliseconds" : 0.466875,
+      "redundancyKeys" : false,
       "renderKey" : "5f38766dfeacdfeee683aed0997e01a11db4fc7f56e4ceb48e70f24909ffdec3",
-      "selector" : "indexed-series/area/gapped-area"
+      "selector" : "indexed-series/area/gapped-area",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2462,7 +2742,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.232709,
+      "imageMilliseconds" : 10.953208,
       "items" : 6,
       "omittedLabels" : [
 
@@ -2482,10 +2762,14 @@
         "width" : 480
       },
       "pdfBytes" : 30410,
-      "pdfMilliseconds" : 7.947209,
-      "planMilliseconds" : 0.313833,
+      "pdfMilliseconds" : 8.507167,
+      "planMilliseconds" : 0.400334,
+      "redundancyKeys" : false,
       "renderKey" : "7861de50676cf7ebc230a1730889855d25bc4bb602e4fcb83fc595c6a85fad3c",
-      "selector" : "indexed-series/area/overlapping-area-series"
+      "selector" : "indexed-series/area/overlapping-area-series",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2499,7 +2783,7 @@
           "message" : "where ribbons cross, the later series lies on top"
         }
       ],
-      "imageMilliseconds" : 8.995375,
+      "imageMilliseconds" : 9.360917,
       "items" : 4,
       "omittedLabels" : [
 
@@ -2519,10 +2803,14 @@
         "width" : 480
       },
       "pdfBytes" : 30093,
-      "pdfMilliseconds" : 6.768709,
-      "planMilliseconds" : 0.308625,
+      "pdfMilliseconds" : 7.073833,
+      "planMilliseconds" : 0.300292,
+      "redundancyKeys" : true,
       "renderKey" : "b45fdfa5ef75578459891211c8ce5d29c7386fa436b26b4a5a6c8683999b60fc",
-      "selector" : "indexed-series/area/rank-ribbon"
+      "selector" : "indexed-series/area/rank-ribbon",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2533,7 +2821,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.511125,
+      "imageMilliseconds" : 8.8765,
       "items" : 4,
       "omittedLabels" : [
 
@@ -2553,10 +2841,14 @@
         "width" : 480
       },
       "pdfBytes" : 30033,
-      "pdfMilliseconds" : 6.351083,
-      "planMilliseconds" : 0.280166,
+      "pdfMilliseconds" : 6.807375,
+      "planMilliseconds" : 0.301167,
+      "redundancyKeys" : true,
       "renderKey" : "0faca36cdeb7fff8224bb1922fe1f4bff9cd85029b9475c82a5d68e4e4b1405d",
-      "selector" : "indexed-series/area/stacked-absolute-area"
+      "selector" : "indexed-series/area/stacked-absolute-area",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2567,7 +2859,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.793375,
+      "imageMilliseconds" : 9.268958,
       "items" : 4,
       "omittedLabels" : [
 
@@ -2587,10 +2879,14 @@
         "width" : 480
       },
       "pdfBytes" : 30213,
-      "pdfMilliseconds" : 6.759334,
-      "planMilliseconds" : 0.256208,
+      "pdfMilliseconds" : 7.067541,
+      "planMilliseconds" : 0.290416,
+      "redundancyKeys" : true,
       "renderKey" : "f6f4057ab7ee291bf7d0df186b2a15877e2c8045677d56081146844403860951",
-      "selector" : "indexed-series/area/stacked-proportion-area"
+      "selector" : "indexed-series/area/stacked-proportion-area",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2601,7 +2897,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.52725,
+      "imageMilliseconds" : 8.847625,
       "items" : 5,
       "omittedLabels" : [
 
@@ -2621,10 +2917,14 @@
         "width" : 480
       },
       "pdfBytes" : 30344,
-      "pdfMilliseconds" : 6.279666,
-      "planMilliseconds" : 0.238,
+      "pdfMilliseconds" : 6.595667,
+      "planMilliseconds" : 0.250125,
+      "redundancyKeys" : false,
       "renderKey" : "425eaee7f2edaa4541a956a56e6eb240de524eb368808c13a923fc1599c68774",
-      "selector" : "indexed-series/area/zero-baseline-area"
+      "selector" : "indexed-series/area/zero-baseline-area",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2635,7 +2935,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.777459,
+      "imageMilliseconds" : 9.491625,
       "items" : 3,
       "omittedLabels" : [
 
@@ -2659,10 +2959,14 @@
         "width" : 480
       },
       "pdfBytes" : 56230,
-      "pdfMilliseconds" : 7.370958,
-      "planMilliseconds" : 0.250875,
+      "pdfMilliseconds" : 7.321209,
+      "planMilliseconds" : 0.252459,
+      "redundancyKeys" : false,
       "renderKey" : "60e6ce405ec58f558e53c5da16f504a2b83c3bd211b25426e3923b362841ed7c",
-      "selector" : "indexed-series/bar/consecutive-period-change"
+      "selector" : "indexed-series/bar/consecutive-period-change",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2673,7 +2977,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.829917,
+      "imageMilliseconds" : 9.310292,
       "items" : 3,
       "omittedLabels" : [
 
@@ -2693,10 +2997,14 @@
         "width" : 480
       },
       "pdfBytes" : 30755,
-      "pdfMilliseconds" : 5.617791,
-      "planMilliseconds" : 0.170666,
+      "pdfMilliseconds" : 6.525875,
+      "planMilliseconds" : 0.290833,
+      "redundancyKeys" : false,
       "renderKey" : "4940b60c25758f6cf928755824f11c20203f351213e98d00630ea707ccda20c6",
-      "selector" : "indexed-series/bar/ordinal-period-column"
+      "selector" : "indexed-series/bar/ordinal-period-column",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -2707,7 +3015,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.788958,
+      "imageMilliseconds" : 7.325625,
       "items" : 4,
       "omittedLabels" : [
 
@@ -2726,22 +3034,26 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 31112,
-      "pdfMilliseconds" : 5.167083,
-      "planMilliseconds" : 0.317375,
-      "renderKey" : "e2663a8a48d8c773baa07ef10b3f351554c4f22749c6d6a6907acb4c110f82b3",
-      "selector" : "indexed-series/bar/radial-seasonal-bars"
+      "pdfBytes" : 30925,
+      "pdfMilliseconds" : 5.040917,
+      "planMilliseconds" : 0.382959,
+      "redundancyKeys" : false,
+      "renderKey" : "6ac32b4b02bea1106263a65339c9657afd0bbfb8f24a487b43d0c7f67b63736d",
+      "selector" : "indexed-series/bar/radial-seasonal-bars",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
       "axisLabels" : [
         "horizontal"
       ],
-      "deviation" : 0,
+      "deviation" : 5.684341886080802e-14,
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.159459,
+      "imageMilliseconds" : 9.233042,
       "items" : 4,
       "omittedLabels" : [
 
@@ -2760,11 +3072,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30502,
-      "pdfMilliseconds" : 7.38325,
-      "planMilliseconds" : 0.323709,
-      "renderKey" : "aff117db32541593363cda9607f4b06ce3e94809fe89bef5e18288de3fadc420",
-      "selector" : "indexed-series/connected-scatter/connected-scatter"
+      "pdfBytes" : 30592,
+      "pdfMilliseconds" : 7.141292,
+      "planMilliseconds" : 0.432041,
+      "redundancyKeys" : false,
+      "renderKey" : "53a84ee0da5fff57b37bfb1309d74028f031945dc1b2fb84319af87b70b665ae",
+      "selector" : "indexed-series/connected-scatter/connected-scatter",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2778,7 +3094,7 @@
           "message" : "straight segments join the values; colour changes exactly where they cross"
         }
       ],
-      "imageMilliseconds" : 9.005583,
+      "imageMilliseconds" : 10.408667,
       "items" : 3,
       "omittedLabels" : [
 
@@ -2798,10 +3114,14 @@
         "width" : 480
       },
       "pdfBytes" : 30399,
-      "pdfMilliseconds" : 6.811083,
-      "planMilliseconds" : 0.281833,
-      "renderKey" : "4dbce09e362f4b5ada950b4e92273832c51ee5559179adde286d075a30d54a3f",
-      "selector" : "indexed-series/difference/difference-area"
+      "pdfMilliseconds" : 8.233125,
+      "planMilliseconds" : 0.341875,
+      "redundancyKeys" : true,
+      "renderKey" : "5603e3a0e9b1fe44dbfb4b8c5edda2190372b6db05b74ad32115967fd5a5de5b",
+      "selector" : "indexed-series/difference/difference-area",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2812,7 +3132,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.882042,
+      "imageMilliseconds" : 14.8095,
       "items" : 2,
       "omittedLabels" : [
 
@@ -2832,10 +3152,14 @@
         "width" : 480
       },
       "pdfBytes" : 30523,
-      "pdfMilliseconds" : 6.858834,
-      "planMilliseconds" : 0.223583,
+      "pdfMilliseconds" : 9.0475,
+      "planMilliseconds" : 3.041833,
+      "redundancyKeys" : false,
       "renderKey" : "e0e3eedf7d4ef0b8849d40de624eeaf27d4c9cbb765a0cb1edc87d4d0afb8af2",
-      "selector" : "indexed-series/difference/forecast-interval-bands"
+      "selector" : "indexed-series/difference/forecast-interval-bands",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2846,7 +3170,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.576542,
+      "imageMilliseconds" : 13.418292,
       "items" : 2,
       "omittedLabels" : [
 
@@ -2866,10 +3190,14 @@
         "width" : 480
       },
       "pdfBytes" : 30298,
-      "pdfMilliseconds" : 6.250375,
-      "planMilliseconds" : 0.18025,
+      "pdfMilliseconds" : 9.552,
+      "planMilliseconds" : 0.262375,
+      "redundancyKeys" : false,
       "renderKey" : "98eb31b38be93c739330b4f6b2dab33e86ee97b947d30b8c85afc224dc4e99af",
-      "selector" : "indexed-series/difference/interval-range-series"
+      "selector" : "indexed-series/difference/interval-range-series",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2880,7 +3208,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.888958,
+      "imageMilliseconds" : 8.69825,
       "items" : 3,
       "omittedLabels" : [
 
@@ -2900,21 +3228,25 @@
         "width" : 480
       },
       "pdfBytes" : 30379,
-      "pdfMilliseconds" : 6.825584,
-      "planMilliseconds" : 0.295417,
+      "pdfMilliseconds" : 6.375166,
+      "planMilliseconds" : 0.270916,
+      "redundancyKeys" : false,
       "renderKey" : "f3eaa2ab6ffe0d837c3ad7e9b2a031e4d9ba3165f6419bf84efa891dcf06b898",
-      "selector" : "indexed-series/difference/line-with-band"
+      "selector" : "indexed-series/difference/line-with-band",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
       "axisLabels" : [
         "horizontal"
       ],
-      "deviation" : 1.4210854715202004e-14,
+      "deviation" : 0,
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.222458,
+      "imageMilliseconds" : 7.44,
       "items" : 4,
       "omittedLabels" : [
 
@@ -2933,11 +3265,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30869,
-      "pdfMilliseconds" : 4.742417,
-      "planMilliseconds" : 0.253166,
-      "renderKey" : "100625a0cd39db7e5fcd7dab4e777ef095c918c3f3a30f3e504c3fcf3f23a606",
-      "selector" : "indexed-series/directional/directional-line-profile"
+      "pdfBytes" : 30770,
+      "pdfMilliseconds" : 5.123958,
+      "planMilliseconds" : 0.291042,
+      "redundancyKeys" : false,
+      "renderKey" : "549cdd39c094a070bebf3fda82dc6f15feacc23b591618b4b268f6d23bf07ae7",
+      "selector" : "indexed-series/directional/directional-line-profile",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2948,7 +3284,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.269916,
+      "imageMilliseconds" : 8.659,
       "items" : 3,
       "omittedLabels" : [
 
@@ -2968,10 +3304,14 @@
         "width" : 480
       },
       "pdfBytes" : 30754,
-      "pdfMilliseconds" : 6.271417,
-      "planMilliseconds" : 0.27575,
+      "pdfMilliseconds" : 6.563208,
+      "planMilliseconds" : 0.26375,
+      "redundancyKeys" : true,
       "renderKey" : "b7c8b946c852f90a103de5ce248afdbd1c6a99f09840b40cfa9a47fe5218ddaf",
-      "selector" : "indexed-series/financial/ohlc-candlestick"
+      "selector" : "indexed-series/financial/ohlc-candlestick",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -2982,7 +3322,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.970875,
+      "imageMilliseconds" : 9.483833,
       "items" : 4,
       "omittedLabels" : [
 
@@ -3002,10 +3342,14 @@
         "width" : 480
       },
       "pdfBytes" : 30630,
-      "pdfMilliseconds" : 7.03,
-      "planMilliseconds" : 0.240833,
+      "pdfMilliseconds" : 7.713791,
+      "planMilliseconds" : 0.290334,
+      "redundancyKeys" : true,
       "renderKey" : "649f678d1117fa47156ac6c3330df0fa19a2faf80a23243cbcac502edb6d0ca8",
-      "selector" : "indexed-series/financial/renko-price-chart"
+      "selector" : "indexed-series/financial/renko-price-chart",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -3016,7 +3360,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 6.783833,
+      "imageMilliseconds" : 7.297542,
       "items" : 2,
       "omittedLabels" : [
 
@@ -3036,10 +3380,14 @@
         "width" : 480
       },
       "pdfBytes" : 31676,
-      "pdfMilliseconds" : 4.446042,
-      "planMilliseconds" : 0.174166,
+      "pdfMilliseconds" : 5.086709,
+      "planMilliseconds" : 0.206,
+      "redundancyKeys" : false,
       "renderKey" : "db619f11785ade819cc7e622c32a40b760aa44d1b2a0c48ee18e23e97ff0e210",
-      "selector" : "indexed-series/funnel/ordered-stage-funnel"
+      "selector" : "indexed-series/funnel/ordered-stage-funnel",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -3050,7 +3398,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.279791,
+      "imageMilliseconds" : 7.668542,
       "items" : 2,
       "omittedLabels" : [
 
@@ -3069,11 +3417,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 31976,
-      "pdfMilliseconds" : 4.91675,
-      "planMilliseconds" : 0.18875,
-      "renderKey" : "554b9cfdccfa20f954e08f415a523bb62c1bf5e4bd0fe3aeea0ed93215e3d738",
-      "selector" : "indexed-series/funnel/stage-funnel-comparison"
+      "pdfBytes" : 33348,
+      "pdfMilliseconds" : 5.611208,
+      "planMilliseconds" : 0.212625,
+      "redundancyKeys" : false,
+      "renderKey" : "1765dccd531308fbe14b9aca440096ac50ccc621e50c37923143a4ad4fe20629",
+      "selector" : "indexed-series/funnel/stage-funnel-comparison",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3084,7 +3436,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.202292,
+      "imageMilliseconds" : 9.623583,
       "items" : 4,
       "omittedLabels" : [
 
@@ -3104,10 +3456,14 @@
         "width" : 480
       },
       "pdfBytes" : 30432,
-      "pdfMilliseconds" : 7.401708,
-      "planMilliseconds" : 0.320792,
+      "pdfMilliseconds" : 8.063333,
+      "planMilliseconds" : 0.336083,
+      "redundancyKeys" : false,
       "renderKey" : "c73973b1cce7a62e3e16b249c2ca7605f8b65c18090027db2cf1d8cee2a216d2",
-      "selector" : "indexed-series/index/relative-index-line"
+      "selector" : "indexed-series/index/relative-index-line",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3118,7 +3474,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.509542,
+      "imageMilliseconds" : 8.767291,
       "items" : 4,
       "omittedLabels" : [
 
@@ -3138,10 +3494,14 @@
         "width" : 480
       },
       "pdfBytes" : 30263,
-      "pdfMilliseconds" : 6.530625,
-      "planMilliseconds" : 0.220875,
+      "pdfMilliseconds" : 6.744875,
+      "planMilliseconds" : 0.230417,
+      "redundancyKeys" : false,
       "renderKey" : "54c02a8d97c9c662b864fe22a2894de2792a1292a95276c97bba33786d031a56",
-      "selector" : "indexed-series/line/cumulative-sum-line"
+      "selector" : "indexed-series/line/cumulative-sum-line",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3153,7 +3513,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 12.894167,
+      "imageMilliseconds" : 12.610666,
       "items" : 4,
       "omittedLabels" : [
 
@@ -3173,10 +3533,14 @@
         "width" : 480
       },
       "pdfBytes" : 30512,
-      "pdfMilliseconds" : 11.443125,
-      "planMilliseconds" : 0.2655,
+      "pdfMilliseconds" : 11.515042,
+      "planMilliseconds" : 0.2685,
+      "redundancyKeys" : false,
       "renderKey" : "417635eac6c95501e1e59de8f102a99731be8f2fa43105befe00a6e654e7b9aa",
-      "selector" : "indexed-series/line/faceted-series"
+      "selector" : "indexed-series/line/faceted-series",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3190,7 +3554,7 @@
           "message" : "no observation, drawn as a gap at: 2"
         }
       ],
-      "imageMilliseconds" : 8.598417,
+      "imageMilliseconds" : 8.849708,
       "items" : 4,
       "omittedLabels" : [
 
@@ -3210,10 +3574,14 @@
         "width" : 480
       },
       "pdfBytes" : 30126,
-      "pdfMilliseconds" : 6.334542,
-      "planMilliseconds" : 0.235375,
+      "pdfMilliseconds" : 6.512958,
+      "planMilliseconds" : 0.252917,
+      "redundancyKeys" : false,
       "renderKey" : "d05226178f3c053603573ef51a4ec92877eda5e16a5a1bbd198fb205c4403650",
-      "selector" : "indexed-series/line/gapped-line"
+      "selector" : "indexed-series/line/gapped-line",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3224,7 +3592,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.568417,
+      "imageMilliseconds" : 8.869709,
       "items" : 5,
       "omittedLabels" : [
 
@@ -3244,10 +3612,14 @@
         "width" : 480
       },
       "pdfBytes" : 30043,
-      "pdfMilliseconds" : 6.278958,
-      "planMilliseconds" : 0.220833,
+      "pdfMilliseconds" : 6.542708,
+      "planMilliseconds" : 0.23125,
+      "redundancyKeys" : false,
       "renderKey" : "0e3f4184d1e759ee1aba2221e65cc03f212b4262f848166aed42a719004d32c5",
-      "selector" : "indexed-series/line/numeric-line"
+      "selector" : "indexed-series/line/numeric-line",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3258,7 +3630,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.149292,
+      "imageMilliseconds" : 9.498209,
       "items" : 6,
       "omittedLabels" : [
 
@@ -3278,10 +3650,14 @@
         "width" : 480
       },
       "pdfBytes" : 30304,
-      "pdfMilliseconds" : 7.003959,
-      "planMilliseconds" : 0.363083,
+      "pdfMilliseconds" : 7.580125,
+      "planMilliseconds" : 0.38975,
+      "redundancyKeys" : false,
       "renderKey" : "3f181fad49d36f7b9278f58ff139b15b9d9efcb9e7c07d12e7eeab4928bb72c4",
-      "selector" : "indexed-series/line/numeric-multiseries-line"
+      "selector" : "indexed-series/line/numeric-multiseries-line",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3292,7 +3668,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.533833,
+      "imageMilliseconds" : 9.128584,
       "items" : 4,
       "omittedLabels" : [
 
@@ -3316,10 +3692,14 @@
         "width" : 480
       },
       "pdfBytes" : 56371,
-      "pdfMilliseconds" : 6.748125,
-      "planMilliseconds" : 0.25125,
+      "pdfMilliseconds" : 7.036958,
+      "planMilliseconds" : 0.288417,
+      "redundancyKeys" : false,
       "renderKey" : "69edb160bd9ce8684345b3f79a638f8f424b6cfb9f46eec541727e860bb02299",
-      "selector" : "indexed-series/line/residual-over-time"
+      "selector" : "indexed-series/line/residual-over-time",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3330,7 +3710,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.644625,
+      "imageMilliseconds" : 9.091167,
       "items" : 6,
       "omittedLabels" : [
 
@@ -3350,10 +3730,14 @@
         "width" : 480
       },
       "pdfBytes" : 30666,
-      "pdfMilliseconds" : 6.358208,
-      "planMilliseconds" : 0.344917,
+      "pdfMilliseconds" : 6.7115,
+      "planMilliseconds" : 0.3625,
+      "redundancyKeys" : false,
       "renderKey" : "2f3959a1260791f8df0e878de0f236753548f9d2e555e9a283f8d16afd85f103",
-      "selector" : "indexed-series/line/seasonal-cycle-plot"
+      "selector" : "indexed-series/line/seasonal-cycle-plot",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3364,7 +3748,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.429166,
+      "imageMilliseconds" : 9.318041,
       "items" : 3,
       "omittedLabels" : [
 
@@ -3384,10 +3768,14 @@
         "width" : 480
       },
       "pdfBytes" : 30171,
-      "pdfMilliseconds" : 6.382042,
-      "planMilliseconds" : 0.229375,
+      "pdfMilliseconds" : 7.33025,
+      "planMilliseconds" : 0.274583,
+      "redundancyKeys" : false,
       "renderKey" : "36dac07bc9660434cf0159fd7f8462d77c388622ea638011a588d1b3b0bafccc",
-      "selector" : "indexed-series/line/series-with-reference"
+      "selector" : "indexed-series/line/series-with-reference",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3398,7 +3786,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.5775,
+      "imageMilliseconds" : 9.312458,
       "items" : 3,
       "omittedLabels" : [
 
@@ -3417,11 +3805,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30212,
-      "pdfMilliseconds" : 7.052166,
-      "planMilliseconds" : 0.2655,
+      "pdfBytes" : 30200,
+      "pdfMilliseconds" : 7.049125,
+      "planMilliseconds" : 0.2445,
+      "redundancyKeys" : false,
       "renderKey" : "f06e81cc70e2cbbaedee06be54780e3be8db0b8a4e9937862b329ea120ac0c9b",
-      "selector" : "indexed-series/line/weighted-series-path"
+      "selector" : "indexed-series/line/weighted-series-path",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3432,7 +3824,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.544084,
+      "imageMilliseconds" : 9.810458,
       "items" : 5,
       "omittedLabels" : [
 
@@ -3451,11 +3843,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 32417,
-      "pdfMilliseconds" : 7.527209,
-      "planMilliseconds" : 0.319834,
+      "pdfBytes" : 32418,
+      "pdfMilliseconds" : 7.64325,
+      "planMilliseconds" : 0.29575,
+      "redundancyKeys" : false,
       "renderKey" : "4b192bef56037a426826f29ecb5877413933f03d2c80087adff31be88b8ccf9d",
-      "selector" : "indexed-series/model-diagnostic/roc-curve"
+      "selector" : "indexed-series/model-diagnostic/roc-curve",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -3466,7 +3862,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.778792,
+      "imageMilliseconds" : 9.237416,
       "items" : 9,
       "omittedLabels" : [
 
@@ -3490,10 +3886,14 @@
         "width" : 480
       },
       "pdfBytes" : 55780,
-      "pdfMilliseconds" : 7.123792,
-      "planMilliseconds" : 0.412209,
+      "pdfMilliseconds" : 7.78225,
+      "planMilliseconds" : 0.493375,
+      "redundancyKeys" : false,
       "renderKey" : "68207851125658b66c25e81106495970cc2bf7464a203faf415c0309e027e0a3",
-      "selector" : "indexed-series/rank-change/rank-bump-series"
+      "selector" : "indexed-series/rank-change/rank-bump-series",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3504,7 +3904,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.027,
+      "imageMilliseconds" : 8.673541,
       "items" : 4,
       "omittedLabels" : [
 
@@ -3527,11 +3927,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 55091,
-      "pdfMilliseconds" : 6.575125,
-      "planMilliseconds" : 0.272583,
-      "renderKey" : "b23eac5d57890a68a703025831c1e0945442aaa6d32f74154ce33590a3053bc2",
-      "selector" : "indexed-series/rank-change/slope-comparison"
+      "pdfBytes" : 55128,
+      "pdfMilliseconds" : 7.334417,
+      "planMilliseconds" : 0.283584,
+      "redundancyKeys" : false,
+      "renderKey" : "da973f7ac404b8fc79902250369f45fcbc8137ee9f1ef8871ffaf1e006a8ebc7",
+      "selector" : "indexed-series/rank-change/slope-comparison",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -3542,7 +3946,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.185209,
+      "imageMilliseconds" : 9.053208,
       "items" : 3,
       "omittedLabels" : [
 
@@ -3562,10 +3966,14 @@
         "width" : 480
       },
       "pdfBytes" : 30863,
-      "pdfMilliseconds" : 6.041458,
-      "planMilliseconds" : 0.272291,
+      "pdfMilliseconds" : 6.382625,
+      "planMilliseconds" : 0.322458,
+      "redundancyKeys" : false,
       "renderKey" : "ca633df7a32a8aaac6d7625cb2897bb9fe6166e4d9b52c53ef26da91e43d3cf8",
-      "selector" : "indexed-series/rank-frames/ranked-bar-sequence"
+      "selector" : "indexed-series/rank-frames/ranked-bar-sequence",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -3579,7 +3987,7 @@
           "message" : "amplitudes up to 1.3 reach into the next lane"
         }
       ],
-      "imageMilliseconds" : 8.024083,
+      "imageMilliseconds" : 8.285416,
       "items" : 9,
       "omittedLabels" : [
 
@@ -3603,10 +4011,14 @@
         "width" : 480
       },
       "pdfBytes" : 57235,
-      "pdfMilliseconds" : 6.449041,
-      "planMilliseconds" : 0.47675,
+      "pdfMilliseconds" : 6.650458,
+      "planMilliseconds" : 0.510084,
+      "redundancyKeys" : false,
       "renderKey" : "ba8addaa684855c14e26b1a19cdd33c034dcf81a80e4e07a2c43a5963bd77dd7",
-      "selector" : "indexed-series/signal-ridge/ordered-signal-ridgeline"
+      "selector" : "indexed-series/signal-ridge/ordered-signal-ridgeline",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -3617,7 +4029,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.89575,
+      "imageMilliseconds" : 8.143583,
       "items" : 2,
       "omittedLabels" : [
 
@@ -3641,10 +4053,14 @@
         "width" : 480
       },
       "pdfBytes" : 56973,
-      "pdfMilliseconds" : 6.392541,
-      "planMilliseconds" : 0.245667,
+      "pdfMilliseconds" : 6.655625,
+      "planMilliseconds" : 0.242666,
+      "redundancyKeys" : true,
       "renderKey" : "22cb9fb76c1afcecb77c7d1eaef2b3747cb8ce69ec4b7f2ed3c595c620af4635",
-      "selector" : "indexed-series/state-timing/state-timing-traces"
+      "selector" : "indexed-series/state-timing/state-timing-traces",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -3655,7 +4071,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.072292,
+      "imageMilliseconds" : 7.543583,
       "items" : 3,
       "omittedLabels" : [
 
@@ -3679,10 +4095,14 @@
         "width" : 480
       },
       "pdfBytes" : 60448,
-      "pdfMilliseconds" : 5.5325,
-      "planMilliseconds" : 0.220709,
+      "pdfMilliseconds" : 6.032083,
+      "planMilliseconds" : 0.220416,
+      "redundancyKeys" : false,
       "renderKey" : "e3cd4de76e2ca00a365cbee2346492feea3c8bb43f36a7247e3f9b09f138a3a5",
-      "selector" : "indexed-series/tensor-heatmap/diverging-value-stripes"
+      "selector" : "indexed-series/tensor-heatmap/diverging-value-stripes",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -3693,7 +4113,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.5395,
+      "imageMilliseconds" : 7.7895,
       "items" : 2,
       "omittedLabels" : [
 
@@ -3713,10 +4133,14 @@
         "width" : 480
       },
       "pdfBytes" : 31893,
-      "pdfMilliseconds" : 5.270917,
-      "planMilliseconds" : 0.273,
+      "pdfMilliseconds" : 5.454041,
+      "planMilliseconds" : 0.302375,
+      "redundancyKeys" : false,
       "renderKey" : "6cc480a8feb3d02d5eae6eb2323f0a2cd8560f7dd43dea6299c8cc44a370b609",
-      "selector" : "indexed-series/timeline/interval-timeline"
+      "selector" : "indexed-series/timeline/interval-timeline",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -3727,7 +4151,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 6.971375,
+      "imageMilliseconds" : 7.239958,
       "items" : 2,
       "omittedLabels" : [
 
@@ -3747,10 +4171,14 @@
         "width" : 480
       },
       "pdfBytes" : 29781,
-      "pdfMilliseconds" : 4.537166,
-      "planMilliseconds" : 0.194167,
+      "pdfMilliseconds" : 4.682416,
+      "planMilliseconds" : 0.20225,
+      "redundancyKeys" : false,
       "renderKey" : "619f97772e4d0038f1f88d8b2d3dbfdd6a73a9d150fbd715bfb36766e612bc67",
-      "selector" : "indexed-series/timeline/ordered-event-timeline"
+      "selector" : "indexed-series/timeline/ordered-event-timeline",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3761,7 +4189,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.444667,
+      "imageMilliseconds" : 9.602,
       "items" : 6,
       "omittedLabels" : [
 
@@ -3781,10 +4209,14 @@
         "width" : 480
       },
       "pdfBytes" : 30308,
-      "pdfMilliseconds" : 7.279,
-      "planMilliseconds" : 0.296792,
+      "pdfMilliseconds" : 7.470458,
+      "planMilliseconds" : 0.3,
+      "redundancyKeys" : false,
       "renderKey" : "eb2b791c7c87818ef7d74963a842c0bd02b50734088617d81d119c4e4947a20b",
-      "selector" : "indexed-series/timeline/route-time-diagram"
+      "selector" : "indexed-series/timeline/route-time-diagram",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3795,7 +4227,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.116541,
+      "imageMilliseconds" : 8.690958,
       "items" : 2,
       "omittedLabels" : [
 
@@ -3815,10 +4247,14 @@
         "width" : 480
       },
       "pdfBytes" : 31749,
-      "pdfMilliseconds" : 6.921709,
-      "planMilliseconds" : 0.30175,
+      "pdfMilliseconds" : 6.747292,
+      "planMilliseconds" : 0.297,
+      "redundancyKeys" : false,
       "renderKey" : "76424af5cb4b0fcd5d59fab8a08b98e130cfcbb97ba97af4c81d0001f21465cf",
-      "selector" : "indexed-series/timeline/temporal-period-column"
+      "selector" : "indexed-series/timeline/temporal-period-column",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3829,7 +4265,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.432833,
+      "imageMilliseconds" : 9.821208,
       "items" : 4,
       "omittedLabels" : [
 
@@ -3853,10 +4289,14 @@
         "width" : 480
       },
       "pdfBytes" : 56599,
-      "pdfMilliseconds" : 8.087416,
-      "planMilliseconds" : 0.258334,
+      "pdfMilliseconds" : 8.446709,
+      "planMilliseconds" : 0.276917,
+      "redundancyKeys" : true,
       "renderKey" : "97283b4a6af97271401a55dce5ca61997f191bf7e6a9f935ec7270d0c1eb18f9",
-      "selector" : "indexed-series/waterfall/waterfall-contributions"
+      "selector" : "indexed-series/waterfall/waterfall-contributions",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -3867,7 +4307,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.226625,
+      "imageMilliseconds" : 7.500292,
       "items" : 4,
       "omittedLabels" : [
 
@@ -3887,10 +4327,14 @@
         "width" : 480
       },
       "pdfBytes" : 34340,
-      "pdfMilliseconds" : 5.045584,
-      "planMilliseconds" : 0.218875,
+      "pdfMilliseconds" : 5.487208,
+      "planMilliseconds" : 0.228417,
+      "redundancyKeys" : false,
       "renderKey" : "0a1f6428c5e135c0b73151ef2400885b8468e3f6fc8003ad3a88989ff17b2d40",
-      "selector" : "indexed-grids/heatmap-records/categorical-heatmap"
+      "selector" : "indexed-grids/heatmap-records/categorical-heatmap",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -3901,7 +4345,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.676875,
+      "imageMilliseconds" : 8.126042,
       "items" : 4,
       "omittedLabels" : [
 
@@ -3921,10 +4365,14 @@
         "width" : 480
       },
       "pdfBytes" : 34785,
-      "pdfMilliseconds" : 5.661208,
-      "planMilliseconds" : 0.277459,
+      "pdfMilliseconds" : 6.051958,
+      "planMilliseconds" : 0.271417,
+      "redundancyKeys" : false,
       "renderKey" : "ac1598b670f39dbb378e693a11f7f365f50df988a549a48f53c2d2913b77a20f",
-      "selector" : "indexed-grids/heatmap-records/temporal-heatmap"
+      "selector" : "indexed-grids/heatmap-records/temporal-heatmap",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -3936,7 +4384,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.357875,
+      "imageMilliseconds" : 9.758083,
       "items" : 2,
       "omittedLabels" : [
 
@@ -3956,10 +4404,14 @@
         "width" : 480
       },
       "pdfBytes" : 32583,
-      "pdfMilliseconds" : 7.562459,
-      "planMilliseconds" : 0.216209,
+      "pdfMilliseconds" : 8.224458,
+      "planMilliseconds" : 0.254583,
+      "redundancyKeys" : false,
       "renderKey" : "1aead423b1d9ec44c8f3ea230acb5e9e94f9c7426e62217eae551c50f49ec3dc",
-      "selector" : "indexed-grids/matrix-of-views/matrix-of-views"
+      "selector" : "indexed-grids/matrix-of-views/matrix-of-views",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -3970,7 +4422,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.810542,
+      "imageMilliseconds" : 9.335625,
       "items" : 4,
       "omittedLabels" : [
 
@@ -3990,10 +4442,14 @@
         "width" : 480
       },
       "pdfBytes" : 34475,
-      "pdfMilliseconds" : 6.982416,
-      "planMilliseconds" : 0.335292,
+      "pdfMilliseconds" : 7.426042,
+      "planMilliseconds" : 0.367791,
+      "redundancyKeys" : false,
       "renderKey" : "4f455309717b3d7e978a141cf7988382806b050354e492e25eae70b0cc665317",
-      "selector" : "indexed-grids/raster-grid/continuous-grid-heatmap"
+      "selector" : "indexed-grids/raster-grid/continuous-grid-heatmap",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -4007,7 +4463,7 @@
           "message" : "no value supplied, position left empty: Y · B"
         }
       ],
-      "imageMilliseconds" : 6.909917,
+      "imageMilliseconds" : 6.8325,
       "items" : 3,
       "omittedLabels" : [
 
@@ -4027,10 +4483,14 @@
         "width" : 480
       },
       "pdfBytes" : 30717,
-      "pdfMilliseconds" : 4.410834,
-      "planMilliseconds" : 0.188,
+      "pdfMilliseconds" : 4.362084,
+      "planMilliseconds" : 0.177583,
+      "redundancyKeys" : false,
       "renderKey" : "71cc9b464d87fc869bc6e95a4ce9839d50984346d8cfacfb619f07cf53893045",
-      "selector" : "indexed-grids/scatter/ordinal-bubble-matrix"
+      "selector" : "indexed-grids/scatter/ordinal-bubble-matrix",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -4041,7 +4501,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.648708,
+      "imageMilliseconds" : 7.95525,
       "items" : 2,
       "omittedLabels" : [
 
@@ -4060,11 +4520,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 31505,
-      "pdfMilliseconds" : 5.4875,
-      "planMilliseconds" : 0.166833,
+      "pdfBytes" : 31497,
+      "pdfMilliseconds" : 5.917125,
+      "planMilliseconds" : 0.180333,
+      "redundancyKeys" : true,
       "renderKey" : "0c600e1ac9d7a3599f1197892a6436b589dacbab17394ea490be2df4e5eb22cc",
-      "selector" : "indexed-grids/seat-grid/seat-grid"
+      "selector" : "indexed-grids/seat-grid/seat-grid",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -4075,7 +4539,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.643,
+      "imageMilliseconds" : 8.428625,
       "items" : 4,
       "omittedLabels" : [
 
@@ -4099,10 +4563,14 @@
         "width" : 480
       },
       "pdfBytes" : 60582,
-      "pdfMilliseconds" : 7.185083,
-      "planMilliseconds" : 0.3275,
+      "pdfMilliseconds" : 7.533042,
+      "planMilliseconds" : 0.354458,
+      "redundancyKeys" : false,
       "renderKey" : "4ef97f90b87280ac34ed39fbd358e6778f9f19c1376583675d1a74a9e67ab1c0",
-      "selector" : "indexed-grids/tensor-heatmap/correlation-matrix"
+      "selector" : "indexed-grids/tensor-heatmap/correlation-matrix",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -4113,7 +4581,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 6.384833,
+      "imageMilliseconds" : 6.741333,
       "items" : 3,
       "omittedLabels" : [
 
@@ -4133,10 +4601,14 @@
         "width" : 480
       },
       "pdfBytes" : 30890,
-      "pdfMilliseconds" : 3.725542,
-      "planMilliseconds" : 0.326042,
+      "pdfMilliseconds" : 4.134625,
+      "planMilliseconds" : 0.327333,
+      "redundancyKeys" : false,
       "renderKey" : "6e10957288dccfa8a13d08f237fc9767bb04b724dfa133e7efcb52c5f131f1c6",
-      "selector" : "trees/hierarchy-layout/prepared-circle-packing"
+      "selector" : "trees/hierarchy-layout/prepared-circle-packing",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -4147,7 +4619,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.016625,
+      "imageMilliseconds" : 7.615542,
       "items" : 5,
       "omittedLabels" : [
 
@@ -4167,10 +4639,14 @@
         "width" : 480
       },
       "pdfBytes" : 30316,
-      "pdfMilliseconds" : 4.441875,
-      "planMilliseconds" : 0.325459,
+      "pdfMilliseconds" : 5.1415,
+      "planMilliseconds" : 0.384875,
+      "redundancyKeys" : false,
       "renderKey" : "de20f14b36a7087c01eb5e651888fe7d0c17c38635a21cda9dc0337ee12c209f",
-      "selector" : "trees/hierarchy-layout/prepared-icicle"
+      "selector" : "trees/hierarchy-layout/prepared-icicle",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -4181,7 +4657,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 6.871333,
+      "imageMilliseconds" : 7.116375,
       "items" : 5,
       "omittedLabels" : [
 
@@ -4201,10 +4677,14 @@
         "width" : 480
       },
       "pdfBytes" : 29947,
-      "pdfMilliseconds" : 4.148792,
-      "planMilliseconds" : 0.354375,
+      "pdfMilliseconds" : 4.25175,
+      "planMilliseconds" : 0.3615,
+      "redundancyKeys" : false,
       "renderKey" : "fe5d62e94e58eab9eabcdf5c8b5565ab5df20e228e5d6fa1f2b860be7a844fa7",
-      "selector" : "trees/hierarchy-layout/prepared-treemap"
+      "selector" : "trees/hierarchy-layout/prepared-treemap",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -4215,7 +4695,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 6.680584,
+      "imageMilliseconds" : 7.1335,
       "items" : 5,
       "omittedLabels" : [
 
@@ -4234,11 +4714,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30052,
-      "pdfMilliseconds" : 4.135958,
-      "planMilliseconds" : 0.312292,
-      "renderKey" : "dd37884531e3dfa3149615d33a370754025e4052f95c272e69a19c6024049c7c",
-      "selector" : "trees/tree/cluster-dendrogram"
+      "pdfBytes" : 30098,
+      "pdfMilliseconds" : 4.530125,
+      "planMilliseconds" : 0.32925,
+      "redundancyKeys" : false,
+      "renderKey" : "3b00547f556307e931cf9c4c91597d524e40f2c6f71bf448e24b1dfea6d0d164",
+      "selector" : "trees/tree/cluster-dendrogram",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -4249,7 +4733,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 6.683542,
+      "imageMilliseconds" : 6.99025,
       "items" : 3,
       "omittedLabels" : [
 
@@ -4269,10 +4753,14 @@
         "width" : 480
       },
       "pdfBytes" : 30233,
-      "pdfMilliseconds" : 4.188416,
-      "planMilliseconds" : 1.262625,
+      "pdfMilliseconds" : 4.225334,
+      "planMilliseconds" : 0.24025,
+      "redundancyKeys" : false,
       "renderKey" : "14832c6778c9a76aac0fe3bda1be3d5b574ea493233ae78caf5057464b4f2b0f",
-      "selector" : "graphs/network/arc-network"
+      "selector" : "graphs/network/arc-network",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -4283,7 +4771,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 6.80425,
+      "imageMilliseconds" : 7.366542,
       "items" : 2,
       "omittedLabels" : [
 
@@ -4303,10 +4791,14 @@
         "width" : 480
       },
       "pdfBytes" : 29778,
-      "pdfMilliseconds" : 3.818708,
-      "planMilliseconds" : 0.170042,
+      "pdfMilliseconds" : 4.20975,
+      "planMilliseconds" : 0.192292,
+      "redundancyKeys" : false,
       "renderKey" : "42ea49e3df95f166ad9e48ceb9fe702dd409316ac1728c64dbc19097e78fd04d",
-      "selector" : "graphs/network/positioned-network"
+      "selector" : "graphs/network/positioned-network",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -4320,7 +4812,7 @@
           "message" : "nodes without edges cannot be expressed in this input"
         }
       ],
-      "imageMilliseconds" : 6.641958,
+      "imageMilliseconds" : 10.745791,
       "items" : 3,
       "omittedLabels" : [
 
@@ -4340,10 +4832,14 @@
         "width" : 480
       },
       "pdfBytes" : 30016,
-      "pdfMilliseconds" : 3.778708,
-      "planMilliseconds" : 0.232125,
+      "pdfMilliseconds" : 4.319208,
+      "planMilliseconds" : 0.245792,
+      "redundancyKeys" : false,
       "renderKey" : "bd73b058c9654085eb2e8568d60c8644297314aaffbe6a46565613504caa22db",
-      "selector" : "graphs/network/prepared-directed-network"
+      "selector" : "graphs/network/prepared-directed-network",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -4354,7 +4850,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.17275,
+      "imageMilliseconds" : 9.075541,
       "items" : 4,
       "omittedLabels" : [
 
@@ -4374,10 +4870,14 @@
         "width" : 480
       },
       "pdfBytes" : 34830,
-      "pdfMilliseconds" : 6.205167,
-      "planMilliseconds" : 0.217875,
+      "pdfMilliseconds" : 7.99625,
+      "planMilliseconds" : 0.328208,
+      "redundancyKeys" : false,
       "renderKey" : "4a63b6498ac09aee59bb370228ee6f7ad913cf67a09b892a8b6b35e0d8d80076",
-      "selector" : "graphs/network/weighted-adjacency-matrix"
+      "selector" : "graphs/network/weighted-adjacency-matrix",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -4388,7 +4888,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.933833,
+      "imageMilliseconds" : 9.290042,
       "items" : 3,
       "omittedLabels" : [
 
@@ -4408,10 +4908,14 @@
         "width" : 480
       },
       "pdfBytes" : 32775,
-      "pdfMilliseconds" : 6.858042,
-      "planMilliseconds" : 0.298875,
+      "pdfMilliseconds" : 7.589375,
+      "planMilliseconds" : 0.328958,
+      "redundancyKeys" : false,
       "renderKey" : "ed2bd9c56b8e0624090e0372fa89ac9deebce2bcd9728d37d10b6a8a520b6c04",
-      "selector" : "graphs/schematic-route/positioned-routes"
+      "selector" : "graphs/schematic-route/positioned-routes",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -4422,7 +4926,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 7.108792,
+      "imageMilliseconds" : 7.147125,
       "items" : 3,
       "omittedLabels" : [
 
@@ -4442,10 +4946,14 @@
         "width" : 480
       },
       "pdfBytes" : 34759,
-      "pdfMilliseconds" : 4.672375,
-      "planMilliseconds" : 0.221708,
+      "pdfMilliseconds" : 4.871834,
+      "planMilliseconds" : 0.239042,
+      "redundancyKeys" : false,
       "renderKey" : "366956ae515d04b4ba48343dae52c96ef0f4b0b8be71b38f7600248d063efe7c",
-      "selector" : "geography/choropleth/grid-choropleth"
+      "selector" : "geography/choropleth/grid-choropleth",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -4456,7 +4964,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.448541,
+      "imageMilliseconds" : 9.586625,
       "items" : 4,
       "omittedLabels" : [
 
@@ -4479,11 +4987,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 56981,
-      "pdfMilliseconds" : 8.085125,
-      "planMilliseconds" : 0.327708,
-      "renderKey" : "f1af220680e8a4e0f12825325e7c74c75aed6565f86be716d897b9a6ecad0473",
-      "selector" : "fields/field-raster/categorical-field-raster"
+      "pdfBytes" : 56978,
+      "pdfMilliseconds" : 8.209167,
+      "planMilliseconds" : 0.339042,
+      "redundancyKeys" : true,
+      "renderKey" : "a46c0a9df156e50b3ec9482aa8aae35e0423bf8fcad818026ae98b114fb175bc",
+      "selector" : "fields/field-raster/categorical-field-raster",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -4494,7 +5006,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.172,
+      "imageMilliseconds" : 10.204792,
       "items" : 4,
       "omittedLabels" : [
 
@@ -4517,11 +5029,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 61788,
-      "pdfMilliseconds" : 7.87975,
-      "planMilliseconds" : 0.336334,
+      "pdfBytes" : 61790,
+      "pdfMilliseconds" : 8.644875,
+      "planMilliseconds" : 0.380375,
+      "redundancyKeys" : false,
       "renderKey" : "247f55921cbce3ca00930910795c4d24639a3dda06b7fbdc237f2534b2256086",
-      "selector" : "fields/field-raster/sampled-field-raster"
+      "selector" : "fields/field-raster/sampled-field-raster",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -4535,7 +5051,7 @@
           "message" : "straight segments join the samples; behaviour between them is not known"
         }
       ],
-      "imageMilliseconds" : 8.966458,
+      "imageMilliseconds" : 9.159667,
       "items" : 5,
       "omittedLabels" : [
 
@@ -4554,11 +5070,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 30493,
-      "pdfMilliseconds" : 6.664292,
-      "planMilliseconds" : 0.249625,
+      "pdfBytes" : 30472,
+      "pdfMilliseconds" : 6.824292,
+      "planMilliseconds" : 0.255208,
+      "redundancyKeys" : false,
       "renderKey" : "0454ccbbdf7b477538310c527a596deb0308a357fd818ad974a11076afec6e43",
-      "selector" : "fields/function-curve/sampled-function-curve"
+      "selector" : "fields/function-curve/sampled-function-curve",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -4569,7 +5089,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.182709,
+      "imageMilliseconds" : 8.840083,
       "items" : 3,
       "omittedLabels" : [
 
@@ -4589,10 +5109,14 @@
         "width" : 480
       },
       "pdfBytes" : 31851,
-      "pdfMilliseconds" : 7.007833,
-      "planMilliseconds" : 0.23575,
+      "pdfMilliseconds" : 6.671375,
+      "planMilliseconds" : 0.227416,
+      "redundancyKeys" : false,
       "renderKey" : "c764b2e369c91510e62a2351b1dae7715c94cf35bee798c6486c58b460e43df6",
-      "selector" : "fields/planar-path/planar-route-paths"
+      "selector" : "fields/planar-path/planar-route-paths",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -4603,7 +5127,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 8.650917,
+      "imageMilliseconds" : 9.139166,
       "items" : 6,
       "omittedLabels" : [
 
@@ -4622,11 +5146,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 32270,
-      "pdfMilliseconds" : 6.657875,
-      "planMilliseconds" : 0.299708,
+      "pdfBytes" : 32860,
+      "pdfMilliseconds" : 7.41625,
+      "planMilliseconds" : 0.333459,
+      "redundancyKeys" : false,
       "renderKey" : "e18ecbeec2ef79361b8349438c8f34caa82b7f37305c034294efd56114d00c28",
-      "selector" : "fields/tessellation/group-convex-hull"
+      "selector" : "fields/tessellation/group-convex-hull",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : false,
@@ -4637,7 +5165,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 6.8695,
+      "imageMilliseconds" : 6.950166,
       "items" : 2,
       "omittedLabels" : [
 
@@ -4657,10 +5185,14 @@
         "width" : 480
       },
       "pdfBytes" : 34688,
-      "pdfMilliseconds" : 4.42875,
-      "planMilliseconds" : 0.185625,
+      "pdfMilliseconds" : 4.719917,
+      "planMilliseconds" : 0.197459,
+      "redundancyKeys" : false,
       "renderKey" : "bb1fd6ca724fc0662f92b41539677eb9128da01fd17cb175479756a7990a376b",
-      "selector" : "fields/tile-map/tile-grid-map"
+      "selector" : "fields/tile-map/tile-grid-map",
+      "shortenedNames" : [
+
+      ]
     },
     {
       "audioGraph" : true,
@@ -4671,7 +5203,7 @@
       "diagnostics" : [
 
       ],
-      "imageMilliseconds" : 9.239583,
+      "imageMilliseconds" : 10.482,
       "items" : 4,
       "omittedLabels" : [
 
@@ -4694,11 +5226,15 @@
         ],
         "width" : 480
       },
-      "pdfBytes" : 57268,
-      "pdfMilliseconds" : 7.560875,
-      "planMilliseconds" : 0.316375,
+      "pdfBytes" : 57269,
+      "pdfMilliseconds" : 8.020375,
+      "planMilliseconds" : 0.358334,
+      "redundancyKeys" : false,
       "renderKey" : "7b2b245fca1f948e6a4362c5a4736dd7248878adac906d2b3809535ac1782f7a",
-      "selector" : "fields/vector-field/vector-field"
+      "selector" : "fields/vector-field/vector-field",
+      "shortenedNames" : [
+
+      ]
     }
   ],
   "faces" : [
@@ -4711,7 +5247,7 @@
     "component.swatchCaption.typography SourceSans3-Regular 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6 12.0 pt",
     "component.chartTitle.typography SourceSans3-Regular 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6 12.0 pt"
   ],
-  "peakMemoryBytes" : 64552960,
+  "peakMemoryBytes" : 65830912,
   "rendererVersion" : "1",
   "styleRevision" : "f6da800cca63b3980b8afbb1976a565d8b7777fc",
   "system" : "Version 27.3 (Build 26C5035r)"

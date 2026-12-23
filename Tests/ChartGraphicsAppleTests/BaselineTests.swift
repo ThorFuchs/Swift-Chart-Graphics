@@ -17,6 +17,8 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
 
 /// Compares every profile with its reviewed pictures, 480 × 270 pt at one pixel per point: the light and the dark theme,
 /// and the redundancy keys where the legend has any.
+/// macOS 27.0 rounds some layouts of a test process to other half points than 27.3. Those profiles have their own reviewed
+/// picture `NAME.macOS-27.0.png`, compared just as strictly. Every other system uses `NAME.png`.
 /// Set `CHART_DIFFS` to a folder to receive the picture and the difference of every failure.
 @MainActor @Test(arguments: selectors()) func baseline(_ selector: String) throws {
     let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "Baselines/\(selector)")
@@ -25,10 +27,13 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
     if scenes[0].1.plan.legend.contains(where: { $0.key != nil }) {
         scenes.append(("keys", try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard), options: ChartOptions(redundancyKeys: true))))
     }
+    let system = ProcessInfo.processInfo.operatingSystemVersion
     for (name, scene) in scenes {
+        let own = folder.appending(path: "\(name).macOS-\(system.majorVersion).\(system.minorVersion).png")
+        let reference = FileManager.default.fileExists(atPath: own.path) ? own : folder.appending(path: "\(name).png")
         let frame = scene.plan.sourceFrame.pointSize
         let image = try ChartExport.image(scene, size: CGSize(width: frame.width, height: frame.height))
-        let source = CGImageSourceCreateWithURL(folder.appending(path: "\(name).png") as CFURL, nil)
+        let source = CGImageSourceCreateWithURL(reference as CFURL, nil)
         let expected = try #require(source.flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }, "no baseline for \(selector) \(name)")
         let a = try Pixels(expected), b = try Pixels(image)
         // The share alone would forgive one missing label.

@@ -7,6 +7,8 @@
 - **Colour vision.** Swift-Color marks its palettes as candidates without a colour vision review. Dashes, symbols and letters repeat the category, so colour is never the only sign.
 - **Statistical fitness.** The package checks the form of prepared data. It cannot tell whether an estimate, density or interval was computed well.
 
+- **Differences between systems.** In the test process on macOS 27.0.1, 21 profiles are drawn up to half a point away from their picture on 27.3. The gallery command draws the same on both. Content and order are equal. The cause is not known, a change in SwiftUI is likely. These profiles have a second baseline, `*.macOS-27.0.png`.
+
 ## By design
 
 - At most three categories by colour. More need a central extension in Swift-Styles.

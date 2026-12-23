@@ -61,4 +61,4 @@ python3 Scripts/check-catalog.py        # registry, contracts and evidence
 swift run --package-path Examples/Consumer
 ```
 
-A change of a drawing needs new pictures in `Tests/Baselines`. Draw them with `chart-gallery render`, look at them, copy them, and increase `ChartScene.rendererVersion`.
+A change of a drawing needs new pictures in `Tests/Baselines`, also for the variants `*.macOS-27.0.png` of the CI machine. Draw them with `chart-gallery render`, look at them, copy them, and increase `ChartScene.rendererVersion`.

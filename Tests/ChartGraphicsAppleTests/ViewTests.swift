@@ -63,11 +63,13 @@ private let columns = "keyed-measures/bar/vertical-category-column"
 @MainActor @Test func selectionIsTransient() throws {
     let scene = try GallerySamples.scene(columns, appearance: GalleryStyles.appearance(.standard))
     let size = CGSize(width: 480, height: 270)
-    let before = try ChartExport.png(ChartExport.image(scene, size: size))
+    // The renderer blends the same drawing with differences of one step in 255, with or without a selection. Nothing larger is allowed.
+    let before = try Pixels(ChartExport.image(scene, size: size))
+    #expect(try Pixels(ChartExport.image(scene, size: size)).largestStep(before) <= 1)
     let renderer = ImageRenderer(content: ChartView(scene, selection: .constant(1)).frame(width: 480, height: 270))
     renderer.isOpaque = true
-    #expect(try ChartExport.png(#require(renderer.cgImage)) != before)
-    #expect(try ChartExport.png(ChartExport.image(scene, size: size)) == before)
+    #expect(try Pixels(#require(renderer.cgImage)).largestStep(before) > 100)
+    #expect(try Pixels(ChartExport.image(scene, size: size)).largestStep(before) <= 1)
 
     let items = scene.plan.items
     #expect(ChartSelection.step(items, nil, by: 1) == items.first?.id)
@@ -123,20 +125,38 @@ private let columns = "keyed-measures/bar/vertical-category-column"
 import AppKit
 
 /// The hosted view exposes the summary and one element per item to assistive technology.
-@MainActor @Test func hostedAccessibilityTree() throws {
-    let scene = try GallerySamples.scene(columns, appearance: GalleryStyles.appearance(.standard))
+@MainActor @Test(.serialized, arguments: [columns, "sample-populations/box/prepared-boxplot", "keyed-measures/composition/radial-part-to-whole"])
+func hostedAccessibilityTree(_ selector: String) async throws {
+    let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard))
     let host = NSHostingView(rootView: ChartView(scene, selection: .constant(nil)).frame(width: 480, height: 270))
     let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 480, height: 270), styleMask: [.titled], backing: .buffered, defer: false)
+    window.isReleasedWhenClosed = false
     window.contentView = host
     host.layoutSubtreeIfNeeded()
-    var texts: [String] = []
-    func visit(_ element: Any, _ depth: Int) {
-        guard depth < 12, let node = element as? any NSAccessibilityProtocol else { return }
-        texts += [node.accessibilityLabel(), node.accessibilityValue() as? String].compactMap(\.self)
-        for child in node.accessibilityChildren() ?? [] { visit(child, depth + 1) }
+    // SwiftUI builds the tree only while something asks for it. An assistive app sets this attribute on the application;
+    // the test sets it on its own process, which needs no permission.
+    let enable = NSSelectorFromString("accessibilitySetValue:forAttribute:")
+    try #require(NSApplication.shared.responds(to: enable))
+    NSApplication.shared.perform(enable, with: NSNumber(value: true), with: "AXEnhancedUserInterface" as NSString)
+    defer { NSApplication.shared.perform(enable, with: NSNumber(value: false), with: "AXEnhancedUserInterface" as NSString) }
+
+    /// SwiftUI's nodes answer the accessibility messages without declaring the protocol.
+    func read(_ node: NSObject, _ name: String) -> Any? {
+        let selector = NSSelectorFromString(name)
+        return node.responds(to: selector) ? node.perform(selector)?.takeUnretainedValue() : nil
     }
-    visit(host, 0)
-    #expect(texts.contains(scene.plan.summary), "\(texts)")
-    for item in scene.plan.items { #expect(texts.contains(item.label), "\(texts)") }
+    var nodes: [(label: String, value: String?)] = []
+    func visit(_ node: NSObject, _ depth: Int) {
+        guard depth < 12 else { return }
+        if let label = read(node, "accessibilityLabel") as? String { nodes.append((label, read(node, "accessibilityValue") as? String)) }
+        for child in read(node, "accessibilityChildren") as? [NSObject] ?? [] { visit(child, depth + 1) }
+    }
+    for _ in 0..<40 where nodes.isEmpty {
+        try await Task.sleep(for: .milliseconds(50))
+        visit(host, 0)
+    }
+    #expect(nodes.first?.label == scene.plan.summary, "\(nodes)")
+    #expect(nodes.dropFirst().map(\.label) == scene.plan.items.map(\.label), "\(nodes)")
+    #expect(nodes.dropFirst().map(\.value) == scene.plan.items.map(\.value), "\(nodes)")
 }
 #endif

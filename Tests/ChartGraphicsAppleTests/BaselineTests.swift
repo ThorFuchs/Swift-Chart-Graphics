@@ -72,10 +72,24 @@ struct Pixels {
         self.bytes = bytes
     }
 
+    /// The largest difference of any channel of any pixel, 255 for another size.
+    func largestStep(_ other: Pixels) -> Int {
+        guard width == other.width, height == other.height else { return 255 }
+        return zip(bytes, other.bytes).map { abs(Int($0) - Int($1)) }.max() ?? 0
+    }
+
     func difference(_ other: Pixels) -> Double {
         guard width == other.width, height == other.height else { return 1 }
         var count = 0
-        for pixel in 0..<(width * height) where (0..<4).contains(where: { abs(Int(bytes[pixel * 4 + $0]) - Int(other.bytes[pixel * 4 + $0])) > Self.tolerance }) { count += 1 }
+        bytes.withUnsafeBufferPointer { a in
+            other.bytes.withUnsafeBufferPointer { b in
+                for i in stride(from: 0, to: a.count, by: 4) {
+                    let far = abs(Int(a[i]) - Int(b[i])) > Self.tolerance || abs(Int(a[i + 1]) - Int(b[i + 1])) > Self.tolerance
+                        || abs(Int(a[i + 2]) - Int(b[i + 2])) > Self.tolerance || abs(Int(a[i + 3]) - Int(b[i + 3])) > Self.tolerance
+                    if far { count += 1 }
+                }
+            }
+        }
         return Double(count) / Double(width * height)
     }
 }

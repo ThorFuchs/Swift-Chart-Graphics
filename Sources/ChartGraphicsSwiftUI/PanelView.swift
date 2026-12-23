@@ -24,14 +24,16 @@ struct PanelView: View {
             if let title = panel.title { appearance.text(title, .chartTitle, scene.color(.label)).lineLimit(1) }
             if rings.isEmpty {
                 GeometryReader { geometry in
-                    fitted(chart(width: Double(geometry.size.width)))
+                    chart(width: Double(geometry.size.width))
                         .frame(width: geometry.size.width, height: geometry.size.height)
                 }
             } else {
                 ZStack {
                     ForEach(Array(rings.enumerated()), id: \.offset) { _, ring in RingChart(scene: scene, ring: ring) }
                     GeometryReader { geometry in
-                        overlay(plot: CGRect(origin: .zero, size: geometry.size), size: geometry.size, layers: overlayLayers.above, front: true)
+                        let plot = CGRect(origin: .zero, size: geometry.size), page = geometry.frame(in: .global)
+                        let _ = scene.log.panels[index] = .init(plotFrame: PlanRect(plot), pageFrame: PlanRect(page), deviation: 0, omittedLabels: [], axisLabels: .horizontal)
+                        overlay(plot: plot, page: page, layers: overlayLayers.above, front: true)
                     }
                 }
                 .aspectRatio(1, contentMode: .fit)
@@ -44,11 +46,6 @@ struct PanelView: View {
     private var ratio: CGFloat? {
         guard panel.equalUnits, case .number(let a, let b) = panel.x.scale, case .number(let c, let d) = panel.y.scale else { return nil }
         return (b - a) / (d - c)
-    }
-
-    /// Without axes the chart is its plot, so the frame itself carries the aspect ratio.
-    @ViewBuilder private func fitted(_ content: some View) -> some View {
-        if let ratio, panel.x.hidden, panel.y.hidden { content.aspectRatio(ratio, contentMode: .fit) } else { content }
     }
 
     private func chart(width: Double) -> some View {
@@ -65,27 +62,45 @@ struct PanelView: View {
         .chartYAxis { yAxis(width) }
         .chartXAxis(panel.x.hidden ? .hidden : .automatic)
         .chartYAxis(panel.y.hidden ? .hidden : .automatic)
-        .chartXAxisLabel(position: .bottom, alignment: .center) { axisTitle(panel.x) }
-        .chartYAxisLabel(position: .top, alignment: .leading) { axisTitle(panel.y) }
+        .modifier(AxisTitles(x: axisTitle(panel.x), y: axisTitle(panel.y)))
         .chartLegend(.hidden)
         .chartPlotStyle { plot in
-            if let ratio, !(panel.x.hidden && panel.y.hidden) { plot.aspectRatio(ratio, contentMode: .fit) } else { plot }
+            if let ratio { plot.aspectRatio(ratio, contentMode: .fit) } else { plot }
         }
         .chartBackground { proxy in
-            measured(proxy) { plot, size in overlay(plot: plot, size: size, layers: layers.below, front: false) }
+            measured(proxy) { plot, page, _ in overlay(plot: plot, page: page, layers: layers.below, front: false) }
         }
         .chartOverlay { proxy in
-            measured(proxy) { plot, size in
-                let _ = record(proxy, plot, labelLayout)
-                overlay(plot: plot, size: size, layers: layers.above, front: true)
+            measured(proxy) { plot, page, origin in
+                let _ = record(proxy, plot, origin, page, labelLayout)
+                overlay(plot: plot, page: page, layers: layers.above, front: true)
             }
         }
     }
 
-    private func measured<Content: View>(_ proxy: ChartProxy, @ViewBuilder content: @escaping (CGRect, CGSize) -> Content) -> some View {
+    private func measured<Content: View>(_ proxy: ChartProxy, @ViewBuilder content: @escaping (CGRect, CGRect, CGPoint) -> Content) -> some View {
         GeometryReader { geometry in
-            if let anchor = proxy.plotFrame { content(geometry[anchor], geometry.size) }
+            if let anchor = proxy.plotFrame { content(plotRect(proxy, geometry[anchor]), geometry.frame(in: .global), geometry[anchor].origin) }
         }
+    }
+
+    /// The rectangle that the scales of the chart really span. The anchor has the exact origin, but a size rounded to whole points.
+    private func plotRect(_ proxy: ChartProxy, _ anchor: CGRect) -> CGRect {
+        func span(_ scale: ChartGraphicsCore.Axis.Scale, number: (Double) -> CGFloat?, name: (String) -> CGFloat?, _ size: CGFloat) -> (CGFloat, CGFloat) {
+            switch scale {
+            case .number(let a, let b):
+                guard let p = number(a), let q = number(b) else { return (0, size) }
+                return (min(p, q), abs(q - p))
+            case .category(let names):
+                guard let first = names.first.flatMap(name), let last = names.last.flatMap(name) else { return (0, size) }
+                // Positions are the middles of equal bands.
+                let band = names.count > 1 ? (last - first) / CGFloat(names.count - 1) : 2 * first
+                return (first - band / 2, band * CGFloat(names.count))
+            }
+        }
+        let (x, width) = span(panel.x.scale, number: { proxy.position(forX: $0) }, name: { proxy.position(forX: $0) }, anchor.width)
+        let (y, height) = span(panel.y.scale, number: { proxy.position(forY: $0) }, name: { proxy.position(forY: $0) }, anchor.height)
+        return CGRect(x: anchor.minX + x, y: anchor.minY + y, width: width, height: height)
     }
 
     /// Charts without a native mark still need one for their scales. It has no colour and no meaning.
@@ -119,11 +134,11 @@ struct PanelView: View {
     }
 
     // MARK: Axes
+    // Swift Charts picks the defaults of `AxisMarks` and `AxisValueLabel` by the SDK version that the program was linked with.
+    // Every option that moves a label or a mark is therefore written out, so an app, a command and a test draw the same picture.
 
-    private func axisTitle(_ axis: ChartGraphicsCore.Axis) -> some View {
-        Group {
-            if !axis.title.isEmpty, !axis.hidden { appearance.text(axis.title, axis.role, scene.color(.label)) }
-        }
+    private func axisTitle(_ axis: ChartGraphicsCore.Axis) -> AnyView? {
+        axis.title.isEmpty || axis.hidden ? nil : AnyView(appearance.text(axis.title, axis.role, scene.color(.label)))
     }
 
     private func xLabels(_ width: Double) -> AxisLabelLayout {
@@ -147,16 +162,16 @@ struct PanelView: View {
         let vertical = layout == .vertical
         switch panel.x.scale {
         case .category(let names):
-            AxisMarks(values: names) { mark in
-                AxisValueLabel(collisionResolution: .disabled, orientation: vertical ? .vertical : .horizontal) {
+            AxisMarks(preset: .aligned, position: .bottom, values: names) { mark in
+                AxisValueLabel(centered: true, anchor: vertical ? nil : .top, collisionResolution: .disabled, offsetsMarks: false, orientation: vertical ? .vertical : .horizontal) {
                     if let name = mark.as(String.self) { label(name, panel.x) }
                 }
             }
         case .number:
-            AxisMarks(values: panel.x.ticks.map(\.value)) { mark in
+            AxisMarks(preset: .aligned, position: .bottom, values: panel.x.ticks.map(\.value)) { mark in
                 if panel.x.grid { AxisGridLine(stroke: scene.style(.hairline)).foregroundStyle(scene.color(.stroke)) }
                 if let i = tick(mark, panel.x), shows(i, layout) {
-                    AxisValueLabel(anchor: vertical ? nil : .top, collisionResolution: .disabled, orientation: vertical ? .vertical : .horizontal) {
+                    AxisValueLabel(centered: false, anchor: vertical ? nil : .top, collisionResolution: .disabled, offsetsMarks: false, orientation: vertical ? .vertical : .horizontal) {
                         label(panel.x.ticks[i].label, panel.x)
                     }
                 }
@@ -168,16 +183,17 @@ struct PanelView: View {
         let limit = yLabelWidth(width)
         switch panel.y.scale {
         case .category(let names):
-            AxisMarks(position: .leading, values: names) { mark in
-                AxisValueLabel(collisionResolution: .disabled) {
+            AxisMarks(preset: .aligned, position: .leading, values: names) { mark in
+                // `offsetsMarks` would put these names inside the plot and push every mark down by 10 points.
+                AxisValueLabel(centered: false, anchor: .trailing, collisionResolution: .disabled, offsetsMarks: false) {
                     if let name = mark.as(String.self) { wrapped(name, limit) }
                 }
             }
         case .number:
-            AxisMarks(position: .leading, values: panel.y.ticks.map(\.value)) { mark in
+            AxisMarks(preset: .aligned, position: .leading, values: panel.y.ticks.map(\.value)) { mark in
                 if panel.y.grid { AxisGridLine(stroke: scene.style(.hairline)).foregroundStyle(scene.color(.stroke)) }
                 if let i = tick(mark, panel.y) {
-                    AxisValueLabel(anchor: .trailing, collisionResolution: .disabled) { wrapped(panel.y.ticks[i].label, limit) }
+                    AxisValueLabel(centered: false, anchor: .trailing, collisionResolution: .disabled, offsetsMarks: false) { wrapped(panel.y.ticks[i].label, limit) }
                 }
             }
         }
@@ -202,27 +218,38 @@ struct PanelView: View {
         PlotTransform(panel: panel, frame: PlanRect(plot))
     }
 
-    private func record(_ proxy: ChartProxy, _ plot: CGRect, _ layout: AxisLabelLayout) {
+    /// The ends of both scales define the plot. Every tick, category and item in between is compared with Swift Charts.
+    private func record(_ proxy: ChartProxy, _ plot: CGRect, _ origin: CGPoint, _ page: CGRect, _ layout: AxisLabelLayout) {
         let t = transform(plot)
         var worst = 0.0
-        func compare(_ own: Double?, _ chart: CGFloat?) {
+        func compare(_ own: Double?, _ chart: CGFloat?, _ start: CGFloat) {
             guard let own else { return }
-            worst = max(worst, chart.map { abs(Double($0) - own) } ?? .infinity)
+            worst = max(worst, chart.map { abs(Double($0 + start) - own) } ?? .infinity)
         }
-        switch panel.x.scale {
-        case .number(let a, let b): for v in [a, (a + b) / 2, b] { compare(t.x(.number(v)).map { $0 - t.frame.x }, proxy.position(forX: v)) }
-        case .category(let names): for n in names { compare(t.x(.category(n)).map { $0 - t.frame.x }, proxy.position(forX: n)) }
+        func values(_ axis: ChartGraphicsCore.Axis, _ items: [PlanValue]) -> [PlanValue] {
+            switch axis.scale {
+            case .number(let a, let b): [.number(a), .number((a + b) / 2), .number(b)] + axis.ticks.map { .number($0.value) } + items
+            case .category(let names): names.map { .category($0) } + items
+            }
         }
-        switch panel.y.scale {
-        case .number(let a, let b): for v in [a, (a + b) / 2, b] { compare(t.y(.number(v)).map { $0 - t.frame.y }, proxy.position(forY: v)) }
-        case .category(let names): for n in names { compare(t.y(.category(n)).map { $0 - t.frame.y }, proxy.position(forY: n)) }
+        for value in values(panel.x, items.map(\.x)) {
+            switch value {
+            case .number(let v): compare(t.x(value), proxy.position(forX: v), origin.x)
+            case .category(let name): compare(t.x(value), proxy.position(forX: name), origin.x)
+            }
+        }
+        for value in values(panel.y, items.map(\.y)) {
+            switch value {
+            case .number(let v): compare(t.y(value), proxy.position(forY: v), origin.y)
+            case .category(let name): compare(t.y(value), proxy.position(forY: name), origin.y)
+            }
         }
         let omitted = scene.log.panels[index]?.omittedLabels ?? []
-        scene.log.panels[index] = .init(plotFrame: t.frame, deviation: worst, omittedLabels: omitted, axisLabels: layout)
+        scene.log.panels[index] = .init(plotFrame: t.frame, pageFrame: PlanRect(plot.offsetBy(dx: page.minX, dy: page.minY)), deviation: worst, omittedLabels: omitted, axisLabels: layout)
     }
 
-    private func overlay(plot: CGRect, size: CGSize, layers: [Layer], front: Bool) -> some View {
-        let t = transform(plot)
+    private func overlay(plot: CGRect, page: CGRect, layers: [Layer], front: Bool) -> some View {
+        let t = transform(plot), size = page.size
         return ZStack(alignment: .topLeading) {
             ForEach(Array(layers.enumerated()), id: \.offset) { _, layer in OverlayLayer(scene: scene, layer: layer, transform: t) }
             if front {
@@ -242,8 +269,7 @@ struct PanelView: View {
         let bounds = panel.x.hidden && panel.y.hidden ? whole : t.frame.grown(2)
         let result = LabelLayout.place(labels, in: t, bounds: bounds) { appearance.face($0.role).size($0.text) }
         if !labels.isEmpty {
-            let old = scene.log.panels[index]
-            scene.log.panels[index] = .init(plotFrame: t.frame, deviation: old?.deviation ?? 0, omittedLabels: result.omitted.map(\.text), axisLabels: old?.axisLabels ?? .horizontal)
+            scene.log.panels[index]?.omittedLabels = result.omitted.map(\.text)
         }
         return ForEach(Array(result.placed.enumerated()), id: \.offset) { _, item in
             appearance.text(item.label.text, item.label.role, scene.color(item.label.paint))
@@ -285,6 +311,21 @@ private struct PlotScales: ViewModifier {
         case (.category(let n), .number(let c, let d)): content.chartXScale(domain: n).chartYScale(domain: c...d)
         case (.number(let a, let b), .category(let m)): content.chartXScale(domain: a...b).chartYScale(domain: m)
         case (.category(let n), .category(let m)): content.chartXScale(domain: n).chartYScale(domain: m)
+        }
+    }
+}
+
+private struct AxisTitles: ViewModifier {
+    let x: AnyView?
+    let y: AnyView?
+
+    /// Even an empty title takes room from the plot, so there is none without text.
+    func body(content: Content) -> some View {
+        switch (x, y) {
+        case (let x?, let y?): content.chartXAxisLabel(position: .bottom, alignment: .center) { x }.chartYAxisLabel(position: .top, alignment: .leading) { y }
+        case (let x?, nil): content.chartXAxisLabel(position: .bottom, alignment: .center) { x }
+        case (nil, let y?): content.chartYAxisLabel(position: .top, alignment: .leading) { y }
+        case (nil, nil): content
         }
     }
 }

@@ -1,14 +1,21 @@
 // SPDX-License-Identifier: Apache-2.0
-import AppKit
 import ChartGraphicsGallery
-import Foundation
 import SwiftUI
 
 struct GalleryApp: App {
     var body: some Scene {
-        WindowGroup("Swift Chart Graphics") { GalleryView().frame(minWidth: 900, minHeight: 600) }
+        WindowGroup("Swift Chart Graphics") {
+            #if os(macOS)
+            GalleryView().frame(minWidth: 900, minHeight: 600)
+            #else
+            GalleryView()
+            #endif
+        }
     }
 }
+
+#if os(macOS)
+import AppKit
 
 let arguments = Array(CommandLine.arguments.dropFirst())
 switch arguments.first {
@@ -24,3 +31,6 @@ default:
     print("usage: chart-gallery              open the gallery\n       chart-gallery render DIR   draw every profile as PNG and PDF with a report")
     exit(2)
 }
+#else
+GalleryApp.main()
+#endif

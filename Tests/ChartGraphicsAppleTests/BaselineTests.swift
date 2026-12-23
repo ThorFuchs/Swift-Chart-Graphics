@@ -1,0 +1,82 @@
+// SPDX-License-Identifier: Apache-2.0
+#if os(macOS)
+import ChartGraphicsCore
+import ChartGraphicsExport
+import ChartGraphicsGallery
+import ChartGraphicsStyles
+import ChartGraphicsSwiftUI
+import CoreGraphics
+import Foundation
+import ImageIO
+import Testing
+
+private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map(\.id) }
+
+/// Compares every profile with its reviewed picture, 480 × 270 pt at one pixel per point.
+/// Set `CHART_DIFFS` to a folder to receive the picture and the difference of every failure.
+@MainActor @Test(arguments: selectors()) func baseline(_ selector: String) throws {
+    let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "Baselines/\(selector)")
+    for context in [ChartTheme.Context.standard, .midnight] {
+        let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(context))
+        let frame = scene.plan.sourceFrame.pointSize
+        let image = try ChartExport.image(scene, size: CGSize(width: frame.width, height: frame.height))
+        let source = CGImageSourceCreateWithURL(folder.appending(path: "\(context.rawValue).png") as CFURL, nil)
+        let expected = try #require(source.flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }, "no baseline for \(selector) \(context)")
+        let a = try Pixels(expected), b = try Pixels(image)
+        let share = a.difference(b)
+        #expect(share <= Pixels.allowedShare, "\(selector) \(context): \(share * 100) % of the pixels differ")
+        if share > Pixels.allowedShare, let target = ProcessInfo.processInfo.environment["CHART_DIFFS"] {
+            let out = URL(fileURLWithPath: target).appending(path: selector)
+            try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+            try ChartExport.png(image).write(to: out.appending(path: "\(context.rawValue).png"))
+        }
+    }
+}
+
+/// The comparison itself notices a moved bar and forgives antialiasing.
+@MainActor @Test func comparisonIsSensitive() throws {
+    let name = "keyed-measures/bar/vertical-category-column"
+    let appearance = try GalleryStyles.appearance(.standard), size = CGSize(width: 480, height: 270)
+    var request = try ChartRequest.example(name)
+    let original = try Pixels(ChartExport.image(ChartScene(plan: ChartPlan(request), appearance: appearance), size: size))
+    #expect(original.difference(original) == 0)
+    var rows = try #require(request.data.arrayValue)
+    var first = try #require(rows[0].objectValue)
+    first["value"] = .number((first["value"]?.numberValue ?? 0) * 0.9)
+    rows[0] = .object(first)
+    request.data = .array(rows)
+    let moved = try Pixels(ChartExport.image(ChartScene(plan: ChartPlan(request), appearance: appearance), size: size))
+    #expect(original.difference(moved) > Pixels.allowedShare)
+}
+
+struct Pixels {
+    /// A pixel differs when one channel differs by more than this.
+    static let tolerance = 24
+    static let allowedShare = 0.001
+
+    let width: Int, height: Int
+    let bytes: [UInt8]
+
+    init(_ image: CGImage) throws {
+        (width, height) = (image.width, image.height)
+        var bytes = [UInt8](repeating: 0, count: width * height * 4)
+        let size = CGRect(x: 0, y: 0, width: width, height: height), row = width * 4, w = width, h = height
+        let drawn = bytes.withUnsafeMutableBytes { buffer -> Bool in
+            guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+                  let context = CGContext(data: buffer.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: row, space: space,
+                                          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+            context.draw(image, in: size)
+            return true
+        }
+        guard drawn else { throw ChartExportError.missingContext }
+        self.bytes = bytes
+    }
+
+    func difference(_ other: Pixels) -> Double {
+        guard width == other.width, height == other.height else { return 1 }
+        var count = 0
+        for pixel in 0..<(width * height) where (0..<4).contains(where: { abs(Int(bytes[pixel * 4 + $0]) - Int(other.bytes[pixel * 4 + $0])) > Self.tolerance }) { count += 1 }
+        return Double(count) / Double(width * height)
+    }
+}
+#endif

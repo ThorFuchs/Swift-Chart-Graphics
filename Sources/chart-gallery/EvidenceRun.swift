@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+#if os(macOS)
 import ChartGraphicsCore
 import ChartGraphicsExport
 import ChartGraphicsGallery
@@ -80,3 +81,4 @@ enum EvidenceRun {
 private extension Duration {
     var milliseconds: Double { Double(components.seconds) * 1000 + Double(components.attoseconds) / 1e15 }
 }
+#endif

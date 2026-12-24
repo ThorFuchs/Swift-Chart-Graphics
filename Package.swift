@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import PackageDescription
 
-// The development revision provides DiagramProfile.v1. Qualify a compatible
-// tagged release before publishing the consumer. Apple builds require exact faces.
+// Swift-Styles is exact: the evidence and ChartTheme.styleRevision belong to the
+// colours and fonts of this one version. Apple builds require exact faces.
 #if os(macOS)
 let styleTraits: Set<Package.Dependency.Trait> = ["FontResolution"]
 let appleDependencies: [Package.Dependency] = [
@@ -50,7 +50,7 @@ let package = Package(
     ] + appleProducts,
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-Styles.git",
-                 revision: "97ef93e4a77dd6d27c8fa0210e838748645e915f", traits: styleTraits),
+                 exact: "0.1.1", traits: styleTraits),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
     ] + appleDependencies,
     targets: [

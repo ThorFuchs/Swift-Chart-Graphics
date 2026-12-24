@@ -1,0 +1,21 @@
+# Changelog
+
+## 0.1.0
+
+The first version. It needs Swift 6.4, macOS 15 or iOS 18; the core and the styles also run on Linux.
+
+- `ChartGraphicsCore`: 134 chart profiles with checked input contracts, plans and layout.
+- `ChartGraphicsStyles`: colours and scales of `diagram-v1` from Swift-Styles 0.1.1, in the contexts standard, editorial and midnight.
+- `ChartGraphicsSwiftUI`: `ChartView` with exact fonts, selection and accessibility, and `ChartTableView`.
+- `ChartGraphicsExport`: PDF and images with the same drawing as on screen.
+- `ChartGraphicsGallery`: every profile in one offline gallery.
+
+Known limits:
+
+- The pictures were reviewed by Claude and by automatic checks, not by a person.
+- Nobody has listened to the charts with VoiceOver, and nothing was tested on a real device. macOS 15 and iOS 18 are only checked by the compiler.
+- At most three categories by colour.
+- Swift-Styles is required in exactly version 0.1.1. An app that needs another version of it cannot use this package.
+- Still open: [CG02](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/2), [CG10](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/10), [CG11](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/11), [CG13](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/13), [CG14](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/14) and [CG16](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/18).
+
+[All limits](https://github.com/ThorFuchs/Swift-Chart-Graphics/blob/0.1.0/Documentation/Limits.md). Before 1.0 a minor version may change the API, so depend on it with `.upToNextMinor(from: "0.1.0")`.

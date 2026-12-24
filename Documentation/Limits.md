@@ -27,7 +27,8 @@
 - PDF files have no accessibility tags. Host images stay raster images in them.
 - No animation.
 
-## Before a release
+## Versions
 
-- Swift-Styles is pinned to a revision, because no tagged release contains `diagram-v1`. SwiftPM does not let a tagged package depend on a revision, so a release needs a Swift-Styles tag first.
+- Swift-Styles is required in exactly version 0.1.1, because the evidence belongs to its colours and fonts. An app that needs another version of Swift-Styles cannot resolve this package. A new version of Swift-Styles needs a new version here, with new evidence.
+- Before 1.0 a minor version may change the API.
 - `Contracts` for the 30 local drafts are proposals of this repository. See [Decisions.md](../Contracts/Decisions.md).

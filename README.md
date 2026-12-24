@@ -2,9 +2,17 @@
 
 Native charts for prepared data, drawn with Swift Charts and SwiftUI and styled by Swift-Styles. Swift 6.4 · macOS 15+ · iOS 18+.
 
-The package draws 134 chart profiles. Each one has an input contract, checks its data, and gives the same drawing on screen and in a PDF. All of them are qualified by [automatic evidence](Documentation/Evidence.md), listed in the [report](Evidence/report.json). The pictures were reviewed by Claude, not yet by a person. There is no release yet, see [Limits](Documentation/Limits.md).
+The package draws 134 chart profiles. Each one has an input contract, checks its data, and gives the same drawing on screen and in a PDF. All of them are qualified by [automatic evidence](Documentation/Evidence.md), listed in the [report](Evidence/report.json). The pictures were reviewed by Claude, not yet by a person. Open points are listed in [Limits](Documentation/Limits.md).
 
 [Architecture](Documentation/Architecture.md) · [Profile index](Documentation/Profiles.md) · [Evidence](Documentation/Evidence.md) · [Limits](Documentation/Limits.md) · [Plan](Documentation/Plan.md) · [Contracts](Contracts/README.md)
+
+## Installation
+
+```swift
+.package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", .upToNextMinor(from: "0.1.0"))
+```
+
+It requires exactly Swift-Styles 0.1.1. Changes are listed in the [changelog](CHANGELOG.md).
 
 ## First chart
 

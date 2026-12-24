@@ -3,6 +3,8 @@
 ## Unreleased
 
 - `ChartExport.image` notices when the system returns an image without any drawing, and draws it again. That happened once, just after a simulator had started. Before, the caller got a black image without an error.
+- The input contracts come from [Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog) from 0.1.0 up to 1.0.0. The copies in this repository are gone. For 35 profiles the catalogue has other schemas than before; six of them have other fields. A request may follow the contract or the earlier format, so existing requests keep working. The earlier format will be removed later. [The contract page](Contracts/README.md) lists the differences.
+- `ChartContract` gives the contract of the catalogue, with its own purpose and example, and is no longer `Decodable`. `ChartRequest.example(_:)` is still the request that the gallery draws. The summary of 34 profiles starts with the new purpose, and the table of five profiles has its columns in the order of the contract.
 
 ## 0.3.0
 

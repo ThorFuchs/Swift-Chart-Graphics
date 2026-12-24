@@ -1,7 +1,7 @@
 {
   "selector": "multivariate-observations/radar/radar-profile",
   "batch": "CG11",
-  "origin": "upstream-draft",
+  "origin": "Swift-Diagram-Engine",
   "state": "qualified",
   "checks": {
     "run": true,
@@ -31,7 +31,7 @@
         "sha256": "037b5458811531114e3314a7ad8fdcdc829f97373b1f62dc17f96534b59d32e0"
       },
       "png": "722fc3a7ce6e984eab4659d8c1d807b0d5dcf91de21a7e2e5e5becf723716d6d",
-      "pdf": "ac77dd52946fe43de3083aa1c2d0a015dfa19e4de3c0f45470c1067ae420a502",
+      "pdf": "42f25a8dcd3559cfb645988408b38eec8063f3d54c3afbec1b47bcbdaa20d9d5",
       "renderKey": "c3e2624366104ff5cf9af47121e68a646bbc966426c93b20529fd9cbe69e0768",
       "axisDeviationPoints": 0,
       "axisLabels": [
@@ -54,7 +54,7 @@
         "sha256": "037b5458811531114e3314a7ad8fdcdc829f97373b1f62dc17f96534b59d32e0"
       },
       "png": "722fc3a7ce6e984eab4659d8c1d807b0d5dcf91de21a7e2e5e5becf723716d6d",
-      "pdf": "b3e48967cb225d43a636554ba537b705e7c60b03a47455739af9b22e4f1a54ce",
+      "pdf": "ffa403ca54b74222e72ac8b74c8973902626d0bdc35dda1379c24cffd93ffcfa",
       "renderKey": "9d2e75f22432acbbb96b1b2ae4608117d8b54e99aff6c5c6c76c2111c8ecf548",
       "axisDeviationPoints": 0,
       "axisLabels": [
@@ -77,7 +77,7 @@
         "sha256": "0a357749881389e4e2e6c67ee17e24c4e89341deff189c9555b336ff1cc38e02"
       },
       "png": "0a357749881389e4e2e6c67ee17e24c4e89341deff189c9555b336ff1cc38e02",
-      "pdf": "83c91623a9d2c7b32100689dcab69d6a47aec975e6ee48ee4646270fbdaea9d5",
+      "pdf": "14b1eba465c4428972ce1d5979558f1a7ad26c2b888fd075a5b2fec4c22e5662",
       "renderKey": "1f329d8debd989ec2f685bcb6f36e8a9f8dc05b10ddb782edb3b61468c236d50",
       "axisDeviationPoints": 0,
       "axisLabels": [
@@ -140,9 +140,9 @@
     "No audio graph, because the vertical axis is not one measured quantity."
   ],
   "source": {
-    "commit": "f2d769d3719bc7f8537b1e66bed206a312f98979",
-    "sources": "142ca22c7165199853de046a8173bba04af23d7813124f473c602d94232d42f0",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51635043021",
+    "commit": "e0759d8d07c819b723e94b96142b38122a4cbd5f",
+    "sources": "63669ffad0f0319cf7abb5a99b8c8a3152183d738fe044704d0d628e47a5bb5d",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51656819346",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

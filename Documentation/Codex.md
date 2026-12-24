@@ -6,7 +6,7 @@ Work exclusively in Swift-Chart-Graphics. Use a feature branch based on current 
 2. Run the baseline commands below. Validate the coverage ledger and the initial preview. Do not interpret a planned or preview entry as a completed renderer.
 3. Implement CG01 and CG02. Keep one style supplier. Validate the three themes, eight roles and explicit palette overflow. No undocumented fallbacks. Keep the existing source and physical unit boundaries.
 4. Finish CG03 with all eight pilot profiles. Start CG13 with a live gallery, export inspection and accessible interaction. Check the original semantics and request schema before reusing a mark builder.
-5. Complete CG04 through CG12 in order. Each batch has a matching JSON file. For local drafts document the input decision and supply edge cases. Keep custom drawing limited to justified geometry. Split large batches into independently testable increments. Reuse plans and existing fixtures. Add negative and generated test data where useful.
+5. Complete CG04 through CG12 in order. For local drafts document the input decision and supply edge cases. Keep custom drawing limited to justified geometry. Split large batches into independently testable increments. Reuse plans and existing fixtures. Add negative and generated test data where useful.
 6. Finish CG13 and CG14. Audit all 134 IDs against evidence, list each unsupported target or input, compare repeated layouts and collect runtime and memory measurements. Open linked reviewable PRs with the commands, screenshots and export findings. Report genuine blockers. Do not publish a release or promote a dependency across repositories.
 
 ## Commands

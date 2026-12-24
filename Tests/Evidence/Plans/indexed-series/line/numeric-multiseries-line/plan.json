@@ -147,6 +147,10 @@
   "notes" : [
 
   ],
+  "numberFormat" : {
+    "decimalSeparator" : ".",
+    "groupingSeparator" : ""
+  },
   "panelColumns" : 1,
   "panels" : [
     {

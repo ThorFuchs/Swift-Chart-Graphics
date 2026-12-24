@@ -17,6 +17,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalogue
 import semantics
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,7 +41,7 @@ def load(path):
 def source_digest(root):
     """One digest over everything that decides the drawing. The states in Profiles.json are results, so they do not count."""
     total = hashlib.sha256()
-    files = [root / "Package.swift", *(root / "Contracts").glob("CG*.json"), *(p for p in (root / "Sources").rglob("*") if p.is_file())]
+    files = [root / "Package.swift", *(p for p in (root / "Sources").rglob("*") if p.is_file())]
     for path in sorted(files, key=lambda p: p.relative_to(root).as_posix()):
         if path.name.startswith("."):
             continue
@@ -51,8 +52,8 @@ def source_digest(root):
     return total.hexdigest()
 
 
-def input_digest(contract):
-    return digest(json.dumps(contract["example"], sort_keys=True, ensure_ascii=False).encode())
+def input_digest(example):
+    return digest(json.dumps(example, sort_keys=True, ensure_ascii=False).encode())
 
 
 def constant(root, path, name):
@@ -314,7 +315,7 @@ def limits_of(looked, plan, drawing):
 
 def build(root, folder, run_name):
     run = Run(root, folder)
-    contracts = load(root / "Sources/ChartGraphicsCore/Contracts.json")
+    contracts = catalogue.drawn(root)
     rejections = load(root / "Tests/ChartGraphicsTests/Fixtures/Rejections.json")
     review = load(root / "Tests/Baselines/review.json")
     registry_path = root / "Sources/ChartGraphicsCore/Profiles.json"
@@ -342,7 +343,7 @@ def build(root, folder, run_name):
             "selector": key, "batch": profile["batch"], "origin": contracts[key]["origin"], "state": state,
             "checks": {name: not problems for name, problems in checks.items()},
             "problems": failed,
-            "input": input_digest(contracts[key]),
+            "input": input_digest(contracts[key]["example"]),
             "plan": file_digest(folder / "render" / key / "plan.json"),
             "contexts": contexts,
             "keys": keys,
@@ -374,7 +375,7 @@ def build(root, folder, run_name):
 def stale(root):
     """Problems of qualified profiles whose evidence is about other files. Used without a new run."""
     problems = []
-    contracts = load(root / "Sources/ChartGraphicsCore/Contracts.json")
+    examples = load(root / "Sources/ChartGraphicsCore/Examples.json")
     review = load(root / "Tests/Baselines/review.json")["profiles"]
     style = constant(root, "Sources/ChartGraphicsStyles/ChartTheme.swift", "styleRevision")
     renderer = constant(root, "Sources/ChartGraphicsSwiftUI/ChartScene.swift", "rendererVersion")
@@ -391,7 +392,7 @@ def stale(root):
             continue
         if not evidence["checks"] or not all(v is True for v in evidence["checks"].values()) or set(evidence["contexts"]) != set(CONTEXTS):
             problems.append(f"{key}: qualified without every check")
-        if evidence["input"] != input_digest(contracts[key]):
+        if evidence["input"] != input_digest(examples[key]):
             problems.append(f"{key}: the example has changed since the run")
         if (evidence["source"]["styleRevision"], evidence["source"]["rendererVersion"]) != (style, renderer):
             problems.append(f"{key}: the style revision or the renderer version has changed since the run")

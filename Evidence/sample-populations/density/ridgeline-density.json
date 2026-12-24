@@ -1,7 +1,7 @@
 {
   "selector": "sample-populations/density/ridgeline-density",
   "batch": "CG07",
-  "origin": "upstream-draft",
+  "origin": "Swift-Diagram-Engine",
   "state": "qualified",
   "checks": {
     "run": true,
@@ -31,7 +31,7 @@
         "sha256": "3d03f9b759cb03004fa3a64fe2375488e07f1141259287c791e72c013f4806c2"
       },
       "png": "3d03f9b759cb03004fa3a64fe2375488e07f1141259287c791e72c013f4806c2",
-      "pdf": "22adc05f119d212803ac848bb59ee5bf998a1ec386a7c46bb8037e63421d7e3c",
+      "pdf": "26c40b05556eb5ba4a3c0ec8eb7e06cb266e2174ed0acbd962b910ffb30a46e2",
       "renderKey": "d4302abeee24960cc4cf2473f62a8209ba2ef98e2ed1e621e36b0b838a3345b8",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -54,7 +54,7 @@
         "sha256": "3d03f9b759cb03004fa3a64fe2375488e07f1141259287c791e72c013f4806c2"
       },
       "png": "3d03f9b759cb03004fa3a64fe2375488e07f1141259287c791e72c013f4806c2",
-      "pdf": "ae552c85c199cc02e1a374cb37d2996f2c0805b66cc89e6b0415b988a9315c8a",
+      "pdf": "412cd3650a2162585713875d9232157bb6017b9fa8b05fb32efc28f0bb14558e",
       "renderKey": "e7d44c7d7a051debe3ae2754de493e87e455f7a87ee9bc33046192a27ba9337c",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -77,7 +77,7 @@
         "sha256": "688ac79d58c35cfd95ea46c4e78755ba287f8568cdc20037c53d9cfb8f8b2a0a"
       },
       "png": "688ac79d58c35cfd95ea46c4e78755ba287f8568cdc20037c53d9cfb8f8b2a0a",
-      "pdf": "95d2a4e96f6529dae8619f78aa8089084b2448c30e777db2b16828bf7b8a68fd",
+      "pdf": "efa6074b3df71376810fb4c04163b70c626f866750a89481671ea3d1fcf08499",
       "renderKey": "7c3089e35188b7d36e03cad7fef126fe2ddfc4cb26e622deba3686779048c9bd",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -139,9 +139,9 @@
     "No audio graph, because the vertical axis is not one measured quantity."
   ],
   "source": {
-    "commit": "f2d769d3719bc7f8537b1e66bed206a312f98979",
-    "sources": "142ca22c7165199853de046a8173bba04af23d7813124f473c602d94232d42f0",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51635043021",
+    "commit": "e0759d8d07c819b723e94b96142b38122a4cbd5f",
+    "sources": "63669ffad0f0319cf7abb5a99b8c8a3152183d738fe044704d0d628e47a5bb5d",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51656819346",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

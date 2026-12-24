@@ -1,7 +1,7 @@
 {
   "selector": "keyed-measures/unit/isotype-unit",
   "batch": "CG06",
-  "origin": "upstream-draft",
+  "origin": "Swift-Diagram-Engine",
   "state": "qualified",
   "checks": {
     "run": true,
@@ -31,7 +31,7 @@
         "sha256": "6da5b968bb61f35ecb7e9bce93d12ca74f6e505194c8bba9ede6c1ba96cccb7b"
       },
       "png": "6da5b968bb61f35ecb7e9bce93d12ca74f6e505194c8bba9ede6c1ba96cccb7b",
-      "pdf": "cd07c1c035de708cc0f46dedb39a295ad30b360ca2bef398a179de6f39873020",
+      "pdf": "c5b0ea87dbd8d821eafcb927c9227c233b7730476b252069bbaa8396b1e38dfc",
       "renderKey": "00fc5bc5b2d57c1196e4cfcd5d611c83ae58f7425ff4b8022c8b9a60b016da24",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -54,7 +54,7 @@
         "sha256": "6da5b968bb61f35ecb7e9bce93d12ca74f6e505194c8bba9ede6c1ba96cccb7b"
       },
       "png": "6da5b968bb61f35ecb7e9bce93d12ca74f6e505194c8bba9ede6c1ba96cccb7b",
-      "pdf": "3141fd6652143c489383b341c5fb8ec52e3c1fc0e124c31545d0da73f0a2acf6",
+      "pdf": "7bfb114b22132abfa3865550c19b387de701f1790deafeeae51c3d0cbfb68e2c",
       "renderKey": "6eb049359a045cca9f905c2f7c1546638d5679dd694c67a5f0ef1b3c4f4ef8d1",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -77,7 +77,7 @@
         "sha256": "dd234cb29de5af30131479344ace98c99e07f9523306f88d2feb43e32184defd"
       },
       "png": "dd234cb29de5af30131479344ace98c99e07f9523306f88d2feb43e32184defd",
-      "pdf": "a1a6e3c0c5b475d16705678666c236225905001e7c2fc9495d8f79eb3c2472e8",
+      "pdf": "570c71c7d0d32d48dc68d840e2c40f27f16edfd5c0b0a1593068fcb8a0820632",
       "renderKey": "118ed2c4a4425244749f0b1246d499e6583db25c7e452144ea91c65e72b7cb4c",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -132,9 +132,9 @@
     "No audio graph, because the vertical axis is not one measured quantity."
   ],
   "source": {
-    "commit": "f2d769d3719bc7f8537b1e66bed206a312f98979",
-    "sources": "142ca22c7165199853de046a8173bba04af23d7813124f473c602d94232d42f0",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51635043021",
+    "commit": "e0759d8d07c819b723e94b96142b38122a4cbd5f",
+    "sources": "63669ffad0f0319cf7abb5a99b8c8a3152183d738fe044704d0d628e47a5bb5d",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51656819346",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

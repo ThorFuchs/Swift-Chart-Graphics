@@ -26,7 +26,7 @@ Time and memory for large inputs. `chart-gallery measure FILE` draws each chart 
 10 000 rows is the most that a request accepts.
 
 - Points, lines, matrices and rasters with 10 000 rows take about a second.
-- Many categories are slow. A bar chart with 1000 names takes one second, and one with 10 000 names takes about half a minute and 645 MB. The plot has no room for that many names anyway. Group or filter the data first.
+- Many categories are slow. A bar chart with 1000 names takes one second, and one with 10 000 names takes 20 to 30 seconds and 645 MB (two runs). The plot has no room for that many names anyway. Group or filter the data first.
 - The plan checks 10 000 rows in 0.07 to 0.35 seconds.
 
 These are the times to draw a whole chart once. Scrolling, zooming and real devices were not measured.

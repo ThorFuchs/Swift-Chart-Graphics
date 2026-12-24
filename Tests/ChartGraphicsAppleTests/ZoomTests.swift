@@ -43,19 +43,23 @@ private func bare(_ plan: ChartPlan) -> ChartPlan {
         for place in [PlanPoint(0.2, 0.3), PlanPoint(0.9, 0.7)] {
             let view = ChartViewport.whole.zoomed(by: 3, at: place)
             let drawn = try picture(ChartView(full, viewport: view), size), plain = try picture(ChartView(empty, viewport: view), size)
-            let frames = full.log.panels.values.map { $0.pageFrame.grown(1) }
+            // Swift Charts rounds the size of a plot to whole points and cuts its marks there. The scales end up to a point
+            // earlier, and a pixel that the cut crosses is coloured in part. So a pixel is outside when it begins beyond that point.
+            let frames = full.log.panels.values.map(\.pageFrame)
             #expect(frames.count == plan.panels.count)
             #expect(full.log.panels.values.allSatisfy { $0.deviation < 0.5 }, "\(selector): \(full.log.panels.values.map(\.deviation))")
-            var outside = 0
+            var outside = 0, farthest = 0.0
             for y in 0..<drawn.height {
                 for x in 0..<drawn.width {
                     let i = (y * drawn.width + x) * 4
                     guard (0..<3).contains(where: { abs(Int(drawn.bytes[i + $0]) - Int(plain.bytes[i + $0])) > 8 }) else { continue }
                     let p = PlanRect(x: Double(x), y: Double(y), width: 1, height: 1)
-                    if !frames.contains(where: { $0.contains(p) }) { outside += 1 }
+                    let beyond = frames.map { max($0.x - p.maxX, p.x - $0.maxX, $0.y - p.maxY, p.y - $0.maxY) }.min() ?? 0
+                    if beyond >= 1 { outside += 1 }
+                    farthest = max(farthest, beyond)
                 }
             }
-            #expect(outside == 0, "\(selector) at \(size): \(outside) pixels of marks lie outside the plot")
+            #expect(outside == 0, "\(selector) at \(size): \(outside) pixels of marks lie outside the plot, up to \(farthest) points from \(frames)")
         }
     }
 }

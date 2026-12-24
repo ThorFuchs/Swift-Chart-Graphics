@@ -4,7 +4,7 @@ Native charts for prepared data, drawn with Swift Charts and SwiftUI and styled 
 
 The package draws 134 chart profiles. Each one has an input contract, checks its data, and gives the same drawing on screen and in a PDF. All of them are qualified by [automatic evidence](Documentation/Evidence.md), listed in the [report](Evidence/report.json). The pictures were reviewed by Claude, not yet by a person. Open points are listed in [Limits](Documentation/Limits.md).
 
-[Architecture](Documentation/Architecture.md) · [Profile index](Documentation/Profiles.md) · [Evidence](Documentation/Evidence.md) · [Limits](Documentation/Limits.md) · [Plan](Documentation/Plan.md) · [Contracts](Contracts/README.md)
+[Architecture](Documentation/Architecture.md) · [Profile index](Documentation/Profiles.md) · [Evidence](Documentation/Evidence.md) · [Limits](Documentation/Limits.md) · [Performance](Documentation/Performance.md) · [Plan](Documentation/Plan.md) · [Contracts](Contracts/README.md)
 
 ## Installation
 

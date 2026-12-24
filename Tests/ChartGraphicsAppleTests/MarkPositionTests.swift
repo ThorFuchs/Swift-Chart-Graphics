@@ -206,7 +206,7 @@ private struct MarkProbe {
         }
         let one = ChartPlan(selector: plan.selector, family: plan.family, sourceFrame: plan.sourceFrame, panels: panels, panelColumns: plan.panelColumns,
                             legend: plan.legend, colorScale: plan.colorScale, notes: plan.notes, diagnostics: plan.diagnostics,
-                            items: plan.items, table: plan.table, summary: plan.summary)
+                            items: plan.items, table: plan.table, summary: plan.summary, numberFormat: plan.numberFormat)
         let scene = try ChartScene(plan: one, appearance: GalleryStyles.appearance(.standard), options: ChartOptions(redundancyKeys: false),
                                    assets: GallerySamples.assets(for: one))
         let frame = plan.sourceFrame.pointSize

@@ -50,7 +50,7 @@ let package = Package(
     ] + appleProducts,
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-Styles.git",
-                 exact: "0.1.1", traits: styleTraits),
+                 exact: "0.2.0", traits: styleTraits),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
     ] + appleDependencies,
     targets: [

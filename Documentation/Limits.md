@@ -31,6 +31,6 @@
 
 ## Versions
 
-- Swift-Styles is required in exactly version 0.1.1, because the evidence belongs to its colours and fonts. An app that needs another version of Swift-Styles cannot resolve this package. A new version of Swift-Styles needs a new version here, with new evidence.
+- Swift-Styles is required in exactly version 0.2.0, because the evidence belongs to its colours and fonts. An app that needs another version of Swift-Styles cannot resolve this package. A new version of Swift-Styles needs a new version here, with new evidence.
 - Before 1.0 a minor version may change the API.
 - `Contracts` for the 33 local drafts are proposals of this repository. See [Decisions.md](../Contracts/Decisions.md).

@@ -38,7 +38,7 @@ Use [Swift-Styles at f7f3737](https://github.com/ThorFuchs/Swift-Styles/blob/f7f
 
 ## Integration and verification
 
-Swift-Styles is required in one exact version, so the style revision in the render key is always true. This may conflict with another package of a host that needs a different version. Check a fresh consumer resolving one Swift-Styles, Swift-Color, Swift-Typography and Swift-Fonts graph before promotion. Preserve portability when the Apple host condition is false. Plan the handoff as a downstream adapter with the host owning registration. No upstream dependency on the adapter.
+Swift-Styles is required from the reviewed version up to 1.0.0, so a host can resolve it together with other packages. The style revision in the render key names the reviewed version. The key also holds the resolved palette and the digests of the faces, so it changes when a newer version changes them. Check a fresh consumer resolving one Swift-Styles, Swift-Color, Swift-Typography and Swift-Fonts graph before promotion. Preserve portability when the Apple host condition is false. Plan the handoff as a downstream adapter with the host owning registration. No upstream dependency on the adapter.
 
 Test the actual SwiftUI view, not only the data model. Inspect PDF geometry, clipping, scales, accessibility and fonts at small and large sizes. A successful PDF page decode proves container validity only. Record rasterized portions and unsupported features. Keep image baselines reproducible with pinned environments, declared scales and no remote assets.
 

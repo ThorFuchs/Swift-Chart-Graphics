@@ -31,6 +31,6 @@
 
 ## Versions
 
-- Swift-Styles is required in exactly version 0.2.0, because the evidence belongs to its colours and fonts. An app that needs another version of Swift-Styles cannot resolve this package. A new version of Swift-Styles needs a new version here, with new evidence.
+- The evidence belongs to the colours and fonts of Swift-Styles 0.2.0. The package accepts every version up to 1.0.0, so an app can use a newer one. If that version changes colours or fonts of `diagram-v1`, the charts follow it, but their pictures have not been reviewed with it.
 - Before 1.0 a minor version may change the API.
 - `Contracts` for the 33 local drafts are proposals of this repository. See [Decisions.md](../Contracts/Decisions.md).

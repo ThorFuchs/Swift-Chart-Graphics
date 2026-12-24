@@ -38,7 +38,9 @@ public struct ChartTheme: Sendable {
     public let strokeWidthPoints: Double
     private let colors: [ChartRGB]
 
-    /// The Swift-Styles revision in `Package.swift`. It belongs to every render key.
+    /// The Swift-Styles revision the evidence was drawn with, the lower bound in `Package.swift`.
+    /// A host may resolve a newer version. The render key also holds the resolved colours and faces, so it
+    /// changes with them.
     public static let styleRevision = "f7f3737dbfbd3ca67d6237e6982b7d5fcd089fc2"
 
     /// `scales` names the binding for quantities, missing values and help lines. With `nil`, help lines and notes have

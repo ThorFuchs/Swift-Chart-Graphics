@@ -29,6 +29,8 @@ public struct PlotTransform: Hashable, Sendable {
         switch (value, scale) {
         case (.number(let v), .number(let a, let b)): (v - a) / (b - a)
         case (.category(let name), .category(let names)): names.firstIndex(of: name).map { (Double($0) + 0.5) / Double(names.count) }
+        // Between categories: 0 is the middle of the first one, 0.5 the border to the second.
+        case (.number(let v), .category(let names)): names.isEmpty ? nil : (v + 0.5) / Double(names.count)
         default: nil
         }
     }

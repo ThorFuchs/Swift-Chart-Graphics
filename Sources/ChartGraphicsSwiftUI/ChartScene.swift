@@ -91,9 +91,10 @@ public struct ChartScene {
     }
     /// Corners and gaps in points, or `nil` for a plain style.
     var marks: MarkShape? { MarkShape(appearance.theme.shape) }
-    func style(_ stroke: ChartGraphicsCore.Stroke) -> StrokeStyle {
+    /// DesignTokensCore has a `StrokeStyle` of its own.
+    func style(_ stroke: ChartGraphicsCore.Stroke) -> SwiftUI.StrokeStyle {
         let width = stroke.width ?? appearance.theme.strokeWidthPoints
-        return StrokeStyle(lineWidth: width, lineCap: .butt, lineJoin: .round, dash: stroke.dash.map { CGFloat($0 * max(1, width)) })
+        return SwiftUI.StrokeStyle(lineWidth: width, lineCap: .butt, lineJoin: .round, dash: stroke.dash.map { CGFloat($0 * max(1, width)) })
     }
 
     /// Changes whenever anything that affects the drawing changes, and only then.

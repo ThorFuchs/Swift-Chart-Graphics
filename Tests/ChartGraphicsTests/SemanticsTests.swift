@@ -309,3 +309,18 @@ private func outline(_ shape: Layer.Shape) -> [PlanPoint] {
         #expect(fit.x * 102.5 >= width && fit.y * 102.5 >= 17.1, "\(label.text) needs \(width) pt and has \(fit.x * 102.5) × \(fit.y * 102.5) pt")
     }
 }
+
+/// The lines of a waterfall lie at the running total, also below zero and at a total. A step of zero has no bar, so its place is crossed.
+@Test func waterfallLinksItsBars() throws {
+    let marks = try Marks("indexed-series/waterfall/waterfall-contributions") {
+        $0.data = [["step": "Opening", "start": 0, "end": 4, "kind": "total"], ["step": "Loss", "start": 4, "end": -3, "kind": "change"],
+                   ["step": "Nothing", "start": -3, "end": -3, "kind": "change"], ["step": "Closing", "start": 0, "end": -3, "kind": "total"]]
+    }
+    #expect(marks.shapes.map(\.steps) == [
+        [.move(PlanPoint(0.35, 4)), .line(PlanPoint(0.65, 4))], [.move(PlanPoint(1.35, -3)), .line(PlanPoint(2, -3))],
+        [.move(PlanPoint(2, -3)), .line(PlanPoint(2.65, -3))],
+    ])
+    #expect(marks.shapes.allSatisfy { $0.fill == nil && !$0.stroke.dash.isEmpty })
+    // The number of the step without a bar stands on the background.
+    #expect(marks.labels[2].text == "0" && marks.labels[2].paint == Paint(.label))
+}

@@ -2,6 +2,7 @@
 import ChartGraphicsCore
 import ChartGraphicsStyles
 import ChartGraphicsSwiftUI
+import DesignTokensCore
 import SwiftUI
 
 /// Every profile of the registry with its contract example. Works offline on macOS and iOS.
@@ -60,6 +61,7 @@ enum GalleryText {
 
 struct GalleryDetail: View {
     let selector: String
+    @State private var look = DiagramProfile.rounded
     @State private var context = ChartTheme.Context.standard
     @State private var showsTable = false
     @State private var keys = false
@@ -70,6 +72,11 @@ struct GalleryDetail: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 HStack {
+                    Picker("Look", selection: $look) {
+                        Text("Rounded").tag(DiagramProfile.rounded)
+                        Text("Classic").tag(DiagramProfile.v1)
+                    }
+                    .pickerStyle(.segmented).frame(maxWidth: 200)
                     Picker("Style", selection: $context) {
                         ForEach(ChartTheme.Context.allCases, id: \.self) { Text(verbatim: $0.rawValue.capitalized).tag($0) }
                     }
@@ -90,7 +97,7 @@ struct GalleryDetail: View {
 
     private var content: Result<ChartScene, any Error> {
         Result {
-            let appearance = try GalleryStyles.appearance(context)
+            let appearance = try GalleryStyles.appearance(context, profile: look)
             return try GallerySamples.scene(selector, appearance: appearance, options: ChartOptions(redundancyKeys: keys ? true : nil))
         }
     }
@@ -114,14 +121,15 @@ struct GalleryDetail: View {
     }
 }
 
-/// Styles are resolved once per context.
+/// Styles are resolved once per profile and context.
 @MainActor
 public enum GalleryStyles {
-    private static var cache: [ChartTheme.Context: ChartAppearance] = [:]
-    public static func appearance(_ context: ChartTheme.Context) throws -> ChartAppearance {
-        if let known = cache[context] { return known }
-        let fresh = try ChartAppearance(theme: ChartTheme(profile: .v1, context: context))
-        cache[context] = fresh
+    private static var cache: [String: ChartAppearance] = [:]
+    public static func appearance(_ context: ChartTheme.Context, profile: DiagramProfile = .v1) throws -> ChartAppearance {
+        let key = "\(profile.rawValue) \(context.rawValue)"
+        if let known = cache[key] { return known }
+        let fresh = try ChartAppearance(theme: ChartTheme(profile: profile, context: context))
+        cache[key] = fresh
         return fresh
     }
 }

@@ -25,6 +25,14 @@ public indirect enum ColorRole: Hashable, Sendable, Codable {
     case diverging(Double)
     /// Label or background colour, whichever has more contrast on the given fill.
     case contrast(on: ColorRole)
+
+    /// The colour stands for a number.
+    public var isQuantitative: Bool {
+        switch self {
+        case .sequential, .diverging: true
+        default: false
+        }
+    }
 }
 
 public struct Paint: Hashable, Sendable, Codable {

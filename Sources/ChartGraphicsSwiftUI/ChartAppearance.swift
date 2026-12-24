@@ -75,10 +75,6 @@ public struct ChartAppearance {
             guard CTFontCopyPostScriptName(native) as String == face.postScriptName else {
                 throw ChartThemeError.unverifiedFace(path.description)
             }
-            if ProcessInfo.processInfo.environment["CHART_SYSTEM_FONT"] != nil, let system = CTFontCreateUIFontForLanguage(.system, CGFloat(run.sizePoints) - 1, nil) {
-                faces[role] = Face(font: system, tracking: 0, lineHeight: run.lineHeightPoints)
-                continue
-            }
             faces[role] = Face(font: native, tracking: run.letterSpacingPoints, lineHeight: run.lineHeightPoints)
         }
         self.theme = theme

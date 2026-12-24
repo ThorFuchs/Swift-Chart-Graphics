@@ -35,7 +35,7 @@ import Testing
 @Test(arguments: ChartTheme.Context.allCases) func textOnFillsIsReadable(_ context: ChartTheme.Context) throws {
     let style = try ChartTheme(profile: .v1, context: context)
     #expect(ChartTheme.contrast(style.label, style.background) >= 4.5)
-    #expect(ChartTheme.contrast(style.muted, style.background) >= 4.5)
+    #expect(try ChartTheme.contrast(style.color(.muted), style.background) >= 4.5)
     var fills: [ColorRole] = [.area, .missing] + (0..<3).map(ColorRole.categorical)
     fills += stride(from: 0.0, through: 1, by: 0.1).flatMap { [ColorRole.sequential($0), .diverging($0 * 2 - 1)] }
     var worst = 99.0
@@ -55,12 +55,43 @@ import Testing
     #expect(throws: ChartThemeError.paletteOverflow(requested: 4, available: 3)) { _ = try style.palette(for: plan) }
 }
 
-/// Every token that a chart uses, taken out of the theme one at a time. No colour, width or typography gets a substitute.
+@Test func theClassicProfileIsPlain() throws {
+    for context in ChartTheme.Context.allCases {
+        let style = try ChartTheme(profile: .v1, context: context)
+        #expect(style.shape == .plain)
+        #expect(try style.gradientStart(.area) == nil && style.gradientStart(.categorical(0)) == nil)
+    }
+}
+
+/// The second profile has everything that the charts need, and its gradient never touches a colour that stands for a number.
+@Test(arguments: ChartTheme.Context.allCases) func theRoundedProfileDrawsEveryChart(_ context: ChartTheme.Context) throws {
+    let style = try ChartTheme(profile: .rounded, context: context), classic = try ChartTheme(profile: .v1, context: context)
+    #expect(style.shape.markRadius > 0 && style.shape.markGap > 0 && style.shape.markGradient > 0)
+    #expect(try style.categorical(count: 3) != classic.categorical(count: 3))
+    #expect(ChartTheme.contrast(style.label, style.background) >= 4.5)
+    for profile in try ChartProfile.catalog() {
+        for role in try style.palette(for: ChartPlan(.example(profile.id))).keys {
+            let top = try style.gradientStart(role)
+            switch role {
+            case .area, .categorical: #expect(top != nil)
+            default: #expect(top == nil, "\(role)")
+            }
+            if role.isQuantitative { #expect(try style.color(role) == classic.color(role)) }
+        }
+    }
+    // Letters on a fill are readable at both of its ends.
+    for role in [ColorRole.area] + (0..<3).map(ColorRole.categorical) {
+        let text = try style.color(.contrast(on: role)), top = try #require(try style.gradientStart(role))
+        #expect(try ChartTheme.contrast(text, style.color(role)) >= 3 && ChartTheme.contrast(text, top) >= 3, "\(context) \(role)")
+    }
+}
+
+/// Every token of the style binding, taken out of the theme one at a time. No colour, width or typography gets a substitute.
 @Test func missingTokensAreRefused() throws {
     let map = try DiagramProfile.v1.styleBindings()
     let paths = ["background", "labelColor", "stroke", "areaFill", "strokeWidth"].compactMap { map.roleBindings[$0] }
-        + map.palette.categorical + map.typographyRoles + ["semantic.color.muted", "semantic.color.missing"].map { TokenPath($0) }
-    #expect(paths.count == 18)
+        + map.palette.categorical + map.typographyRoles
+    #expect(paths.count == 16)
     let document = try JSONSerialization.jsonObject(with: JSONEncoder().encode(DiagramProfile.v1.resolver().document))
     for context in ChartTheme.Context.allCases {
         #expect(throws: Never.self) { try damagedTheme(context, document: document) }
@@ -92,24 +123,57 @@ import Testing
     }
 }
 
-@Test func missingScalesAreRefused() throws {
-    let names = [ChartTheme.sequentialPalette, ChartTheme.divergingPalette]
-    func catalog(_ change: (inout [String: [String: Any]]) -> Void) throws -> PaletteCatalog {
-        var palettes: [String: [String: Any]] = [:]
-        for name in names {
-            let palette = try PaletteCatalog.bundled().palette(name)
-            palettes[name] = ["kind": palette.kind.rawValue, "members": palette.members]
-            palettes[name]?["centerIndex"] = palette.centerIndex
+/// The palettes and roles come from Swift-Styles. A binding that this package was not tested with is an error, not a guess.
+@Test func unknownScaleBindingsAreRefused() throws {
+    func change(_ edit: (inout ChartScaleBinding) -> Void) throws -> ChartScaleBinding {
+        var binding = try ChartScaleProfile.v1.binding()
+        edit(&binding)
+        return binding
+    }
+    #expect(throws: Never.self) { try damagedTheme(scales: change { _ in }) }
+    #expect(throws: ChartScaleError.unsupportedBinding("chart-scales-v1", version: 2)) { try damagedTheme(scales: change { $0.version = 2 }) }
+    #expect(throws: ChartScaleError.missingPalette("sequential.unknown")) { try damagedTheme(scales: change { $0.sequential.palette = "sequential.unknown" }) }
+    #expect(throws: ChartScaleError.changedPalette("diverging.blue-orange")) { try damagedTheme(scales: change { $0.diverging.centerIndex = 2 }) }
+    #expect(throws: ChartScaleError.unresolvedRole("semantic.color.unknown")) { try damagedTheme(scales: change { $0.missing = "semantic.color.unknown" }) }
+    #expect(throws: ChartScaleError.unresolvedRole("semantic.color.unknown")) { try damagedTheme(scales: change { $0.guideLine = "semantic.color.unknown" }) }
+    #expect(throws: ChartScaleError.unsupportedContext("theme=midnight")) { try damagedTheme(.midnight, scales: change { $0.themes = ["editorial"] }) }
+}
+
+/// Without chart scales a chart draws exactly when it needs none, and the others name the role that has no colour.
+@Test(arguments: ChartTheme.Context.allCases) func chartsWithoutQuantitiesNeedNoScales(_ context: ChartTheme.Context) throws {
+    let plain = try ChartTheme(profile: .v1, context: context, scales: nil), full = try ChartTheme(profile: .v1, context: context)
+    #expect(throws: ChartThemeError.unsupportedStyle(role: "missing")) { try plain.color(.missing) }
+    #expect(throws: ChartThemeError.unsupportedStyle(role: "sequential(0.5)")) { try plain.color(.sequential(0.5)) }
+    #expect(try plain.color(.muted) == plain.label)
+    var drawn: Set<String> = []
+    for profile in try ChartProfile.catalog() {
+        let plan = try ChartPlan(.example(profile.id))
+        if plan.colorRoles.contains(where: { $0.isQuantitative || $0 == .missing }) {
+            #expect(throws: ChartThemeError.self, "\(profile.id)") { try plain.palette(for: plan) }
+        } else {
+            let wanted = try full.palette(for: plan).filter { $0.key != .muted }
+            #expect(try plain.palette(for: plan).filter { $0.key != .muted } == wanted, "\(profile.id)")
+            drawn.insert(profile.id)
         }
-        change(&palettes)
-        return try PaletteCatalog(data: JSONSerialization.data(withJSONObject: ["version": 1, "status": "test", "palettes": palettes]), catalog: .bundled())
     }
-    #expect(throws: Never.self) { try damagedTheme(palettes: catalog { _ in }) }
-    for name in names {
-        #expect(throws: PaletteError.unknownPalette(name)) { try damagedTheme(palettes: catalog { $0[name] = nil }) }
-        #expect(throws: ChartThemeError.invalidScale(name)) { try damagedTheme(palettes: catalog { $0[name]?["kind"] = "categorical" }) }
-    }
-    #expect(throws: ChartThemeError.invalidScale(names[1])) { try damagedTheme(palettes: catalog { $0[names[1]]?["centerIndex"] = 0 }) }
+    #expect(drawn.count > 90)
+    #expect(drawn.contains("keyed-measures/bar/grouped-column") && !drawn.contains("indexed-grids/heatmap-records/categorical-heatmap"))
+}
+
+/// What the pictures were reviewed with. The roles of the style binding and of the chart scales agree on lines.
+@Test(arguments: ChartTheme.Context.allCases) func scalesMatchTheirRoles(_ context: ChartTheme.Context) throws {
+    let style = try ChartTheme(profile: .v1, context: context), scales = try #require(style.scales)
+    #expect(scales.binding.id == "chart-scales-v1" && scales.binding.version == 1)
+    #expect(scales.gridLine == style.stroke && scales.referenceMark == style.label)
+    #expect(try scales.categorical(count: 3) == style.categorical(count: 3))
+    // Low to high, below to above, and no data is neither zero nor the lowest value.
+    #expect(try style.color(.sequential(0)) == scales.sequentialMembers.first && style.color(.sequential(1)) == scales.sequentialMembers.last)
+    #expect(try style.color(.diverging(-1)) == scales.divergingMembers.first && style.color(.diverging(0)) == scales.divergingMembers[3])
+    let missing = try style.color(.missing)
+    #expect(try missing != style.color(.sequential(0)) && missing != style.color(.diverging(0)) && missing != style.background)
+    // Lines are visible on the background, and a reference mark more than the grid.
+    #expect(ChartTheme.contrast(style.stroke, style.background) > 1.5)
+    #expect(ChartTheme.contrast(style.label, style.background) > ChartTheme.contrast(style.stroke, style.background) * 2)
 }
 
 /// The colour of a value is data. No theme may change it.
@@ -125,10 +189,10 @@ import Testing
 }
 
 @discardableResult private func damagedTheme(_ context: ChartTheme.Context = .standard, document: Any? = nil, bindings: StyleBindings? = nil,
-                                             palettes: PaletteCatalog? = nil) throws -> ChartTheme {
+                                             scales: ChartScaleBinding? = nil) throws -> ChartTheme {
     let profile = DiagramProfile.v1
     let resolver = try document.map { try DTCGResolver(data: JSONSerialization.data(withJSONObject: $0)) } ?? profile.resolver()
-    return try ChartTheme(profile: profile, context: context, bindings: bindings ?? profile.styleBindings(), resolver: resolver, palettes: palettes ?? .bundled())
+    return try ChartTheme(profile: profile, context: context, bindings: bindings ?? profile.styleBindings(), resolver: resolver, scales: scales ?? ChartScaleProfile.v1.binding())
 }
 
 /// Takes the token at `path` out of every source that has one.

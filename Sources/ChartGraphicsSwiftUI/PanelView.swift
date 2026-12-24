@@ -73,9 +73,12 @@ struct PanelView: View {
         let layers = overlayLayers
         let insets = insets(width)
         let labelLayout = xLabels(width - insets.leading - insets.trailing)
+        // The plot is a little smaller than this. Only the limits for small marks depend on it.
+        let unit = PlotTransform(panel: panel, frame: PlanRect(x: 0, y: 0, width: max(1, width - Double(insets.leading + insets.trailing)),
+                                                               height: max(1, Double(size.height - insets.top - insets.bottom)))).unit
         return Chart {
             ForEach(Array(native.enumerated()), id: \.offset) { _, layer in
-                MarkLayer(scene: scene, layer: layer)
+                MarkLayer(scene: scene, layer: layer, unit: unit)
             }
             if native.isEmpty { anchor }
         }
@@ -493,9 +496,9 @@ private struct RingChart: View {
 
     var body: some View {
         Chart(ring, id: \.id) { sector in
-            SectorMark(angle: .value("Share", sector.end - sector.start), innerRadius: .ratio(sector.inner), outerRadius: .ratio(sector.outer), angularInset: ring.count > 1 ? max(0.75, scene.surface.gap / 2) : 0)
-                .cornerRadius(scene.surface.radius / 1.5)
+            SectorMark(angle: .value("Share", sector.end - sector.start), innerRadius: .ratio(sector.inner), outerRadius: .ratio(sector.outer), angularInset: ring.count > 1 ? max(0.75, (scene.marks?.gap ?? 0) / 2) : 0)
                 .foregroundStyle(scene.fill(sector.paint))
+                .corners(scene.marks.map { $0.radius * 2 / 3 })
         }
         .chartLegend(.hidden)
         .chartXAxis(.hidden)

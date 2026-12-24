@@ -26,7 +26,7 @@ Prepared graphs and hierarchies consume supplied geometry. Route planning, tree 
 
 ## Style contract
 
-Use [Swift-Styles at 97ef93e](https://github.com/ThorFuchs/Swift-Styles/blob/97ef93e4a77dd6d27c8fa0210e838748645e915f/Docs/DiagramProfile.md) as a development dependency. Its [external client](https://github.com/ThorFuchs/Swift-Styles/tree/97ef93e4a77dd6d27c8fa0210e838748645e915f/Clients/10-DiagramProfile) demonstrates the paired theme and exact bindings. The original 0.1.0 candidates resolve only two diagram roles together. Do not combine independent candidate bindings.
+Use [Swift-Styles at 8670b8a](https://github.com/ThorFuchs/Swift-Styles/blob/8670b8aa95f6b71df62f28668ba62bc7386a96ca/Docs/DiagramProfile.md) as a development dependency. Its [external client](https://github.com/ThorFuchs/Swift-Styles/tree/97ef93e4a77dd6d27c8fa0210e838748645e915f/Clients/10-DiagramProfile) demonstrates the paired theme and exact bindings. The original 0.1.0 candidates resolve only two diagram roles together. Do not combine independent candidate bindings.
 
 - Choose `DiagramProfile.v1` explicitly. Keep the profile name, context, style revision and any document overrides with the request. Standard uses the empty context, with editorial and midnight as named alternatives. Preserve existing document choices. Unknown profiles and missing resources produce errors.
 - Swift-Styles owns DTCG resolution, semantic assignment and typography bindings. Swift-Color owns concrete colors and paint resources. Use DesignTokensCore and resolveStrict for portable validation. On Apple enable FontResolution, resolve all required roles and verify actual font bytes. DocumentStyleTokens remains the document bridge. No second design token module, independent theme parser or chart-specific font table.
@@ -38,7 +38,7 @@ Use [Swift-Styles at 97ef93e](https://github.com/ThorFuchs/Swift-Styles/blob/97e
 
 ## Integration and verification
 
-Swift-Styles is required in one exact version, so the style revision in the render key is always true. This may conflict with another package of a host that needs a different version. Check a fresh consumer resolving one Swift-Styles, Swift-Color, Swift-Typography and Swift-Fonts graph before promotion. Preserve portability when the Apple host condition is false. Plan the handoff as a downstream adapter with the host owning registration. No upstream dependency on the adapter.
+Swift-Styles is required from the reviewed version up to 1.0.0, so a host can resolve it together with other packages. The style revision in the render key names the reviewed version. The key also holds the resolved palette and the digests of the faces, so it changes when a newer version changes them. Check a fresh consumer resolving one Swift-Styles, Swift-Color, Swift-Typography and Swift-Fonts graph before promotion. Preserve portability when the Apple host condition is false. Plan the handoff as a downstream adapter with the host owning registration. No upstream dependency on the adapter.
 
 Test the actual SwiftUI view, not only the data model. Inspect PDF geometry, clipping, scales, accessibility and fonts at small and large sizes. A successful PDF page decode proves container validity only. Record rasterized portions and unsupported features. Keep image baselines reproducible with pinned environments, declared scales and no remote assets.
 
@@ -59,4 +59,6 @@ Source pixels become points once, in the planner, at 96 px to 72 pt. The export 
 
 Categories use the three slots of the style binding. A fourth category is an error. Lines and symbols also differ in dash and shape. Filled marks show letters when the system asks to differentiate without colour or when `ChartOptions.redundancyKeys` is set.
 
-Quantities use `sequential.teal` and `diverging.blue-orange` from Swift-Color, sampled in OKLab. The style context does not change them, so one value has one colour in every theme. Missing cells use `semantic.color.missing`. That token and `semantic.color.muted` are read by path, because the style binding has no role for them.
+Quantities, missing values and help lines use `chart-scales-v1` from Swift-Styles (`ChartScaleProfile.v1`). It names the palettes, the tokens and their order; this package chooses none of them. The style context does not change the palettes, so one value has one colour in every theme. The domain and the centre come from the request.
+
+`ChartTheme(profile:context:scales: nil)` works without that binding. Help lines then have the label colour. A chart that colours a quantity or a missing value is refused with `ChartThemeError.unsupportedStyle`, before anything is drawn. The render key contains the resolved colours of the binding.

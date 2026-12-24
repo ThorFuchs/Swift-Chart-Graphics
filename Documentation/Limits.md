@@ -11,6 +11,9 @@
 
 ## By design
 
+- The rounded look needs the pack `FontPackSans` in the app, about 18 MB. Without it `ChartAppearance` throws and names the pack. Its green and orange have a contrast of 2.2 and 2.3 on white, a decision documented in Swift-Styles.
+- The evidence covers `diagram-v1`. For the rounded look, tests measure the marks of every profile and compare reviewed pictures of nine.
+- A gap takes at most a third of a small mark, so no mark disappears.
 - Context texts about what the package itself calculates or draws accept only the wording that is true, for example `one row one observation` for a cumulative distribution. `Statements.swift` lists them. Texts about prepared data, such as an estimator, a rounding rule or an external layout, are shown as the caller wrote them. The package cannot check those.
 - At most three categories by colour. More need a central extension in Swift-Styles.
 - At most 10 000 rows per chart, 2000 pictorial symbols, 64 child charts and 1000 rows or columns in a grid. Bar charts with thousands of names are slow, see [Performance](Performance.md).
@@ -31,6 +34,6 @@
 
 ## Versions
 
-- Swift-Styles is required in exactly version 0.1.1, because the evidence belongs to its colours and fonts. An app that needs another version of Swift-Styles cannot resolve this package. A new version of Swift-Styles needs a new version here, with new evidence.
+- The evidence belongs to the colours and fonts of Swift-Styles 0.2.1. The package accepts every version up to 1.0.0, so an app can use a newer one. If that version changes colours or fonts of `diagram-v1`, the charts follow it, but their pictures have not been reviewed with it.
 - Before 1.0 a minor version may change the API.
 - `Contracts` for the 33 local drafts are proposals of this repository. See [Decisions.md](../Contracts/Decisions.md).

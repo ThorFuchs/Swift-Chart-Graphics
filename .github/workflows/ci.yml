@@ -25,6 +25,17 @@ jobs:
         run: python3 -m unittest discover -s Tests/Evidence
       - name: The evidence belongs to these files
         run: python3 Scripts/build-evidence.py verify
+  newest:
+    # Package.swift accepts a range. This builds and tests with the newest release of every dependency.
+    runs-on: ubuntu-24.04
+    container: swift:6.4.3-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: swift package show-dependencies
+      - run: swift test
   apple:
     runs-on: xcode-27
     timeout-minutes: 60
@@ -35,6 +46,12 @@ jobs:
         with:
           persist-credentials: false
       - run: swift --version
+      - name: Use the reviewed Swift-Styles version
+        # The evidence belongs to it. The external consumer below resolves the newest one.
+        # SwiftPM finds a package by name only after a first resolution.
+        run: |
+          swift package resolve
+          swift package resolve Swift-Styles --version "$(python3 Scripts/check-catalog.py --style-version)"
       - run: swift package show-dependencies
       - run: swift build --build-tests
       - name: Draw every profile

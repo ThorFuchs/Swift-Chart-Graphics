@@ -5,6 +5,7 @@ import ChartGraphicsGallery
 import ChartGraphicsStyles
 import ChartGraphicsSwiftUI
 import CoreGraphics
+import DesignTokensCore
 import Foundation
 import Testing
 
@@ -12,21 +13,23 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
 
 /// Swift Charts draws the native marks, the shared transform places everything else. The picture has to show both in
 /// the same place. Each mark is drawn alone, found by its pixels and compared with the transform, to one point.
-@MainActor @Test(arguments: selectors()) func marksMeetTheTransform(_ selector: String) throws {
+/// The gaps of a style may move an end by half of their width, nothing else may.
+@MainActor @Test(arguments: selectors(), DiagramProfile.allCases) func marksMeetTheTransform(_ selector: String, _ profile: DiagramProfile) throws {
+    let allowed = try 1 + GalleryStyles.appearance(.standard, profile: profile).theme.shape.markGap * 72 / 96 / 2
     let plan = try ChartPlan(.example(selector))
     for panel in plan.panels.indices {
         let probes = plan.panels[panel].layers.indices.flatMap { layer in
             MarkProbe.all(plan.panels[panel].layers[layer]).map { (layer, $0) }
         }
         guard !probes.isEmpty else { continue }
-        let empty = try MarkProbe.draw(plan, panel: panel, layer: nil, content: nil)
+        let empty = try MarkProbe.draw(plan, panel: panel, layer: nil, content: nil, profile: profile)
         let report = try #require(empty.scene.log.panels[panel])
         let t = PlotTransform(panel: plan.panels[panel], frame: report.pageFrame)
         for (layer, probe) in probes {
-            let drawn = try MarkProbe.draw(plan, panel: panel, layer: layer, content: probe.layer)
+            let drawn = try MarkProbe.draw(plan, panel: panel, layer: layer, content: probe.layer, profile: profile)
             let found = try #require(empty.pixels.changed(drawn.pixels), "\(probe.name) is not drawn")
             for (edge, value, wanted) in probe.expected(t, found) {
-                #expect(abs(value - wanted) <= 1, "\(probe.name) \(edge): drawn at \(value), transform says \(wanted)")
+                #expect(abs(value - wanted) <= allowed, "\(probe.name) \(edge): drawn at \(value), transform says \(wanted)")
             }
         }
     }
@@ -175,7 +178,7 @@ private struct MarkProbe {
     }
 
     /// The plan with every mark in place but invisible, except for one layer. So the layout is that of the real chart.
-    static func draw(_ plan: ChartPlan, panel: Int, layer: Int?, content: Layer?) throws -> (scene: ChartScene, pixels: Pixels) {
+    static func draw(_ plan: ChartPlan, panel: Int, layer: Int?, content: Layer?, profile: DiagramProfile = .v1) throws -> (scene: ChartScene, pixels: Pixels) {
         var panels = plan.panels
         panels[panel].layers = panels[panel].layers.indices.map { i in
             if i == layer, let content { return content }
@@ -207,7 +210,7 @@ private struct MarkProbe {
         let one = ChartPlan(selector: plan.selector, family: plan.family, sourceFrame: plan.sourceFrame, panels: panels, panelColumns: plan.panelColumns,
                             legend: plan.legend, colorScale: plan.colorScale, notes: plan.notes, diagnostics: plan.diagnostics,
                             items: plan.items, table: plan.table, summary: plan.summary, numberFormat: plan.numberFormat)
-        let scene = try ChartScene(plan: one, appearance: GalleryStyles.appearance(.standard), options: ChartOptions(redundancyKeys: false),
+        let scene = try ChartScene(plan: one, appearance: GalleryStyles.appearance(.standard, profile: profile), options: ChartOptions(redundancyKeys: false),
                                    assets: GallerySamples.assets(for: one))
         let frame = plan.sourceFrame.pointSize
         return (scene, try Pixels(ChartExport.image(scene, size: CGSize(width: frame.width, height: frame.height), scale: scale)))

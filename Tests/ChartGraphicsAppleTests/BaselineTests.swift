@@ -49,6 +49,36 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
     }
 }
 
+/// The rounded look, for one profile of every kind of mark. All others are drawn too, and their marks are measured in `marksMeetTheTransform`.
+private let roundedPictures = [
+    "keyed-measures/bar/grouped-column", "keyed-measures/bar/stacked-absolute-column", "keyed-measures/bar/diverging-stacked-bar",
+    "indexed-grids/heatmap-records/categorical-heatmap", "sample-populations/histogram/sample-frequency-histogram",
+    "trees/hierarchy-layout/prepared-treemap", "trees/hierarchy-layout/radial-hierarchy", "keyed-measures/composition/radial-part-to-whole",
+    "multivariate-observations/scatter/grouped-scatter",
+]
+@MainActor @Test(arguments: selectors()) func roundedPicture(_ selector: String) throws {
+    let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "RoundedBaselines/\(selector)")
+    for context in [ChartTheme.Context.standard, .midnight] {
+        let name = "rounded-\(context.rawValue)"
+        let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(context, profile: .rounded))
+        let frame = scene.plan.sourceFrame.pointSize
+        let image = try ChartExport.image(scene, size: CGSize(width: frame.width, height: frame.height))
+        guard roundedPictures.contains(selector) else {
+            try keep(image, selector, name)
+            continue
+        }
+        let source = CGImageSourceCreateWithURL(folder.appending(path: "\(name).png") as CFURL, nil)
+        guard let expected = source.flatMap({ CGImageSourceCreateImageAtIndex($0, 0, nil) }) else {
+            Issue.record("no baseline for \(selector) \(name)")
+            try keep(image, selector, name)
+            continue
+        }
+        let share = try Pixels(expected).difference(Pixels(image)), lost = try Pixels(expected).unmatched(Pixels(image))
+        #expect(share <= Pixels.allowedShare && lost <= PDFPicture.allowedPixels, "\(selector) \(name): \(share * 100) %, \(lost) pixels, \(surroundings(scene))")
+        try keep(image, selector, name)
+    }
+}
+
 /// Long numbers on both axes stay readable in the picture and the PDF. The picture is kept for a look at it, there is no baseline.
 @MainActor @Test(arguments: ["multivariate-observations/scatter/xy-scatter", "keyed-measures/bar/vertical-category-column"]) func longNumbersFitTheAxis(_ selector: String) throws {
     var request = try ChartRequest.example(selector)

@@ -19,12 +19,12 @@ def require(ok, label):
         raise ValueError(label)
 
 profiles = read("Sources/ChartGraphicsCore/Profiles.json")
-require(len(profiles) == len({p["id"] for p in profiles}) == 134, "profile identities")
-require(Counter(p["grade"] for p in profiles) == {"A": 42, "B": 92}, "effort estimates")
-require(sum(p["overlay"] for p in profiles) == 26, "custom geometry subset")
-require(sum(p["spec"] == "-" for p in profiles) == 30, "local drafts")
+require(len(profiles) == len({p["id"] for p in profiles}) == 137, "profile identities")
+require(Counter(p["grade"] for p in profiles) == {"A": 42, "B": 95}, "effort estimates")
+require(sum(p["overlay"] for p in profiles) == 29, "custom geometry subset")
+require(sum(p["spec"] == "-" for p in profiles) == 33, "local drafts")
 require(Counter(p["batch"] for p in profiles) == {
-    f"CG{i:02}": n for i, n in enumerate([8,19,15,11,16,24,8,7,17,9], start=3)
+    **{f"CG{i:02}": n for i, n in enumerate([8,19,15,11,16,24,8,7,17,9], start=3)}, "CG17": 3
 }, "batch totals")
 
 batches = {path.stem: read(path) for path in (root / "Contracts").glob("CG*.json")}
@@ -70,6 +70,6 @@ for p in profiles:
             Draft202012Validator(schema).validate(example)
     if p["state"] == "qualified":
         require((root / "Evidence" / (key + ".json")).is_file(), "Missing evidence for " + key)
-print("134 distinct selectors, 10 batches, 104 upstream drafts, 30 local drafts")
-print("Schema validation:", "402 examples passed" if "--schemas" in sys.argv else "skipped (use --schemas)")
+print("137 distinct selectors, 11 batches, 104 upstream drafts, 33 local drafts")
+print("Schema validation:", "411 examples passed" if "--schemas" in sys.argv else "skipped (use --schemas)")
 print("States:", dict(Counter(p["state"] for p in profiles)))

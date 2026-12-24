@@ -1,6 +1,6 @@
 """The qualification has to fail when its evidence is wrong or absent.
 
-Run with `python3 -m unittest discover -s Tests/Evidence`. Five recorded plans stand for the 134. Set `CHART_PLANS` to the
+Run with `python3 -m unittest discover -s Tests/Evidence`. Five recorded plans stand for all. Set `CHART_PLANS` to the
 folder that `chart-gallery render` or the Swift test `plansSurviveTheirFileForm` wrote to damage every plan."""
 import copy
 import importlib.util

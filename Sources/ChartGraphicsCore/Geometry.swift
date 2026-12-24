@@ -35,10 +35,32 @@ enum Geometry {
 
     static func wedge(from: Double, to: Double, inner: Double = 0, outer: Double) -> [PathStep] {
         let origin = PlanPoint(0, 0)
-        if to - from >= 360 - 1e-9, inner == 0 { return circle(origin, outer) }
+        if to - from >= 360 - 1e-9 {
+            // The inner circle runs the other way round, so it stays a hole.
+            return circle(origin, outer) + (inner == 0 ? [] : [.move(polar(0, inner))] + arc(origin, radius: inner, from: 360, to: 0) + [.close])
+        }
         let start: [PathStep] = inner == 0 ? [.move(origin), .line(polar(from, outer))] : [.move(polar(from, inner)), .line(polar(from, outer))]
         let back: [PathStep] = inner == 0 ? [] : [.line(polar(to, inner))] + arc(origin, radius: inner, from: to, to: from)
         return start + arc(origin, radius: outer, from: from, to: to) + back + [.close]
+    }
+
+    /// The widest upright box of a height that fits into a ring sector around a centre, as far as whole thousandths. Zero if none fits.
+    static func room(from: Double, to: Double, inner: Double, outer: Double, at center: PlanPoint, height: Double) -> Double {
+        func fits(_ width: Double) -> Bool {
+            let (w, h) = (width / 2, height / 2)
+            let corners = [PlanPoint(center.x - w, center.y - h), PlanPoint(center.x + w, center.y - h), PlanPoint(center.x - w, center.y + h), PlanPoint(center.x + w, center.y + h)]
+            let nearest = hypot(max(0, abs(center.x) - w), max(0, abs(center.y) - h))
+            guard nearest >= inner || inner == 0, corners.allSatisfy({ hypot($0.x, $0.y) <= outer }) else { return false }
+            let middle = (from + to) / 2, half = (to - from) / 2
+            return half >= 180 || corners.allSatisfy { corner in
+                let turn = atan2(corner.x, corner.y) * 180 / .pi - middle
+                return abs(turn - (turn / 360).rounded() * 360) <= half
+            }
+        }
+        var low = 0.0, high = 2 * outer
+        guard fits(0.001) else { return 0 }
+        while high - low > 0.001 { let middle = (low + high) / 2; if fits(middle) { low = middle } else { high = middle } }
+        return low
     }
 
     /// Andrew's monotone chain, counter-clockwise, without collinear vertices.

@@ -132,5 +132,8 @@
   {"id":"fields/planar-path/planar-route-paths","grade":"B","overlay":false,"batch":"CG10","spec":"-","state":"qualified"},
   {"id":"fields/tessellation/group-convex-hull","grade":"B","overlay":true,"batch":"CG12","spec":"catalog/specimens/fields/tessellation/group-convex-hull.yaml","state":"qualified"},
   {"id":"fields/tile-map/tile-grid-map","grade":"B","overlay":false,"batch":"CG10","spec":"-","state":"qualified"},
-  {"id":"fields/vector-field/vector-field","grade":"B","overlay":true,"batch":"CG12","spec":"catalog/specimens/fields/vector-field/vector-field.yaml","state":"qualified"}
+  {"id":"fields/vector-field/vector-field","grade":"B","overlay":true,"batch":"CG12","spec":"catalog/specimens/fields/vector-field/vector-field.yaml","state":"qualified"},
+  {"id":"trees/hierarchy-layout/radial-hierarchy","grade":"B","overlay":true,"batch":"CG17","spec":"-","state":"planned"},
+  {"id":"keyed-measures/gauge/bounded-value-gauge","grade":"B","overlay":true,"batch":"CG17","spec":"-","state":"planned"},
+  {"id":"keyed-measures/gauge/concentric-progress-rings","grade":"B","overlay":true,"batch":"CG17","spec":"-","state":"planned"}
 ]

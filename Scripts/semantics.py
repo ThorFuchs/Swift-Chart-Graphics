@@ -868,6 +868,48 @@ def _(rows, context):
             for name, members in grouped(rows, "route").items()]
 
 
+def sector(start, end, inner, outer):
+    """The corners of a ring sector whose arcs are cut into pieces of at most 45 degrees."""
+    pieces = max(1, math.ceil((end - start) / 45 - 1e-12))
+    turns = [start + (end - start) * i / pieces for i in range(pieces + 1)]
+    if end - start >= 360:
+        return [around(r, t) for r, ts in ((outer, turns), (inner, turns[::-1])) if r for t in ts]
+    return [around(inner, start)] + [around(outer, t) for t in turns] + ([around(inner, t) for t in turns[:0:-1]] if inner else [])
+
+
+@rule("trees/hierarchy-layout/radial-hierarchy")
+def _(rows, context):
+    # Every child takes its part of the angle of its parent, after the children before it.
+    levels, turn, used, out = max(r["depth"] for r in rows) + 1, {}, {}, []
+    for i, r in enumerate(rows):
+        start, share = (0, 360) if r["parent"] == context["rootSentinel"] else (used[r["parent"]], r["weight"] * 360 / rows[0]["weight"])
+        turn[r["node"]] = (start, start + share)
+        used[r["node"]] = start
+        if r["parent"] in used:
+            used[r["parent"]] += share
+        # The disc in the middle has 0.7 times the radius that a ring is wide.
+        inner, outer = max(0, r["depth"] - 0.3) / (levels - 0.3), (r["depth"] + 0.7) / (levels - 0.3)
+        x, y = around((inner + outer) / 2, start + share / 2) if r["depth"] else (0, 0)
+        out += [fact("shape", id=f"row{i}", path=opened(sector(start, start + share, inner, outer))), fact("label", text=r["node"], x=x, y=y)]
+    return out
+
+
+@rule("keyed-measures/gauge/bounded-value-gauge")
+def _(rows, context):
+    r = rows[0]
+    end = 270 * (r["value"] - r["lower"]) / (r["upper"] - r["lower"]) - 135
+    return [fact("shape", path=sector(-135, end, 0.76, 1))] + [fact("label", text=t) for t in (f"{r['value']:g}", f"{r['lower']:g}", f"{r['upper']:g}", r["name"], context["unit"])]
+
+
+@rule("keyed-measures/gauge/concentric-progress-rings")
+def _(rows, context):
+    out, step = [], 0.78 / max(3, len(rows))
+    for i, r in enumerate(rows):
+        share, outer = (r["value"] - r["lower"]) / (r["upper"] - r["lower"]), 1 - i * step
+        out += [fact("shape", path=sector(0, 270 * share, outer - 0.72 * step, outer)), fact("label", text=f"{r['name']} {share * 100:g} %", y=outer - 0.36 * step)]
+    return out
+
+
 @rule("keyed-measures/bar/population-pyramid")
 def _(rows, context):
     sides = list(grouped(rows, "side"))
@@ -997,6 +1039,8 @@ UNSPOKEN = {
     "multivariate-observations/radar/radar-profile": {"axis"},
     "trees/hierarchy-layout/prepared-circle-packing": {"parent", "x", "y", "r"},
     "trees/hierarchy-layout/prepared-icicle": {"parent", "x0", "x1"},
+    # The parent is spoken as "in", for the root there is none.
+    "trees/hierarchy-layout/radial-hierarchy": {"parent"},
     "trees/hierarchy-layout/prepared-treemap": {"parent", "x0", "x1", "y0", "y1"},
 }
 

@@ -135,9 +135,11 @@ extension Planner {
 
     // MARK: Positions
 
-    static func coincident(_ b: inout Builder, _ points: [PlanPoint]) {
+    static func coincident(_ b: inout Builder, _ points: [PlanPoint], in group: String? = nil) {
         let hidden = points.count - Set(points).count
-        if hidden > 0 { b.diagnose(.coincident, "\(hidden) observation\(hidden == 1 ? "" : "s") share the position of another observation") }
+        guard hidden > 0 else { return }
+        let place = group.map { "\($0): " } ?? ""
+        b.diagnose(.coincident, "\(place)\(hidden) observation\(hidden == 1 ? " shares" : "s share") the position of another observation")
     }
 
     static func level(_ input: Input) throws -> String {

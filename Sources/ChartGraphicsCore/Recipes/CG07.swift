@@ -102,7 +102,7 @@ extension Planner {
                 if input.flag("showRange") { b.add(.rules([Layer.Rule(direction: .vertical, at: category(name), from: values.min(), to: values.max(), paint: Paint(.muted))])) }
                 b.add(.points(try rows.map { Layer.Point(id: "row\($0.index)", x: category(name), y: at(try $0.number("value")), radius: 3, paint: Paint(.area, opacity: 0.75)) }))
                 b.add(.cells([Layer.Cell(id: "summary:\(name)", x: category(name), y: at(center), width: .ratio(0.5), height: .points(2.5), paint: Paint(.label))]))
-                coincident(&b, values.map { PlanPoint(0, $0) })
+                coincident(&b, values.map { PlanPoint(0, $0) }, in: name)
                 for row in rows { b.item(row, x: category(name), y: at(try row.number("value"))) }
                 b.item("\(name), \(summary)", "\(b.text(center)) of \(rows.count) observations", x: category(name), y: at(center))
             }
@@ -121,7 +121,7 @@ extension Planner {
             for (lane, group) in groups.enumerated() {
                 let y = 0.0 - Double(lane)
                 b.add(.rules(try group.rows.map { Layer.Rule(direction: .vertical, at: at(try $0.number("value")), from: y - 0.38, to: y + 0.38, paint: Paint(.area, opacity: opacity)) }))
-                coincident(&b, try group.rows.map { PlanPoint(try $0.number("value"), y) })
+                coincident(&b, try group.rows.map { PlanPoint(try $0.number("value"), y) }, in: group.name)
                 for row in group.rows { b.item(row, x: at(try row.number("value")), y: at(y)) }
             }
             return b.done()

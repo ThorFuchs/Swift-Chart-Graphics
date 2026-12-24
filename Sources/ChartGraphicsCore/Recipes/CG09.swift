@@ -44,7 +44,7 @@ extension Planner {
                 b.panel(name, x: x, y: y)
                 let rows = try input.rows.filter { try $0.text("panel") == name }
                 if rows.isEmpty { b.diagnose(.missing, "panel \(name) has no observations") }
-                coincident(&b, rows.map { data[$0.index] })
+                coincident(&b, rows.map { data[$0.index] }, in: name)
                 b.add(.points(rows.map { Layer.Point(id: "row\($0.index)", x: at(data[$0.index].x), y: at(data[$0.index].y), radius: 3.5, paint: Paint(.area)) }))
                 for row in rows { b.item(row, x: at(data[row.index].x), y: at(data[row.index].y)) }
             }

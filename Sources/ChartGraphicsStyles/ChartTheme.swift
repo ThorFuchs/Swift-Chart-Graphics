@@ -47,8 +47,12 @@ public struct ChartTheme: Sendable {
     public static let divergingPalette = "diverging.blue-orange"
 
     public init(profile: DiagramProfile, context: Context) throws {
-        let map = try profile.styleBindings()
-        let tokens = try profile.resolver().resolveStrict(context: context.modifiers)
+        try self.init(profile: profile, context: context, bindings: profile.styleBindings(), resolver: profile.resolver(), palettes: .bundled())
+    }
+
+    /// The parts of a style one by one, so tests can leave some out.
+    init(profile: DiagramProfile, context: Context, bindings map: StyleBindings, resolver: DTCGResolver, palettes: PaletteCatalog) throws {
+        let tokens = try resolver.resolveStrict(context: context.modifiers)
         func color(_ role: String) throws -> ChartRGB {
             guard let path = map.roleBindings[role], let value = tokens.color(path) else {
                 throw ChartThemeError.invalidRole(role)
@@ -78,8 +82,8 @@ public struct ChartTheme: Sendable {
         }
         self.muted = try token("semantic.color.muted")
         self.missing = try token("semantic.color.missing")
-        self.sequential = try Self.gradient(Self.sequentialPalette, .sequential)
-        self.diverging = try Self.gradient(Self.divergingPalette, .diverging)
+        self.sequential = try Self.gradient(Self.sequentialPalette, .sequential, palettes)
+        self.diverging = try Self.gradient(Self.divergingPalette, .diverging, palettes)
         self.strokeWidthPoints = px * 72 / 96
         self.colors = resolved
     }
@@ -91,8 +95,8 @@ public struct ChartTheme: Sendable {
         return Array(colors.prefix(count))
     }
 
-    private static func gradient(_ id: String, _ kind: ColorPalette.Kind) throws -> ColorGradient {
-        let palette = try PaletteCatalog.bundled().palette(id)
+    private static func gradient(_ id: String, _ kind: ColorPalette.Kind, _ palettes: PaletteCatalog) throws -> ColorGradient {
+        let palette = try palettes.palette(id)
         let values = try palette.values(in: ColorCatalog.bundled()).compactMap(\.srgb)
         guard palette.kind == kind, values.count == palette.members.count, values.count >= 2,
               kind != .diverging || palette.centerIndex == values.count / 2 else { throw ChartThemeError.invalidScale(id) }

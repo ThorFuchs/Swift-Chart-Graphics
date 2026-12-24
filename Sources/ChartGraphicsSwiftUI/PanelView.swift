@@ -64,7 +64,7 @@ struct PanelView: View {
         .chartYAxis { yAxis(width) }
         .chartXAxis(panel.x.hidden ? .hidden : .automatic)
         .chartYAxis(panel.y.hidden ? .hidden : .automatic)
-        .modifier(AxisTitles(x: axisTitle(panel.x), y: axisTitle(panel.y)))
+        .modifier(AxisTitles(x: axisTitle(panel.x), y: axisTitle(panel.y), available: size.width - insets.leading - insets.trailing))
         .chartLegend(.hidden)
         .chartPlotStyle { plot in
             if let ratio { plot.aspectRatio(ratio, contentMode: .fit) } else { plot }
@@ -385,11 +385,20 @@ private struct PlotScales: ViewModifier {
 private struct AxisTitles: ViewModifier {
     let x: AnyView?
     let y: AnyView?
+    /// The width that the chart was offered.
+    let available: CGFloat
 
     /// Even an empty title takes room from the plot, so there is none without text.
+    /// Swift Charts draws two native titles in a random order. The upper one therefore only keeps its room,
+    /// and its text is drawn after the chart at the same place. So the text of a PDF always has the same order.
     func body(content: Content) -> some View {
         switch (x, y) {
-        case (let x?, let y?): content.chartXAxisLabel(position: .bottom, alignment: .center) { x }.chartYAxisLabel(position: .top, alignment: .leading) { y }
+        case (let x?, let y?):
+            content.chartXAxisLabel(position: .bottom, alignment: .center) { x }.chartYAxisLabel(position: .top, alignment: .leading) { y.hidden() }
+                .overlay {
+                    // Equal units can make the chart narrower than its title. The chart is centred, so the title may go on to the edge.
+                    GeometryReader { chart in y.frame(width: (available + chart.size.width) / 2, alignment: .leading) }.allowsHitTesting(false)
+                }
         case (let x?, nil): content.chartXAxisLabel(position: .bottom, alignment: .center) { x }
         case (nil, let y?): content.chartYAxisLabel(position: .top, alignment: .leading) { y }
         case (nil, nil): content

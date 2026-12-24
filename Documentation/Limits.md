@@ -23,6 +23,7 @@
 - Category names beside a plot take at most 35 % of the width and two lines. The layout log names those that may be shortened.
 - Rings of a polar chart carry numbers only where no data lies. Otherwise the note lists their values.
 - No layout of graphs or trees, no routing, no map projection, no network access.
+- The same chart gives the same PDF content every time. The system adds the date and a file identifier, so the bytes of two files still differ.
 - PDF files have no accessibility tags. Host images stay raster images in them.
 - No animation.
 

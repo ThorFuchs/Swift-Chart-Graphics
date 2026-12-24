@@ -36,16 +36,27 @@ public struct ChartAppearance {
     public let runs: [ResolvedTypography]
     let faces: [TextRole: Face]
 
+    /// One font object per verified face for all styles of the process. The system reuses the text of an earlier chart
+    /// when the font is equal, even if it is another object. A PDF would then hold the same font twice.
+    private static var fonts: [String: CTFont] = [:]
+
     public init(theme: ChartTheme) throws {
+        let catalog = try FontCatalog.bundled()
+        try self.init(theme: theme, bindings: theme.profile.fontBindings()) { id in
+            try catalog.runtimeFamilies.flatMap(\.faces).first { $0.faceID.rawValue == id }.map { try catalog.url(of: $0) }
+        }
+    }
+
+    /// `file` finds the file of a face, or nothing when its pack is not installed. Tests leave faces out.
+    init(theme: ChartTheme, bindings: FontBindings, file: (String) throws -> URL?) throws {
         let profile = theme.profile
         let rich = try profile.resolver().resolve(context: theme.context.modifiers)
         let runs = try rich.resolveTypography(
             roles: theme.bindings.typographyRoles,
-            bindings: profile.fontBindings(), resolver: FaceResolver.bundled()
+            bindings: bindings, resolver: FaceResolver.bundled()
         )
-        let catalog = try FontCatalog.bundled()
         // Every role is verified. Roles that share a face share its bytes.
-        var files: [String: CTFontDescriptor] = [:]
+        var files: [String: CTFont] = [:]
         var faces: [TextRole: Face] = [:]
         for role in TextRole.allCases {
             let path = ChartTheme.typographyPath(role)
@@ -53,14 +64,14 @@ public struct ChartAppearance {
             let face = run.face
             let key = "\(face.sha256)#\(face.faceIndex)"
             if files[key] == nil {
-                guard let entry = catalog.runtimeFamilies.flatMap(\.faces).first(where: { $0.faceID.rawValue == face.faceID }) else {
-                    throw ChartThemeError.unverifiedFace(path.description)
-                }
-                let url = try catalog.url(of: entry)
-                files[key] = try Self.descriptor(Data(contentsOf: url), url: url, sha256: face.sha256, index: Int(face.faceIndex), role: path.description)
+                guard let url = try file(face.faceID) else { throw ChartThemeError.unverifiedFace(path.description) }
+                let descriptor = try Self.descriptor(Data(contentsOf: url), url: url, sha256: face.sha256, index: Int(face.faceIndex), role: path.description)
+                let font = Self.fonts[key] ?? CTFontCreateWithFontDescriptor(descriptor, CGFloat(run.sizePoints), nil)
+                Self.fonts[key] = font
+                files[key] = font
             }
-            guard let descriptor = files[key] else { throw ChartThemeError.unverifiedFace(path.description) }
-            let native = CTFontCreateWithFontDescriptor(descriptor, CGFloat(run.sizePoints), nil)
+            guard let first = files[key] else { throw ChartThemeError.unverifiedFace(path.description) }
+            let native = CTFontCreateCopyWithAttributes(first, CGFloat(run.sizePoints), nil, nil)
             guard CTFontCopyPostScriptName(native) as String == face.postScriptName else {
                 throw ChartThemeError.unverifiedFace(path.description)
             }

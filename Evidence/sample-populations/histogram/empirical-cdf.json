@@ -31,8 +31,8 @@
         "sha256": "90bf61aebbba9e6793b1058784ba0d3dabff5e028f87a9e17d1566f104979e23"
       },
       "png": "90bf61aebbba9e6793b1058784ba0d3dabff5e028f87a9e17d1566f104979e23",
-      "pdf": "208b74e622606117197ab5aa51da40ad58115b3dc59ad564d2d4ff50d5a5de45",
-      "renderKey": "f23e5ff15b21cabbfd6c21339a47bdbac5b61e8a47fb67f842b9b692440b77d3",
+      "pdf": "341871462cc499890312ca0e75693cb304c62723fc27aa328825c35826a33111",
+      "renderKey": "e2e37cec32d4c81bc489f17c68732b5d9ed476fa5d000c0ae092e57d55da714b",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -46,7 +46,7 @@
       ],
       "rasters": [],
       "words": 30,
-      "pdfBytes": 30908
+      "pdfBytes": 30915
     },
     "editorial": {
       "baseline": {
@@ -54,8 +54,31 @@
         "sha256": "90bf61aebbba9e6793b1058784ba0d3dabff5e028f87a9e17d1566f104979e23"
       },
       "png": "90bf61aebbba9e6793b1058784ba0d3dabff5e028f87a9e17d1566f104979e23",
-      "pdf": "3c36f849d03551e7f870c87945f372d8498bad40e86312af27dcd8e5c966814a",
-      "renderKey": "5231c9811162e83a0180868d43b52c7db79b587bb5c49feaeb8b8cfc03f5c97c",
+      "pdf": "297f9773253b83e445a5bd891420de8dd4c1c1817f48a3dea3898b0231a611ae",
+      "renderKey": "04ca9d65f2c12335fbac588076e9f0d67d35a48a80168a713d1184067281bd92",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30507
+        }
+      ],
+      "rasters": [],
+      "words": 30,
+      "pdfBytes": 30915
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.png",
+        "sha256": "832ef7c352cb47fb629872bb4fd0a0514c4c323cb322f4dac09b7c574f1f568f"
+      },
+      "png": "832ef7c352cb47fb629872bb4fd0a0514c4c323cb322f4dac09b7c574f1f568f",
+      "pdf": "f232a89adf264a57576dfca9c801b15744c4358a29d0561df890e0727e3b1beb",
+      "renderKey": "3d432304a33308d6663c34e8f0e3fff90f5c1402bf6b858a2ae2ab7cbf6d8443",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -70,29 +93,6 @@
       "rasters": [],
       "words": 30,
       "pdfBytes": 30908
-    },
-    "midnight": {
-      "baseline": {
-        "file": "midnight.png",
-        "sha256": "832ef7c352cb47fb629872bb4fd0a0514c4c323cb322f4dac09b7c574f1f568f"
-      },
-      "png": "832ef7c352cb47fb629872bb4fd0a0514c4c323cb322f4dac09b7c574f1f568f",
-      "pdf": "8fb22003ba484048345a5a96113980d1e65e28aa64086cfc5c259d2332e4d9ec",
-      "renderKey": "6f7f38064ed2b6e6218d4bdbcf85b879f06cbbc5d143c289d9e14d2dc6deaa00",
-      "axisDeviationPoints": 0.0,
-      "axisLabels": [
-        "horizontal"
-      ],
-      "fonts": [
-        {
-          "embedded": true,
-          "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30507
-        }
-      ],
-      "rasters": [],
-      "words": 30,
-      "pdfBytes": 30904
     }
   },
   "keys": null,
@@ -125,14 +125,14 @@
   "diagnostics": [],
   "limits": [],
   "source": {
-    "commit": "54d342c5e7709cc34c68fd92f44dc5dce180a954",
-    "sources": "848bb080e755a2e16e91805141a1363be8504172e2dd3a24e4af94840586d3b5",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51426994673",
+    "commit": "19cca823b0d9efe1603fa963e27ab14afa486d68",
+    "sources": "8bd92a063556c8ddf3ffe8127d909646cef1da68713da1d8a38c52fc46faffd2",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51478540921",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"
     },
     "styleRevision": "97ef93e4a77dd6d27c8fa0210e838748645e915f",
-    "rendererVersion": "2"
+    "rendererVersion": "3"
   }
 }

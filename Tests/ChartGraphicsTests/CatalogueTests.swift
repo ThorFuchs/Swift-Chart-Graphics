@@ -63,18 +63,76 @@ private func issue(_ selector: String, _ data: JSONValue, _ context: JSONValue =
              as: [["name": "Steps", "value": 7, "lower": 0, "upper": 10, "unit": "k"]], ["overflowPolicy": "reject"])
     try same(states, [["signal": "A", "time": 0, "state": "on"], ["signal": "A", "time": 2, "state": "off"]], ["unit": "s", "end": 3],
              as: [["trace": "A", "start": 0, "end": 2, "state": "on"], ["trace": "A", "start": 2, "end": 3, "state": "off"]], ["unit": "s"])
-    try same(events, [["period": "1998", "event": "a"], ["period": "2003", "event": "b"], ["period": "2003", "event": "c"]], [:],
-             as: [["index": 1, "label": "1998: a"], ["index": 2, "label": "2003: b"], ["index": 2, "label": "2003: c"]], ["domain": "ordinal"])
     try same(hierarchy, [["node": "x", "parent": "a", "value": 3], ["node": "a"], ["node": "b", "value": 1]], ["unit": "visits"],
              as: [["node": "x", "parent": "a", "depth": 2, "weight": 3], ["node": "a", "parent": "visits", "depth": 1, "weight": 3],
                   ["node": "b", "parent": "visits", "depth": 1, "weight": 1], ["node": "visits", "parent": "-", "depth": 0, "weight": 4]],
              ["rootSentinel": "-", "weightUnit": "visits"])
 }
 
+private func labels(_ plan: ChartPlan) -> [Layer.Label] {
+    plan.panels.flatMap(\.layers).flatMap { layer -> [Layer.Label] in if case .labels(let labels) = layer { labels } else { [] } }
+}
+
+@Test func periodsAndSectionsAreDrawn() throws {
+    let data: JSONValue = [["period": "Dawn", "event": "a", "section": "Early"], ["period": "Noon", "event": "b", "section": "Early"],
+                           ["period": "Noon", "event": "c", "section": "Early"], ["period": "Dusk", "event": "d", "section": "Late"]]
+    let plan = try ChartPlan(ChartRequest(selector: events, data: data, context: [:]))
+    #expect(plan.panels[0].x.ticks == [Tick(1, "Dawn"), Tick(2, "Noon"), Tick(3, "Dusk")])
+    #expect(plan.panels[0].x.title.isEmpty)
+    #expect(Set(labels(plan).map(\.text)) == ["a", "b", "c", "d", "Early", "Late"])
+    let early = try #require(labels(plan).first { $0.text == "Early" })
+    #expect(early.x == .number(1.5))
+    // The heading stands above every event.
+    #expect(labels(plan).filter { $0.text.count == 1 }.allSatisfy { label in
+        guard case .number(let event) = label.y, case .number(let heading) = early.y else { return false }
+        return event < heading
+    })
+    let ranges = plan.panels[0].layers.flatMap { layer -> [Layer.Rule] in if case .rules(let rules) = layer { rules } else { [] } }
+        .filter { $0.direction == .horizontal && $0.from != nil }
+    #expect(ranges.map { [$0.from, $0.to] } == [[0.6, 2.4], [2.6, 3.4]])
+    #expect(plan.diagnostics.isEmpty && PlanAudit.problems(plan).isEmpty)
+
+    let long = JSONValue.array((1...70).map { ["period": .string("Day \($0)"), "event": .string("e\($0)")] })
+    let many = try ChartPlan(ChartRequest(selector: events, data: long, context: [:]))
+    #expect(many.panels[0].x.ticks.count <= 30)
+    #expect(many.diagnostics.contains { $0.kind == .invisible && $0.message.contains("of 70 periods") })
+}
+
+@Test func zonesOfTheGaugeAreDrawn() throws {
+    let data: JSONValue = [["label": "Boiler", "value": 1.8]]
+    let plan = try ChartPlan(ChartRequest(selector: gauge, data: data, context: ["minimum": 0, "maximum": 4, "unit": "bar", "zones": [["upTo": 1], ["upTo": 2], ["upTo": 4]]]))
+    let shapes = plan.panels[0].layers.flatMap { layer -> [Layer.Shape] in if case .shapes(let shapes) = layer { shapes } else { [] } }
+    let marks = shapes.filter { $0.id.hasPrefix("zone") }
+    #expect(marks.count == 2)
+    // Half of the scale is the top of the arc.
+    guard case .move(let start) = marks[1].steps[0], case .line(let end) = marks[1].steps[1] else { Issue.record("a mark is a line"); return }
+    #expect(abs(start.x) < 1e-9 && abs(end.x) < 1e-9 && start.y >= 1 && end.y > start.y)
+    #expect(labels(plan).map(\.text).contains("2") && labels(plan).filter { $0.text == "4" }.count == 1)
+    #expect(plan.items[0].value.contains("in the zone from 1 to 2"))
+    #expect(plan.diagnostics.isEmpty && PlanAudit.problems(plan).isEmpty)
+    // A single zone is the whole scale and has no limit inside.
+    let whole = try ChartPlan(ChartRequest(selector: gauge, data: data, context: ["minimum": 0, "maximum": 4, "unit": "bar", "zones": [["upTo": 4]]]))
+    let plain = try ChartPlan(ChartRequest(selector: gauge, data: data, context: ["minimum": 0, "maximum": 4, "unit": "bar"]))
+    #expect(whole.panels == plain.panels)
+}
+
+@Test func eightRingsAreDrawn() throws {
+    func rows(_ count: Int) -> JSONValue { .array((1...count).map { ["category": .string("Goal \($0)"), "value": .number(Double($0)), "maximum": 10] }) }
+    let plan = try ChartPlan(ChartRequest(selector: rings, data: rows(8), context: [:]))
+    #expect(plan.items.count == 8 && PlanAudit.problems(plan).isEmpty)
+    #expect(issue(rings, rows(9)) != nil)
+}
+
+@Test func picturesTogetherHaveALimit() throws {
+    let image = JSONValue.string("data:image/png;base64," + String(repeating: "A", count: 399_000))
+    let context: JSONValue = ["xUnit": "a", "yUnit": "b", "pictures": [["picture": "p", "image": image]]]
+    func rows(_ count: Int) -> JSONValue { .array((1...count).map { ["x": .number(Double($0)), "y": 1, "asset": "p"] }) }
+    #expect(issue(pictures, rows(7), context) == nil)
+    let found = issue(pictures, rows(8), context)
+    #expect(found?.code == .limit && found?.path == "/context/pictures")
+}
+
 @Test func whatIsNotDrawnIsReported() throws {
-    for selector in [gauge, events] {
-        #expect(try ChartPlan(catalogueExample(selector)).diagnostics.contains { $0.message.contains("not drawn") }, "\(selector)")
-    }
     let plan = try ChartPlan(ChartRequest(selector: states, data: [["signal": "A", "time": 0, "state": "on"], ["signal": "A", "time": 2, "state": "off"]], context: ["unit": "s"]))
     #expect(plan.items.count == 1 && plan.table.rows.count == 2)
     #expect(plan.diagnostics.contains { $0.kind == .invisible && $0.message.contains("A off") })

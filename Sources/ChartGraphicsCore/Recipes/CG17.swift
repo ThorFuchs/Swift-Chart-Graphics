@@ -79,10 +79,30 @@ extension Planner {
             let start = -gaugeSweep / 2
             var b = Builder(input, .polar)
             b.note("The arc runs clockwise from \(b.exact(p.lower)) to \(b.exact(p.upper)) \(unit)")
-            b.panel(x: b.frame(-1.02, 1.02), y: b.frame(-0.95, 1.02), equalUnits: true)
+            // The zones follow each other from the lower bound to the upper one. Their limits stand outside the arc.
+            let ends = input.context["zones"]?.arrayValue?.compactMap { $0["upTo"]?.numberValue } ?? [], limits = Array(ends.dropLast())
+            func bearing(_ value: Double) -> Double { start + gaugeSweep * (value - p.lower) / (p.upper - p.lower) }
+            let width = limits.isEmpty ? 1.02 : 1.5, top = limits.isEmpty ? 1.02 : 1.25
+            b.panel(x: b.frame(-width, width), y: b.frame(-0.95, top), equalUnits: true)
             b.add(.shapes([Layer.Shape(id: "ring", steps: Geometry.wedge(from: start, to: -start, inner: 0.76, outer: 1), fill: Paint(.missing))]))
             if p.share > 0 {
                 b.add(.shapes([Layer.Shape(id: "row0", steps: Geometry.wedge(from: start, to: start + gaugeSweep * p.share, inner: 0.76, outer: 1), fill: Paint(.area))]))
+            }
+            if !limits.isEmpty {
+                b.note("Marks at the limits of the zones")
+                func marks(_ name: String, _ inner: Double, _ outer: Double, _ paint: Paint, _ stroke: Stroke) -> Layer {
+                    .shapes(limits.enumerated().map { i, limit in
+                        let steps = Geometry.polyline([Geometry.polar(bearing(limit), inner), Geometry.polar(bearing(limit), outer)])
+                        return Layer.Shape(id: "\(name)\(i)", steps: steps, line: paint, stroke: stroke)
+                    })
+                }
+                b.add(marks("gap", 0.76, 1, Paint(.background), Stroke(width: 2)))
+                b.add(marks("zone", 1.01, 1.07, Paint(.label), .theme))
+                b.add(.labels(limits.map { limit in
+                    let place = Geometry.polar(bearing(limit), 1.08)
+                    let anchor: Layer.Label.Anchor = abs(place.x) < 0.2 ? .above : place.x < 0 ? .leading : .trailing
+                    return Layer.Label(text: b.exact(limit), x: at(place.x), y: at(place.y), anchor: anchor, distance: 3, movable: false)
+                }))
             }
             let end = Geometry.polar(-start, 0.88)
             b.add(.labels([
@@ -94,17 +114,21 @@ extension Planner {
             ]))
             progressLimits(&b, [p])
             let middle = Geometry.polar(start + gaugeSweep * p.share / 2, 0.88)
-            b.item(p.row, x: at(middle.x), y: at(middle.y), extra: "\(b.text(p.share * 100)) % of the range" + (p.beyond.map { ", " + $0 } ?? ""))
+            let value = try p.row.number("value"), zone = ends.firstIndex { value <= $0 }
+            let place = zone.map { ", in the zone from \(b.exact($0 == 0 ? p.lower : ends[$0 - 1])) to \(b.exact(ends[$0]))" } ?? ""
+            b.item(p.row, x: at(middle.x), y: at(middle.y), extra: "\(b.text(p.share * 100)) % of the range" + place + (p.beyond.map { ", " + $0 } ?? ""))
             return b.done()
         },
         "keyed-measures/gauge/concentric-progress-rings": { input in
             try input.unique("name")
-            guard input.rows.count <= 6 else { throw ChartIssue(.limit, "\(input.rows.count) rings; at most 6 stay legible", path: "/data") }
+            guard input.rows.count <= 8 else { throw ChartIssue(.limit, "\(input.rows.count) rings; at most 8 stay legible", path: "/data") }
             let all = try input.rows.map { try progress(input, $0) }
             // Rings of equal width, the first one outside. The free quarter holds the names.
-            let step = 0.78 / Double(max(3, all.count))
+            // Many rings also use the middle, and a note of one line leaves them more height.
+            let many = all.count > 6, step = (many ? 0.96 : 0.78) / Double(max(3, all.count))
             var b = Builder(input, .polar)
-            b.note("Three quarters of a turn are 100 % of the own range of each ring; compare angles, not arc lengths")
+            b.note(many ? "Three quarters of a turn are 100 %; compare angles, not arc lengths"
+                : "Three quarters of a turn are 100 % of the own range of each ring; compare angles, not arc lengths")
             b.panel(x: b.frame(-1.02, 1.02), y: b.frame(-1.02, 1.02), equalUnits: true)
             for (i, p) in all.enumerated() {
                 let outer = 1 - Double(i) * step, inner = outer - step * 0.72
@@ -113,7 +137,7 @@ extension Planner {
                     b.add(.shapes([Layer.Shape(id: "row\(p.row.index)", steps: Geometry.wedge(from: 0, to: gaugeSweep * p.share, inner: inner, outer: outer), fill: Paint(.area))]))
                 }
                 let percent = "\(b.text((p.share * 1000).rounded() / 10)) %", middle = (inner + outer) / 2
-                b.add(.labels([Layer.Label(text: "\(p.name) \(percent)", x: at(0), y: at(middle), role: .nodeLabel, anchor: .leading, distance: 5, fit: PlanPoint(1.9, step), movable: false)]))
+                b.add(.labels([Layer.Label(text: "\(p.name) \(percent)", x: at(0), y: at(middle), role: .nodeLabel, anchor: .leading, distance: 5, fit: PlanPoint(1.9, many ? step * 1.15 : step), movable: false)]))
                 let place = Geometry.polar(gaugeSweep * p.share / 2, middle)
                 b.item(p.row, x: at(place.x), y: at(place.y), extra: "\(percent) of the range" + (p.beyond.map { ", " + $0 } ?? ""))
             }

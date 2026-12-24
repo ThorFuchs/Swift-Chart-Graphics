@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Requests in the format of the catalogue are drawn completely: the gauge marks the limits of its zones, the event timeline has its periods on the axis and a heading over every section, and up to 8 progress rings are accepted instead of 6.
+- `ChartPictures.images(in:)` decodes the pictures that a request for `image-scatter` carries. Pass the result to `ChartScene` as `assets`.
+- The gallery shows the examples of the contracts, and the small test data behind the reviewed pictures with a switch. `chart-gallery examples DIR` draws them all.
 - `ChartExport.image` notices when the system returns an image without any drawing, and draws it again. That happened once, just after a simulator had started. Before, the caller got a black image without an error.
 
 ## 0.4.0

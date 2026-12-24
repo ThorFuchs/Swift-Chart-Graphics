@@ -28,8 +28,9 @@
 - No layout of graphs or trees apart from the sectors of `radial-hierarchy`, whose angles follow from the weights, no routing, no map projection, no network access.
 - The same chart gives the same PDF content every time. The system adds the date and a file identifier, so the bytes of two files still differ.
 - PDF files have no accessibility tags. Host images stay raster images in them.
-- The zones of `bounded-value-gauge` and the sections of `ordered-event-timeline` are not drawn. The plan reports them.
-- The pictures in the context of `image-scatter` are not decoded. The host passes the images to the view, as before.
+- `bounded-value-gauge` marks the limits of its zones. The zones have no colours, because the contract does not say what they mean.
+- `ordered-event-timeline` names at most 30 periods on the axis. The plan reports how many, and the table has all.
+- A plan does not hold the pictures of `image-scatter`. `ChartPictures.images(in:)` decodes them from the request, up to 4096 pixels on a side, and the host passes them to `ChartScene`.
 - No animation.
 - Zoom works on numeric axes, up to 32 times. Axes with categories stay complete, so a chart with two of them does not zoom. Dates, names and logarithmic axes keep the ticks they have; far inside, none may be visible. Zooming is part of the live view only.
 - A map notices a missing region only when the request lists all regions in `regions`.

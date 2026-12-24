@@ -64,6 +64,7 @@ Resolve one `ChartAppearance` per style context and share it. All errors come fr
 ```sh
 swift run chart-gallery                 # the gallery on macOS
 swift run chart-gallery render DIR      # every profile as PNG and PDF, with a report
+swift run chart-gallery examples DIR    # the example of every contract in the rounded look
 swift test                              # portable tests on Linux, all tests on macOS
 python3 Scripts/check-catalog.py        # registry and contracts
 python3 Scripts/build-evidence.py verify # is the evidence still about these files?

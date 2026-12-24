@@ -12,7 +12,7 @@ The package draws 137 chart profiles. Each one has an input contract, checks its
 .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.2.0")
 ```
 
-It accepts Swift-Styles from 0.2.0 up to 1.0.0; the pictures were reviewed with 0.2.0. Changes are listed in the [changelog](CHANGELOG.md).
+It accepts Swift-Styles from 0.2.1 up to 1.0.0; the pictures were reviewed with 0.2.1. Changes are listed in the [changelog](CHANGELOG.md).
 
 ## First chart
 
@@ -54,7 +54,7 @@ Resolve one `ChartAppearance` per style context and share it. All errors come fr
 | Product | Content |
 | --- | --- |
 | ChartGraphicsCore | Contracts, validation, plans, layout. Runs on Linux too. |
-| ChartGraphicsStyles | Colours and scales of `diagram-v1`. Runs on Linux too. |
+| ChartGraphicsStyles | Colours, scales and shape of `diagram-v1` and `diagram-rounded-v1`. Runs on Linux too. |
 | ChartGraphicsSwiftUI | `ChartView`, exact fonts, accessibility, table |
 | ChartGraphicsExport | PDF and image export, PDF inspection |
 | ChartGraphicsGallery | `GalleryView` with every profile, offline |

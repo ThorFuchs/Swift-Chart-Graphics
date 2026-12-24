@@ -36,12 +36,14 @@ public struct ChartTheme: Sendable {
     /// Swift-Styles' colours for quantities, missing values and help lines, or `nil`.
     public let scales: ChartScales?
     public let strokeWidthPoints: Double
+    /// Corners, gaps and gradient of filled marks in CSS pixels. `diagram-v1` is plain.
+    public let shape: DiagramShape
     private let colors: [ChartRGB]
 
     /// The Swift-Styles revision the evidence was drawn with, the lower bound in `Package.swift`.
     /// A host may resolve a newer version. The render key also holds the resolved colours and faces, so it
     /// changes with them.
-    public static let styleRevision = "f7f3737dbfbd3ca67d6237e6982b7d5fcd089fc2"
+    public static let styleRevision = "8670b8aa95f6b71df62f28668ba62bc7386a96ca"
 
     /// `scales` names the binding for quantities, missing values and help lines. With `nil`, help lines and notes have
     /// the label colour, and a chart that colours quantities or missing values is refused before it is drawn.
@@ -77,6 +79,7 @@ public struct ChartTheme: Sendable {
         self.areaFill = try color("areaFill")
         self.scales = try binding?.scales(for: profile, context: context.modifiers)
         self.strokeWidthPoints = px * 72 / 96
+        self.shape = try map.shape(in: tokens)
         self.colors = resolved
     }
 
@@ -105,6 +108,15 @@ public struct ChartTheme: Sendable {
         case .diverging(let t): try chosen().diverging(at: t)
         case .contrast(let fill):
             try Self.contrast(label, color(fill)) >= Self.contrast(background, color(fill)) ? label : background
+        }
+    }
+
+    /// The colour at the upper end of a filled mark, or `nil` when it is flat. A colour that stands for a number always is,
+    /// because another shade would be another value.
+    public func gradientStart(_ role: ColorRole) throws -> ChartRGB? {
+        switch role {
+        case .area, .categorical: shape.gradientStart(for: try color(role))
+        default: nil
         }
     }
 

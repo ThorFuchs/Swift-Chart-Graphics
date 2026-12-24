@@ -173,6 +173,7 @@ private let columns = "keyed-measures/bar/vertical-category-column"
     keys.append(try ChartScene(plan: plan, appearance: standard).renderKey(size: CGSize(width: 481, height: 270), output: "pdf"))
     keys.append(try ChartScene(plan: plan, appearance: GalleryStyles.appearance(.midnight)).renderKey(size: size, output: "pdf"))
     let plain = try ChartAppearance(theme: ChartTheme(profile: .v1, context: .standard, scales: nil))
+    keys.append(try ChartScene(plan: plan, appearance: GalleryStyles.appearance(.standard, profile: .rounded)).renderKey(size: size, output: "pdf"))
     keys.append(try ChartScene(plan: plan, appearance: plain).renderKey(size: size, output: "pdf"))
     keys.append(try ChartScene(plan: plan, appearance: standard, options: ChartOptions(redundancyKeys: true)).renderKey(size: size, output: "pdf"))
     var request = try ChartRequest.example(columns)

@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Swift-Styles is accepted from 0.2.0 up to 1.0.0, because the chart scales are new there. The evidence belongs to 0.2.0.
+- A second look: `ChartTheme(profile: .rounded, context:)` draws rounded marks, small gaps and a light gradient in Apple's blue, green and orange, with Inter. The values come from `diagram-rounded-v1` in Swift-Styles. Colours that stand for a number stay flat, and the ends of a mark stay on their values. An app that uses it links `FontPackSans` from Swift-Fonts. `diagram-v1` draws as before.
+- Swift-Styles is accepted from 0.2.1 up to 1.0.0, because the rounded profile is new there. The evidence belongs to 0.2.1.
 - The colours for quantities, missing values and help lines come from `ChartScaleProfile.v1` in Swift-Styles. Their values are the same. `ChartTheme.scales` replaces `muted`, `missing`, `sequentialPalette` and `divergingPalette`. `ChartThemeError.unsupportedStyle` replaces `invalidScale`.
 
 ## 0.2.0

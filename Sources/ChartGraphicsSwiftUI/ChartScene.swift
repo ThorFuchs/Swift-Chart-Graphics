@@ -3,6 +3,7 @@ import ChartGraphicsCore
 import ChartGraphicsStyles
 import CoreGraphics
 import CryptoKit
+import DesignTokensCore
 import Foundation
 import SwiftUI
 
@@ -36,6 +37,20 @@ public final class ChartLayoutLog {
     public init() {}
 }
 
+/// The corners and gaps of a style in points.
+struct MarkShape {
+    let radius: Double, gap: Double
+
+    init?(_ shape: DiagramShape) {
+        guard shape != .plain else { return nil }
+        (radius, gap) = (shape.markRadius * 72 / 96, shape.markGap * 72 / 96)
+    }
+    /// Cells and blocks lie close together and get half of the radius. A small mark gets less.
+    func corner(_ width: Double, _ height: Double, tiled: Bool = false) -> Double {
+        max(0, min(tiled ? radius / 2 : radius, width / 2, height / 2))
+    }
+}
+
 /// A plan with every colour, face and asset resolved. Drawing it cannot fail.
 @MainActor
 public struct ChartScene {
@@ -45,6 +60,7 @@ public struct ChartScene {
     public let log = ChartLayoutLog()
     let assets: [String: CGImage]
     private let colors: [ColorRole: SwiftUI.Color]
+    private let lifted: [ColorRole: SwiftUI.Color]
 
     /// Images come from the host under their identifier. Nothing is loaded from a path or the network.
     public init(plan: ChartPlan, appearance: ChartAppearance, options: ChartOptions = .init(), assets: [String: CGImage] = [:]) throws {
@@ -53,7 +69,11 @@ public struct ChartScene {
         self.appearance = appearance
         self.options = options
         self.assets = assets.filter { plan.assets.contains($0.key) }
-        self.colors = try appearance.theme.palette(for: plan).mapValues { SwiftUI.Color(chartRGB: $0) }
+        let palette = try appearance.theme.palette(for: plan)
+        self.colors = palette.mapValues { SwiftUI.Color(chartRGB: $0) }
+        var lifted: [ColorRole: SwiftUI.Color] = [:]
+        for role in palette.keys { lifted[role] = try appearance.theme.gradientStart(role).map { SwiftUI.Color(chartRGB: $0) } }
+        self.lifted = lifted
     }
 
     func color(_ role: ColorRole) -> SwiftUI.Color {
@@ -64,6 +84,13 @@ public struct ChartScene {
         let base = color(paint.role)
         return paint.opacity == 1 ? base : base.opacity(paint.opacity)
     }
+    /// The fill of a mark, a shape or an area.
+    func fill(_ paint: Paint) -> AnyShapeStyle {
+        guard let top = lifted[paint.role] else { return AnyShapeStyle(color(paint)) }
+        return AnyShapeStyle(LinearGradient(colors: [top.opacity(paint.opacity), color(paint)], startPoint: .top, endPoint: .bottom))
+    }
+    /// Corners and gaps in points, or `nil` for a plain style.
+    var marks: MarkShape? { MarkShape(appearance.theme.shape) }
     func style(_ stroke: ChartGraphicsCore.Stroke) -> StrokeStyle {
         let width = stroke.width ?? appearance.theme.strokeWidthPoints
         return StrokeStyle(lineWidth: width, lineCap: .butt, lineJoin: .round, dash: stroke.dash.map { CGFloat($0 * max(1, width)) })
@@ -79,6 +106,7 @@ public struct ChartScene {
         let palette = colors.keys.compactMap { role in
             (try? appearance.theme.color(role)).map { "\(role)=\($0.red),\($0.green),\($0.blue),\($0.alpha)" }
         }.sorted()
+        let shape = appearance.theme.shape == .plain ? [] : ["\(appearance.theme.shape)"]
         let faces = appearance.runs.map { "\($0.role)=\($0.face.sha256)#\($0.face.faceIndex)@\($0.sizePoints)/\($0.letterSpacingPoints)/\($0.lineHeightPoints)" }
         let encoder = JSONEncoder()
         encoder.outputFormatting = .sortedKeys
@@ -87,7 +115,7 @@ public struct ChartScene {
             try plan.debugJSON(pretty: false), String(decoding: try encoder.encode(options), as: UTF8.self),
             "\(Double(size.width))x\(Double(size.height))", output, appearance.theme.profile.rawValue, appearance.theme.context.rawValue,
             ChartTheme.styleRevision, appearance.theme.scales?.identity ?? "no chart scales", Self.rendererVersion,
-        ] + palette + faces + images
+        ] + palette + shape + faces + images
         return Self.hex(Data(parts.joined(separator: "\u{1F}").utf8))
     }
 

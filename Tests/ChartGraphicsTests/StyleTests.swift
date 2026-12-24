@@ -55,6 +55,37 @@ import Testing
     #expect(throws: ChartThemeError.paletteOverflow(requested: 4, available: 3)) { _ = try style.palette(for: plan) }
 }
 
+@Test func theClassicProfileIsPlain() throws {
+    for context in ChartTheme.Context.allCases {
+        let style = try ChartTheme(profile: .v1, context: context)
+        #expect(style.shape == .plain)
+        #expect(try style.gradientStart(.area) == nil && style.gradientStart(.categorical(0)) == nil)
+    }
+}
+
+/// The second profile has everything that the charts need, and its gradient never touches a colour that stands for a number.
+@Test(arguments: ChartTheme.Context.allCases) func theRoundedProfileDrawsEveryChart(_ context: ChartTheme.Context) throws {
+    let style = try ChartTheme(profile: .rounded, context: context), classic = try ChartTheme(profile: .v1, context: context)
+    #expect(style.shape.markRadius > 0 && style.shape.markGap > 0 && style.shape.markGradient > 0)
+    #expect(try style.categorical(count: 3) != classic.categorical(count: 3))
+    #expect(ChartTheme.contrast(style.label, style.background) >= 4.5)
+    for profile in try ChartProfile.catalog() {
+        for role in try style.palette(for: ChartPlan(.example(profile.id))).keys {
+            let top = try style.gradientStart(role)
+            switch role {
+            case .area, .categorical: #expect(top != nil)
+            default: #expect(top == nil, "\(role)")
+            }
+            if role.isQuantitative { #expect(try style.color(role) == classic.color(role)) }
+        }
+    }
+    // Letters on a fill are readable at both of its ends.
+    for role in [ColorRole.area] + (0..<3).map(ColorRole.categorical) {
+        let text = try style.color(.contrast(on: role)), top = try #require(try style.gradientStart(role))
+        #expect(try ChartTheme.contrast(text, style.color(role)) >= 3 && ChartTheme.contrast(text, top) >= 3, "\(context) \(role)")
+    }
+}
+
 /// Every token of the style binding, taken out of the theme one at a time. No colour, width or typography gets a substitute.
 @Test func missingTokensAreRefused() throws {
     let map = try DiagramProfile.v1.styleBindings()

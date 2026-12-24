@@ -21,17 +21,24 @@ let appleTargets: [Target] = [
     .target(name: "ChartGraphicsSwiftUI", dependencies: [
         "ChartGraphicsCore", "ChartGraphicsStyles",
         .product(name: "DesignTokens", package: "Swift-Styles"),
+        .product(name: "DesignTokensCore", package: "Swift-Styles"),
         .product(name: "DocumentStyleTokens", package: "Swift-Styles"),
         .product(name: "Typography", package: "Swift-Typography"),
         .product(name: "Fonts", package: "Swift-Fonts"),
         .product(name: "ColorKit", package: "Swift-Color"),
     ]),
     .target(name: "ChartGraphicsExport", dependencies: ["ChartGraphicsSwiftUI"]),
-    .target(name: "ChartGraphicsGallery", dependencies: ["ChartGraphicsCore", "ChartGraphicsStyles", "ChartGraphicsSwiftUI"]),
+    // The rounded style needs Inter. An app that uses it links this pack itself.
+    .target(name: "ChartGraphicsGallery", dependencies: [
+        "ChartGraphicsCore", "ChartGraphicsStyles", "ChartGraphicsSwiftUI",
+        .product(name: "DesignTokensCore", package: "Swift-Styles"),
+        .product(name: "FontPackSans", package: "Swift-Fonts"),
+    ]),
     .executableTarget(name: "chart-gallery", dependencies: ["ChartGraphicsCore", "ChartGraphicsStyles", "ChartGraphicsSwiftUI", "ChartGraphicsExport", "ChartGraphicsGallery"]),
     .testTarget(name: "ChartGraphicsAppleTests", dependencies: [
         "ChartGraphicsCore", "ChartGraphicsStyles", "ChartGraphicsSwiftUI", "ChartGraphicsExport", "ChartGraphicsGallery",
         .product(name: "DesignTokens", package: "Swift-Styles"),
+        .product(name: "DesignTokensCore", package: "Swift-Styles"),
         .product(name: "DocumentStyleTokens", package: "Swift-Styles"),
     ]),
 ]
@@ -51,7 +58,7 @@ let package = Package(
     ] + appleProducts,
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-Styles.git",
-                 "0.2.0"..<"1.0.0", traits: styleTraits),
+                 "0.2.1"..<"1.0.0", traits: styleTraits),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
     ] + appleDependencies,
     targets: [

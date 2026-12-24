@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Check every local fixture without a sibling checkout. Add --schemas for jsonschema.
+"""Check every local fixture without a sibling checkout. Add --schemas for jsonschema,
+--style-tag to compare the Swift-Styles tag with the style revision (needs network).
 
 --write regenerates the bundled contract resource from Contracts/CG*.json."""
 from collections import Counter
 import json
 from pathlib import Path
+import re
+import subprocess
 import sys
 
 root = Path(__file__).resolve().parents[1]
@@ -37,11 +40,18 @@ if "--write" in sys.argv:
     bundle.write_text(text, encoding="utf-8")
 require(bundle.read_text(encoding="utf-8") == text, "Contracts.json is stale, run with --write")
 
-# The render key names the style revision that Package.swift pins.
+# The render key names the commit of the Swift-Styles version that Package.swift requires.
 theme = (root / "Sources/ChartGraphicsStyles/ChartTheme.swift").read_text(encoding="utf-8")
 manifest = (root / "Package.swift").read_text(encoding="utf-8")
 revision = theme.split('styleRevision = "')[1].split('"')[0]
-require(f'revision: "{revision}"' in manifest, "style revision differs from Package.swift")
+style = re.search(r'/Swift-Styles\.git",\s*exact: "([0-9.]+)"', manifest)
+require(style, "Package.swift needs one exact version of Swift-Styles")
+if "--style-tag" in sys.argv:
+    tag = f"refs/tags/{style[1]}"
+    listed = subprocess.run(["git", "ls-remote", "https://github.com/ThorFuchs/Swift-Styles.git", tag, tag + "^{}"],
+                            check=True, capture_output=True, text=True).stdout.split()
+    # An annotated tag lists itself first and its commit last.
+    require(listed and listed[-2] == revision, f"Swift-Styles {style[1]} is not the style revision {revision}")
 
 for p in profiles:
     key = p["id"]

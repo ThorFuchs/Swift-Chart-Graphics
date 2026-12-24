@@ -172,11 +172,27 @@ private let columns = "keyed-measures/bar/vertical-category-column"
     keys.append(try ChartScene(plan: plan, appearance: standard).renderKey(size: size, output: "png@1"))
     keys.append(try ChartScene(plan: plan, appearance: standard).renderKey(size: CGSize(width: 481, height: 270), output: "pdf"))
     keys.append(try ChartScene(plan: plan, appearance: GalleryStyles.appearance(.midnight)).renderKey(size: size, output: "pdf"))
+    let plain = try ChartAppearance(theme: ChartTheme(profile: .v1, context: .standard, scales: nil))
+    keys.append(try ChartScene(plan: plan, appearance: plain).renderKey(size: size, output: "pdf"))
     keys.append(try ChartScene(plan: plan, appearance: standard, options: ChartOptions(redundancyKeys: true)).renderKey(size: size, output: "pdf"))
     var request = try ChartRequest.example(columns)
     request.parameters = ["grid": .bool(false)]
     keys.append(try ChartScene(plan: ChartPlan(request), appearance: standard).renderKey(size: size, output: "pdf"))
     #expect(Set(keys).count == keys.count)
+}
+
+/// A gap in a matrix has its own colour on screen and in the PDF, in every theme. Without chart scales only the heatmap is refused.
+@MainActor @Test(arguments: ChartTheme.Context.allCases) func gapsAndZeroLookDifferent(_ context: ChartTheme.Context) throws {
+    let heatmap = "indexed-grids/heatmap-records/categorical-heatmap"
+    let appearance = try GalleryStyles.appearance(context), theme = appearance.theme
+    let plan = try ChartPlan(.example(heatmap))
+    let scene = try ChartScene(plan: plan, appearance: appearance)
+    #expect(plan.colorRoles.contains { $0.isQuantitative })
+    #expect(try theme.color(.missing) != theme.color(.sequential(0)) && theme.color(.missing) != theme.color(.diverging(0)))
+    #expect(try !ChartExport.pdf(scene, size: CGSize(width: 480, height: 270)).isEmpty)
+    let plain = try ChartAppearance(theme: ChartTheme(profile: .v1, context: context, scales: nil))
+    #expect(throws: ChartThemeError.self) { _ = try ChartScene(plan: plan, appearance: plain) }
+    #expect(throws: Never.self) { _ = try ChartScene(plan: ChartPlan(.example(columns)), appearance: plain) }
 }
 
 @MainActor @Test(arguments: selectors()) func assistiveDescription(_ selector: String) throws {

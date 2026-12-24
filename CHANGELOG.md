@@ -6,6 +6,7 @@
 - The grid choropleth and the tile grid map take an optional context field `regions`. A region that is missing or not declared is then an error.
 - `ChartPlan.numberFormat` says how the numbers of a plan are written. The audio graph uses it too.
 - `chart-gallery measure FILE` measures time and memory of large inputs.
+- The colours for quantities, missing values and help lines come from `ChartScaleProfile.v1` in Swift-Styles. Their values are the same. `ChartTheme.scales` replaces `muted`, `missing`, `sequentialPalette` and `divergingPalette`. `ChartThemeError.unsupportedStyle` replaces `invalidScale`.
 
 ## 0.1.0
 

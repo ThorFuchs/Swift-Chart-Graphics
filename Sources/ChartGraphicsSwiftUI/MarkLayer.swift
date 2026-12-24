@@ -3,15 +3,6 @@ import ChartGraphicsCore
 import Charts
 import SwiftUI
 
-extension ColorRole {
-    var isQuantitative: Bool {
-        switch self {
-        case .sequential, .diverging: true
-        default: false
-        }
-    }
-}
-
 extension Extent {
     var dimension: MarkDimension {
         switch self {

@@ -11,7 +11,8 @@ public enum ChartThemeError: Error, Equatable, Sendable {
     case incompletePalette
     case paletteOverflow(requested: Int, available: Int)
     case unverifiedFace(String)
-    case invalidScale(String)
+    /// The style has no colour for this role, because it was made without chart scales.
+    case unsupportedStyle(role: String)
     case missingAsset(String)
 }
 
@@ -32,28 +33,24 @@ public struct ChartTheme: Sendable {
     public let label: ChartRGB
     public let stroke: ChartRGB
     public let areaFill: ChartRGB
-    /// Theme tokens that `StyleBindings` does not bind yet, read by their explicit path.
-    public let muted: ChartRGB
-    public let missing: ChartRGB
+    /// Swift-Styles' colours for quantities, missing values and help lines, or `nil`.
+    public let scales: ChartScales?
     public let strokeWidthPoints: Double
     private let colors: [ChartRGB]
-    private let sequential: ColorGradient
-    private let diverging: ColorGradient
 
     /// The Swift-Styles revision the evidence was drawn with, the lower bound in `Package.swift`.
     /// A host may resolve a newer version. The render key also holds the resolved colours and faces, so it
     /// changes with them.
-    public static let styleRevision = "97ef93e4a77dd6d27c8fa0210e838748645e915f"
-    /// Swift-Color palettes behind the quantitative scales. A theme context never changes them.
-    public static let sequentialPalette = "sequential.teal"
-    public static let divergingPalette = "diverging.blue-orange"
+    public static let styleRevision = "f7f3737dbfbd3ca67d6237e6982b7d5fcd089fc2"
 
-    public init(profile: DiagramProfile, context: Context) throws {
-        try self.init(profile: profile, context: context, bindings: profile.styleBindings(), resolver: profile.resolver(), palettes: .bundled())
+    /// `scales` names the binding for quantities, missing values and help lines. With `nil`, help lines and notes have
+    /// the label colour, and a chart that colours quantities or missing values is refused before it is drawn.
+    public init(profile: DiagramProfile, context: Context, scales: ChartScaleProfile? = .v1) throws {
+        try self.init(profile: profile, context: context, bindings: profile.styleBindings(), resolver: profile.resolver(), scales: scales?.binding())
     }
 
     /// The parts of a style one by one, so tests can leave some out.
-    init(profile: DiagramProfile, context: Context, bindings map: StyleBindings, resolver: DTCGResolver, palettes: PaletteCatalog) throws {
+    init(profile: DiagramProfile, context: Context, bindings map: StyleBindings, resolver: DTCGResolver, scales binding: ChartScaleBinding?) throws {
         let tokens = try resolver.resolveStrict(context: context.modifiers)
         func color(_ role: String) throws -> ChartRGB {
             guard let path = map.roleBindings[role], let value = tokens.color(path) else {
@@ -78,14 +75,7 @@ public struct ChartTheme: Sendable {
         self.label = try color("labelColor")
         self.stroke = try color("stroke")
         self.areaFill = try color("areaFill")
-        func token(_ path: TokenPath) throws -> ChartRGB {
-            guard let value = tokens.color(path) else { throw ChartThemeError.invalidRole(path.description) }
-            return value
-        }
-        self.muted = try token("semantic.color.muted")
-        self.missing = try token("semantic.color.missing")
-        self.sequential = try Self.gradient(Self.sequentialPalette, .sequential, palettes)
-        self.diverging = try Self.gradient(Self.divergingPalette, .diverging, palettes)
+        self.scales = try binding?.scales(for: profile, context: context.modifiers)
         self.strokeWidthPoints = px * 72 / 96
         self.colors = resolved
     }
@@ -97,35 +87,22 @@ public struct ChartTheme: Sendable {
         return Array(colors.prefix(count))
     }
 
-    private static func gradient(_ id: String, _ kind: ColorPalette.Kind, _ palettes: PaletteCatalog) throws -> ColorGradient {
-        let palette = try palettes.palette(id)
-        let values = try palette.values(in: ColorCatalog.bundled()).compactMap(\.srgb)
-        guard palette.kind == kind, values.count == palette.members.count, values.count >= 2,
-              kind != .diverging || palette.centerIndex == values.count / 2 else { throw ChartThemeError.invalidScale(id) }
-        return try ColorGradient(stops: values.enumerated().map {
-            .init(ColorKit.Color($1), at: Double($0) / Double(values.count - 1))
-        })
-    }
-
-    private static func sample(_ gradient: ColorGradient, _ position: Double) throws -> ChartRGB {
-        // Straight lines between sRGB colours in OKLab can leave sRGB by rounding only.
-        let color = gradient.sample(at: position).color
-        let c = color.components(in: .srgb).map { min(1, max(0, $0)) }
-        return ChartRGB(red: c[0], green: c[1], blue: c[2])
-    }
-
     /// The colour of one plan role. Unknown slots fail; nothing is repeated or invented.
     public func color(_ role: ColorRole) throws -> ChartRGB {
-        switch role {
+        func chosen() throws -> ChartScales {
+            guard let scales else { throw ChartThemeError.unsupportedStyle(role: "\(role)") }
+            return scales
+        }
+        return switch role {
         case .area: areaFill
         case .label: label
         case .stroke: stroke
         case .background: background
-        case .muted: muted
-        case .missing: missing
+        case .muted: scales?.guideLine ?? label
+        case .missing: try chosen().missing
         case .categorical(let slot): try categorical(count: slot + 1)[slot]
-        case .sequential(let t): try Self.sample(sequential, t)
-        case .diverging(let t): try Self.sample(diverging, (t + 1) / 2)
+        case .sequential(let t): try chosen().sequential(at: t)
+        case .diverging(let t): try chosen().diverging(at: t)
         case .contrast(let fill):
             try Self.contrast(label, color(fill)) >= Self.contrast(background, color(fill)) ? label : background
         }
@@ -140,7 +117,10 @@ public struct ChartTheme: Sendable {
     public func palette(for plan: ChartPlan) throws -> [ColorRole: ChartRGB] {
         _ = try categorical(count: plan.categoricalCount)
         var out: [ColorRole: ChartRGB] = [:]
-        for role in plan.colorRoles.union([.area, .label, .stroke, .background, .muted, .missing]) { out[role] = try color(role) }
+        var roles = plan.colorRoles.union([.area, .label, .stroke, .background])
+        // Notes are written, and dots of a quantity are outlined, in the quiet colour.
+        if !plan.notes.isEmpty || roles.contains(where: \.isQuantitative) { roles.insert(.muted) }
+        for role in roles { out[role] = try color(role) }
         return out
     }
 

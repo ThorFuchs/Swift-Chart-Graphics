@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Swift-Styles is accepted from 0.2.0 up to 1.0.0, because the chart scales are new there. The evidence belongs to 0.2.0.
+- The colours for quantities, missing values and help lines come from `ChartScaleProfile.v1` in Swift-Styles. Their values are the same. `ChartTheme.scales` replaces `muted`, `missing`, `sequentialPalette` and `divergingPalette`. `ChartThemeError.unsupportedStyle` replaces `invalidScale`.
+
 ## 0.2.0
 
 - Swift-Styles is accepted from 0.1.1 up to 1.0.0, no longer in one exact version. On Apple platforms this also holds for Swift-Typography from 0.3.2 and Swift-Fonts from 0.3.1. An app can now use this package together with others that need a newer version. The evidence still belongs to Swift-Styles 0.1.1.

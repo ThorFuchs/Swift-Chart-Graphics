@@ -23,7 +23,7 @@
   },
   "problems": {},
   "input": "a05e3d567c6d16d3a73a2a5f64efd63e4ae77476ef8178bd4325bda5115d491b",
-  "plan": "130214a2b0aa34366ef75016366984e4f812ca31d9f2013b8e966a0d6332a55c",
+  "plan": "6ca9bf3c1c661385cce285fda3da58623e9235e4afb219ba78b0ec39303201e7",
   "contexts": {
     "standard": {
       "baseline": {
@@ -31,8 +31,8 @@
         "sha256": "54334c74ce4f2b999b8d15e0a0333dd205ef1e8ebc2c324f290d84f1968ed333"
       },
       "png": "54334c74ce4f2b999b8d15e0a0333dd205ef1e8ebc2c324f290d84f1968ed333",
-      "pdf": "43f61dd9a56c8fae6665ec9d1604ff821a37a0b71eb598ea8b19fc70e07d042e",
-      "renderKey": "3f23dd6af0dd4de4b68174aabb53642d70bbafc96564c3c4d06a9a8c89f84793",
+      "pdf": "dac01fcd1cdef3adbd50bfe61bda69c5d653ec7c6a73c7a8fa8766cd72b40882",
+      "renderKey": "26f12dd6ceabe1593d2c789235218e953ea4426f8125436358753387e107849b",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -59,8 +59,8 @@
         "sha256": "54334c74ce4f2b999b8d15e0a0333dd205ef1e8ebc2c324f290d84f1968ed333"
       },
       "png": "54334c74ce4f2b999b8d15e0a0333dd205ef1e8ebc2c324f290d84f1968ed333",
-      "pdf": "c660ce2b4a5d40c86c2716383d39909d3f3a526bc13d7a4f995b2439cb84a95f",
-      "renderKey": "450e7c37f63cba7379a396bef9a819309eff11d380e117c1254bcaa96cc7b6f8",
+      "pdf": "902d93fd3e8f6e172acce6184f57ac00deeda5c2d9ea0e41fed18d439129cd12",
+      "renderKey": "88d2a40401d5bf4cae98934e08751ac8b20a49c3deee09694f9eb5d37364e05b",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -87,8 +87,8 @@
         "sha256": "c2041f9ee99c80e6ff131f0d678cf3c879063b9c720aed4c8ef8760b19844b00"
       },
       "png": "c2041f9ee99c80e6ff131f0d678cf3c879063b9c720aed4c8ef8760b19844b00",
-      "pdf": "ed9535f7d2570acb340bfa84f2142192a28adc02d4cb857fe5d5f16b1c4e0bb5",
-      "renderKey": "76dd2fd7d0038119e88c4a535079111c74fea88418b7b822cd290727173db7f5",
+      "pdf": "2b473ee470e69981723aa9e42c5c1900ea0fae3e0e18a96d274f2b0196267e45",
+      "renderKey": "a4cf28966491f4e610bc40ed47a6a7749dc06ef829043ba797cdb5b1fde8ef07",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -149,9 +149,9 @@
   "diagnostics": [],
   "limits": [],
   "source": {
-    "commit": "6a5c0cef270b1c3b82420a7c962d55fbfb4cae92",
-    "sources": "6ce65e8dda433ffe709c3957260b92329f07ebce5ec80c17d6d7f8c3e380bef3",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51537184984",
+    "commit": "09955692a23f38834307feadbf665d4a10f62a30",
+    "sources": "974e31f597ab759c3fa2ee6a2d2e19bd2bc212f374ec9eff5cce0197c4e024f9",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51523244163",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

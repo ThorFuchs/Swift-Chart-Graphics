@@ -12,7 +12,7 @@ Development baseline for Swift 6.4, macOS 15+ and iOS 18+. Use one semantic plan
 | ChartGraphicsExport | Static projection through ImageRenderer into a PDF context. Export fidelity needs separate verification. |
 | ChartGraphicsGallery | Offline gallery of every registered profile. Also material for tests and evidence. |
 
-One `ChartPlan` type carries all profiles. It holds panels with explicit axes and ticks, twelve kinds of typed layer, a legend, notes, diagnostics, accessible items and the data table. Each profile has a planner in `Sources/ChartGraphicsCore/Recipes`, and one renderer draws every plan. There is no universal dictionary after planning and there are no 134 renderers. Validation is portable. Resolve the appearance once per revision outside repeated view evaluation. Apple view construction and PDF drawing use the main actor.
+One `ChartPlan` type carries all profiles. It holds panels with explicit axes and ticks, twelve kinds of typed layer, a legend, notes, diagnostics, accessible items and the data table. Each profile has a planner in `Sources/ChartGraphicsCore/Recipes`, and one renderer draws every plan. There is no universal dictionary after planning and there is no renderer per profile. Validation is portable. Resolve the appearance once per revision outside repeated view evaluation. Apple view construction and PDF drawing use the main actor.
 
 ## Input and ownership
 

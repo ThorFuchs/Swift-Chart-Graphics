@@ -1,13 +1,13 @@
 {
   "counts": {
-    "qualified": 134,
+    "qualified": 137,
     "preview": 0,
     "planned": 0
   },
   "failures": {},
-  "commit": "6a5c0cef270b1c3b82420a7c962d55fbfb4cae92",
-  "sources": "6ce65e8dda433ffe709c3957260b92329f07ebce5ec80c17d6d7f8c3e380bef3",
-  "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51537184984",
+  "commit": "09955692a23f38834307feadbf665d4a10f62a30",
+  "sources": "974e31f597ab759c3fa2ee6a2d2e19bd2bc212f374ec9eff5cce0197c4e024f9",
+  "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51523244163",
   "systems": {
     "macOS": "Version 27.0.1 (Build 26A434)",
     "iOS simulator": "Version 27.2 (Build 24B8117)"
@@ -47,10 +47,10 @@
     ]
   },
   "pdfMilliseconds": {
-    "median": 12.9,
-    "largest": 222.8
+    "median": 12.7,
+    "largest": 246.5
   },
-  "peakMemoryMegabytes": 110.8,
+  "peakMemoryMegabytes": 111.0,
   "review": {
     "by": "Claude, from the pictures at 480 × 270 px",
     "kind": "model",
@@ -733,6 +733,21 @@
     },
     {
       "selector": "fields/vector-field/vector-field",
+      "state": "qualified",
+      "failed": []
+    },
+    {
+      "selector": "trees/hierarchy-layout/radial-hierarchy",
+      "state": "qualified",
+      "failed": []
+    },
+    {
+      "selector": "keyed-measures/gauge/bounded-value-gauge",
+      "state": "qualified",
+      "failed": []
+    },
+    {
+      "selector": "keyed-measures/gauge/concentric-progress-rings",
       "state": "qualified",
       "failed": []
     }

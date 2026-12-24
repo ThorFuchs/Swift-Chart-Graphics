@@ -1170,6 +1170,33 @@
     "midnight.png": "dcd161f85cb3880278ec26091b8c94e1919e8ccf90e2dd3c18aee6741cf0e531",
     "standard.png": "90306f90e8a5eaaee94438ae91d785e638ab8b8bcce9f3465bdedfaccac45d5f"
    }
+  },
+  "trees/hierarchy-layout/radial-hierarchy": {
+   "limits": [],
+   "images": {
+    "editorial.png": "db4841d75ce174246abf6010a9ed392d17b8f4b0361cd6be6ef1c86a7bf1ec02",
+    "midnight.png": "e5353bcd8a4e6abd7539e69160a8c77ee448b99f43722ecc4f5af931cc14056f",
+    "standard.png": "db4841d75ce174246abf6010a9ed392d17b8f4b0361cd6be6ef1c86a7bf1ec02"
+   },
+   "date": "2026-12-24"
+  },
+  "keyed-measures/gauge/bounded-value-gauge": {
+   "limits": [],
+   "images": {
+    "editorial.png": "8400c44713ea1a05b2ae6bb96f829da5cdbcb1df929375f4bf4dff0cf7db5923",
+    "midnight.png": "75a0ede9abd5573b97f8f255e503823721f36198865f937920e5c58e4db59540",
+    "standard.png": "8400c44713ea1a05b2ae6bb96f829da5cdbcb1df929375f4bf4dff0cf7db5923"
+   },
+   "date": "2026-12-24"
+  },
+  "keyed-measures/gauge/concentric-progress-rings": {
+   "limits": [],
+   "images": {
+    "editorial.png": "58ef95d217ccee55b89e02aca847dd9b0059d54c58422edce313a227323b77a7",
+    "midnight.png": "0ffc1dbdd7f1dc687f0d59cbc70d49e381b1b2a01b7afbfd1483590c745e8300",
+    "standard.png": "58ef95d217ccee55b89e02aca847dd9b0059d54c58422edce313a227323b77a7"
+   },
+   "date": "2026-12-24"
   }
  }
 }

@@ -9,7 +9,7 @@
   "The test process on macOS 27.0.1 draws 18 profiles up to half a point away from macOS 27.3. They have a second reviewed baseline; the cause is not known.",
   "No colour vision review of the palettes.",
   "The contexts standard and editorial of diagram-v1 have the same values, so their pictures are equal. Only midnight looks different.",
-  "No person has approved the pictures yet."
+  "A person approved the pictures in light and dark on an overview page. That leaves out the pictures with letters, the rounded look and the waterfall, whose connecting lines came later."
  ],
  "profiles": {
   "keyed-measures/bar/diverging-bar": {
@@ -19,6 +19,10 @@
     "keys.png": "de2d499a283a53ebd719a55af8568bba70bc1ee9e6246a8179b6feed91f48ee3",
     "midnight.png": "32606a2cab3d19e7d358def98e619639452b4041996e7e7ff5a4fe2ba5f504e1",
     "standard.png": "15a3646cd8e64caea54de508a8cbb43327584afb9a695e051e51a92bceaad378"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/bar/diverging-stacked-bar": {
@@ -28,6 +32,10 @@
     "keys.png": "5819a50dcadfa4f81397dc75e918683e11658141b10dfaeeef26b8fa940f8b36",
     "midnight.png": "c26a6eaba36fe6c8f199dfabb255afe5bd129fcb411e877a33d930fe1451929a",
     "standard.png": "f1680eb9041f770440b455fe891da24026cc7a523f4ce302faf5405d6af5e569"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/bar/faceted-category-column": {
@@ -36,6 +44,10 @@
     "editorial.png": "e38a61c9557eafdf859b822055d25adb73eca2f2a896c7c32bb50ced3f5d7ea6",
     "midnight.png": "02db99137ac57c26404834131938fafab07da94816a118cb01612209d1acbc31",
     "standard.png": "e38a61c9557eafdf859b822055d25adb73eca2f2a896c7c32bb50ced3f5d7ea6"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/bar/grouped-column": {
@@ -45,6 +57,10 @@
     "keys.png": "403d4dc0f6372eecc370690af5e79b8634c3f6cbabd66f5ccff2f14d54f01bc7",
     "midnight.png": "6fe8362aef24136eda35634565d6977da496c2af77cf0b0a6d9264d78e775203",
     "standard.png": "f0f6b591466565669cfbfd29fef7f3b5c51aebfa90e0f4da47d6c557b56baeda"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/bar/horizontal-ranked-bar": {
@@ -56,6 +72,10 @@
     "midnight.png": "ba1e8e7e18fb78e6b97014fe8b2f6a50b98b26a03ff46faa2b2b69e3dcceaf03",
     "standard.macOS-27.0.png": "58669a1dbbc8a96d1d8bbdcc8aac023ce369f70f2e569ba2eee8d6cae72637a2",
     "standard.png": "846fe6dc49991a5afb075cf2fc7983995f8542b749933b865d7eba60ee6b8ddb"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/bar/horizontal-stacked-composition": {
@@ -65,6 +85,10 @@
     "keys.png": "1f4e2e3b41f0eacc2dc67da47a6f75ee9b923aeef6a90fb5c66c86f4f85d0ab5",
     "midnight.png": "f0f8e5ac346450583a6b8c7474cb9ccb015c0b2c990416f0b1e2f2c8c935a80e",
     "standard.png": "e58b2fabd412b4b4024e72bbca4db54e713c6a5f60cc460de3a930e7e9678904"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/bar/horizontal-stacked-proportion": {
@@ -74,6 +98,10 @@
     "keys.png": "29028aa0249e4361f090e09581a149e03db2b908c941c1406cf30a134dabadfd",
     "midnight.png": "b1128837f34278f00486f424842be84a3468b3fc816b9843e2f9308c55e88541",
     "standard.png": "deffe5f6361a158db83e1c6235e93eee9264474a2ba89d2cbe91e87469b66a54"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/bar/overlapping-category-bars": {
@@ -83,6 +111,10 @@
     "keys.png": "38a1e0d4c65e07fc2a05a31b464ffd21429d98f53f81f37dc0f672e1cb79beec",
     "midnight.png": "c3529f2389f88930e187624eb9041279fa7fb5529e3e60f96a0528ed416e1e82",
     "standard.png": "8e501be8cabda7dcc860bf738acdf183697d413a3c6f5d7e189f7785d288009e"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/bar/pictorial-magnitude-bar": {
@@ -91,6 +123,10 @@
     "editorial.png": "d0039a681180145553bce1c0d530054967e259758fe70cd422db79992343020e",
     "midnight.png": "2b919c30eae7ad0d963750270c09a16014a4f8f890d9962dd1231ef78a43f840",
     "standard.png": "d0039a681180145553bce1c0d530054967e259758fe70cd422db79992343020e"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/bar/population-pyramid": {
@@ -100,6 +136,10 @@
     "keys.png": "11d7f7ad7352c5fd7198a90a26af9bcd63ae9b64e458f24404df614cd4c87f47",
     "midnight.png": "312321b1719d73f2c0c4c8302f8bf8edfc3aa3150bde3b723a0ea06dfab01f6f",
     "standard.png": "d27d77fee8859c7d99cbe93b3477fa33a7bc579bce2fd7633f25c76535990c7b"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/bar/stacked-absolute-column": {
@@ -109,6 +149,10 @@
     "keys.png": "fc31b137b6d2f973fe64c68b87e4141721e6ab32cb700d7637631cb13ab1a9b4",
     "midnight.png": "316e82de193f4739386f432740070cb855e83e7ea6ed3372fb30d1fcc84c91a5",
     "standard.png": "d78b5c44edda188c5ec76cf8c8df61fe81be5d789046bafbd75ae73aa57e32a8"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/bar/stacked-proportion-column": {
@@ -122,6 +166,10 @@
     "midnight.png": "2c9c046ffcea47a439c92f5517989615d7077f737ae23e9d9c8ef58ff16e3512",
     "standard.macOS-27.0.png": "1688a7a7c1d3637a3bc898f0e68e8abbc7136bb1f768c70fb243405d4cc72cfc",
     "standard.png": "82062c1e892db6509bc196891211106e6748bef60e4381f7ae6b7e9d12972ed6"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/bar/vertical-category-column": {
@@ -130,6 +178,10 @@
     "editorial.png": "f2eb91dc66e57d0451ae1963032e853ca23002ea84ddec2d53c4dc95f83cda5a",
     "midnight.png": "f892ff37608fbe9259c18ad0317131ace0e970abb62457d9fecdd18b9e1db54f",
     "standard.png": "f2eb91dc66e57d0451ae1963032e853ca23002ea84ddec2d53c4dc95f83cda5a"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/bullet/target-bullet": {
@@ -138,6 +190,10 @@
     "editorial.png": "b73f11cee5a9783c187e2ef432b634944932910b9bf12cae16524b91efa9d7d7",
     "midnight.png": "147192aa39f8d4a5863a18b323c278c486f48ff84a746cfbd878f75c8597acfb",
     "standard.png": "b73f11cee5a9783c187e2ef432b634944932910b9bf12cae16524b91efa9d7d7"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/composition/concentric-ring-composition": {
@@ -151,6 +207,10 @@
     "midnight.png": "859ecc7fcd7e9413dffc56d3f40bac9a008511aa81e4b8bc555544b5a73588a1",
     "standard.macOS-27.0.png": "a1c090046efd8d65683cfe1bb08343bcc457239d2207bf311b7f1ac22cea378d",
     "standard.png": "a0cc67f1a607e20b40770b4230a8280f6424c4fc2d6f30b8ec2f887d7c952252"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/composition/radial-part-to-whole": {
@@ -164,6 +224,10 @@
     "midnight.png": "f06537fed4d972790640c073e8645c04499e169924d8de9a67c38a7d2bc4252b",
     "standard.macOS-27.0.png": "4d5ab83e4ded5830b834429bc67d822f02bcf8997a18f93dde63182b3bdfd45d",
     "standard.png": "df6ab6a47efa27903ae799692d956b3a4e470849c078906252e760aed9d1bfe1"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/dot/category-change-arrow": {
@@ -172,6 +236,10 @@
     "editorial.png": "0cf262ef91df7776d4c789c5260ef7e31000b3e886fc25df8dbb2d02be4ccfce",
     "midnight.png": "d9f824a68a6d23a7a93242bbe86ba8aa42de30cf7cec5dab935fedc39a06e72a",
     "standard.png": "0cf262ef91df7776d4c789c5260ef7e31000b3e886fc25df8dbb2d02be4ccfce"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/dot/category-dot": {
@@ -183,6 +251,10 @@
     "midnight.png": "efe58071422fd55bd082d9dbb5b0991fbe2180de04eb683dceb2571e49fa514a",
     "standard.macOS-27.0.png": "3ec436e1ebc90f31b9b79731df8dd6cf8fd224499898a60a92a140dc04ed1fec",
     "standard.png": "5e849e04dbadd7534ae0a331852c391a24077720c9a8affa9c0a085d14acd950"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/dot/category-range-comparison": {
@@ -194,6 +266,10 @@
     "midnight.png": "ef779a940a06eafa277d7c52a9edcd6b15012de397c48cad7f06098ca0af4018",
     "standard.macOS-27.0.png": "6173ee187cef62b2bf760cf01250e617fc6200bbd71eb992412832c0b4a31f01",
     "standard.png": "491229fb7962f86b053ed466704e9e942a94333986631e8c82d008a8f7d8fddd"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/dot/lollipop-comparison": {
@@ -202,6 +278,10 @@
     "editorial.png": "01edced4412c9c4f79bb5fdc77ded01cc241fe30966e6351e275889bb13b1577",
     "midnight.png": "be5ea42c95c1b83aa197d83bd91e0adb86ae4ee40c2296300eee0efa86107fec",
     "standard.png": "01edced4412c9c4f79bb5fdc77ded01cc241fe30966e6351e275889bb13b1577"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/dot/point-interval-estimate": {
@@ -210,6 +290,10 @@
     "editorial.png": "e7b4bc220de084f460f30a21a58f97d8e4536fe4c71c67343a61f0d68550c3bf",
     "midnight.png": "6f22b9731007691c60ec3def1d7228e07b7ff06fcb05473e3385dac7dbada802",
     "standard.png": "e7b4bc220de084f460f30a21a58f97d8e4536fe4c71c67343a61f0d68550c3bf"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/marimekko/marimekko": {
@@ -223,6 +307,10 @@
     "midnight.png": "20c146b4adc47338c9c5bc7774000616c3f6e8109eff17aec190b66381d468b1",
     "standard.macOS-27.0.png": "17d407e50842a0f1cc7eccf38f246cb71d6a00841602c6704dbef24167a03347",
     "standard.png": "0fc23ad3612c0d64dd9647b9743aa04bc329dd66371282728c473a8d0a57e8e9"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/polar-area/directional-frequency-rose": {
@@ -231,6 +319,10 @@
     "editorial.png": "406459362955b9942a1ff2676c2c93e146f0e7b6ec678bb194c5a46776b9f136",
     "midnight.png": "c669b0a36b5ae658f7b4d5a87b8fc8e3a5411b8207d6e7448a392b98e2991c92",
     "standard.png": "406459362955b9942a1ff2676c2c93e146f0e7b6ec678bb194c5a46776b9f136"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/polar-area/radial-rose-area": {
@@ -239,6 +331,10 @@
     "editorial.png": "1440b1b9cff3468e5048ce0154727aad383de2db7a9876023f9e6db732c56a50",
     "midnight.png": "1574d746cea21386171ff646b91afcba309e6a643f506fbcf24b7593c2868484",
     "standard.png": "1440b1b9cff3468e5048ce0154727aad383de2db7a9876023f9e6db732c56a50"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/seat-layout/prepared-semicircular-seat-map": {
@@ -248,6 +344,10 @@
     "keys.png": "40b4da957e84241fa1f4ba2be98466addcd2f14a4813264c8689a08d131ebaa8",
     "midnight.png": "8976476f0fc0afcecec889b2d41a925d95778c1471677c2d7f93e3155474b8b5",
     "standard.png": "cb897a531730405e093253f3ad130c660f9e4875c24a658eba182e61b8169db0"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/unit/isotype-unit": {
@@ -256,6 +356,10 @@
     "editorial.png": "6da5b968bb61f35ecb7e9bce93d12ca74f6e505194c8bba9ede6c1ba96cccb7b",
     "midnight.png": "dd234cb29de5af30131479344ace98c99e07f9523306f88d2feb43e32184defd",
     "standard.png": "6da5b968bb61f35ecb7e9bce93d12ca74f6e505194c8bba9ede6c1ba96cccb7b"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/unit/waffle-composition": {
@@ -265,6 +369,10 @@
     "keys.png": "6adf5feacae5db334dcc99bb01f0020591dacfe153ffb7c26e9e01d31a54d190",
     "midnight.png": "fa1b363c0b612e6fd130c42cf8d58f20013ba19ce4c3610cabc0efa37557fd1d",
     "standard.png": "c3ef4fa3c777b62d51821362b022bd9416c1d58954e9a1e919509c70054fc9d2"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "keyed-measures/unit-subset/count-proportion-unit-strip": {
@@ -273,6 +381,10 @@
     "editorial.png": "bc8e60b11c11f1b935eb9ecd04326f9a4f5f43599a83181cff14ff02b48836cc",
     "midnight.png": "8d3e615d3cb5a50478cab62cdebb102e67c6420d8ef0501d942f20d0468dea77",
     "standard.png": "bc8e60b11c11f1b935eb9ecd04326f9a4f5f43599a83181cff14ff02b48836cc"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/box/grouped-sample-boxplot": {
@@ -281,6 +393,10 @@
     "editorial.png": "fb37b76f2b00da91d33f508accbf03d33f0377fe73f5be0012cbb0aec7b9ee71",
     "midnight.png": "cf0ed84fc6af3b0af948cbb507b467878aaed3f22a4fcbf3f4417fca0ed542f3",
     "standard.png": "fb37b76f2b00da91d33f508accbf03d33f0377fe73f5be0012cbb0aec7b9ee71"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/box/prepared-boxplot": {
@@ -289,6 +405,10 @@
     "editorial.png": "4399cea8f80f907850a91f6f1919d87a58ff5190ac40944f2b70f6e154b806a9",
     "midnight.png": "b828a1a3b00c86773a2175ecad78dfe61ed52de2d3e222225d1a07f4d472b1f3",
     "standard.png": "4399cea8f80f907850a91f6f1919d87a58ff5190ac40944f2b70f6e154b806a9"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/density/overlapping-density-curves": {
@@ -297,6 +417,10 @@
     "editorial.png": "46f374c7a7f59b1bbf1198ab903c823a379eb2dee291a3c1c08d546cbd7d73d8",
     "midnight.png": "1462eb741ac3528d5a796e84926ba32126f04a57aeef6b25101cc6a9307b714e",
     "standard.png": "46f374c7a7f59b1bbf1198ab903c823a379eb2dee291a3c1c08d546cbd7d73d8"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/density/ridgeline-density": {
@@ -305,6 +429,10 @@
     "editorial.png": "3d03f9b759cb03004fa3a64fe2375488e07f1141259287c791e72c013f4806c2",
     "midnight.png": "688ac79d58c35cfd95ea46c4e78755ba287f8568cdc20037c53d9cfb8f8b2a0a",
     "standard.png": "3d03f9b759cb03004fa3a64fe2375488e07f1141259287c791e72c013f4806c2"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/density/violin-density": {
@@ -313,6 +441,10 @@
     "editorial.png": "fa0bceb62746f6384b83dc4b7fa03a3de5c9c29805d74a7c48fe2ac9df090fff",
     "midnight.png": "0106a67c93f2cd640203866eae0c7f4d999ffc80aedfe464937bb06720d19e6e",
     "standard.png": "fa0bceb62746f6384b83dc4b7fa03a3de5c9c29805d74a7c48fe2ac9df090fff"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/directional/directional-frequency-rose": {
@@ -321,6 +453,10 @@
     "editorial.png": "7dfd45ffdd2ec08344c61c34bfcb881cf0f349e71df2fa62d5f694bc8ffe531d",
     "midnight.png": "0da77076eebadb9daee7796fe91a1dd765e1ffd4a8b81f0d439c176631dc4f81",
     "standard.png": "7dfd45ffdd2ec08344c61c34bfcb881cf0f349e71df2fa62d5f694bc8ffe531d"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/dot/grouped-strip-with-summary": {
@@ -329,6 +465,10 @@
     "editorial.png": "fced1dec8ff9220c0dbd4a66647b34b805ffa18a9701c2576647c84a483979a8",
     "midnight.png": "f8bb8862bb264c0382c14ed9352dd9c2145b2b579e0fa7e7eacc70d1f9049b99",
     "standard.png": "fced1dec8ff9220c0dbd4a66647b34b805ffa18a9701c2576647c84a483979a8"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/dot/ordinal-strip-plot": {
@@ -337,6 +477,10 @@
     "editorial.png": "590be72a37378320d53d6fb28fb59e5aeb9d909d88bd17584d2066a690e32101",
     "midnight.png": "96ff23cee983b454d8b97c7803287035a022f75c02e06a8db35154112840973e",
     "standard.png": "590be72a37378320d53d6fb28fb59e5aeb9d909d88bd17584d2066a690e32101"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/estimate-interval/forest-effect-interval": {
@@ -348,6 +492,10 @@
     "midnight.png": "378b1c56d436f43ef3dd104ea1880266a16b7b5a2fb8ac44ae133d944de35ad9",
     "standard.macOS-27.0.png": "4b4abd3cf2d51d06c50e05443b4fcc4e6fa067fbd78c9aae823c7fad1e8478b9",
     "standard.png": "4e5728bbd378714bc15dd7e5fb7e70abf0cc0cb1ec635bb06c1a6d16840f6405"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/estimate-interval/mean-error-band": {
@@ -356,6 +504,10 @@
     "editorial.png": "b02d1400e5bd47ed4ca2ba40b44da1a8d2edf02e32c80100fd7d1aba800689cc",
     "midnight.png": "333496d19def0d6fad3c998d1e254fbc8d67afce2f00c6af475980a9f2c1f1ae",
     "standard.png": "b02d1400e5bd47ed4ca2ba40b44da1a8d2edf02e32c80100fd7d1aba800689cc"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/estimate-interval/point-interval-estimate": {
@@ -367,6 +519,10 @@
     "midnight.png": "378b1c56d436f43ef3dd104ea1880266a16b7b5a2fb8ac44ae133d944de35ad9",
     "standard.macOS-27.0.png": "4b4abd3cf2d51d06c50e05443b4fcc4e6fa067fbd78c9aae823c7fad1e8478b9",
     "standard.png": "4e5728bbd378714bc15dd7e5fb7e70abf0cc0cb1ec635bb06c1a6d16840f6405"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/histogram/barcode-distribution": {
@@ -375,6 +531,10 @@
     "editorial.png": "3aafe1dbf62b841e79c124de2595526d9eb2761fbe55d16dcb3a599437fa2cc3",
     "midnight.png": "0578ae7a4310709e68a77a8796fd8b161de451fa2853c57f115988ecfbf99696",
     "standard.png": "3aafe1dbf62b841e79c124de2595526d9eb2761fbe55d16dcb3a599437fa2cc3"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/histogram/cumulative-distribution": {
@@ -383,6 +543,10 @@
     "editorial.png": "235060e8563661bc9419486bf3eebff2f77524264fce8aa15ca5aea45b2841e3",
     "midnight.png": "50886f5f4bbf60ff7797f1e47b367a8ddbd82e94bb428700792334a744b49fd1",
     "standard.png": "235060e8563661bc9419486bf3eebff2f77524264fce8aa15ca5aea45b2841e3"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/histogram/empirical-cdf": {
@@ -391,6 +555,10 @@
     "editorial.png": "90bf61aebbba9e6793b1058784ba0d3dabff5e028f87a9e17d1566f104979e23",
     "midnight.png": "832ef7c352cb47fb629872bb4fd0a0514c4c323cb322f4dac09b7c574f1f568f",
     "standard.png": "90bf61aebbba9e6793b1058784ba0d3dabff5e028f87a9e17d1566f104979e23"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/histogram/overlapping-frequency-histogram": {
@@ -400,6 +568,10 @@
     "keys.png": "fb0cf2a6c7ad0ffa6873977e47c06f42bbea51fbc664c4c7b2cbd96b162163a2",
     "midnight.png": "608c9cd4a93db10ea25f659dfe2fa1cf794d01d2c5ed00204c2a9ed556ecfcb5",
     "standard.png": "aa5619a57beabe8938a6561a9c9d5abb6b1632624ab679b002e85dc720cbd750"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/histogram/prebinned-frequency": {
@@ -408,6 +580,10 @@
     "editorial.png": "1c86af23575602d8fac3e51ab613085ac2315bdef422a30516397c33eea470ee",
     "midnight.png": "2b06916cf000789e0549bb8792f095e798aa460a9e3b8cbac55087b938577388",
     "standard.png": "1c86af23575602d8fac3e51ab613085ac2315bdef422a30516397c33eea470ee"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/histogram/relative-frequency-histogram": {
@@ -417,6 +593,10 @@
     "keys.png": "86b875426bef347208ebcc320d8fc745435016b06cd02d9b6b9b1d27a62aae3d",
     "midnight.png": "3e21fbcf0b4254639cbdb4c68644d6b0c2631842692a7aca3b84baeca4c6c46c",
     "standard.png": "ce2232ac8809c3b358d2fe739fdd393fe833497676c5ce2d6183c071b5493282"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/histogram/repeated-histograms": {
@@ -425,6 +605,10 @@
     "editorial.png": "c99173e629a5b86b206a49af1314df5d3005d91c6202179b6197c5e587d07147",
     "midnight.png": "c2f1f812af6326f8b0309328a12869e9c5a5e133e55ba98267a20514103f204d",
     "standard.png": "c99173e629a5b86b206a49af1314df5d3005d91c6202179b6197c5e587d07147"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/histogram/sample-frequency-histogram": {
@@ -433,6 +617,10 @@
     "editorial.png": "b206d0a545f36c1467220f8c9436b7b039f11864430f7a9133b78e47c23c297e",
     "midnight.png": "09a1ee718914b04b7fd2b5edb8cc0a572399f1baed4017d9718422149061278b",
     "standard.png": "b206d0a545f36c1467220f8c9436b7b039f11864430f7a9133b78e47c23c297e"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/histogram/stacked-frequency-histogram": {
@@ -442,6 +630,10 @@
     "keys.png": "a16710c2f2b0a4363686d97f49884c8e196164f9dca36bbf97be11ed66f669d4",
     "midnight.png": "ad821d57376460bd41d00c19291ec96e6ff264cafacd3e5809e7daf19b744f46",
     "standard.png": "d57e8ca2145e423f4e3150f6b7d7f6406dda0fce9e3c658b7b51b66b1cc7e509"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/histogram/variable-width-density-histogram": {
@@ -450,6 +642,10 @@
     "editorial.png": "d45c10507e66f44244e78f46c3ce45cd882661ff9d5f4061ba54b0784c2495a8",
     "midnight.png": "3a5cb51c229d5a1c5601a4248bf9c1bcf585a832ed50945c8f84e0978b1b6a68",
     "standard.png": "d45c10507e66f44244e78f46c3ce45cd882661ff9d5f4061ba54b0784c2495a8"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/model-diagnostic/empirical-theoretical-density": {
@@ -458,6 +654,10 @@
     "editorial.png": "f3b5a5d2bb739ac868871f027bddbfe99832b3f21b2bb5c7d111f2a35ba7496d",
     "midnight.png": "667fc3a719b3a8ad602d26557395dc6dc4014491c0c1273423ce2657c75310fa",
     "standard.png": "f3b5a5d2bb739ac868871f027bddbfe99832b3f21b2bb5c7d111f2a35ba7496d"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/quantile/quantile-quantile": {
@@ -466,6 +666,10 @@
     "editorial.png": "765b4e32fc553b92abb7cbc3b55a934f85e46850daac6723884d2479816d9f6c",
     "midnight.png": "b5f01085975f5e9dd0c066540dad226fb81fb7abd6bd3413cc0a94318b13df1c",
     "standard.png": "765b4e32fc553b92abb7cbc3b55a934f85e46850daac6723884d2479816d9f6c"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/scatter/rectangular-binned-bubble": {
@@ -474,6 +678,10 @@
     "editorial.png": "54334c74ce4f2b999b8d15e0a0333dd205ef1e8ebc2c324f290d84f1968ed333",
     "midnight.png": "c2041f9ee99c80e6ff131f0d678cf3c879063b9c720aed4c8ef8760b19844b00",
     "standard.png": "54334c74ce4f2b999b8d15e0a0333dd205ef1e8ebc2c324f290d84f1968ed333"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "sample-populations/unit/stacked-observation-dots": {
@@ -482,6 +690,10 @@
     "editorial.png": "4d900b096bcf73396b627fb144a86603c9e5d81f8269a2de75b0c945d5775d22",
     "midnight.png": "3c54e9c318556cf576287fbacbc0d06d6f22835b59281c42ab7ef78b64fc4ea4",
     "standard.png": "4d900b096bcf73396b627fb144a86603c9e5d81f8269a2de75b0c945d5775d22"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "multivariate-observations/parallel-coordinates/parallel-coordinate-profile": {
@@ -490,6 +702,10 @@
     "editorial.png": "0910fdacc978bfc8deaf6b01353ac410a67ac29690e07f70921b7d137b5b9601",
     "midnight.png": "006550f2ee6eb36823fdc3851bc1595711dc4b633dc8e6f1a3da7b4dd5088638",
     "standard.png": "0910fdacc978bfc8deaf6b01353ac410a67ac29690e07f70921b7d137b5b9601"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "multivariate-observations/radar/radar-profile": {
@@ -498,6 +714,10 @@
     "editorial.png": "037b5458811531114e3314a7ad8fdcdc829f97373b1f62dc17f96534b59d32e0",
     "midnight.png": "0a357749881389e4e2e6c67ee17e24c4e89341deff189c9555b336ff1cc38e02",
     "standard.png": "037b5458811531114e3314a7ad8fdcdc829f97373b1f62dc17f96534b59d32e0"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "multivariate-observations/scatter/bounded-observation-zones": {
@@ -506,6 +726,10 @@
     "editorial.png": "8af97e92e372afcf6cc946518d76c3b924ae9888cb4c03c299894ddd1737ef9a",
     "midnight.png": "822e1fef1f9a0e402db1a330b1a3a3e026d8724202ab2e7246f752315fe07f4a",
     "standard.png": "8af97e92e372afcf6cc946518d76c3b924ae9888cb4c03c299894ddd1737ef9a"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "multivariate-observations/scatter/diverging-color-scatter": {
@@ -514,6 +738,10 @@
     "editorial.png": "18adbc0f118b87bb99050a6366c1662cfe05767f0b8e5548e265fd2fb12c5dfa",
     "midnight.png": "16fb514b23c56afe14c9a1a8c28193d9ef4cc0dbbac1c3e285781029bc5bcbd8",
     "standard.png": "18adbc0f118b87bb99050a6366c1662cfe05767f0b8e5548e265fd2fb12c5dfa"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "multivariate-observations/scatter/faceted-scatter": {
@@ -522,6 +750,10 @@
     "editorial.png": "eae6120e110345264dd0e61fe479ec1a31dfae6f737c38fd5e379046f94babf4",
     "midnight.png": "2059cebb71b808800ef0fd261b791b42d841d17f41a40af5a3055636cb282c68",
     "standard.png": "eae6120e110345264dd0e61fe479ec1a31dfae6f737c38fd5e379046f94babf4"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "multivariate-observations/scatter/grouped-scatter": {
@@ -530,6 +762,10 @@
     "editorial.png": "9e094763302f69035853c358624b2789cb7e6a1bc9a9636c0a56fb6546a95a30",
     "midnight.png": "d29abbe67faa7ee55c066d6793991dfe8dbb7d596b7b2c86b0db74cb6d610e7d",
     "standard.png": "9e094763302f69035853c358624b2789cb7e6a1bc9a9636c0a56fb6546a95a30"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "multivariate-observations/scatter/image-scatter": {
@@ -538,6 +774,10 @@
     "editorial.png": "36688f15e9f61bccdb1957f08f6bf233082a83dd081bb0553665dc821f7755fc",
     "midnight.png": "cb3f5c958466bb99b8bb1e3f4e84b80fad4a79df89cd77889d16162b8420c88f",
     "standard.png": "36688f15e9f61bccdb1957f08f6bf233082a83dd081bb0553665dc821f7755fc"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "multivariate-observations/scatter/polar-position-scatter": {
@@ -546,6 +786,10 @@
     "editorial.png": "ef97144fd7d98110c35e2a1fa47b293383fff2e4344658b25e32a2ce125085df",
     "midnight.png": "08e5c2dc8438e174db3e4e82ceb42befb29ba0dbfba42de4657681b14ce3bdf3",
     "standard.png": "ef97144fd7d98110c35e2a1fa47b293383fff2e4344658b25e32a2ce125085df"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "multivariate-observations/scatter/proportional-area-bubble": {
@@ -554,6 +798,10 @@
     "editorial.png": "27b20b1072e0e32b8eecbebe053e2177aa3bf61d4c961cd6a04ab49c22ba97bd",
     "midnight.png": "991ddddd86e4329b8952910288c7beb5fbaf60416816993a3dd019a00bcf0fc6",
     "standard.png": "27b20b1072e0e32b8eecbebe053e2177aa3bf61d4c961cd6a04ab49c22ba97bd"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "multivariate-observations/scatter/quadrant-reference-scatter": {
@@ -562,6 +810,10 @@
     "editorial.png": "7b8e13a260fecf8593062dcab98304262a34fe3d2865a37781a9f277bdf98560",
     "midnight.png": "44747f2f632b8831c9928edc3a7edcfa40a544b879970459675d950e3f530a05",
     "standard.png": "7b8e13a260fecf8593062dcab98304262a34fe3d2865a37781a9f277bdf98560"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "multivariate-observations/scatter/text-scatter": {
@@ -570,6 +822,10 @@
     "editorial.png": "fafba30852442f70dd621b2d608e9ac4aec14e53a729b91855752d61821f04a0",
     "midnight.png": "92c3374f4bf961c163c7e2fb1aa2433415cd0e2404b6ff4e4749518cd1c3051c",
     "standard.png": "fafba30852442f70dd621b2d608e9ac4aec14e53a729b91855752d61821f04a0"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "multivariate-observations/scatter/xy-scatter": {
@@ -578,6 +834,10 @@
     "editorial.png": "c22c48f2b74656c9cf03161b33a0213de027e961ef7d670c0d168cdffd5ee83b",
     "midnight.png": "239124d08b1f9b492dae0ceeea10ff71b9e0687c2b84356c60b9b63f78b8eea8",
     "standard.png": "c22c48f2b74656c9cf03161b33a0213de027e961ef7d670c0d168cdffd5ee83b"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "multivariate-observations/ternary/ternary-composition": {
@@ -586,6 +846,10 @@
     "editorial.png": "7960c24272ba3502664db23337f32e24d5f5df9e8243279a56548aeefa2aff2a",
     "midnight.png": "f80727490847154b6d099bb42addb9273923f8853daa30bcdfde28a5b6654cae",
     "standard.png": "7960c24272ba3502664db23337f32e24d5f5df9e8243279a56548aeefa2aff2a"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "multivariate-observations/vector-arrows/paired-displacement-arrows": {
@@ -594,6 +858,10 @@
     "editorial.png": "7bd9a4cc606399385f9b8d94a0fd71184b2a3387bf9ffeebd9615181c953b855",
     "midnight.png": "9d6bd6c9b1f20ee45332af99c6f96cd047d65520d1580bc60b6ff49af4bdcae5",
     "standard.png": "7bd9a4cc606399385f9b8d94a0fd71184b2a3387bf9ffeebd9615181c953b855"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/area/centered-streamgraph": {
@@ -603,6 +871,10 @@
     "keys.png": "9dca2b31a1f44af24cd674c9b41f76ae9f38b50747b9946d555cf2ca21a67f88",
     "midnight.png": "da360611e1e5f1ceb2230736957c3029230a88e6118f321763ffe0fb9061fed5",
     "standard.png": "c712bfbac27f1209e05c514c9b1f8b14360921a3ec81f6aef5d3d741c70c08b0"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/area/faceted-area-series": {
@@ -611,6 +883,10 @@
     "editorial.png": "b9b262155a41cfcc0175ea3ffb174eab2db87744c1b9d020691e3c5547af15d7",
     "midnight.png": "db4c1aac58229dd62635021560876f74f55c39bb5eb40ae2699089919c341a1e",
     "standard.png": "b9b262155a41cfcc0175ea3ffb174eab2db87744c1b9d020691e3c5547af15d7"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/area/gapped-area": {
@@ -619,6 +895,10 @@
     "editorial.png": "5ed0fc42962e9914634cae24cb45358a749bd862c846932f850512248e6794bc",
     "midnight.png": "f7100a8e5463cf6b31f9b9de5d059ae5b3e602019d56857174797173cb481ddc",
     "standard.png": "5ed0fc42962e9914634cae24cb45358a749bd862c846932f850512248e6794bc"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/area/overlapping-area-series": {
@@ -627,6 +907,10 @@
     "editorial.png": "c9c3ed0386103a6f32507379ad73ca7a3a72fa87601f119d42551cf269274ab0",
     "midnight.png": "c31f42cbed4ccb32af3e284f3ba2e6ad923bc2f1368f098561c729b2fdc2c061",
     "standard.png": "c9c3ed0386103a6f32507379ad73ca7a3a72fa87601f119d42551cf269274ab0"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/area/rank-ribbon": {
@@ -636,6 +920,10 @@
     "keys.png": "94901212a62549679a32307c16b5a6a350e955b84ef588ef9d359becf0b4f29c",
     "midnight.png": "43f7ed3613b4adcc2f6f0ea44a990188f453a33ab2d469abdea0ad7c9d56e080",
     "standard.png": "a92c3bfb81bb346ffac07a4b0706e18cfcb054a9db1b7b9297749f71e7128ec6"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/area/stacked-absolute-area": {
@@ -645,6 +933,10 @@
     "keys.png": "9af63c75b613fabac3bf0e73f9fa419293ecc66dc13c0e8170ef69302eda255a",
     "midnight.png": "e045f0db5ee2d68ac4896b8137f89c8320c543b2aaff57f12bc01fac5468e3a8",
     "standard.png": "2dd54e3914107b8e684b1fc534e5804fb6c97f2023b01ca49fb2c9293a4ad5a4"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/area/stacked-proportion-area": {
@@ -658,6 +950,10 @@
     "midnight.png": "a19f4e5a7d31d78d081f4e0bcbb29a2a74fe6cff81c9a2826ffa3f54e67189d4",
     "standard.macOS-27.0.png": "b25681c9569da35a5ad83325f25542fe5b51f4a3140fcd846f8f107567b827fc",
     "standard.png": "4882e5f6a1594c0f8582f038d1730329667fe9ca8a6619bc0597f0d55d386003"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/area/zero-baseline-area": {
@@ -666,6 +962,10 @@
     "editorial.png": "91326a2c254c61cc00f4b919e55242a299519d98df38d6cacb5e4e005e10b6ad",
     "midnight.png": "013abfd3b7dff2f3487c4f804e3ec39874bd69c6ab3e6f77957ce5709295e2e8",
     "standard.png": "91326a2c254c61cc00f4b919e55242a299519d98df38d6cacb5e4e005e10b6ad"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/bar/consecutive-period-change": {
@@ -674,6 +974,10 @@
     "editorial.png": "4a9259ceb2c6927f96253af4d9cb5d98cb8d0a322a728c32498b1a36dd389db9",
     "midnight.png": "da3344fb1cedf2b93ac4ba2da17b2ee029c280d80ce14a729eb58c99281406c5",
     "standard.png": "4a9259ceb2c6927f96253af4d9cb5d98cb8d0a322a728c32498b1a36dd389db9"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/bar/ordinal-period-column": {
@@ -682,6 +986,10 @@
     "editorial.png": "0f2423d7751fca84bc94fddf3d48e78ddb451ab8dde957a46ca55a7c2d2a21cd",
     "midnight.png": "7f08382ce97a99cb897bb2a147394a617f2f835b70d2af39b2207ba0da3ef127",
     "standard.png": "0f2423d7751fca84bc94fddf3d48e78ddb451ab8dde957a46ca55a7c2d2a21cd"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/bar/radial-seasonal-bars": {
@@ -690,6 +998,10 @@
     "editorial.png": "7e6870cc5156f8997d9ec4cf7a0acdf22a77fcaffb67aefa6118c30a1f9c1d5f",
     "midnight.png": "67777e5d6fa8e1d3ead6f1a5536d338c0598448415087c32e80feec62b30aa7c",
     "standard.png": "7e6870cc5156f8997d9ec4cf7a0acdf22a77fcaffb67aefa6118c30a1f9c1d5f"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/connected-scatter/connected-scatter": {
@@ -698,6 +1010,10 @@
     "editorial.png": "ebfb5dd10c1be527f7feeccb6278c73461e444053a36c2a5696acca552ab3a65",
     "midnight.png": "4965e8d801c6102ace6ea51636a93a9f564d5db77dcd7e3afa1184c9e0526eb2",
     "standard.png": "ebfb5dd10c1be527f7feeccb6278c73461e444053a36c2a5696acca552ab3a65"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/difference/difference-area": {
@@ -707,6 +1023,10 @@
     "keys.png": "72d1eb29da25ca6d2dd50cee2fa5d22e0211e7a16ccd846726551edaf2313893",
     "midnight.png": "b2445670aea2ca42647e8dac808a4829534e9af24a06ca800f322d5f28285d1a",
     "standard.png": "2492b1b430751694843b7efa946217d054001cd80c8ddb85f0374a8363b1db2a"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/difference/forecast-interval-bands": {
@@ -715,6 +1035,10 @@
     "editorial.png": "f6bb1490b8699cc6079931f8d2a91dcbf7f13d86e30e4433d6dcad8b31d99528",
     "midnight.png": "d9737f24f7ad217e41f4e28e62b6c48f4822875bc9f37461dddd373ce9d3a53c",
     "standard.png": "f6bb1490b8699cc6079931f8d2a91dcbf7f13d86e30e4433d6dcad8b31d99528"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/difference/interval-range-series": {
@@ -723,6 +1047,10 @@
     "editorial.png": "985978ec1e6c2d27d527b18d139a43f3545d059dd83c8e5a09b7acd923b01033",
     "midnight.png": "b1039bfad6b6762f96bc1783c56ba0a6054c2c05daf89e6f425f97a4e9e2bf9c",
     "standard.png": "985978ec1e6c2d27d527b18d139a43f3545d059dd83c8e5a09b7acd923b01033"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/difference/line-with-band": {
@@ -731,6 +1059,10 @@
     "editorial.png": "e21c5e55ef421e692419f8992e2e07a56d38eb11d2d02c83d3a2eeda1df18961",
     "midnight.png": "21f24b256672fb90a35fcb125e87281d110c223c51c38eaff9dfb560379dafc0",
     "standard.png": "e21c5e55ef421e692419f8992e2e07a56d38eb11d2d02c83d3a2eeda1df18961"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/directional/directional-line-profile": {
@@ -739,6 +1071,10 @@
     "editorial.png": "6630c80f6ec5b64ca5c83c114925854f861b929f4564dd6157f27394dbaaa0c2",
     "midnight.png": "0f67ff1e7e84c548d1441887d133920d63d617a9a3afa94b73940ad7032fcb16",
     "standard.png": "6630c80f6ec5b64ca5c83c114925854f861b929f4564dd6157f27394dbaaa0c2"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/financial/ohlc-candlestick": {
@@ -748,6 +1084,10 @@
     "keys.png": "0953c355c71b9f88b1fe5d72be034cfbc83707b27d1c8d6f4ac1c75ab8ee1359",
     "midnight.png": "e0d02540fc5642ec9cd7b00ff0591f1e5e0baceac1a80af566dfaac75b569a3a",
     "standard.png": "bbadc56b3e1eb2ea588107aac80662045db9d66d49c1fcba3721d9a509a46091"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/financial/renko-price-chart": {
@@ -757,6 +1097,10 @@
     "keys.png": "c444682de19b408bc9c0cead46a741e86145c21f0bd1570da42514289e025875",
     "midnight.png": "cc3cbccf2c0fc94eedaa4277622cef4b827b1634787bcf458717c26dfda0ae75",
     "standard.png": "0d5b239bcac17bb18d4ab68b8d6b9e7f7b6cf9ab05a78c0da5577b398f39ad9a"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/funnel/ordered-stage-funnel": {
@@ -765,6 +1109,10 @@
     "editorial.png": "a3fe091b31af60112f0c7c68531c8f0b1e7e2aaf509e60fb9d9d3277f0cf5f44",
     "midnight.png": "9c737142768e86cf1f26394227dbafe223ed366387a4caf3f86a3156ac35fc6e",
     "standard.png": "a3fe091b31af60112f0c7c68531c8f0b1e7e2aaf509e60fb9d9d3277f0cf5f44"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/funnel/stage-funnel-comparison": {
@@ -773,6 +1121,10 @@
     "editorial.png": "0cec7ba9366ea9a712948cc41fb45adc57b2e43b1628449772e88fd8e6df19cb",
     "midnight.png": "12220dca9630f1cb11d94dcec71106f2c5d01a7c2384309130fbf98858bc0c5d",
     "standard.png": "0cec7ba9366ea9a712948cc41fb45adc57b2e43b1628449772e88fd8e6df19cb"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/index/relative-index-line": {
@@ -781,6 +1133,10 @@
     "editorial.png": "76632679cb007019cdcefbb23ac37ef20694a14eb47e2ebdfb5fd4d72e097d29",
     "midnight.png": "cecfb9e2e56565812d479672f79704adb08d8b6824954780f312a67798406508",
     "standard.png": "76632679cb007019cdcefbb23ac37ef20694a14eb47e2ebdfb5fd4d72e097d29"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/line/cumulative-sum-line": {
@@ -789,6 +1145,10 @@
     "editorial.png": "b184f040f620f0c03bc8f9b589c513724b926e6d3f90060622921f230d4329fc",
     "midnight.png": "7efa166b41963056733da844074c6d587dc16e9f6f2e632a8acc7eda9e1f3428",
     "standard.png": "b184f040f620f0c03bc8f9b589c513724b926e6d3f90060622921f230d4329fc"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/line/faceted-series": {
@@ -797,6 +1157,10 @@
     "editorial.png": "6b5c989e99834d56614522eb41090cbc7218a1279a333e81421419b4c8957c10",
     "midnight.png": "4fbbbf08cfed2f633ffad0ad068ce8c8d335a763f1912b18d0cfa7cd1f89725f",
     "standard.png": "6b5c989e99834d56614522eb41090cbc7218a1279a333e81421419b4c8957c10"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/line/gapped-line": {
@@ -805,6 +1169,10 @@
     "editorial.png": "f31788a5e5ebd576319a1f89a858ee1642afb9e56bb139c05d3706abbec08557",
     "midnight.png": "6096dd29d959ad0e3134d3457582eb938f35db6df3c589cc5337bb6e52dc661f",
     "standard.png": "f31788a5e5ebd576319a1f89a858ee1642afb9e56bb139c05d3706abbec08557"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/line/numeric-line": {
@@ -813,6 +1181,10 @@
     "editorial.png": "752e5a5b5af5acdba658d7f803fa0859000f0ecb7ce5174136568c8a2521691d",
     "midnight.png": "1c94a1774a0d662921c55c363a298470f3a13ab2922cb3ff8430fd9fc7f8f59b",
     "standard.png": "752e5a5b5af5acdba658d7f803fa0859000f0ecb7ce5174136568c8a2521691d"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/line/numeric-multiseries-line": {
@@ -821,6 +1193,10 @@
     "editorial.png": "493332f4e488181cb1c96e69073bdf7df35ca2c9a9b973fcee16c92573e90090",
     "midnight.png": "56b6e021fa7c164e6655a2e4ca6bad4e1db1ff750c4eaa897ebf82dbd64ac0a4",
     "standard.png": "493332f4e488181cb1c96e69073bdf7df35ca2c9a9b973fcee16c92573e90090"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/line/residual-over-time": {
@@ -829,6 +1205,10 @@
     "editorial.png": "16cf5a4876211b78c722d03380e0553c23e223ebd1de3f35d9606a4bb231970e",
     "midnight.png": "020670e4cbce7d5b043d4f23786b8af15c86e27088a31c3cf06180a6909ad543",
     "standard.png": "16cf5a4876211b78c722d03380e0553c23e223ebd1de3f35d9606a4bb231970e"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/line/seasonal-cycle-plot": {
@@ -837,6 +1217,10 @@
     "editorial.png": "1176663a02dc30ad88537e23a9f0005edb79efec706af000e6ca826a79f06e27",
     "midnight.png": "b049aa334b409d8661533ea63bed860872ede8a01c46e1a8d5a22fdb7180aed1",
     "standard.png": "1176663a02dc30ad88537e23a9f0005edb79efec706af000e6ca826a79f06e27"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/line/series-with-reference": {
@@ -845,6 +1229,10 @@
     "editorial.png": "f772ee8ffdacae49cd530efd3fe2f8dd92512065d92730acc6f727de37112b3d",
     "midnight.png": "a66f99abbd5fd588ad736b25e4600f794556903b96dab9ab93658a90c6f2cf7f",
     "standard.png": "f772ee8ffdacae49cd530efd3fe2f8dd92512065d92730acc6f727de37112b3d"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/line/weighted-series-path": {
@@ -853,6 +1241,10 @@
     "editorial.png": "60733b1e545af5b8117c8f4b955c2bb42481cc65c8ad5320151e80de41c22fdd",
     "midnight.png": "76952812662bf04ad605f5cc8c14d6598124ff160bd54cd7e72064072db9d023",
     "standard.png": "60733b1e545af5b8117c8f4b955c2bb42481cc65c8ad5320151e80de41c22fdd"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/model-diagnostic/roc-curve": {
@@ -861,6 +1253,10 @@
     "editorial.png": "fdd8588ee65256210ac6ef58f36fc3a984e2a0753b5f7688626d5375958095c5",
     "midnight.png": "6be2277049a610445a17329144854170e85a5a6f9680247d6d897c330a215dd9",
     "standard.png": "fdd8588ee65256210ac6ef58f36fc3a984e2a0753b5f7688626d5375958095c5"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/rank-change/rank-bump-series": {
@@ -869,6 +1265,10 @@
     "editorial.png": "b0ace10a133933e1d60f5b322f013c602b388efb5ccb8a2b616b1cb6873a0bab",
     "midnight.png": "d73a0050c1a36a33540c0ae7d7e00349b12763c4a642e3d0e57c4ca6eafadd7c",
     "standard.png": "b0ace10a133933e1d60f5b322f013c602b388efb5ccb8a2b616b1cb6873a0bab"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/rank-change/slope-comparison": {
@@ -877,6 +1277,10 @@
     "editorial.png": "7d54b2efc5423954234ea836ab53efbe0695c968b99675367910648cd07463b5",
     "midnight.png": "5e5bef9dde2599e7d2a95cd36bbf2bd5e32aba64f7d70077506262f885f572ae",
     "standard.png": "7d54b2efc5423954234ea836ab53efbe0695c968b99675367910648cd07463b5"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/rank-frames/ranked-bar-sequence": {
@@ -888,6 +1292,10 @@
     "midnight.png": "38e8cc678050fb69d181c5790e45e4e424d82f8723c0d93fe5834dfc66b9656c",
     "standard.macOS-27.0.png": "6b7bbd7bf5a36edba2590b29024999546397dc79f31f811fef35bc603d980db7",
     "standard.png": "b6cbc58e7907331f3fd0d5d9ca859af03683d2847fd1bbb7f3c2b9645a3538b4"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/signal-ridge/ordered-signal-ridgeline": {
@@ -899,6 +1307,10 @@
     "midnight.png": "043887e381b3586a821b3615c0b0aaa41bba9cdf50a089f7d67ce2ba70faa845",
     "standard.macOS-27.0.png": "5223bbe10e4039457e955f0822282366588e49ff2c304c9797cbe08e1b945d1e",
     "standard.png": "10ad0aa3b6d3579d39ecd98d074bf0490101a4e5bccf9a38a2587b7eed38dabc"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/state-timing/state-timing-traces": {
@@ -908,6 +1320,10 @@
     "keys.png": "9d3f307c2752cab55f855acc9fe9ecdbc3eda77a623ef15c55b8cd2b62cb9af3",
     "midnight.png": "5823754ffca63be05d100ad9bd8c7ea7abed773ddc20379c260a1a1bfd6cfbde",
     "standard.png": "6df1195ce540d7e14455dbf3752aed58269a3ecd2bcb6cfec5d7429904e06496"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/tensor-heatmap/diverging-value-stripes": {
@@ -916,6 +1332,10 @@
     "editorial.png": "e51bfb182218bda1e7fe77c6660ec291b8ff5d209628ed11d91f46072ccb1858",
     "midnight.png": "73399d60dc1deac19d7c5d9b756a7436f7a8d9bfac219b56fef0eed8660dadba",
     "standard.png": "e51bfb182218bda1e7fe77c6660ec291b8ff5d209628ed11d91f46072ccb1858"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/timeline/interval-timeline": {
@@ -927,6 +1347,10 @@
     "midnight.png": "894e4af361d866bd396d4d06003828ca6d04b2072913ed41d561f774742bb6d6",
     "standard.macOS-27.0.png": "0464c30f8fa06a112a9036b67a3aa908241960f42aba311bb32de6780497d122",
     "standard.png": "cbddb005181213ca795865c0e2d6c988c019dbc6a4f8e7b94baa43935ea6d555"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/timeline/ordered-event-timeline": {
@@ -935,6 +1359,10 @@
     "editorial.png": "51a50f19a0ec6381a072c5072d5bc50897d2ba23747a6d7822474917491f844a",
     "midnight.png": "171ee4c461297b5fb2f5ebd045134a8281c7d660548c42eefef8012ac9197a3a",
     "standard.png": "51a50f19a0ec6381a072c5072d5bc50897d2ba23747a6d7822474917491f844a"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/timeline/route-time-diagram": {
@@ -943,6 +1371,10 @@
     "editorial.png": "04c2c59c28cc1f082e268d94eb32695c0e3f20900cb4c439422dd035844a3b86",
     "midnight.png": "d22298a4c3910e8ff2786c6c4fe7ef1635955dcea386f532e24b26c84c79a6e6",
     "standard.png": "04c2c59c28cc1f082e268d94eb32695c0e3f20900cb4c439422dd035844a3b86"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/timeline/temporal-period-column": {
@@ -951,6 +1383,10 @@
     "editorial.png": "5a1fe2361ac3c908b61952abfec5e45310d09884c28575742135ef58eb4562dd",
     "midnight.png": "7cdd00194ddeaa35215340454646ac9d9f33ea626e007c48f53a42bf552d2007",
     "standard.png": "5a1fe2361ac3c908b61952abfec5e45310d09884c28575742135ef58eb4562dd"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-series/waterfall/waterfall-contributions": {
@@ -971,6 +1407,10 @@
     "midnight.png": "3bf14adc48b93c94e94ddb4cce693220a4c5c1c3958c1db4913879c5138a922f",
     "standard.macOS-27.0.png": "741117be0517c97752c42fb5515610a094a4c906bc1a2a9ecf4a75a21c20f80d",
     "standard.png": "e6732c1c707297968466e30695d56f6349977da43271d6f59682660e2ef00de6"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-grids/heatmap-records/temporal-heatmap": {
@@ -979,6 +1419,10 @@
     "editorial.png": "10d28e225d7c6e02ddec7b2fa3807be41774b29dfdc3749e5154e2fa516d0b6f",
     "midnight.png": "1536fb5bc371d87608411c7f07dc8e8ba561ade7ed3a341dd59729f1df4a0025",
     "standard.png": "10d28e225d7c6e02ddec7b2fa3807be41774b29dfdc3749e5154e2fa516d0b6f"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-grids/matrix-of-views/matrix-of-views": {
@@ -990,6 +1434,10 @@
     "midnight.png": "b0aef458002a6b4d936775fc73e85f50bce8a731e0070c2049eee30049cd48c6",
     "standard.macOS-27.0.png": "8cda006a30f2d735c6b547b047a90e4cd2d39757567043115b9e4d6b32d2a889",
     "standard.png": "b23c24ccae8322adcdf4a63d2709694cb0cf5d29e14962e13971ae67d17b6541"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-grids/raster-grid/continuous-grid-heatmap": {
@@ -998,6 +1446,10 @@
     "editorial.png": "d3540cb4f85f0c04d7dc7edb8a0cb93a30c3032f9c1de0d4b2fd5f513579118f",
     "midnight.png": "9354e930df7e3a42918350538d51b6b24d1dfbfaca3911b645f8a9a6ec08511b",
     "standard.png": "d3540cb4f85f0c04d7dc7edb8a0cb93a30c3032f9c1de0d4b2fd5f513579118f"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-grids/scatter/ordinal-bubble-matrix": {
@@ -1006,6 +1458,10 @@
     "editorial.png": "64d28d9d26cf5f8eb44419f639726e768d6e13197aaf20d4ceaae4dd08e0bd5a",
     "midnight.png": "2ef8d8cea0e58c2e078110b9497338a535995e669e6be9db61fe74a428e1ea78",
     "standard.png": "64d28d9d26cf5f8eb44419f639726e768d6e13197aaf20d4ceaae4dd08e0bd5a"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-grids/seat-grid/seat-grid": {
@@ -1015,6 +1471,10 @@
     "keys.png": "6e5bd9fccfbf6e92a469bde33d901463197460c14eec793da3eb0e378d2bc64a",
     "midnight.png": "dde9886cf0f7e3dda5b0bfadd4c41180fef6e8b8688cb682dc439afa1f2435c8",
     "standard.png": "acd4668473c1a07f32398f784270dd8dc51045607aa72b75241f0dc9132801e3"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "indexed-grids/tensor-heatmap/correlation-matrix": {
@@ -1026,6 +1486,10 @@
     "midnight.png": "692bfb04f7fb125996ebfa70812b3ae631968ae58ddd4594e1fa5721b7d9e4d7",
     "standard.macOS-27.0.png": "5146fb8ca26756910a4320af04f8c6bc55b7ffe6ad60626a8888e8bf1b1a1625",
     "standard.png": "60762ee6f29d9a789c40dff2ff95bd4b0fa8bf1e1132ec5c1242fc3a506e03ef"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "trees/hierarchy-layout/prepared-circle-packing": {
@@ -1034,6 +1498,10 @@
     "editorial.png": "b9781622781c3e7257a862fc1a7dab43a50cd64c0140ab685411078d23b59eb9",
     "midnight.png": "3ba66bdaaefe6af9d8e7155bfd86986b83dca133080438b7215384ba44edb151",
     "standard.png": "b9781622781c3e7257a862fc1a7dab43a50cd64c0140ab685411078d23b59eb9"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "trees/hierarchy-layout/prepared-icicle": {
@@ -1042,6 +1510,10 @@
     "editorial.png": "d3a33d7799fbe2679d83f5376b4dacaa7fbc24812dc4d162b64a04793b84519f",
     "midnight.png": "43863765bd07c815349c4538fd3245e4eb9a354fc8e8ed931f95c05fe777f767",
     "standard.png": "d3a33d7799fbe2679d83f5376b4dacaa7fbc24812dc4d162b64a04793b84519f"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "trees/hierarchy-layout/prepared-treemap": {
@@ -1050,6 +1522,10 @@
     "editorial.png": "0177dbe21e63f6ef44969222f7ad30bd2fc5f3bd4ef058ab285ad105d9364084",
     "midnight.png": "d3f59b02a92e0ea28fe0e78cbd9e6e140761583e2a5354b6e39ba82949a51ada",
     "standard.png": "0177dbe21e63f6ef44969222f7ad30bd2fc5f3bd4ef058ab285ad105d9364084"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "trees/tree/cluster-dendrogram": {
@@ -1058,6 +1534,10 @@
     "editorial.png": "b203e1071b6d32b4801c8a81768d539f05283e33a25830418bd53ee6782f4967",
     "midnight.png": "80361ba37a8a2df7bf39c7eb94a6aeba526bad03f7c1f49a5c75253136334aee",
     "standard.png": "b203e1071b6d32b4801c8a81768d539f05283e33a25830418bd53ee6782f4967"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "graphs/network/arc-network": {
@@ -1066,6 +1546,10 @@
     "editorial.png": "71e434963c22717a3fef282117b72ee732dd05b090046805b76b1375c2b327b2",
     "midnight.png": "18df668cdf1355d9f83558cbb21f5bab28e13883de0ea90baf3fe1f8911d86b0",
     "standard.png": "71e434963c22717a3fef282117b72ee732dd05b090046805b76b1375c2b327b2"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "graphs/network/positioned-network": {
@@ -1074,6 +1558,10 @@
     "editorial.png": "13343a2520c946effa9c0c9c0504b54ff96016a93d0ce6097e37e847d2ab2efe",
     "midnight.png": "0c5b71aa4401d68147578c329dd9e4fbd224ab4ef49cfd60b6f439a5fb2059fb",
     "standard.png": "13343a2520c946effa9c0c9c0504b54ff96016a93d0ce6097e37e847d2ab2efe"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "graphs/network/prepared-directed-network": {
@@ -1082,6 +1570,10 @@
     "editorial.png": "3cdf53dbcf9922e94adf2ff1cd5870c24704cf9ee0c55488e56e53bf9a87458d",
     "midnight.png": "a1ccd3518d28913cbfaf4ffaeeac325da3d60d133ff88ac0f2622652bb30280f",
     "standard.png": "3cdf53dbcf9922e94adf2ff1cd5870c24704cf9ee0c55488e56e53bf9a87458d"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "graphs/network/weighted-adjacency-matrix": {
@@ -1090,6 +1582,10 @@
     "editorial.png": "d3a6aa5ddd4bfa5b1bf611c830bfccd23770272d9cba5d7028e15b44f18fc93c",
     "midnight.png": "12dd7a02677aaf5df8df035c6db8c8579b20fdf382b2389d0c881d58c738f1e7",
     "standard.png": "d3a6aa5ddd4bfa5b1bf611c830bfccd23770272d9cba5d7028e15b44f18fc93c"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "graphs/schematic-route/positioned-routes": {
@@ -1098,6 +1594,10 @@
     "editorial.png": "6ec9643818ae83e5b0218b070bd06ed19e3690de8d876457eb262ba5359bc50f",
     "midnight.png": "fe8c6b66b9be66c150c667c71e0319d194855c4d0b2bfe49015858d9cf843720",
     "standard.png": "6ec9643818ae83e5b0218b070bd06ed19e3690de8d876457eb262ba5359bc50f"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "geography/choropleth/grid-choropleth": {
@@ -1109,6 +1609,10 @@
     "midnight.png": "c0bf6c659fe2fc0857d9dedd8688069c8495be2928eff5f79680dcf2188ed101",
     "standard.macOS-27.0.png": "1804ee46cd2008994ab44b68fc3ebc78c48c7fe38fba1c19bcec8ea1361ecd7e",
     "standard.png": "d42b5ac67f87a3fb7b6def4817c0fd10a473ab6fd0436f514843da7f0365c312"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "fields/field-raster/categorical-field-raster": {
@@ -1118,6 +1622,10 @@
     "keys.png": "38b4f7a389dcf923babbf00ed6f7a1b0e9e60174a83ad2ab3f348bddea6644ba",
     "midnight.png": "22a6a0771359e25b1b645d1599065dd53cf6fa5586646c23dcc69bb859d53029",
     "standard.png": "399fd1850cf38b1799ef4fa4f6b05437b4082df2bc1881b3b912ea9402763255"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "fields/field-raster/sampled-field-raster": {
@@ -1126,6 +1634,10 @@
     "editorial.png": "292b126fc4ce70b75a09dfc98cd0da71ed3fbe31386c9a31b53be5195e9f9fd4",
     "midnight.png": "e40b98fcfbe41fb3a49e490e3e68e2dc9fc531711f3e1e54f1386b5dcf2f0176",
     "standard.png": "292b126fc4ce70b75a09dfc98cd0da71ed3fbe31386c9a31b53be5195e9f9fd4"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "fields/function-curve/sampled-function-curve": {
@@ -1134,6 +1646,10 @@
     "editorial.png": "de48ccdd95535e9d2f153bf0f27e4e3567a01558e12202d16c9a87ac63f2e703",
     "midnight.png": "5725ca4ad950d4cca0573354cf3f3a3aacf43ee3a255c0370bc8dfff7ad8e3a5",
     "standard.png": "de48ccdd95535e9d2f153bf0f27e4e3567a01558e12202d16c9a87ac63f2e703"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "fields/planar-path/planar-route-paths": {
@@ -1142,6 +1658,10 @@
     "editorial.png": "890a36c2abc78f0f3c9a5fe047cd75a1cb80bf4c7b5184b9cf4ab05c8219d8bc",
     "midnight.png": "0e21dd4b8544ced8fcc37e15976856346c8972af8ee11066e62277aac9ec94b7",
     "standard.png": "890a36c2abc78f0f3c9a5fe047cd75a1cb80bf4c7b5184b9cf4ab05c8219d8bc"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "fields/tessellation/group-convex-hull": {
@@ -1150,6 +1670,10 @@
     "editorial.png": "f0c254b5b22b95df7883afc7c143e19125750c417d4f298915d768e20b667ad1",
     "midnight.png": "54e571badb0849ac5925800d33376d3f4d8f789b39f460531a8e61efc2e71e08",
     "standard.png": "f0c254b5b22b95df7883afc7c143e19125750c417d4f298915d768e20b667ad1"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "fields/tile-map/tile-grid-map": {
@@ -1161,6 +1685,10 @@
     "midnight.png": "50d630647c22bd4cb526fcdefda1408adf755e9c9176b837aebd385bb9c2ca19",
     "standard.macOS-27.0.png": "3077e9a77048cbf6ff64e232c76a228714323b8c75d0bd180dd54db870f91355",
     "standard.png": "0b451bd832dbae4ec8219a6ed4ef260943a28ce58a56771a294fadd700807223"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "fields/vector-field/vector-field": {
@@ -1169,6 +1697,10 @@
     "editorial.png": "90306f90e8a5eaaee94438ae91d785e638ab8b8bcce9f3465bdedfaccac45d5f",
     "midnight.png": "dcd161f85cb3880278ec26091b8c94e1919e8ccf90e2dd3c18aee6741cf0e531",
     "standard.png": "90306f90e8a5eaaee94438ae91d785e638ab8b8bcce9f3465bdedfaccac45d5f"
+   },
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
   "trees/hierarchy-layout/radial-hierarchy": {
@@ -1178,7 +1710,11 @@
     "midnight.png": "e5353bcd8a4e6abd7539e69160a8c77ee448b99f43722ecc4f5af931cc14056f",
     "standard.png": "db4841d75ce174246abf6010a9ed392d17b8f4b0361cd6be6ef1c86a7bf1ec02"
    },
-   "date": "2026-12-24"
+   "date": "2026-12-24",
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
+   }
   },
   "keyed-measures/gauge/bounded-value-gauge": {
    "limits": [],
@@ -1187,7 +1723,11 @@
     "midnight.png": "75a0ede9abd5573b97f8f255e503823721f36198865f937920e5c58e4db59540",
     "standard.png": "8400c44713ea1a05b2ae6bb96f829da5cdbcb1df929375f4bf4dff0cf7db5923"
    },
-   "date": "2026-12-24"
+   "date": "2026-12-24",
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
+   }
   },
   "keyed-measures/gauge/concentric-progress-rings": {
    "limits": [],
@@ -1196,7 +1736,11 @@
     "midnight.png": "0ffc1dbdd7f1dc687f0d59cbc70d49e381b1b2a01b7afbfd1483590c745e8300",
     "standard.png": "58ef95d217ccee55b89e02aca847dd9b0059d54c58422edce313a227323b77a7"
    },
-   "date": "2026-12-24"
+   "date": "2026-12-24",
+   "human": {
+    "date": "2026-12-24",
+    "kind": "approved the light and the dark picture on an overview of all profiles"
+   }
   }
  }
 }

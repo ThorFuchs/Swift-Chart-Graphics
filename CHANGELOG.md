@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `ChartExport.image` notices when the system returns an image without any drawing, and draws it again. That happened once, just after a simulator had started. Before, the caller got a black image without an error.
+
 ## 0.3.0
 
 - The waterfall connects its bars with dashed lines at the running total.

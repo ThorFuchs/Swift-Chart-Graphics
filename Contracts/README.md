@@ -6,7 +6,7 @@ The contracts live in [Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift
 
 ## Two input formats
 
-Up to version 0.2.0 this package had its own contracts. The catalogue describes 102 of the 137 profiles with the same schemas, and 35 with others. For these 35 a request may follow the contract or the earlier format, which [EarlierInputs.json](../Sources/ChartGraphicsCore/EarlierInputs.json) keeps. A request that follows neither is reported against the format whose field names it uses.
+Up to version 0.3.0 this package had its own contracts. The catalogue describes 102 of the 137 profiles with the same schemas, and 35 with others. For these 35 a request may follow the contract or the earlier format, which [EarlierInputs.json](../Sources/ChartGraphicsCore/EarlierInputs.json) keeps. A request that follows neither is reported against the format whose field names it uses.
 
 For 29 of the 35 both formats have the same fields. The catalogue is stricter with some values and orders some fields in another way. Six have other fields:
 

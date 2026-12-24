@@ -13,6 +13,9 @@ enum PlanAudit {
                 case (.number(let v), .number(let lower, let upper)):
                     let room = (upper - lower) * slack
                     if !v.isFinite || v < lower - room || v > upper + room { out.append("panel \(index): \(what) \(v) outside \(lower)...\(upper)") }
+                case (.number(let v), .category(let domain)):
+                    // Between categories: 0 is the middle of the first one.
+                    if !v.isFinite || v < -0.5 || v > Double(domain.count) - 0.5 { out.append("panel \(index): \(what) \(v) outside \(domain.count) categories") }
                 default: out.append("panel \(index): \(what) does not match the axis type")
                 }
             }

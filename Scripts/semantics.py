@@ -805,7 +805,9 @@ def _(rows, context):
     kinds = {"total": lambda d: "Total", "change": lambda d: "Increase" if d > 0 else "Decrease"}
     return [f for r in rows for f in (
         fact("bar", category=r["step"], start=min(r["start"], r["end"]), end=max(r["start"], r["end"]), series=kinds[r["kind"]](r["end"] - r["start"])),
-        fact("label", x=r["step"], text=f"{r['end']:g}" if r["kind"] == "total" else signed(r["end"] - r["start"])))]
+        fact("label", x=r["step"], text=f"{r['end']:g}" if r["kind"] == "total" else signed(r["end"] - r["start"])))] + [
+        # On an axis of categories a number counts from the middle of the first one. A bar is 0.7 wide.
+        fact("shape", cx=i + 0.5, cy=r["end"], dx=0.3, dy=0) for i, r in enumerate(rows[:-1])]
 
 
 @rule("indexed-grids/heatmap-records/temporal-heatmap")

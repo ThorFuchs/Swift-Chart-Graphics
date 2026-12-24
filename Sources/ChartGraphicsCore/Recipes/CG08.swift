@@ -364,8 +364,15 @@ extension Planner {
                 b.item(row, x: category(try row.text("step")), y: at(end), extra: total ? nil : "change \(input.format.signed(end - start))")
             }
             if input.flag("showZeroRule") { b.add(zeroRule()) }
+            // The running total goes on from bar to bar. A step of zero has no bar, so the line crosses its place.
+            b.add(.shapes(try zip(input.rows, input.rows.dropFirst()).enumerated().map { i, pair in
+                func edge(_ row: Row) throws -> Double { try row.number("start") == row.number("end") ? 0 : 0.35 }
+                let level = try pair.0.number("end"), from = Double(i) + (try edge(pair.0)), to = Double(i + 1) - (try edge(pair.1))
+                return Layer.Shape(id: "connector\(i)", steps: Geometry.polyline([PlanPoint(from, level), PlanPoint(to, level)]), line: Paint(.muted), stroke: Stroke(width: 1, dash: [4, 3]))
+            }))
             b.add(.labels(try input.rows.map { row in
                 let start = try row.number("start"), end = try row.number("end")
+                if start == end { return Layer.Label(text: b.text(0), x: category(try row.text("step")), y: at(end), anchor: .above, distance: 3) }
                 return Layer.Label(text: try row.text("kind") == "total" ? b.text(end) : input.format.signed(end - start), x: category(try row.text("step")), y: at((start + end) / 2),
                                    paint: Paint(.contrast(on: .categorical(try row.text("kind") == "total" ? 1 : end > start ? 0 : 2))))
             }))

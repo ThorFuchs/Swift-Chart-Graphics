@@ -28,6 +28,8 @@
 - No layout of graphs or trees apart from the sectors of `radial-hierarchy`, whose angles follow from the weights, no routing, no map projection, no network access.
 - The same chart gives the same PDF content every time. The system adds the date and a file identifier, so the bytes of two files still differ.
 - PDF files have no accessibility tags. Host images stay raster images in them.
+- The zones of `bounded-value-gauge` and the sections of `ordered-event-timeline` are not drawn. The plan reports them.
+- The pictures in the context of `image-scatter` are not decoded. The host passes the images to the view, as before.
 - No animation.
 - Zoom works on numeric axes, up to 32 times. Axes with categories stay complete, so a chart with two of them does not zoom. Dates, names and logarithmic axes keep the ticks they have; far inside, none may be visible. Zooming is part of the live view only.
 - A map notices a missing region only when the request lists all regions in `regions`.
@@ -36,4 +38,4 @@
 
 - The evidence belongs to the colours and fonts of Swift-Styles 0.2.1. The package accepts every version up to 1.0.0, so an app can use a newer one. If that version changes colours or fonts of `diagram-v1`, the charts follow it, but their pictures have not been reviewed with it.
 - Before 1.0 a minor version may change the API.
-- `Contracts` for the 33 local drafts are proposals of this repository. See [Decisions.md](../Contracts/Decisions.md).
+- The contracts come from the resolved version of Swift-Diagram-Catalog. For 35 profiles the package also accepts its [earlier input format](../Contracts/README.md#two-input-formats), which will be removed later.

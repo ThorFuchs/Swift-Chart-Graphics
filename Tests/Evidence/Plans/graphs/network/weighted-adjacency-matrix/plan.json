@@ -92,6 +92,10 @@
   "notes" : [
     "Rows are sources, columns are targets; a blank cell is an explicit zero, no edge"
   ],
+  "numberFormat" : {
+    "decimalSeparator" : ".",
+    "groupingSeparator" : ""
+  },
   "panelColumns" : 1,
   "panels" : [
     {

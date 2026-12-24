@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
+internal import DiagramProfiles
+internal import JSON
 
-/// The offline input contract of one selector, as copied from `Contracts/`.
-public struct ChartContract: Decodable, Sendable {
+/// The input contract of one selector, from Swift-Diagram-Catalog.
+public struct ChartContract: Sendable {
     public struct Example: Decodable, Sendable {
         public let data: JSONValue
         public let context: JSONValue
@@ -16,19 +18,37 @@ public struct ChartContract: Decodable, Sendable {
     public let parameterSchema: JSONValue
     public let example: Example
 
-    /// Field names in contract order.
-    var fields: [String] {
-        let item = dataSchema["items"]
-        let required = item?["required"]?.arrayValue?.compactMap(\.stringValue) ?? []
-        let all = item?["properties"]?.objectValue?.keys.sorted() ?? []
-        return required + all.filter { !required.contains($0) }
+    var schemas: InputSchemas {
+        InputSchemas(dataSchema: dataSchema, contextSchema: contextSchema, parameterSchema: parameterSchema)
     }
 
+    private init(_ contract: DiagramContract) throws {
+        purpose = contract.semantics.purpose
+        origin = contract.origin
+        constraints = contract.constraints
+        dataSchema = try JSONValue(contract.dataSchema)
+        // A contract without a context schema takes no context.
+        contextSchema = try contract.contextSchema.map { try JSONValue($0) } ?? ["type": "object", "properties": [:], "additionalProperties": false]
+        parameterSchema = try JSONValue(contract.parameterSchema)
+        example = Example(data: try JSONValue(contract.example.data),
+                          context: try contract.example.context.map { try JSONValue($0) } ?? [:],
+                          parameters: try contract.example.parameters.map { try JSONValue($0) } ?? [:])
+    }
+
+    /// The contracts of the profiles in this package. The catalogue describes more types.
     private static let bundled = Result { () throws -> [String: ChartContract] in
-        guard let url = Bundle.module.url(forResource: "Contracts", withExtension: "json") else {
-            throw ChartIssue(.missingCatalog, "the contract resource is missing")
+        let catalogue: DiagramCatalogue
+        do { catalogue = try DiagramCatalogue.bundled() } catch {
+            throw ChartIssue(.missingCatalog, "the diagram catalogue cannot be read: \(error)")
         }
-        return try JSONDecoder().decode([String: ChartContract].self, from: Data(contentsOf: url))
+        var contracts: [String: ChartContract] = [:]
+        for profile in try ChartProfile.catalog() {
+            guard let type = DiagramType(profile.id), let contract = catalogue.contracts[type] else {
+                throw ChartIssue(.missingCatalog, "the diagram catalogue has no contract for '\(profile.id)'")
+            }
+            contracts[profile.id] = try ChartContract(contract)
+        }
+        return contracts
     }
 
     public static func all() throws -> [String: ChartContract] { try bundled.get() }
@@ -38,6 +58,65 @@ public struct ChartContract: Decodable, Sendable {
             throw ChartIssue(.unknownSelector, "'\(selector)' is not a qualified selector of this package")
         }
         return contract
+    }
+}
+
+/// The JSON Schemas of one input format.
+struct InputSchemas: Decodable, Sendable {
+    let dataSchema: JSONValue
+    let contextSchema: JSONValue
+    let parameterSchema: JSONValue
+
+    /// Field names in the order of the schema.
+    var fields: [String] {
+        let item = dataSchema["items"]
+        let required = item?["required"]?.arrayValue?.compactMap(\.stringValue) ?? []
+        let all = item?["properties"]?.objectValue?.keys.sorted() ?? []
+        return required + all.filter { !required.contains($0) }
+    }
+
+    func check(_ request: ChartRequest) throws {
+        try SchemaValidator.validate(request.data, dataSchema, path: "/data")
+        try SchemaValidator.validate(request.context, contextSchema, path: "/context")
+        try SchemaValidator.validate(request.parameters, parameterSchema, path: "/parameters")
+    }
+
+    /// How many names of the first row, the context and the parameters this format does not know.
+    private func unknownNames(_ request: ChartRequest) -> Int {
+        func count(_ value: JSONValue?, _ schema: JSONValue?) -> Int {
+            let known = schema?["properties"]?.objectValue ?? [:]
+            return (value?.objectValue ?? [:]).keys.count { known[$0] == nil }
+        }
+        return count(request.data.arrayValue?.first, dataSchema["items"]) + count(request.context, contextSchema)
+            + count(request.parameters, parameterSchema)
+    }
+
+    // MARK: The format before the catalogue
+
+    /// The formats that this package had before it took its contracts from Swift-Diagram-Catalog, where they differ.
+    static let earlier = Result { () throws -> [String: InputSchemas] in
+        guard let url = Bundle.module.url(forResource: "EarlierInputs", withExtension: "json") else {
+            throw ChartIssue(.missingCatalog, "the earlier input formats are missing")
+        }
+        return try JSONDecoder().decode([String: InputSchemas].self, from: Data(contentsOf: url))
+    }
+
+    /// The format that a request follows: the one of the contract or, where they differ, the earlier one.
+    /// A request that follows neither is reported against the format whose names it uses.
+    static func matching(_ request: ChartRequest, _ contract: ChartContract) throws -> (schemas: InputSchemas, isEarlier: Bool) {
+        let current = contract.schemas
+        do {
+            try current.check(request)
+            return (current, false)
+        } catch let issue as ChartIssue {
+            guard let former = try earlier.get()[request.selector] else { throw issue }
+            do {
+                try former.check(request)
+                return (former, true)
+            } catch let other as ChartIssue {
+                throw former.unknownNames(request) < current.unknownNames(request) ? other : issue
+            }
+        }
     }
 }
 
@@ -69,9 +148,34 @@ public struct ChartRequest: Hashable, Sendable, Codable {
         self.init(selector: selector, data: data, context: context, parameters: members["parameters"] ?? [:])
     }
 
-    /// The contract's own example.
+    private static let examples = Result { () throws -> [String: ChartContract.Example] in
+        guard let url = Bundle.module.url(forResource: "Examples", withExtension: "json") else {
+            throw ChartIssue(.missingCatalog, "the examples are missing")
+        }
+        return try JSONDecoder().decode([String: ChartContract.Example].self, from: Data(contentsOf: url))
+    }
+
+    /// The request that the gallery, the reviewed pictures and the evidence of this package draw. It stays the same when the
+    /// catalogue changes an example. ``ChartContract/example`` is the one of the contract.
     public static func example(_ selector: String) throws -> ChartRequest {
-        let example = try ChartContract.contract(for: selector).example
+        guard let example = try examples.get()[selector] else {
+            throw ChartIssue(.unknownSelector, "'\(selector)' is not a qualified selector of this package")
+        }
         return ChartRequest(selector: selector, data: example.data, context: example.context, parameters: example.parameters)
+    }
+}
+
+extension JSONValue {
+    /// Numbers become the nearest `Double`, as in ``init(parsing:limits:)``.
+    init(_ json: JSON) throws {
+        self = switch json {
+        case .null: .null
+        case .boolean(let flag): .bool(flag)
+        case .string(let text): .string(text)
+        case .number(let number): .number(try number.doubleValue(policy: .rounded))
+        case .array(let items): .array(try items.map { try JSONValue($0) })
+        case .object(let object):
+            .object(try Dictionary(object.map { ($0.key.string, try JSONValue($0.value)) }) { _, last in last })
+        }
     }
 }

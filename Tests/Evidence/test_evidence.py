@@ -21,7 +21,7 @@ evidence = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(evidence)
 
 PLANS = Path(__file__).parent / "Plans"
-CONTRACTS = evidence.load(REPO / "Sources/ChartGraphicsCore/Contracts.json")
+CONTRACTS = evidence.catalogue.drawn(REPO)
 COLUMN = "keyed-measures/bar/vertical-category-column"
 IMAGES = "multivariate-observations/scatter/image-scatter"
 
@@ -37,8 +37,7 @@ class Fixture:
         self.temporary = tempfile.TemporaryDirectory()
         base = Path(self.temporary.name)
         self.root, self.run = base / "repo", base / "run"
-        for name in ("Sources", "Contracts"):
-            shutil.copytree(REPO / name, self.root / name)
+        shutil.copytree(REPO / "Sources", self.root / "Sources")
         shutil.copy(REPO / "Package.swift", self.root / "Package.swift")
         fixtures = self.root / "Tests/ChartGraphicsTests/Fixtures"
         fixtures.mkdir(parents=True)
@@ -285,10 +284,10 @@ class Qualification(unittest.TestCase):
         picture.write_bytes(b"new")
         self.assertIn("standard.png has changed", " ".join(evidence.stale(root)))
         picture.write_bytes(before)
-        path = root / "Sources/ChartGraphicsCore/Contracts.json"
-        contracts = evidence.load(path)
-        contracts[COLUMN]["example"]["data"][0]["value"] = 99
-        path.write_text(json.dumps(contracts), encoding="utf-8")
+        path = root / "Sources/ChartGraphicsCore/Examples.json"
+        examples = evidence.load(path)
+        examples[COLUMN]["data"][0]["value"] = 99
+        path.write_text(json.dumps(examples), encoding="utf-8")
         self.assertIn("the example has changed", " ".join(evidence.stale(root)))
         (root / "Evidence" / f"{IMAGES}.json").unlink()
         self.assertIn(f"{IMAGES}: no evidence", evidence.stale(root))

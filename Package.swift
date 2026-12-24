@@ -60,9 +60,14 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Styles.git",
                  "0.2.1"..<"1.0.0", traits: styleTraits),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "0.1.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
     ] + appleDependencies,
     targets: [
-        .target(name: "ChartGraphicsCore", resources: [.copy("Profiles.json"), .copy("Contracts.json")]),
+        .target(name: "ChartGraphicsCore", dependencies: [
+            .product(name: "DiagramProfiles", package: "Swift-Diagram-Catalog"),
+            .product(name: "JSON", package: "Swift-JSON"),
+        ], resources: [.copy("Profiles.json"), .copy("Examples.json"), .copy("EarlierInputs.json")]),
         .target(name: "ChartGraphicsStyles", dependencies: [
             "ChartGraphicsCore",
             .product(name: "DesignTokensCore", package: "Swift-Styles"),

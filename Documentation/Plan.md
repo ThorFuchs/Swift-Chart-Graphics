@@ -1,6 +1,6 @@
 # Native chart implementation plan
 
-This page is the original plan and the definition of done. How a profile is qualified is described in [Evidence.md](Evidence.md), the remaining limits are in [Limits.md](Limits.md).
+This page is the original plan and the definition of done. How a profile is qualified is described in [Evidence.md](Evidence.md), the remaining limits are in [Limits.md](Limits.md). The contracts have since moved to Swift-Diagram-Catalog; the links in the table show them as of version 0.2.0.
 
 Swift Charts handles the standard marks and scales. SwiftUI draws additional geometry when a profile needs it. Effort estimates assume a shared validator, style bridge, scene and export path.
 
@@ -16,19 +16,19 @@ Swift Charts handles the standard marks and scales. SwiftUI draws additional geo
 | --- | --- | ---: | ---: | --- |
 | [CG01](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/1) | Build the qualified profile runtime and validation boundary | — | — | Shared |
 | [CG02](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/2) | Qualify Swift-Styles, exact faces, data protection and palette limits | — | — | Shared |
-| [CG03](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/3) | Deliver the eight-profile Apple Charts pilot | 8 | 0 | [JSON](../Contracts/CG03.json) |
-| [CG04](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/4) | Complete low-effort category, sample and observation profiles | 19 | 1 | [JSON](../Contracts/CG04.json) |
-| [CG05](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/5) | Complete low-effort series, grids and sampled curves | 15 | 1 | [JSON](../Contracts/CG05.json) |
-| [CG06](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/6) | Implement moderate category and composition views | 11 | 1 | [JSON](../Contracts/CG06.json) |
-| [CG07](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/7) | Implement moderate distributions and uncertainty | 16 | 4 | [JSON](../Contracts/CG07.json) |
-| [CG08](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/8) | Implement moderate indexed and temporal series | 24 | 6 | [JSON](../Contracts/CG08.json) |
-| [CG09](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/9) | Implement moderate scatter panels and grids | 8 | 5 | [JSON](../Contracts/CG09.json) |
-| [CG10](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/10) | Project prepared hierarchies, tiles and network matrices | 7 | 2 | [JSON](../Contracts/CG10.json) |
-| [CG11](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/11) | Draw custom polar, comparison and distribution overlays | 17 | 8 | [JSON](../Contracts/CG11.json) |
-| [CG12](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/12) | Draw prepared graph, hierarchy and field overlays | 9 | 2 | [JSON](../Contracts/CG12.json) |
+| [CG03](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/3) | Deliver the eight-profile Apple Charts pilot | 8 | 0 | [JSON](https://github.com/ThorFuchs/Swift-Chart-Graphics/blob/0.2.0/Contracts/CG03.json) |
+| [CG04](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/4) | Complete low-effort category, sample and observation profiles | 19 | 1 | [JSON](https://github.com/ThorFuchs/Swift-Chart-Graphics/blob/0.2.0/Contracts/CG04.json) |
+| [CG05](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/5) | Complete low-effort series, grids and sampled curves | 15 | 1 | [JSON](https://github.com/ThorFuchs/Swift-Chart-Graphics/blob/0.2.0/Contracts/CG05.json) |
+| [CG06](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/6) | Implement moderate category and composition views | 11 | 1 | [JSON](https://github.com/ThorFuchs/Swift-Chart-Graphics/blob/0.2.0/Contracts/CG06.json) |
+| [CG07](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/7) | Implement moderate distributions and uncertainty | 16 | 4 | [JSON](https://github.com/ThorFuchs/Swift-Chart-Graphics/blob/0.2.0/Contracts/CG07.json) |
+| [CG08](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/8) | Implement moderate indexed and temporal series | 24 | 6 | [JSON](https://github.com/ThorFuchs/Swift-Chart-Graphics/blob/0.2.0/Contracts/CG08.json) |
+| [CG09](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/9) | Implement moderate scatter panels and grids | 8 | 5 | [JSON](https://github.com/ThorFuchs/Swift-Chart-Graphics/blob/0.2.0/Contracts/CG09.json) |
+| [CG10](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/10) | Project prepared hierarchies, tiles and network matrices | 7 | 2 | [JSON](https://github.com/ThorFuchs/Swift-Chart-Graphics/blob/0.2.0/Contracts/CG10.json) |
+| [CG11](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/11) | Draw custom polar, comparison and distribution overlays | 17 | 8 | [JSON](https://github.com/ThorFuchs/Swift-Chart-Graphics/blob/0.2.0/Contracts/CG11.json) |
+| [CG12](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/12) | Draw prepared graph, hierarchy and field overlays | 9 | 2 | [JSON](https://github.com/ThorFuchs/Swift-Chart-Graphics/blob/0.2.0/Contracts/CG12.json) |
 | [CG13](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/13) | Qualify SwiftUI interaction, accessibility, static PDF and gallery | — | — | Shared |
 | [CG14](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/14) | Audit all selectors and prepare the consumer handoff | — | — | Shared |
-| CG17 | Draw nested sectors, a gauge and progress rings | 3 | 3 | [JSON](../Contracts/CG17.json) |
+| CG17 | Draw nested sectors, a gauge and progress rings | 3 | 3 | [JSON](https://github.com/ThorFuchs/Swift-Chart-Graphics/blob/0.2.0/Contracts/CG17.json) |
 
 CG01 and CG02 establish the package interfaces. Complete the CG03 pilot before expanding. CG04 and CG05 finish class A. CG06–10 cover the 66 class B profiles without custom overlays. CG11 and CG12 cover the 26 with custom drawing. Begin CG13 alongside the pilot, then extend the gallery to every batch. CG14 reconciles all selectors and test results.
 

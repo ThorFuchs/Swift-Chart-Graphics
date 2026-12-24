@@ -1,195 +1,195 @@
 # Selector index
 
-The full ID is the dispatch key. A plus sign marks custom geometry within B. Each link opens the original public input draft or the locally proposed batch. Use the [machine-readable registry](../Sources/ChartGraphicsCore/Profiles.json) for live state.
+The full ID is the dispatch key. A plus sign marks custom geometry within B. Each link opens the contract in Swift-Diagram-Catalog. Use the [machine-readable registry](../Sources/ChartGraphicsCore/Profiles.json) for live state.
 
 ## CG03 · Deliver the eight-profile Apple Charts pilot
 
-| Profile | Effort | Input |
+| Profile | Effort | Contract |
 | --- | --- | --- |
-| `keyed-measures/bar/grouped-column` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/bar/grouped-column.yaml) |
-| `keyed-measures/bar/horizontal-ranked-bar` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/bar/horizontal-ranked-bar.yaml) |
-| `keyed-measures/bar/stacked-absolute-column` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/bar/stacked-absolute-column.yaml) |
-| `keyed-measures/bar/vertical-category-column` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/bar/vertical-category-column.yaml) |
-| `keyed-measures/composition/radial-part-to-whole` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/composition/radial-part-to-whole.yaml) |
-| `indexed-series/area/zero-baseline-area` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/area/zero-baseline-area.yaml) |
-| `indexed-series/line/numeric-multiseries-line` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/line/numeric-multiseries-line.yaml) |
-| `indexed-grids/heatmap-records/categorical-heatmap` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/heatmap-records/categorical-heatmap.yaml) |
+| `keyed-measures/bar/grouped-column` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bar/grouped-column.json) |
+| `keyed-measures/bar/horizontal-ranked-bar` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bar/horizontal-ranked-bar.json) |
+| `keyed-measures/bar/stacked-absolute-column` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bar/stacked-absolute-column.json) |
+| `keyed-measures/bar/vertical-category-column` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bar/vertical-category-column.json) |
+| `keyed-measures/composition/radial-part-to-whole` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/composition/radial-part-to-whole.json) |
+| `indexed-series/area/zero-baseline-area` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/area/zero-baseline-area.json) |
+| `indexed-series/line/numeric-multiseries-line` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/line/numeric-multiseries-line.json) |
+| `indexed-grids/heatmap-records/categorical-heatmap` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-grids/heatmap-records/categorical-heatmap.json) |
 
 ## CG04 · Complete low-effort category, sample and observation profiles
 
-| Profile | Effort | Input |
+| Profile | Effort | Contract |
 | --- | --- | --- |
-| `keyed-measures/bar/diverging-bar` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/bar/diverging-bar.yaml) |
-| `keyed-measures/bar/horizontal-stacked-composition` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/bar/horizontal-stacked-composition.yaml) |
-| `keyed-measures/bar/horizontal-stacked-proportion` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/bar/horizontal-stacked-proportion.yaml) |
-| `keyed-measures/bar/stacked-proportion-column` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/bar/stacked-proportion-column.yaml) |
-| `keyed-measures/dot/category-dot` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/dot/category-dot.yaml) |
-| `keyed-measures/dot/lollipop-comparison` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/dot/lollipop-comparison.yaml) |
-| `keyed-measures/dot/point-interval-estimate` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/dot/point-interval-estimate.yaml) |
-| `keyed-measures/unit/waffle-composition` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/unit/waffle-composition.yaml) |
-| `sample-populations/density/overlapping-density-curves` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/density/overlapping-density-curves.yaml) |
-| `sample-populations/dot/ordinal-strip-plot` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/dot/ordinal-strip-plot.yaml) |
-| `sample-populations/estimate-interval/point-interval-estimate` | A | [Local draft](../Contracts/CG04.json) |
-| `sample-populations/histogram/cumulative-distribution` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/histogram/cumulative-distribution.yaml) |
-| `sample-populations/histogram/prebinned-frequency` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/histogram/prebinned-frequency.yaml) |
-| `sample-populations/model-diagnostic/empirical-theoretical-density` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/model-diagnostic/empirical-theoretical-density.yaml) |
-| `sample-populations/unit/stacked-observation-dots` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/unit/stacked-observation-dots.yaml) |
-| `multivariate-observations/scatter/grouped-scatter` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/scatter/grouped-scatter.yaml) |
-| `multivariate-observations/scatter/proportional-area-bubble` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/scatter/proportional-area-bubble.yaml) |
-| `multivariate-observations/scatter/quadrant-reference-scatter` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/scatter/quadrant-reference-scatter.yaml) |
-| `multivariate-observations/scatter/xy-scatter` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/scatter/xy-scatter.yaml) |
+| `keyed-measures/bar/diverging-bar` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bar/diverging-bar.json) |
+| `keyed-measures/bar/horizontal-stacked-composition` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bar/horizontal-stacked-composition.json) |
+| `keyed-measures/bar/horizontal-stacked-proportion` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bar/horizontal-stacked-proportion.json) |
+| `keyed-measures/bar/stacked-proportion-column` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bar/stacked-proportion-column.json) |
+| `keyed-measures/dot/category-dot` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/dot/category-dot.json) |
+| `keyed-measures/dot/lollipop-comparison` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/dot/lollipop-comparison.json) |
+| `keyed-measures/dot/point-interval-estimate` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/dot/point-interval-estimate.json) |
+| `keyed-measures/unit/waffle-composition` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/unit/waffle-composition.json) |
+| `sample-populations/density/overlapping-density-curves` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/density/overlapping-density-curves.json) |
+| `sample-populations/dot/ordinal-strip-plot` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/dot/ordinal-strip-plot.json) |
+| `sample-populations/estimate-interval/point-interval-estimate` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/estimate-interval/point-interval-estimate.json) |
+| `sample-populations/histogram/cumulative-distribution` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/histogram/cumulative-distribution.json) |
+| `sample-populations/histogram/prebinned-frequency` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/histogram/prebinned-frequency.json) |
+| `sample-populations/model-diagnostic/empirical-theoretical-density` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/model-diagnostic/empirical-theoretical-density.json) |
+| `sample-populations/unit/stacked-observation-dots` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/unit/stacked-observation-dots.json) |
+| `multivariate-observations/scatter/grouped-scatter` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/scatter/grouped-scatter.json) |
+| `multivariate-observations/scatter/proportional-area-bubble` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/scatter/proportional-area-bubble.json) |
+| `multivariate-observations/scatter/quadrant-reference-scatter` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/scatter/quadrant-reference-scatter.json) |
+| `multivariate-observations/scatter/xy-scatter` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/scatter/xy-scatter.json) |
 
 ## CG05 · Complete low-effort series, grids and sampled curves
 
-| Profile | Effort | Input |
+| Profile | Effort | Contract |
 | --- | --- | --- |
-| `indexed-series/area/overlapping-area-series` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/area/overlapping-area-series.yaml) |
-| `indexed-series/area/stacked-absolute-area` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/area/stacked-absolute-area.yaml) |
-| `indexed-series/area/stacked-proportion-area` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/area/stacked-proportion-area.yaml) |
-| `indexed-series/bar/ordinal-period-column` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/bar/ordinal-period-column.yaml) |
-| `indexed-series/difference/interval-range-series` | A | [Local draft](../Contracts/CG05.json) |
-| `indexed-series/difference/line-with-band` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/difference/line-with-band.yaml) |
-| `indexed-series/index/relative-index-line` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/index/relative-index-line.yaml) |
-| `indexed-series/line/numeric-line` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/line/numeric-line.yaml) |
-| `indexed-series/line/residual-over-time` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/line/residual-over-time.yaml) |
-| `indexed-series/line/series-with-reference` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/line/series-with-reference.yaml) |
-| `indexed-series/tensor-heatmap/diverging-value-stripes` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/tensors/tensor-heatmap/diverging-value-stripes.yaml) |
-| `indexed-series/timeline/temporal-period-column` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/timeline/temporal-period-column.yaml) |
-| `indexed-grids/raster-grid/continuous-grid-heatmap` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/tensors/raster-grid/continuous-grid-heatmap.yaml) |
-| `indexed-grids/scatter/ordinal-bubble-matrix` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/scatter/ordinal-bubble-matrix.yaml) |
-| `fields/function-curve/sampled-function-curve` | A | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/fields/function-curve/sampled-function-curve.yaml) |
+| `indexed-series/area/overlapping-area-series` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/area/overlapping-area-series.json) |
+| `indexed-series/area/stacked-absolute-area` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/area/stacked-absolute-area.json) |
+| `indexed-series/area/stacked-proportion-area` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/area/stacked-proportion-area.json) |
+| `indexed-series/bar/ordinal-period-column` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/bar/ordinal-period-column.json) |
+| `indexed-series/difference/interval-range-series` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/difference/interval-range-series.json) |
+| `indexed-series/difference/line-with-band` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/difference/line-with-band.json) |
+| `indexed-series/index/relative-index-line` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/index/relative-index-line.json) |
+| `indexed-series/line/numeric-line` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/line/numeric-line.json) |
+| `indexed-series/line/residual-over-time` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/line/residual-over-time.json) |
+| `indexed-series/line/series-with-reference` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/line/series-with-reference.json) |
+| `indexed-series/tensor-heatmap/diverging-value-stripes` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/tensor-heatmap/diverging-value-stripes.json) |
+| `indexed-series/timeline/temporal-period-column` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/timeline/temporal-period-column.json) |
+| `indexed-grids/raster-grid/continuous-grid-heatmap` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-grids/raster-grid/continuous-grid-heatmap.json) |
+| `indexed-grids/scatter/ordinal-bubble-matrix` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-grids/scatter/ordinal-bubble-matrix.json) |
+| `fields/function-curve/sampled-function-curve` | A | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/fields/function-curve/sampled-function-curve.json) |
 
 ## CG06 · Implement moderate category and composition views
 
-| Profile | Effort | Input |
+| Profile | Effort | Contract |
 | --- | --- | --- |
-| `keyed-measures/bar/diverging-stacked-bar` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/bar/diverging-stacked-bar.yaml) |
-| `keyed-measures/bar/faceted-category-column` | B | [Local draft](../Contracts/CG06.json) |
-| `keyed-measures/bar/overlapping-category-bars` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/bar/overlapping-category-bars.yaml) |
-| `keyed-measures/bar/population-pyramid` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/bar/population-pyramid.yaml) |
-| `keyed-measures/bullet/target-bullet` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/bullet/target-bullet.yaml) |
-| `keyed-measures/composition/concentric-ring-composition` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/composition/concentric-ring-composition.yaml) |
-| `keyed-measures/dot/category-range-comparison` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/dot/category-range-comparison.yaml) |
-| `keyed-measures/marimekko/marimekko` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/marimekko/marimekko.yaml) |
-| `keyed-measures/seat-layout/prepared-semicircular-seat-map` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/seat-layout/prepared-semicircular-seat-map.yaml) |
-| `keyed-measures/unit/isotype-unit` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/unit/isotype-unit.yaml) |
-| `keyed-measures/unit-subset/count-proportion-unit-strip` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/unit-subset/count-proportion-unit-strip.yaml) |
+| `keyed-measures/bar/diverging-stacked-bar` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bar/diverging-stacked-bar.json) |
+| `keyed-measures/bar/faceted-category-column` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bar/faceted-category-column.json) |
+| `keyed-measures/bar/overlapping-category-bars` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bar/overlapping-category-bars.json) |
+| `keyed-measures/bar/population-pyramid` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bar/population-pyramid.json) |
+| `keyed-measures/bullet/target-bullet` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bullet/target-bullet.json) |
+| `keyed-measures/composition/concentric-ring-composition` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/composition/concentric-ring-composition.json) |
+| `keyed-measures/dot/category-range-comparison` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/dot/category-range-comparison.json) |
+| `keyed-measures/marimekko/marimekko` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/marimekko/marimekko.json) |
+| `keyed-measures/seat-layout/prepared-semicircular-seat-map` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/seat-layout/prepared-semicircular-seat-map.json) |
+| `keyed-measures/unit/isotype-unit` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/unit/isotype-unit.json) |
+| `keyed-measures/unit-subset/count-proportion-unit-strip` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/unit-subset/count-proportion-unit-strip.json) |
 
 ## CG07 · Implement moderate distributions and uncertainty
 
-| Profile | Effort | Input |
+| Profile | Effort | Contract |
 | --- | --- | --- |
-| `sample-populations/box/grouped-sample-boxplot` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/box/grouped-sample-boxplot.yaml) |
-| `sample-populations/box/prepared-boxplot` | B | [Local draft](../Contracts/CG07.json) |
-| `sample-populations/density/ridgeline-density` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/density/ridgeline-density.yaml) |
-| `sample-populations/dot/grouped-strip-with-summary` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/dot/grouped-strip-with-summary.yaml) |
-| `sample-populations/estimate-interval/forest-effect-interval` | B | [Local draft](../Contracts/CG07.json) |
-| `sample-populations/estimate-interval/mean-error-band` | B | [Local draft](../Contracts/CG07.json) |
-| `sample-populations/histogram/barcode-distribution` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/histogram/barcode-distribution.yaml) |
-| `sample-populations/histogram/empirical-cdf` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/histogram/empirical-cdf.yaml) |
-| `sample-populations/histogram/overlapping-frequency-histogram` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/histogram/overlapping-frequency-histogram.yaml) |
-| `sample-populations/histogram/relative-frequency-histogram` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/histogram/relative-frequency-histogram.yaml) |
-| `sample-populations/histogram/repeated-histograms` | B | [Local draft](../Contracts/CG07.json) |
-| `sample-populations/histogram/sample-frequency-histogram` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/histogram/sample-frequency-histogram.yaml) |
-| `sample-populations/histogram/stacked-frequency-histogram` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/histogram/stacked-frequency-histogram.yaml) |
-| `sample-populations/histogram/variable-width-density-histogram` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/histogram/variable-width-density-histogram.yaml) |
-| `sample-populations/quantile/quantile-quantile` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/quantile/quantile-quantile.yaml) |
-| `sample-populations/scatter/rectangular-binned-bubble` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/scatter/rectangular-binned-bubble.yaml) |
+| `sample-populations/box/grouped-sample-boxplot` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/box/grouped-sample-boxplot.json) |
+| `sample-populations/box/prepared-boxplot` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/box/prepared-boxplot.json) |
+| `sample-populations/density/ridgeline-density` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/density/ridgeline-density.json) |
+| `sample-populations/dot/grouped-strip-with-summary` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/dot/grouped-strip-with-summary.json) |
+| `sample-populations/estimate-interval/forest-effect-interval` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/estimate-interval/forest-effect-interval.json) |
+| `sample-populations/estimate-interval/mean-error-band` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/estimate-interval/mean-error-band.json) |
+| `sample-populations/histogram/barcode-distribution` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/histogram/barcode-distribution.json) |
+| `sample-populations/histogram/empirical-cdf` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/histogram/empirical-cdf.json) |
+| `sample-populations/histogram/overlapping-frequency-histogram` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/histogram/overlapping-frequency-histogram.json) |
+| `sample-populations/histogram/relative-frequency-histogram` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/histogram/relative-frequency-histogram.json) |
+| `sample-populations/histogram/repeated-histograms` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/histogram/repeated-histograms.json) |
+| `sample-populations/histogram/sample-frequency-histogram` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/histogram/sample-frequency-histogram.json) |
+| `sample-populations/histogram/stacked-frequency-histogram` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/histogram/stacked-frequency-histogram.json) |
+| `sample-populations/histogram/variable-width-density-histogram` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/histogram/variable-width-density-histogram.json) |
+| `sample-populations/quantile/quantile-quantile` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/quantile/quantile-quantile.json) |
+| `sample-populations/scatter/rectangular-binned-bubble` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/scatter/rectangular-binned-bubble.json) |
 
 ## CG08 · Implement moderate indexed and temporal series
 
-| Profile | Effort | Input |
+| Profile | Effort | Contract |
 | --- | --- | --- |
-| `indexed-series/area/centered-streamgraph` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/area/centered-streamgraph.yaml) |
-| `indexed-series/area/faceted-area-series` | B | [Local draft](../Contracts/CG08.json) |
-| `indexed-series/area/gapped-area` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/area/gapped-area.yaml) |
-| `indexed-series/area/rank-ribbon` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/area/rank-ribbon.yaml) |
-| `indexed-series/bar/consecutive-period-change` | B | [Local draft](../Contracts/CG08.json) |
-| `indexed-series/connected-scatter/connected-scatter` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/connected-scatter/connected-scatter.yaml) |
-| `indexed-series/difference/difference-area` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/difference/difference-area.yaml) |
-| `indexed-series/difference/forecast-interval-bands` | B | [Local draft](../Contracts/CG08.json) |
-| `indexed-series/financial/ohlc-candlestick` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/financial/ohlc-candlestick.yaml) |
-| `indexed-series/financial/renko-price-chart` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/financial/renko-price-chart.yaml) |
-| `indexed-series/line/cumulative-sum-line` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/line/cumulative-sum-line.yaml) |
-| `indexed-series/line/faceted-series` | B | [Local draft](../Contracts/CG08.json) |
-| `indexed-series/line/gapped-line` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/line/gapped-line.yaml) |
-| `indexed-series/line/seasonal-cycle-plot` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/line/seasonal-cycle-plot.yaml) |
-| `indexed-series/model-diagnostic/roc-curve` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/model-diagnostic/roc-curve.yaml) |
-| `indexed-series/rank-change/rank-bump-series` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/rank-change/rank-bump-series.yaml) |
-| `indexed-series/rank-change/slope-comparison` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/rank-change/slope-comparison.yaml) |
-| `indexed-series/rank-frames/ranked-bar-sequence` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/rank-frames/ranked-bar-sequence.yaml) |
-| `indexed-series/signal-ridge/ordered-signal-ridgeline` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/signal-ridge/ordered-signal-ridgeline.yaml) |
-| `indexed-series/state-timing/state-timing-traces` | B | [Local draft](../Contracts/CG08.json) |
-| `indexed-series/timeline/interval-timeline` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/timeline/interval-timeline.yaml) |
-| `indexed-series/timeline/ordered-event-timeline` | B | [Local draft](../Contracts/CG08.json) |
-| `indexed-series/timeline/route-time-diagram` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/timeline/route-time-diagram.yaml) |
-| `indexed-series/waterfall/waterfall-contributions` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/ordered-series/waterfall/waterfall-contributions.yaml) |
+| `indexed-series/area/centered-streamgraph` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/area/centered-streamgraph.json) |
+| `indexed-series/area/faceted-area-series` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/area/faceted-area-series.json) |
+| `indexed-series/area/gapped-area` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/area/gapped-area.json) |
+| `indexed-series/area/rank-ribbon` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/area/rank-ribbon.json) |
+| `indexed-series/bar/consecutive-period-change` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/bar/consecutive-period-change.json) |
+| `indexed-series/connected-scatter/connected-scatter` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/connected-scatter/connected-scatter.json) |
+| `indexed-series/difference/difference-area` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/difference/difference-area.json) |
+| `indexed-series/difference/forecast-interval-bands` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/difference/forecast-interval-bands.json) |
+| `indexed-series/financial/ohlc-candlestick` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/financial/ohlc-candlestick.json) |
+| `indexed-series/financial/renko-price-chart` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/financial/renko-price-chart.json) |
+| `indexed-series/line/cumulative-sum-line` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/line/cumulative-sum-line.json) |
+| `indexed-series/line/faceted-series` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/line/faceted-series.json) |
+| `indexed-series/line/gapped-line` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/line/gapped-line.json) |
+| `indexed-series/line/seasonal-cycle-plot` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/line/seasonal-cycle-plot.json) |
+| `indexed-series/model-diagnostic/roc-curve` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/model-diagnostic/roc-curve.json) |
+| `indexed-series/rank-change/rank-bump-series` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/rank-change/rank-bump-series.json) |
+| `indexed-series/rank-change/slope-comparison` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/rank-change/slope-comparison.json) |
+| `indexed-series/rank-frames/ranked-bar-sequence` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/rank-frames/ranked-bar-sequence.json) |
+| `indexed-series/signal-ridge/ordered-signal-ridgeline` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/signal-ridge/ordered-signal-ridgeline.json) |
+| `indexed-series/state-timing/state-timing-traces` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/state-timing/state-timing-traces.json) |
+| `indexed-series/timeline/interval-timeline` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/timeline/interval-timeline.json) |
+| `indexed-series/timeline/ordered-event-timeline` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/timeline/ordered-event-timeline.json) |
+| `indexed-series/timeline/route-time-diagram` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/timeline/route-time-diagram.json) |
+| `indexed-series/waterfall/waterfall-contributions` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/waterfall/waterfall-contributions.json) |
 
 ## CG09 · Implement moderate scatter panels and grids
 
-| Profile | Effort | Input |
+| Profile | Effort | Contract |
 | --- | --- | --- |
-| `multivariate-observations/scatter/bounded-observation-zones` | B | [Local draft](../Contracts/CG09.json) |
-| `multivariate-observations/scatter/diverging-color-scatter` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/scatter/diverging-color-scatter.yaml) |
-| `multivariate-observations/scatter/faceted-scatter` | B | [Local draft](../Contracts/CG09.json) |
-| `multivariate-observations/scatter/text-scatter` | B | [Local draft](../Contracts/CG09.json) |
-| `indexed-grids/heatmap-records/temporal-heatmap` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/heatmap-records/temporal-heatmap.yaml) |
-| `indexed-grids/matrix-of-views/matrix-of-views` | B | [Local draft](../Contracts/CG09.json) |
-| `indexed-grids/seat-grid/seat-grid` | B | [Local draft](../Contracts/CG09.json) |
-| `indexed-grids/tensor-heatmap/correlation-matrix` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/tensors/tensor-heatmap/correlation-matrix.yaml) |
+| `multivariate-observations/scatter/bounded-observation-zones` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/scatter/bounded-observation-zones.json) |
+| `multivariate-observations/scatter/diverging-color-scatter` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/scatter/diverging-color-scatter.json) |
+| `multivariate-observations/scatter/faceted-scatter` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/scatter/faceted-scatter.json) |
+| `multivariate-observations/scatter/text-scatter` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/scatter/text-scatter.json) |
+| `indexed-grids/heatmap-records/temporal-heatmap` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-grids/heatmap-records/temporal-heatmap.json) |
+| `indexed-grids/matrix-of-views/matrix-of-views` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-grids/matrix-of-views/matrix-of-views.json) |
+| `indexed-grids/seat-grid/seat-grid` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-grids/seat-grid/seat-grid.json) |
+| `indexed-grids/tensor-heatmap/correlation-matrix` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-grids/tensor-heatmap/correlation-matrix.json) |
 
 ## CG10 · Project prepared hierarchies, tiles and network matrices
 
-| Profile | Effort | Input |
+| Profile | Effort | Contract |
 | --- | --- | --- |
-| `trees/hierarchy-layout/prepared-icicle` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/trees/hierarchy-layout/prepared-icicle.yaml) |
-| `trees/hierarchy-layout/prepared-treemap` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/trees/hierarchy-layout/prepared-treemap.yaml) |
-| `graphs/network/weighted-adjacency-matrix` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/graphs/network/weighted-adjacency-matrix.yaml) |
-| `geography/choropleth/grid-choropleth` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/geography/choropleth/grid-choropleth.yaml) |
-| `fields/field-raster/categorical-field-raster` | B | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/fields/field-raster/categorical-field-raster.yaml) |
-| `fields/planar-path/planar-route-paths` | B | [Local draft](../Contracts/CG10.json) |
-| `fields/tile-map/tile-grid-map` | B | [Local draft](../Contracts/CG10.json) |
+| `trees/hierarchy-layout/prepared-icicle` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/trees/hierarchy-layout/prepared-icicle.json) |
+| `trees/hierarchy-layout/prepared-treemap` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/trees/hierarchy-layout/prepared-treemap.json) |
+| `graphs/network/weighted-adjacency-matrix` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/graphs/network/weighted-adjacency-matrix.json) |
+| `geography/choropleth/grid-choropleth` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/geography/choropleth/grid-choropleth.json) |
+| `fields/field-raster/categorical-field-raster` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/fields/field-raster/categorical-field-raster.json) |
+| `fields/planar-path/planar-route-paths` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/fields/planar-path/planar-route-paths.json) |
+| `fields/tile-map/tile-grid-map` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/fields/tile-map/tile-grid-map.json) |
 
 ## CG11 · Draw custom polar, comparison and distribution overlays
 
-| Profile | Effort | Input |
+| Profile | Effort | Contract |
 | --- | --- | --- |
-| `keyed-measures/bar/pictorial-magnitude-bar` | B+ | [Local draft](../Contracts/CG11.json) |
-| `keyed-measures/dot/category-change-arrow` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/dot/category-change-arrow.yaml) |
-| `keyed-measures/polar-area/directional-frequency-rose` | B+ | [Local draft](../Contracts/CG11.json) |
-| `keyed-measures/polar-area/radial-rose-area` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/polar-area/radial-rose-area.yaml) |
-| `sample-populations/density/violin-density` | B+ | [Local draft](../Contracts/CG11.json) |
-| `sample-populations/directional/directional-frequency-rose` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/directional/directional-frequency-rose.yaml) |
-| `multivariate-observations/parallel-coordinates/parallel-coordinate-profile` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/parallel-coordinates/parallel-coordinate-profile.yaml) |
-| `multivariate-observations/radar/radar-profile` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/radar/radar-profile.yaml) |
-| `multivariate-observations/scatter/image-scatter` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/scatter/image-scatter.yaml) |
-| `multivariate-observations/scatter/polar-position-scatter` | B+ | [Local draft](../Contracts/CG11.json) |
-| `multivariate-observations/ternary/ternary-composition` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/ternary/ternary-composition.yaml) |
-| `multivariate-observations/vector-arrows/paired-displacement-arrows` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/graphs/vector-arrows/paired-displacement-arrows.yaml) |
-| `indexed-series/bar/radial-seasonal-bars` | B+ | [Local draft](../Contracts/CG11.json) |
-| `indexed-series/directional/directional-line-profile` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/records/directional/directional-line-profile.yaml) |
-| `indexed-series/funnel/ordered-stage-funnel` | B+ | [Local draft](../Contracts/CG11.json) |
-| `indexed-series/funnel/stage-funnel-comparison` | B+ | [Local draft](../Contracts/CG11.json) |
-| `indexed-series/line/weighted-series-path` | B+ | [Local draft](../Contracts/CG11.json) |
+| `keyed-measures/bar/pictorial-magnitude-bar` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bar/pictorial-magnitude-bar.json) |
+| `keyed-measures/dot/category-change-arrow` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/dot/category-change-arrow.json) |
+| `keyed-measures/polar-area/directional-frequency-rose` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/polar-area/directional-frequency-rose.json) |
+| `keyed-measures/polar-area/radial-rose-area` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/polar-area/radial-rose-area.json) |
+| `sample-populations/density/violin-density` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/density/violin-density.json) |
+| `sample-populations/directional/directional-frequency-rose` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/sample-populations/directional/directional-frequency-rose.json) |
+| `multivariate-observations/parallel-coordinates/parallel-coordinate-profile` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/parallel-coordinates/parallel-coordinate-profile.json) |
+| `multivariate-observations/radar/radar-profile` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/radar/radar-profile.json) |
+| `multivariate-observations/scatter/image-scatter` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/scatter/image-scatter.json) |
+| `multivariate-observations/scatter/polar-position-scatter` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/scatter/polar-position-scatter.json) |
+| `multivariate-observations/ternary/ternary-composition` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/ternary/ternary-composition.json) |
+| `multivariate-observations/vector-arrows/paired-displacement-arrows` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/vector-arrows/paired-displacement-arrows.json) |
+| `indexed-series/bar/radial-seasonal-bars` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/bar/radial-seasonal-bars.json) |
+| `indexed-series/directional/directional-line-profile` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/directional/directional-line-profile.json) |
+| `indexed-series/funnel/ordered-stage-funnel` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/funnel/ordered-stage-funnel.json) |
+| `indexed-series/funnel/stage-funnel-comparison` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/funnel/stage-funnel-comparison.json) |
+| `indexed-series/line/weighted-series-path` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/line/weighted-series-path.json) |
 
 ## CG12 · Draw prepared graph, hierarchy and field overlays
 
-| Profile | Effort | Input |
+| Profile | Effort | Contract |
 | --- | --- | --- |
-| `trees/hierarchy-layout/prepared-circle-packing` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/trees/hierarchy-layout/prepared-circle-packing.yaml) |
-| `trees/tree/cluster-dendrogram` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/trees/tree/cluster-dendrogram.yaml) |
-| `graphs/network/arc-network` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/graphs/network/arc-network.yaml) |
-| `graphs/network/positioned-network` | B+ | [Local draft](../Contracts/CG12.json) |
-| `graphs/network/prepared-directed-network` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/graphs/network/prepared-directed-network.yaml) |
-| `graphs/schematic-route/positioned-routes` | B+ | [Local draft](../Contracts/CG12.json) |
-| `fields/field-raster/sampled-field-raster` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/fields/field-raster/sampled-field-raster.yaml) |
-| `fields/tessellation/group-convex-hull` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/fields/tessellation/group-convex-hull.yaml) |
-| `fields/vector-field/vector-field` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/fields/vector-field/vector-field.yaml) |
+| `trees/hierarchy-layout/prepared-circle-packing` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/trees/hierarchy-layout/prepared-circle-packing.json) |
+| `trees/tree/cluster-dendrogram` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/trees/tree/cluster-dendrogram.json) |
+| `graphs/network/arc-network` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/graphs/network/arc-network.json) |
+| `graphs/network/positioned-network` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/graphs/network/positioned-network.json) |
+| `graphs/network/prepared-directed-network` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/graphs/network/prepared-directed-network.json) |
+| `graphs/schematic-route/positioned-routes` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/graphs/schematic-route/positioned-routes.json) |
+| `fields/field-raster/sampled-field-raster` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/fields/field-raster/sampled-field-raster.json) |
+| `fields/tessellation/group-convex-hull` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/fields/tessellation/group-convex-hull.json) |
+| `fields/vector-field/vector-field` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/fields/vector-field/vector-field.json) |
 
 ## CG17 · Draw nested sectors, a gauge and progress rings
 
-| Profile | Effort | Input |
+| Profile | Effort | Contract |
 | --- | --- | --- |
-| `trees/hierarchy-layout/radial-hierarchy` | B+ | [Local draft](../Contracts/CG17.json) |
-| `keyed-measures/gauge/bounded-value-gauge` | B+ | [Local draft](../Contracts/CG17.json) |
-| `keyed-measures/gauge/concentric-progress-rings` | B+ | [Local draft](../Contracts/CG17.json) |
+| `trees/hierarchy-layout/radial-hierarchy` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/trees/hierarchy-layout/radial-hierarchy.json) |
+| `keyed-measures/gauge/bounded-value-gauge` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/gauge/bounded-value-gauge.json) |
+| `keyed-measures/gauge/concentric-progress-rings` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/gauge/concentric-progress-rings.json) |

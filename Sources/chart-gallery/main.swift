@@ -27,8 +27,18 @@ case "render" where arguments.count == 2:
         FileHandle.standardError.write(Data("\(error)\n".utf8))
         exit(1)
     }
+case "measure" where arguments.count == 2:
+    do { try LargeRun.measure(into: URL(fileURLWithPath: arguments[1])) } catch {
+        FileHandle.standardError.write(Data("\(error)\n".utf8))
+        exit(1)
+    }
+case "measure-one" where arguments.count == 3:
+    do { print(String(decoding: try JSONEncoder().encode(LargeRun.one(arguments[1], rows: Int(arguments[2]) ?? 0)), as: UTF8.self)) } catch {
+        FileHandle.standardError.write(Data("\(error)\n".utf8))
+        exit(1)
+    }
 default:
-    print("usage: chart-gallery              open the gallery\n       chart-gallery render DIR   draw every profile as PNG and PDF with a report")
+    print("usage: chart-gallery               open the gallery\n       chart-gallery render DIR    draw every profile as PNG and PDF with a report\n       chart-gallery measure FILE  time and memory of large inputs")
     exit(2)
 }
 #else

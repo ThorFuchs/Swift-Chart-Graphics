@@ -9,9 +9,14 @@ struct PanelView: View {
     let index: Int
     let keys: Bool
     @Binding var selection: ChartItem.ID?
+    @Binding var viewport: ChartViewport
     let interactive: Bool
+    let zoomable: Bool
+    /// What the running gestures have already done. Two fingers may zoom and move at the same time.
+    @State private var magnification = 1.0
+    @State private var translation = CGSize.zero
 
-    private var panel: Panel { scene.plan.panels[index] }
+    private var panel: Panel { scene.plan.panels[index].visible(viewport, format: scene.plan.numberFormat) }
     private var appearance: ChartAppearance { scene.appearance }
 
     /// Rings share one angle scale per chart, so every ring becomes its own chart.
@@ -29,7 +34,7 @@ struct PanelView: View {
                 }
             } else {
                 ZStack {
-                    ForEach(Array(rings.enumerated()), id: \.offset) { _, ring in RingChart(scene: scene, ring: ring) }
+                    ForEach(Array(rings.enumerated()), id: \.offset) { _, ring in ringChart(ring) }
                     GeometryReader { geometry in
                         let plot = CGRect(origin: .zero, size: geometry.size), page = geometry.frame(in: .global)
                         let _ = scene.log.panels[index] = .init(plotFrame: PlanRect(plot), pageFrame: PlanRect(page), deviation: 0, omittedLabels: [], axisLabels: .horizontal)
@@ -38,6 +43,21 @@ struct PanelView: View {
                 }
                 .aspectRatio(1, contentMode: .fit)
             }
+        }
+    }
+
+    @ViewBuilder private func ringChart(_ ring: [Layer.Sector]) -> some View {
+        if viewport.isWhole {
+            RingChart(scene: scene, ring: ring)
+        } else {
+            // Sectors have no axes that could be cut, so the chart itself becomes larger.
+            GeometryReader { geometry in
+                let size = geometry.size, scale = viewport.scale, window = viewport.window
+                RingChart(scene: scene, ring: ring)
+                    .frame(width: size.width * scale, height: size.height * scale)
+                    .offset(x: -window.x * size.width * scale, y: -window.y * size.height * scale)
+            }
+            .clipped()
         }
     }
 
@@ -67,7 +87,8 @@ struct PanelView: View {
         .modifier(AxisTitles(x: axisTitle(panel.x), y: axisTitle(panel.y), available: size.width - insets.leading - insets.trailing))
         .chartLegend(.hidden)
         .chartPlotStyle { plot in
-            if let ratio { plot.aspectRatio(ratio, contentMode: .fit) } else { plot }
+            // Swift Charts draws marks beyond the ends of the axes. That is wanted at the edge of a whole plot only.
+            if let ratio { plot.aspectRatio(ratio, contentMode: .fit).modifier(Clipped(enabled: !viewport.isWhole)) } else { plot.modifier(Clipped(enabled: !viewport.isWhole)) }
         }
         .chartBackground { proxy in
             measured(proxy) { plot, page, _ in overlay(plot: plot, page: page, layers: layers.below, front: false) }
@@ -289,13 +310,13 @@ struct PanelView: View {
             case .category(let names): names.map { .category($0) } + items
             }
         }
-        for value in values(panel.x, items.map(\.x)) {
+        for value in values(panel.x, visibleItems(t).map(\.x)) {
             switch value {
             case .number(let v): compare(t.x(value), proxy.position(forX: v), origin.x)
             case .category(let name): compare(t.x(value), proxy.position(forX: name), origin.x)
             }
         }
-        for value in values(panel.y, items.map(\.y)) {
+        for value in values(panel.y, visibleItems(t).map(\.y)) {
             switch value {
             case .number(let v): compare(t.y(value), proxy.position(forY: v), origin.y)
             case .category(let name): compare(t.y(value), proxy.position(forY: name), origin.y)
@@ -310,25 +331,33 @@ struct PanelView: View {
         return ZStack(alignment: .topLeading) {
             if !front { grid(t) }
             if front, rings.isEmpty { categoryNames(t) }
-            ForEach(Array(layers.enumerated()), id: \.offset) { _, layer in OverlayLayer(scene: scene, layer: layer, transform: t) }
-            if front {
-                let labels = directLabels(t, size, available ?? size)
-                if keys { KeyLetters(scene: scene, panel: panel, transform: t, taken: labels.map(\.frame)) }
-                texts(labels)
-                if interactive { selectionLayer(t) }
+            ZStack(alignment: .topLeading) {
+                ForEach(Array(layers.enumerated()), id: \.offset) { _, layer in OverlayLayer(scene: scene, layer: layer, transform: t) }
+                if front {
+                    let labels = directLabels(t, size, available ?? size)
+                    if keys { KeyLetters(scene: scene, panel: panel, transform: t, taken: labels.map(\.frame)) }
+                    texts(labels)
+                    if interactive { selectionRing(t) }
+                }
             }
+            .frame(width: size.width, height: size.height, alignment: .topLeading)
+            .modifier(Clipped(enabled: !viewport.isWhole, to: plot))
+            // Outside the clipped part, which is made anew when the zoom starts. That would end the gesture.
+            if front, interactive { touch(t) }
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
         .allowsHitTesting(front && interactive)
     }
 
     private func directLabels(_ t: PlotTransform, _ size: CGSize, _ available: CGSize) -> [LabelLayout.Placed] {
-        let labels = panel.layers.flatMap { layer -> [Layer.Label] in if case .labels(let labels) = layer { labels } else { [] } }
+        let all = panel.layers.flatMap { layer -> [Layer.Label] in if case .labels(let labels) = layer { labels } else { [] } }
+        // Text of the hidden part is not left out, it is elsewhere.
+        let labels = viewport.isWhole ? all : all.filter { label in t.point(label.x, label.y).map { shows($0, t) } ?? true }
         // Direct labels must not run into tick labels, so they stay within the plot when there are axes.
         // A plot with equal units may leave free space on both sides, which labels can use.
         let x = max(0, Double(available.width - size.width)), y = max(0, Double(available.height - size.height))
         let whole = PlanRect(x: -x / 2, y: -y / 2, width: Double(size.width) + x, height: Double(size.height) + y)
-        let bounds = panel.x.hidden && panel.y.hidden ? whole : t.frame.grown(2)
+        let bounds = !viewport.isWhole ? t.frame : panel.x.hidden && panel.y.hidden ? whole : t.frame.grown(2)
         let result = LabelLayout.place(labels, in: t, bounds: bounds) { appearance.face($0.role).size($0.text) }
         if !labels.isEmpty {
             scene.log.panels[index]?.omittedLabels = result.omitted.map(\.text)
@@ -345,21 +374,72 @@ struct PanelView: View {
         }
     }
 
-    // MARK: Selection
+    /// Items and labels in the visible part of the plot.
+    private func shows(_ p: PlanPoint, _ t: PlotTransform) -> Bool {
+        let f = t.frame.grown(0.01)
+        return p.x >= f.x && p.x <= f.maxX && p.y >= f.y && p.y <= f.maxY
+    }
+
+    // MARK: Selection and zoom
 
     private var items: [ChartItem] { scene.plan.items.filter { $0.panel == index } }
 
-    @ViewBuilder private func selectionLayer(_ t: PlotTransform) -> some View {
+    private func visibleItems(_ t: PlotTransform) -> [ChartItem] {
+        viewport.isWhole ? items : items.filter { item in t.point(item.x, item.y).map { shows($0, t) } ?? false }
+    }
+
+    /// Two fingers zoom around the place between them.
+    private func magnify(_ t: PlotTransform) -> some Gesture {
+        MagnifyGesture().onChanged { value in
+            let p = value.startLocation, f = t.frame
+            viewport = viewport.zoomed(by: Double(value.magnification) / magnification, at: PlanPoint((Double(p.x) - f.x) / f.width, (Double(p.y) - f.y) / f.height))
+            magnification = Double(value.magnification)
+        }
+        .onEnded { _ in magnification = 1 }
+    }
+
+    /// Moves the visible part. The whole plot does not move, so a page around the chart still scrolls.
+    private func drag(_ t: PlotTransform) -> some Gesture {
+        DragGesture(minimumDistance: 8).onChanged { value in
+            let dx = value.translation.width - translation.width, dy = value.translation.height - translation.height
+            viewport = viewport.moved(x: -Double(dx) / t.frame.width, y: -Double(dy) / t.frame.height)
+            translation = value.translation
+        }
+        .onEnded { _ in translation = .zero }
+    }
+
+    private func touch(_ t: PlotTransform) -> some View {
         Color.clear.contentShape(Rectangle())
             .gesture(SpatialTapGesture().onEnded { tap in
-                selection = t.nearest(items, to: PlanPoint(Double(tap.location.x), Double(tap.location.y)))?.id
+                selection = t.nearest(visibleItems(t), to: PlanPoint(Double(tap.location.x), Double(tap.location.y)))?.id
             })
-        if let item = items.first(where: { $0.id == selection }), let p = t.point(item.x, item.y) {
+            .simultaneousGesture(magnify(t), including: zoomable ? .all : .subviews)
+            .simultaneousGesture(drag(t), including: zoomable && !viewport.isWhole ? .all : .subviews)
+    }
+
+    @ViewBuilder private func selectionRing(_ t: PlotTransform) -> some View {
+        if let item = visibleItems(t).first(where: { $0.id == selection }), let p = t.point(item.x, item.y) {
             ZStack {
                 Circle().stroke(scene.color(.background), lineWidth: 5)
                 Circle().stroke(scene.color(.label), lineWidth: 2)
             }
             .frame(width: 18, height: 18).position(x: p.x, y: p.y).allowsHitTesting(false)
+        }
+    }
+}
+
+/// Cuts at the edge of the plot. A whole plot is not cut: symbols and lines on its edge stay complete.
+private struct Clipped: ViewModifier {
+    let enabled: Bool
+    var to: CGRect?
+
+    func body(content: Content) -> some View {
+        if !enabled {
+            content
+        } else if let to {
+            content.clipShape(Path(to))
+        } else {
+            content.clipped()
         }
     }
 }

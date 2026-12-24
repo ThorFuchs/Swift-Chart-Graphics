@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `ChartView(_:selection:viewport:)` zooms and moves the visible part of the plots, with two fingers, by dragging, with the keys `+`, `-` and `0`, and with VoiceOver. Marks, shapes and labels are cut at the edge of the plot. The plan and every export stay the same.
+- The grid choropleth and the tile grid map take an optional context field `regions`. A region that is missing or not declared is then an error.
+- `ChartPlan.numberFormat` says how the numbers of a plan are written. The audio graph uses it too.
+- `chart-gallery measure FILE` measures time and memory of large inputs.
 - Three new profiles: a sunburst (`trees/hierarchy-layout/radial-hierarchy`), a gauge (`keyed-measures/gauge/bounded-value-gauge`) and progress rings (`keyed-measures/gauge/concentric-progress-rings`). That makes 137.
 
 ## 0.1.0

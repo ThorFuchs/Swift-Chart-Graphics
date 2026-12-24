@@ -381,7 +381,7 @@ struct Builder {
         parts += diagnostics.filter { $0.kind != .convention }.map { $0.message.prefix(1).uppercased() + $0.message.dropFirst() + "." }
         return ChartPlan(selector: input.selector, family: family, sourceFrame: frame, panels: panels, panelColumns: panelColumns,
                          legend: legend, colorScale: colorScale, notes: notes, diagnostics: diagnostics, items: items,
-                         table: ChartTable(columns: fields, rows: rows), summary: parts.joined(separator: " "))
+                         table: ChartTable(columns: fields, rows: rows), summary: parts.joined(separator: " "), numberFormat: input.format)
     }
 }
 

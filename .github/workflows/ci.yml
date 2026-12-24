@@ -55,6 +55,12 @@ jobs:
       - name: Test the release build
         if: ${{ !cancelled() }}
         run: swift test -c release -Xswiftc -enable-testing
+      - name: Measure large inputs
+        if: ${{ !cancelled() }}
+        # The numbers are for Documentation/Performance.md. A slow runner is no failure.
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          swift run -c release -Xswiftc -enable-testing chart-gallery measure "$RUNNER_TEMP/out/large.json"
       - name: Build an external consumer
         if: ${{ !cancelled() }}
         run: swift run --package-path Examples/Consumer

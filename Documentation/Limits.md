@@ -13,7 +13,7 @@
 
 - Context texts about what the package itself calculates or draws accept only the wording that is true, for example `one row one observation` for a cumulative distribution. `Statements.swift` lists them. Texts about prepared data, such as an estimator, a rounding rule or an external layout, are shown as the caller wrote them. The package cannot check those.
 - At most three categories by colour. More need a central extension in Swift-Styles.
-- At most 10 000 rows per chart, 2000 pictorial symbols, 64 child charts and 1000 rows or columns in a grid.
+- At most 10 000 rows per chart, 2000 pictorial symbols, 64 child charts and 1000 rows or columns in a grid. Bar charts with thousands of names are slow, see [Performance](Performance.md).
 - The table, the items and the axes show supplied numbers with every digit. Computed numbers that do not end, such as a third, have six significant digits and at least two decimals. Other drawn numbers are cut in the same way when they have more than twelve digits. From 10⁹ and below 10⁻⁴ numbers use scientific notation.
 - Shares are spoken with one decimal and period lengths in days with three.
 - At most 500 items as single accessibility elements. The table holds all rows.
@@ -26,6 +26,8 @@
 - The same chart gives the same PDF content every time. The system adds the date and a file identifier, so the bytes of two files still differ.
 - PDF files have no accessibility tags. Host images stay raster images in them.
 - No animation.
+- Zoom works on numeric axes, up to 32 times. Axes with categories stay complete, so a chart with two of them does not zoom. Dates, names and logarithmic axes keep the ticks they have; far inside, none may be visible. Zooming is part of the live view only.
+- A map notices a missing region only when the request lists all regions in `regions`.
 
 ## Versions
 

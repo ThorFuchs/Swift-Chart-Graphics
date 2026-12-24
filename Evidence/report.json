@@ -5,9 +5,9 @@
     "planned": 0
   },
   "failures": {},
-  "commit": "09955692a23f38834307feadbf665d4a10f62a30",
-  "sources": "974e31f597ab759c3fa2ee6a2d2e19bd2bc212f374ec9eff5cce0197c4e024f9",
-  "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51523244163",
+  "commit": "d0f28d93b6b0a8f975bd48cc0b55553dade01d52",
+  "sources": "fee99467af84aafd58fe38265c84d88f002b2c2c756c9227dc17537a3afcef98",
+  "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51553259593",
   "systems": {
     "macOS": "Version 27.0.1 (Build 26A434)",
     "iOS simulator": "Version 27.2 (Build 24B8117)"
@@ -47,10 +47,10 @@
     ]
   },
   "pdfMilliseconds": {
-    "median": 12.7,
-    "largest": 246.5
+    "median": 14.3,
+    "largest": 209.4
   },
-  "peakMemoryMegabytes": 111.0,
+  "peakMemoryMegabytes": 111.4,
   "review": {
     "by": "Claude, from the pictures at 480 × 270 px",
     "kind": "model",

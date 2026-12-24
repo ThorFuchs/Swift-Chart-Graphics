@@ -39,7 +39,7 @@ public struct ChartTheme: Sendable {
     private let colors: [ChartRGB]
 
     /// The Swift-Styles revision in `Package.swift`. It belongs to every render key.
-    public static let styleRevision = "a25b7cdc2477e06eb74470da72443dcf07884a3d"
+    public static let styleRevision = "f7f3737dbfbd3ca67d6237e6982b7d5fcd089fc2"
 
     /// `scales` names the binding for quantities, missing values and help lines. With `nil`, help lines and notes have
     /// the label colour, and a chart that colours quantities or missing values is refused before it is drawn.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Three new profiles: a sunburst (`trees/hierarchy-layout/radial-hierarchy`), a gauge (`keyed-measures/gauge/bounded-value-gauge`) and progress rings (`keyed-measures/gauge/concentric-progress-rings`). That makes 137.
+
 ## 0.1.0
 
 The first version. It needs Swift 6.4, macOS 15 or iOS 18; the core and the styles also run on Linux.

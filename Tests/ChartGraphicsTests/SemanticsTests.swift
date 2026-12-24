@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 @testable import ChartGraphicsCore
+import Foundation
 import Testing
 
 /// Expected values are worked out by hand from the contract examples, not taken from the planner.
@@ -225,4 +226,70 @@ private func set(_ part: inout JSONValue, _ field: String, _ value: JSONValue) {
     set(&request, row: 0, "b", .number(0))
     let loop = request
     #expect(throws: ChartIssue.self) { try ChartPlan(loop) }
+}
+
+/// The outline points of a shape, without the control points of its arcs.
+private func outline(_ shape: Layer.Shape) -> [PlanPoint] {
+    shape.steps.compactMap { step in
+        switch step {
+        case .move(let p), .line(let p), .curve(let p, _, _): p
+        case .close: nil
+        }
+    }
+}
+
+@Test func gaugeShowsValuesBeyondItsBounds() throws {
+    let selector = "keyed-measures/gauge/bounded-value-gauge"
+    var request = try ChartRequest.example(selector)
+    request.data = [["name": "Tank level", "value": 500, "lower": 50, "upper": 450]]
+    #expect(throws: ChartIssue.self) { try ChartPlan(request) }
+    request.context = ["unit": "litres", "overflowPolicy": "mark"]
+    let above = try ChartPlan(request)
+    #expect(above.diagnostics.contains { $0.message.contains("above the upper bound") })
+    #expect(above.items[0].value.contains("value 500") && above.items[0].value.contains("above the upper bound"))
+    // The arc covers its track exactly, the text keeps the value.
+    let shapes = try Marks(selector) { $0 = request }.shapes
+    #expect(shapes.count == 2 && shapes[0].steps == shapes[1].steps)
+    #expect(try Marks(selector) { $0 = request }.labels.contains { $0.text == "500" })
+    request.data = [["name": "Tank level", "value": 20, "lower": 50, "upper": 450]]
+    #expect(try Marks(selector) { $0 = request }.shapes.count == 1)
+    // A range below zero starts at its lower bound.
+    request.data = [["name": "Balance", "value": 0, "lower": -100, "upper": 100]]
+    let half = try #require(try Marks(selector) { $0 = request }.shapes.last)
+    #expect(outline(half).contains { abs($0.x) < 1e-9 && abs($0.y - 1) < 1e-9 })
+}
+
+@Test func sunburstWithOneChildKeepsTheHole() throws {
+    let marks = try Marks("trees/hierarchy-layout/radial-hierarchy") {
+        $0.data = [["node": "All", "parent": "-", "depth": 0, "weight": 3], ["node": "Only", "parent": "All", "depth": 1, "weight": 3]]
+    }
+    let radii = outline(marks.shapes[1]).map { hypot($0.x, $0.y) }
+    #expect(radii.allSatisfy { abs($0 - 1) < 1e-9 || abs($0 - 0.5 / 1.5) < 1e-9 } && radii.contains { $0 < 0.5 } && radii.contains { $0 > 0.9 })
+    #expect(marks.shapes[1].steps.filter { $0 == .close }.count == 2)
+}
+
+@Test func sunburstNamesStayInsideTheirSector() throws {
+    // A quarter of the outer half: the box may touch the arcs and the sides but not cross them.
+    let center = Geometry.polar(45, 0.75)
+    let width = Geometry.room(from: 0, to: 90, inner: 0.5, outer: 1, at: center, height: 0.14)
+    #expect(width > 0.3)
+    for (dx, dy) in [(-1.0, -1.0), (1, -1), (-1, 1), (1, 1)] {
+        let p = PlanPoint(center.x + dx * width / 2, center.y + dy * 0.07)
+        #expect(p.x >= 0 && p.y >= 0 && (0.5...1).contains(hypot(p.x, p.y)))
+    }
+    #expect(Geometry.room(from: 90, to: 92, inner: 0.5, outer: 1, at: Geometry.polar(91, 0.75), height: 0.14) == 0)
+    #expect(Geometry.room(from: 0, to: 360, inner: 0, outer: 0.5, at: PlanPoint(0, 0), height: 0.14) > 0.95)
+}
+
+/// The names of the example fit into their sectors at 480 × 270 pt, where the radius is 102.5 pt.
+/// The sizes are those of Source Sans 3 at 12 pt with a line height of 17.1 pt.
+@Test func sunburstShowsTheNamesOfTheExample() throws {
+    let widths = ["All": 16.0, "Search": 34.3, "Library": 35.4, "Share": 29, "Text": 20.6, "Image": 31, "Books": 31, "Maps": 26.5]
+    let plan = try ChartPlan(ChartRequest.example("trees/hierarchy-layout/radial-hierarchy"))
+    let labels = plan.panels[0].layers.flatMap { layer -> [Layer.Label] in if case .labels(let labels) = layer { labels } else { [] } }
+    #expect(labels.count == widths.count)
+    for label in labels {
+        let fit = try #require(label.fit), width = try #require(widths[label.text])
+        #expect(fit.x * 102.5 >= width && fit.y * 102.5 >= 17.1, "\(label.text) needs \(width) pt and has \(fit.x * 102.5) × \(fit.y * 102.5) pt")
+    }
 }

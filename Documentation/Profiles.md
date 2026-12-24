@@ -185,3 +185,11 @@ The full ID is the dispatch key. A plus sign marks custom geometry within B. Eac
 | `fields/field-raster/sampled-field-raster` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/fields/field-raster/sampled-field-raster.yaml) |
 | `fields/tessellation/group-convex-hull` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/fields/tessellation/group-convex-hull.yaml) |
 | `fields/vector-field/vector-field` | B+ | [Upstream](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/specimens/fields/vector-field/vector-field.yaml) |
+
+## CG17 · Draw nested sectors, a gauge and progress rings
+
+| Profile | Effort | Input |
+| --- | --- | --- |
+| `trees/hierarchy-layout/radial-hierarchy` | B+ | [Local draft](../Contracts/CG17.json) |
+| `keyed-measures/gauge/bounded-value-gauge` | B+ | [Local draft](../Contracts/CG17.json) |
+| `keyed-measures/gauge/concentric-progress-rings` | B+ | [Local draft](../Contracts/CG17.json) |

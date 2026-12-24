@@ -5,11 +5,11 @@ import Testing
 
 @Test func qualifiedInventory() throws {
     let list = try ChartProfile.catalog()
-    #expect(list.count == 134)
+    #expect(list.count == 137)
     #expect(list.filter { $0.grade == "A" }.count == 42)
-    #expect(list.filter { $0.grade == "B" }.count == 92)
-    #expect(list.filter(\.overlay).count == 26)
-    #expect(list.filter { $0.spec == "-" }.count == 30)
+    #expect(list.filter { $0.grade == "B" }.count == 95)
+    #expect(list.filter(\.overlay).count == 29)
+    #expect(list.filter { $0.spec == "-" }.count == 33)
     #expect(list.filter { $0.id.hasSuffix("/point-interval-estimate") }.count == 2)
     #expect(Set(try ChartContract.all().keys) == Set(list.map(\.id)))
 }

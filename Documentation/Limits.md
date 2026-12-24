@@ -13,7 +13,7 @@
 
 - Context texts about what the package itself calculates or draws accept only the wording that is true, for example `one row one observation` for a cumulative distribution. `Statements.swift` lists them. Texts about prepared data, such as an estimator, a rounding rule or an external layout, are shown as the caller wrote them. The package cannot check those.
 - At most three categories by colour. More need a central extension in Swift-Styles.
-- At most 10 000 rows per chart, 2000 pictorial symbols, 64 child charts and 1000 rows or columns in a grid.
+- At most 10 000 rows per chart, 2000 pictorial symbols, 64 child charts and 1000 rows or columns in a grid. Bar charts with thousands of names are slow, see [Performance](Performance.md).
 - The table, the items and the axes show supplied numbers with every digit. Computed numbers that do not end, such as a third, have six significant digits and at least two decimals. Other drawn numbers are cut in the same way when they have more than twelve digits. From 10⁹ and below 10⁻⁴ numbers use scientific notation.
 - Shares are spoken with one decimal and period lengths in days with three.
 - At most 500 items as single accessibility elements. The table holds all rows.
@@ -22,7 +22,7 @@
 - Direct labels are left out when they would overlap or do not fit. The layout log names them.
 - Category names beside a plot take at most 35 % of the width and two lines. The layout log names those that may be shortened.
 - Rings of a polar chart carry numbers only where no data lies. Otherwise the note lists their values.
-- No layout of graphs or trees, no routing, no map projection, no network access.
+- No layout of graphs or trees apart from the sectors of `radial-hierarchy`, whose angles follow from the weights, no routing, no map projection, no network access.
 - The same chart gives the same PDF content every time. The system adds the date and a file identifier, so the bytes of two files still differ.
 - PDF files have no accessibility tags. Host images stay raster images in them.
 - No animation.
@@ -33,4 +33,4 @@
 
 - Swift-Styles is required in exactly version 0.1.1, because the evidence belongs to its colours and fonts. An app that needs another version of Swift-Styles cannot resolve this package. A new version of Swift-Styles needs a new version here, with new evidence.
 - Before 1.0 a minor version may change the API.
-- `Contracts` for the 30 local drafts are proposals of this repository. See [Decisions.md](../Contracts/Decisions.md).
+- `Contracts` for the 33 local drafts are proposals of this repository. See [Decisions.md](../Contracts/Decisions.md).

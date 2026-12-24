@@ -7,6 +7,7 @@
 - `ChartPlan.numberFormat` says how the numbers of a plan are written. The audio graph uses it too.
 - `chart-gallery measure FILE` measures time and memory of large inputs.
 - The colours for quantities, missing values and help lines come from `ChartScaleProfile.v1` in Swift-Styles. Their values are the same. `ChartTheme.scales` replaces `muted`, `missing`, `sequentialPalette` and `divergingPalette`. `ChartThemeError.unsupportedStyle` replaces `invalidScale`.
+- Three new profiles: a sunburst (`trees/hierarchy-layout/radial-hierarchy`), a gauge (`keyed-measures/gauge/bounded-value-gauge`) and progress rings (`keyed-measures/gauge/concentric-progress-rings`). That makes 137.
 
 ## 0.1.0
 

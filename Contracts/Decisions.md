@@ -1,8 +1,8 @@
-# Decisions for the 30 local drafts
+# Decisions for the 33 local drafts
 
 The local drafts have no upstream specimen. This page fixes what their schemas leave open. The renderer enforces every rule below and reports the row that breaks it. It does not turn a local draft into an upstream contract.
 
-General rules for all 30: order in the input is order on the page. A supplied value is never changed, a missing value is never drawn as zero, and an interval, density or position is never computed from other rows unless the table says so.
+General rules for all 33: order in the input is order on the page. A supplied value is never changed, a missing value is never drawn as zero, and an interval, density or position is never computed from other rows unless the table says so.
 
 | Profile | Fixed by this package |
 | --- | --- |
@@ -30,6 +30,9 @@ General rules for all 30: order in the input is order on the page. A supplied va
 | `indexed-series/line/weighted-series-path` | `segmentWeight` is `source`, `target` or `mean`. Width is linear in the weight, 9 pt at most. Weight zero has no line and is reported. |
 | `indexed-series/state-timing/state-timing-traces` | Intervals are half open, so touching intervals do not overlap. A gap stays empty. |
 | `indexed-series/timeline/ordered-event-timeline` | Only the ordinal domain is supported. Events with one position stack in input order. |
+| `trees/hierarchy-layout/radial-hierarchy` | The angle of a node is its share of the parent's angle, in input order and clockwise from the top. No prepared angles are needed, because they follow from the weights alone. The root is the inner disc and every level below it a ring of the same width. Two or three main branches have a colour each. With another number, leaves and inner nodes differ in tone. Names that do not fit are left out of the drawing and reported by the layout log. |
+| `keyed-measures/gauge/bounded-value-gauge` | One value. The arc starts at the lower bound, also when that is not zero, and spans 270°. `overflowPolicy` is `reject` or `mark`. With `mark` the arc ends at the bound, the text keeps the value, and the plan reports it. |
+| `keyed-measures/gauge/concentric-progress-rings` | Every ring has its own bounds and unit. 270° are 100 %. The first row is the outer ring. At most 6 rings. `overflowPolicy` works as in the gauge. |
 | `indexed-grids/matrix-of-views/matrix-of-views` | The child view is a sparkline. All children share one value scale. A missing cell stays empty and is reported. |
 | `indexed-grids/seat-grid/seat-grid` | Positions without a seat are aisles. |
 | `graphs/network/positioned-network` | Links have no direction. Self loops are rejected. Nodes without links are drawn. |

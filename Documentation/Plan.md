@@ -7,8 +7,8 @@ Swift Charts handles the standard marks and scales. SwiftUI draws additional geo
 | Scope | Profiles | Source evidence |
 | --- | ---: | --- |
 | A · lower effort | 42 | Includes the eight-profile pilot |
-| B · moderate effort | 92 | Includes 26 custom drawing profiles |
-| All | 134 | 104 upstream drafts and 30 local contract drafts |
+| B · moderate effort | 95 | Includes 29 custom drawing profiles |
+| All | 137 | 104 upstream drafts and 33 local contract drafts |
 
 ## Ordered work packages
 
@@ -27,7 +27,8 @@ Swift Charts handles the standard marks and scales. SwiftUI draws additional geo
 | [CG11](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/11) | Draw custom polar, comparison and distribution overlays | 17 | 8 | [JSON](../Contracts/CG11.json) |
 | [CG12](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/12) | Draw prepared graph, hierarchy and field overlays | 9 | 2 | [JSON](../Contracts/CG12.json) |
 | [CG13](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/13) | Qualify SwiftUI interaction, accessibility, static PDF and gallery | — | — | Shared |
-| [CG14](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/14) | Audit all 134 selectors and prepare the consumer handoff | — | — | Shared |
+| [CG14](https://github.com/ThorFuchs/Swift-Chart-Graphics/issues/14) | Audit all selectors and prepare the consumer handoff | — | — | Shared |
+| CG17 | Draw nested sectors, a gauge and progress rings | 3 | 3 | [JSON](../Contracts/CG17.json) |
 
 CG01 and CG02 establish the package interfaces. Complete the CG03 pilot before expanding. CG04 and CG05 finish class A. CG06–10 cover the 66 class B profiles without custom overlays. CG11 and CG12 cover the 26 with custom drawing. Begin CG13 alongside the pilot, then extend the gallery to every batch. CG14 reconciles all selectors and test results.
 

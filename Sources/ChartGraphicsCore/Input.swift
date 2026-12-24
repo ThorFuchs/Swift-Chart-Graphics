@@ -389,7 +389,7 @@ struct Builder {
 enum Planner {
     typealias Recipe = @Sendable (Input) throws -> ChartPlan
 
-    static let recipes: [String: Recipe] = [cg03, cg04, cg05, cg06, cg07, cg08, cg09, cg10, cg11, cg12]
+    static let recipes: [String: Recipe] = [cg03, cg04, cg05, cg06, cg07, cg08, cg09, cg10, cg11, cg12, cg17]
         .reduce(into: [:]) { $0.merge($1) { first, _ in first } }
 
     static func plan(_ request: ChartRequest, format: ChartNumberFormat) throws -> ChartPlan {

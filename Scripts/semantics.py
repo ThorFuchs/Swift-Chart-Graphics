@@ -887,8 +887,8 @@ def _(rows, context):
         used[r["node"]] = start
         if r["parent"] in used:
             used[r["parent"]] += share
-        # The disc in the middle has 0.7 times the radius that a ring is wide.
-        inner, outer = max(0, r["depth"] - 0.3) / (levels - 0.3), (r["depth"] + 0.7) / (levels - 0.3)
+        # The disc in the middle has half the radius that a ring is wide.
+        inner, outer = max(0, r["depth"] - 0.5) / (levels - 0.5), (r["depth"] + 0.5) / (levels - 0.5)
         x, y = around((inner + outer) / 2, start + share / 2) if r["depth"] else (0, 0)
         out += [fact("shape", id=f"row{i}", path=opened(sector(start, start + share, inner, outer))), fact("label", text=r["node"], x=x, y=y)]
     return out

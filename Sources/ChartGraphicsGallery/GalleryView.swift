@@ -64,6 +64,7 @@ struct GalleryDetail: View {
     @State private var showsTable = false
     @State private var keys = false
     @State private var selection: ChartItem.ID?
+    @State private var viewport = ChartViewport.whole
 
     var body: some View {
         ScrollView {
@@ -75,6 +76,7 @@ struct GalleryDetail: View {
                     .pickerStyle(.segmented).frame(maxWidth: 320)
                     Toggle("Table", isOn: $showsTable)
                     Toggle("Keys", isOn: $keys)
+                    Button("Show all") { viewport = .whole }.disabled(viewport.isWhole)
                 }
                 switch content {
                 case .success(let scene): chart(scene)
@@ -97,7 +99,7 @@ struct GalleryDetail: View {
         if showsTable {
             ChartTableView(scene.plan).frame(minHeight: 320)
         } else {
-            ChartView(scene, selection: $selection)
+            ChartView(scene, selection: $selection, viewport: $viewport)
                 .frame(maxWidth: 960).aspectRatio(16 / 9, contentMode: .fit)
             let item = scene.plan.items.first { $0.id == selection }
             Text(verbatim: item.map { "\($0.label): \($0.value)" } ?? "Nothing selected").font(.callout).foregroundStyle(item == nil ? .secondary : .primary)

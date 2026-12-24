@@ -7,20 +7,35 @@ import SwiftUI
 public struct ChartView: View {
     private let scene: ChartScene
     @Binding private var selection: ChartItem.ID?
+    @Binding private var viewport: ChartViewport
     private let interactive: Bool
+    private let zoomable: Bool
     @Environment(\.accessibilityDifferentiateWithoutColor) private var withoutColor
 
-    /// A static drawing.
-    public init(_ scene: ChartScene) {
+    /// A static drawing, of the whole plots or of a part of them.
+    public init(_ scene: ChartScene, viewport: ChartViewport = .whole) {
         self.scene = scene
         _selection = .constant(nil)
+        _viewport = .constant(viewport)
         interactive = false
+        zoomable = false
     }
     /// Selects the nearest item on tap, and steps through all items with the arrow keys.
     public init(_ scene: ChartScene, selection: Binding<ChartItem.ID?>) {
         self.scene = scene
         _selection = selection
+        _viewport = .constant(.whole)
         interactive = true
+        zoomable = false
+    }
+    /// Also zooms with two fingers or the keys + and -, moves the visible part by dragging, and shows everything again with 0.
+    /// All panels share one viewport. Axes with categories stay complete.
+    public init(_ scene: ChartScene, selection: Binding<ChartItem.ID?>, viewport: Binding<ChartViewport>) {
+        self.scene = scene
+        _selection = selection
+        _viewport = viewport
+        interactive = true
+        zoomable = scene.plan.isZoomable
     }
 
     private var plan: ChartPlan { scene.plan }
@@ -41,7 +56,12 @@ public struct ChartView: View {
         // Axes, bearings and civil time keep their direction in every language.
         .environment(\.layoutDirection, .leftToRight)
         .modifier(KeyboardSelection(items: plan.items, selection: $selection, enabled: interactive))
-        .modifier(ChartAccessibility(plan: plan, selection: $selection, interactive: interactive))
+        .modifier(KeyboardZoom(viewport: $viewport, enabled: zoomable))
+        .modifier(ChartAccessibility(plan: plan, selection: $selection, interactive: interactive, viewport: $viewport, zoomable: zoomable))
+        // Keys and VoiceOver can select an item outside the visible part.
+        .onChange(of: selection) { _, id in
+            if zoomable, let item = plan.items.first(where: { $0.id == id }), let place = plan.place(of: item) { viewport = viewport.revealing(place) }
+        }
     }
 
     @ViewBuilder private var panels: some View {
@@ -63,7 +83,7 @@ public struct ChartView: View {
     }
 
     private func panel(_ index: Int) -> some View {
-        PanelView(scene: scene, index: index, keys: keys, selection: $selection, interactive: interactive)
+        PanelView(scene: scene, index: index, keys: keys, selection: $selection, viewport: $viewport, interactive: interactive, zoomable: zoomable)
     }
 }
 
@@ -82,6 +102,26 @@ private struct KeyboardSelection: ViewModifier {
                 case .home: selection = items.first?.id
                 case .end: selection = items.last?.id
                 default: selection = nil
+                }
+                return .handled
+            }
+        } else {
+            content
+        }
+    }
+}
+
+private struct KeyboardZoom: ViewModifier {
+    @Binding var viewport: ChartViewport
+    let enabled: Bool
+
+    func body(content: Content) -> some View {
+        if enabled {
+            content.onKeyPress(characters: CharacterSet(charactersIn: "+=-0")) { press in
+                switch press.characters {
+                case "+", "=": viewport = viewport.zoomed(by: 1.5)
+                case "-": viewport = viewport.zoomed(by: 1 / 1.5)
+                default: viewport = .whole
                 }
                 return .handled
             }

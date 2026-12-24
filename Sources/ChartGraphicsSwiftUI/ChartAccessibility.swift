@@ -11,6 +11,8 @@ struct ChartAccessibility: ViewModifier {
     let plan: ChartPlan
     @Binding var selection: ChartItem.ID?
     let interactive: Bool
+    @Binding var viewport: ChartViewport
+    let zoomable: Bool
 
     func body(content: Content) -> some View {
         let base = content
@@ -26,9 +28,17 @@ struct ChartAccessibility: ViewModifier {
                 }
             }
         if let descriptor = AudioGraph(plan) {
-            base.accessibilityChartDescriptor(descriptor)
+            zoom(base.accessibilityChartDescriptor(descriptor))
         } else {
-            base
+            zoom(base)
+        }
+    }
+
+    @ViewBuilder private func zoom(_ content: some View) -> some View {
+        if zoomable {
+            content.accessibilityZoomAction { action in viewport = viewport.zoomed(by: action.direction == .zoomIn ? 2 : 0.5) }
+        } else {
+            content
         }
     }
 }
@@ -48,7 +58,7 @@ public struct AudioGraph: AXChartDescriptorRepresentable {
         var low = 0.0, high = 1.0
         if case .number(let a, let b) = panel.y.scale { (low, high) = (a, b) }
         let y = AXNumericDataAxisDescriptor(title: panel.y.title.isEmpty ? "Value" : panel.y.title, range: low...high, gridlinePositions: panel.y.ticks.map(\.value)) {
-            ChartNumberFormat.posix.string($0)
+            plan.numberFormat.string($0)
         }
         let x: any AXDataAxisDescriptor
         switch panel.x.scale {
@@ -56,7 +66,7 @@ public struct AudioGraph: AXChartDescriptorRepresentable {
         case .number(let a, let b):
             let ticks = panel.x.ticks
             x = AXNumericDataAxisDescriptor(title: panel.x.title.isEmpty ? "Position" : panel.x.title, range: a...b, gridlinePositions: ticks.map(\.value)) { value in
-                ticks.first { $0.value == value }?.label ?? ChartNumberFormat.posix.string(value)
+                ticks.first { $0.value == value }?.label ?? plan.numberFormat.string(value)
             }
         }
         let series = plan.panels.indices.compactMap { index -> AXDataSeriesDescriptor? in

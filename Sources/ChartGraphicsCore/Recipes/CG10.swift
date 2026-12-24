@@ -156,6 +156,17 @@ extension Planner {
     static func tiles(_ input: Input, note: String, legend: Bool, labels: Bool) throws -> ChartPlan {
         try input.unique("region")
         try input.unique("row", "column")
+        // Without the list nobody can see that a region was left out.
+        if let expected = input.context["regions"]?.arrayValue?.compactMap(\.stringValue) {
+            let present = Set(try input.rows.map { try $0.text("region") }), missing = expected.filter { !present.contains($0) }
+            guard missing.isEmpty else {
+                throw ChartIssue(.incomplete, "no row for \(missing.count == 1 ? "region" : "regions") \(missing.map { "'\($0)'" }.joined(separator: ", "))", path: "/context/regions")
+            }
+            let known = Set(expected)
+            for row in input.rows where !known.contains(try row.text("region")) {
+                throw row.issue(.reference, "'\(try row.text("region"))' is not one of the declared regions", "region")
+            }
+        }
         var b = Builder(input, .grid)
         b.note(note)
         let scale = try b.scale(.sequential, try input.text("unit"), try input.rows.map { try $0.number("value") }, legend: legend)

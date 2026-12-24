@@ -226,3 +226,19 @@ private func set(_ part: inout JSONValue, _ field: String, _ value: JSONValue) {
     let loop = request
     #expect(throws: ChartIssue.self) { try ChartPlan(loop) }
 }
+
+/// A map cannot show that a region is missing, unless the caller names all of them.
+@Test(arguments: ["geography/choropleth/grid-choropleth", "fields/tile-map/tile-grid-map"]) func missingRegionsAreRefused(_ selector: String) throws {
+    let example = try ChartRequest.example(selector)
+    let names = try #require(example.data.arrayValue).compactMap { $0["region"]?.stringValue }
+    func plan(_ regions: [String]) throws -> ChartPlan {
+        var request = example
+        set(&request.context, "regions", .array(regions.map { .string($0) }))
+        return try ChartPlan(request)
+    }
+    #expect(try plan(names.reversed()).items == ChartPlan(example).items)
+    #expect { try plan(names + ["Y", "Z"]) } throws: { ($0 as? ChartIssue)?.code == .incomplete && "\($0)".contains("'Y', 'Z'") }
+    #expect { try plan(Array(names.dropFirst())) } throws: { ($0 as? ChartIssue)?.code == .reference && ($0 as? ChartIssue)?.path == "/data/0/region" }
+    #expect { try plan(names + [names[0]]) } throws: { ($0 as? ChartIssue)?.code == .schema }
+    #expect { try plan([]) } throws: { ($0 as? ChartIssue)?.code == .schema }
+}

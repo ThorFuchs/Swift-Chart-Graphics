@@ -26,6 +26,8 @@
 - The same chart gives the same PDF content every time. The system adds the date and a file identifier, so the bytes of two files still differ.
 - PDF files have no accessibility tags. Host images stay raster images in them.
 - No animation.
+- Zoom works on numeric axes, up to 32 times. Axes with categories stay complete, so a chart with two of them does not zoom. Dates, names and logarithmic axes keep the ticks they have; far inside, none may be visible. Zooming is part of the live view only.
+- A map notices a missing region only when the request lists all regions in `regions`.
 
 ## Versions
 

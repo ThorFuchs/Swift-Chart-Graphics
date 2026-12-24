@@ -45,4 +45,5 @@ Upstream constraints apply unchanged. Where they allow several readings, this pa
 - Bearings run clockwise from north. Another convention is rejected.
 - Areas of circles and polar sectors are proportional to the value, with a common maximum per chart.
 - A logarithmic colour scale needs positive values. `barycentric` splits each grid cell into two triangles and samples it in small steps.
+- `geography/choropleth/grid-choropleth` and `fields/tile-map/tile-grid-map` have one optional context field that upstream lacks: `regions` lists every region the map must show. Then a region that is missing or not declared is an error. Without the list a missing region cannot be noticed.
 - Image assets are plain identifiers that the host resolves. Paths and URLs are rejected.

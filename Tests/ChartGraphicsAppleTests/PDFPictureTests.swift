@@ -52,7 +52,7 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
                 panels[0].layers[l] = .labels(rest)
                 let one = ChartPlan(selector: plan.selector, family: plan.family, sourceFrame: plan.sourceFrame, panels: panels, panelColumns: plan.panelColumns,
                                     legend: plan.legend, colorScale: plan.colorScale, notes: plan.notes, diagnostics: plan.diagnostics,
-                                    items: plan.items, table: plan.table, summary: plan.summary)
+                                    items: plan.items, table: plan.table, summary: plan.summary, numberFormat: plan.numberFormat)
                 let lost = try PDFPicture.both(ChartScene(plan: one, appearance: appearance)).page.unmatched(picture)
                 #expect(lost > PDFPicture.allowedPixels, "\(selector) without \(labels[i].text): \(lost)")
                 tried += 1
@@ -92,7 +92,7 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
         }
         let plain = ChartPlan(selector: plan.selector, family: plan.family, sourceFrame: plan.sourceFrame, panels: panels, panelColumns: plan.panelColumns,
                               legend: plan.legend, colorScale: plan.colorScale, notes: plan.notes, diagnostics: plan.diagnostics,
-                              items: plan.items, table: plan.table, summary: plan.summary)
+                              items: plan.items, table: plan.table, summary: plan.summary, numberFormat: plan.numberFormat)
         let closed = try PDFPicture.both(ChartScene(plan: plan, appearance: appearance)), open = try PDFPicture.both(ChartScene(plan: plain, appearance: appearance))
         for (a, b) in [(closed.page, open.page), (closed.picture, open.picture)] {
             #expect(a.largestStep(b) > 0, "\(plan.selector): no seam was closed")

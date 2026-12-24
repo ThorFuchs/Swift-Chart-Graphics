@@ -343,6 +343,8 @@ public struct ChartPlan: Hashable, Sendable, Codable {
     public let table: ChartTable
     /// One paragraph for assistive technology.
     public let summary: String
+    /// How the numbers in the texts of this plan are written.
+    public let numberFormat: ChartNumberFormat
 
     /// Validates the request against its contract and its semantic rules.
     public init(_ request: ChartRequest, format: ChartNumberFormat = .posix) throws {
@@ -351,7 +353,7 @@ public struct ChartPlan: Hashable, Sendable, Codable {
 
     init(selector: String, family: PlanFamily, sourceFrame: PixelFrame, panels: [Panel], panelColumns: Int,
          legend: [LegendEntry], colorScale: ColorScale?, notes: [String], diagnostics: [ChartDiagnostic],
-         items: [ChartItem], table: ChartTable, summary: String) {
+         items: [ChartItem], table: ChartTable, summary: String, numberFormat: ChartNumberFormat) {
         self.selector = selector
         self.family = family
         self.sourceFrame = sourceFrame
@@ -364,6 +366,7 @@ public struct ChartPlan: Hashable, Sendable, Codable {
         self.items = items
         self.table = table
         self.summary = summary
+        self.numberFormat = numberFormat
     }
 
     /// Stable text form for debugging, comparison and cache keys.

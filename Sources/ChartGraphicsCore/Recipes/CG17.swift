@@ -49,8 +49,8 @@ extension Planner {
                 if colored, let slot = branch[i] { return Paint(.categorical(slot)) }
                 return i == root && nodes.count > 1 ? Paint(.missing) : nodePaint(nodes[i])
             }
-            // The disc of the root is a little narrower than the rings, which need the room for names.
-            let hub = levels == 1 ? 1 : 0.7 / (Double(levels) - 0.3), width = (1 - hub) / Double(max(1, levels - 1))
+            // The radius of the root's disc is half the width of a ring, because the rings need the room for names.
+            let hub = levels == 1 ? 1 : 0.5 / (Double(levels) - 0.5), width = (1 - hub) / Double(max(1, levels - 1))
             func radii(_ i: Int) -> (inner: Double, outer: Double) {
                 let depth = Double(nodes[i].depth)
                 return i == root ? (0, hub) : (hub + (depth - 1) * width, hub + depth * width)
@@ -64,9 +64,11 @@ extension Planner {
             let places = nodes.indices.map { i in
                 i == root ? PlanPoint(0, 0) : Geometry.polar((spans[i].from + spans[i].to) / 2, (radii(i).inner + radii(i).outer) / 2)
             }
+            // High enough for one line of 12 pt text from a radius of 90 pt on.
+            let line = 0.2
             b.add(.labels(nodes.indices.map { i in
-                let room = Geometry.room(from: spans[i].from, to: spans[i].to, inner: radii(i).inner, outer: radii(i).outer, at: places[i], height: 0.14)
-                return Layer.Label(text: nodes[i].name, x: at(places[i].x), y: at(places[i].y), role: .nodeLabel, paint: Paint(.contrast(on: paint(i).role)), fit: PlanPoint(room, 0.14))
+                let room = Geometry.room(from: spans[i].from, to: spans[i].to, inner: radii(i).inner, outer: radii(i).outer, at: places[i], height: line)
+                return Layer.Label(text: nodes[i].name, x: at(places[i].x), y: at(places[i].y), role: .nodeLabel, paint: Paint(.contrast(on: paint(i).role)), fit: PlanPoint(room, line))
             }))
             treeItems(&b, nodes) { places[$0] }
             return b.done()
@@ -84,9 +86,9 @@ extension Planner {
             }
             let end = Geometry.polar(-start, 0.88)
             b.add(.labels([
-                Layer.Label(text: b.exact(try p.row.number("value")), x: at(0), y: at(0.08), role: .chartTitle, fit: PlanPoint(1.4, 0.4)),
-                Layer.Label(text: unit, x: at(0), y: at(-0.16), fit: PlanPoint(1.4, 0.3)),
-                Layer.Label(text: p.name, x: at(0), y: at(-0.4), role: .nodeLabel, fit: PlanPoint(1.2, 0.3)),
+                Layer.Label(text: b.exact(try p.row.number("value")), x: at(0), y: at(0.06), role: .chartTitle, fit: PlanPoint(1.4, 0.4)),
+                Layer.Label(text: unit, x: at(0), y: at(-0.12), fit: PlanPoint(1.4, 0.3)),
+                Layer.Label(text: p.name, x: at(0), y: at(-0.3), role: .nodeLabel, fit: PlanPoint(1.2, 0.3)),
                 Layer.Label(text: b.exact(p.lower), x: at(-end.x), y: at(end.y - 0.09), anchor: .below, distance: 3, movable: false),
                 Layer.Label(text: b.exact(p.upper), x: at(end.x), y: at(end.y - 0.09), anchor: .below, distance: 3, movable: false),
             ]))

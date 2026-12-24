@@ -1,0 +1,147 @@
+{
+  "selector": "indexed-series/timeline/route-time-diagram",
+  "batch": "CG08",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "run": true,
+    "contract": true,
+    "semantics": true,
+    "accessibility": true,
+    "rendering/standard": true,
+    "renderingIOS/standard": true,
+    "export/standard": true,
+    "style/standard": true,
+    "rendering/editorial": true,
+    "renderingIOS/editorial": true,
+    "export/editorial": true,
+    "style/editorial": true,
+    "rendering/midnight": true,
+    "renderingIOS/midnight": true,
+    "export/midnight": true,
+    "style/midnight": true
+  },
+  "problems": {},
+  "input": "621c008240592ffe1df11b4b99de2b0d7228627e7e1943c33608fcae766c24ab",
+  "plan": "94d774579bbc5960dae312dad911d33f031cc95eb82aa5512a51d5653bdd4b12",
+  "contexts": {
+    "standard": {
+      "baseline": {
+        "file": "standard.png",
+        "sha256": "04c2c59c28cc1f082e268d94eb32695c0e3f20900cb4c439422dd035844a3b86"
+      },
+      "png": "04c2c59c28cc1f082e268d94eb32695c0e3f20900cb4c439422dd035844a3b86",
+      "pdf": "70a57c5d8a161d3cd58e5eade704183c9ec78e8f54cae2164e63817f3a967dd7",
+      "renderKey": "c3632bab5471e4d5d6c90091ac2834e76a7382174221c8ae38629e77fb054b49",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30027
+        }
+      ],
+      "rasters": [],
+      "words": 18,
+      "pdfBytes": 30348
+    },
+    "editorial": {
+      "baseline": {
+        "file": "editorial.png",
+        "sha256": "04c2c59c28cc1f082e268d94eb32695c0e3f20900cb4c439422dd035844a3b86"
+      },
+      "png": "04c2c59c28cc1f082e268d94eb32695c0e3f20900cb4c439422dd035844a3b86",
+      "pdf": "89fa1cce6563549b1e473a13c109c6d44a9b1f536b9434b489349e149873d8fc",
+      "renderKey": "f22ace3e678d390b4240cd157cd7624d124d93d4463efc25eba6ebee801e0bd3",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30027
+        }
+      ],
+      "rasters": [],
+      "words": 18,
+      "pdfBytes": 30348
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.png",
+        "sha256": "d22298a4c3910e8ff2786c6c4fe7ef1635955dcea386f532e24b26c84c79a6e6"
+      },
+      "png": "d22298a4c3910e8ff2786c6c4fe7ef1635955dcea386f532e24b26c84c79a6e6",
+      "pdf": "cb57e936ad43b6565462a60f51e7a1370e7913971e4d07c74b4acd0e4f301342",
+      "renderKey": "c9f4f88c3de6a0eeb53230b59f5ccec41386afaac430977dd8f818389e041806",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30027
+        }
+      ],
+      "rasters": [],
+      "words": 18,
+      "pdfBytes": 30336
+    }
+  },
+  "keys": null,
+  "review": {
+    "by": "Claude, from the pictures at 480 × 270 px",
+    "kind": "model",
+    "date": "2026-12-23",
+    "human": null
+  },
+  "accessibility": {
+    "items": 6,
+    "tableRows": 6,
+    "audioGraph": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "context distanceUnit missing": "schema",
+      "context routeIdentity missing": "schema",
+      "context timeUnit missing": "schema",
+      "distance as text": "schema",
+      "distance missing": "schema",
+      "distance negative": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row repeated": "order",
+      "minute 1e308": "schema",
+      "minute as text": "schema",
+      "minute missing": "schema",
+      "minute negative": "schema",
+      "minute one million": "order",
+      "minute plus one half": "schema",
+      "no rows": "schema",
+      "rows reversed": "order",
+      "trip as number": "schema",
+      "trip empty": "schema",
+      "trip missing": "schema"
+    }
+  },
+  "diagnostics": [],
+  "limits": [],
+  "source": {
+    "commit": "19cca823b0d9efe1603fa963e27ab14afa486d68",
+    "sources": "8bd92a063556c8ddf3ffe8127d909646cef1da68713da1d8a38c52fc46faffd2",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51478540921",
+    "systems": {
+      "macOS": "Version 27.0.1 (Build 26A434)",
+      "iOS simulator": "Version 27.2 (Build 24B8117)"
+    },
+    "styleRevision": "97ef93e4a77dd6d27c8fa0210e838748645e915f",
+    "rendererVersion": "3"
+  }
+}

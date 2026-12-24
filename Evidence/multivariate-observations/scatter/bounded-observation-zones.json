@@ -1,0 +1,136 @@
+{
+  "selector": "multivariate-observations/scatter/bounded-observation-zones",
+  "batch": "CG09",
+  "origin": "local-draft",
+  "state": "qualified",
+  "checks": {
+    "run": true,
+    "contract": true,
+    "semantics": true,
+    "accessibility": true,
+    "rendering/standard": true,
+    "renderingIOS/standard": true,
+    "export/standard": true,
+    "style/standard": true,
+    "rendering/editorial": true,
+    "renderingIOS/editorial": true,
+    "export/editorial": true,
+    "style/editorial": true,
+    "rendering/midnight": true,
+    "renderingIOS/midnight": true,
+    "export/midnight": true,
+    "style/midnight": true
+  },
+  "problems": {},
+  "input": "ac9c01bfdfacb579c3c29eb89db14248ec0ca5b1d76d560b9a0a6cea8e17bc03",
+  "plan": "39823bd61b6e54ba036b3fc99f05e5e169704d88a29c8818d79c7c4c5e534251",
+  "contexts": {
+    "standard": {
+      "baseline": {
+        "file": "standard.png",
+        "sha256": "8af97e92e372afcf6cc946518d76c3b924ae9888cb4c03c299894ddd1737ef9a"
+      },
+      "png": "8af97e92e372afcf6cc946518d76c3b924ae9888cb4c03c299894ddd1737ef9a",
+      "pdf": "a780417237a51b4ad93943838df31e22c09460257e167ca596b3d0ff598f9896",
+      "renderKey": "514d371ae1695d885055a6751437e1b3e24bee17711a978d83ace36e9067e8d6",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30201
+        }
+      ],
+      "rasters": [],
+      "words": 27,
+      "pdfBytes": 30357
+    },
+    "editorial": {
+      "baseline": {
+        "file": "editorial.png",
+        "sha256": "8af97e92e372afcf6cc946518d76c3b924ae9888cb4c03c299894ddd1737ef9a"
+      },
+      "png": "8af97e92e372afcf6cc946518d76c3b924ae9888cb4c03c299894ddd1737ef9a",
+      "pdf": "1ccc9a840321de930c7eb941791702af0a23d6b7f21a3d7e4b08717462d63619",
+      "renderKey": "11c5685320c0b975192bc25dcc2326b821b9734555a22bf392f71e978fe6aeb9",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30201
+        }
+      ],
+      "rasters": [],
+      "words": 27,
+      "pdfBytes": 30357
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.png",
+        "sha256": "822e1fef1f9a0e402db1a330b1a3a3e026d8724202ab2e7246f752315fe07f4a"
+      },
+      "png": "822e1fef1f9a0e402db1a330b1a3a3e026d8724202ab2e7246f752315fe07f4a",
+      "pdf": "8aadba32534b492c6c20635919908750116c6781d79c801fe25f26f643d4d8c6",
+      "renderKey": "bb89230ad8030f48d79500b6019277dbedd71b34eaadf578cbc7256087906715",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30201
+        }
+      ],
+      "rasters": [],
+      "words": 27,
+      "pdfBytes": 30355
+    }
+  },
+  "keys": null,
+  "review": {
+    "by": "Claude, from the pictures at 480 × 270 px",
+    "kind": "model",
+    "date": "2026-12-23",
+    "human": null
+  },
+  "accessibility": {
+    "items": 2,
+    "tableRows": 2,
+    "audioGraph": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "context zone missing": "schema",
+      "context zone shortened": "declaration",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "no rows": "schema",
+      "x as text": "schema",
+      "x missing": "schema",
+      "y as text": "schema",
+      "y missing": "schema"
+    }
+  },
+  "diagnostics": [],
+  "limits": [],
+  "source": {
+    "commit": "19cca823b0d9efe1603fa963e27ab14afa486d68",
+    "sources": "8bd92a063556c8ddf3ffe8127d909646cef1da68713da1d8a38c52fc46faffd2",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51478540921",
+    "systems": {
+      "macOS": "Version 27.0.1 (Build 26A434)",
+      "iOS simulator": "Version 27.2 (Build 24B8117)"
+    },
+    "styleRevision": "97ef93e4a77dd6d27c8fa0210e838748645e915f",
+    "rendererVersion": "3"
+  }
+}

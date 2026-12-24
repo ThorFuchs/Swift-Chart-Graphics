@@ -1,0 +1,148 @@
+{
+  "selector": "sample-populations/histogram/cumulative-distribution",
+  "batch": "CG04",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "run": true,
+    "contract": true,
+    "semantics": true,
+    "accessibility": true,
+    "rendering/standard": true,
+    "renderingIOS/standard": true,
+    "export/standard": true,
+    "style/standard": true,
+    "rendering/editorial": true,
+    "renderingIOS/editorial": true,
+    "export/editorial": true,
+    "style/editorial": true,
+    "rendering/midnight": true,
+    "renderingIOS/midnight": true,
+    "export/midnight": true,
+    "style/midnight": true
+  },
+  "problems": {},
+  "input": "ffd53b66bf7a1d990074123f1effb6c869c86d7aabcd8622ab2ea768f4bb5548",
+  "plan": "f8e08d4277266539f278d2c6ae1f1bf9fab88135ecbb8de363ae4f143436d869",
+  "contexts": {
+    "standard": {
+      "baseline": {
+        "file": "standard.png",
+        "sha256": "235060e8563661bc9419486bf3eebff2f77524264fce8aa15ca5aea45b2841e3"
+      },
+      "png": "235060e8563661bc9419486bf3eebff2f77524264fce8aa15ca5aea45b2841e3",
+      "pdf": "63b5bc5f4090b776be0c4f09c5b6635f33484b433d8d5c09186283780b4b9620",
+      "renderKey": "4ffcf5313475a616d9f25cf4b832b4c1b925622a80b98dda8b8385727592e51b",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30247
+        }
+      ],
+      "rasters": [],
+      "words": 14,
+      "pdfBytes": 30328
+    },
+    "editorial": {
+      "baseline": {
+        "file": "editorial.png",
+        "sha256": "235060e8563661bc9419486bf3eebff2f77524264fce8aa15ca5aea45b2841e3"
+      },
+      "png": "235060e8563661bc9419486bf3eebff2f77524264fce8aa15ca5aea45b2841e3",
+      "pdf": "1860a9971f141d6489d21d5b47f201e98cfecd4616a1fe98931d1d57dad0e3c3",
+      "renderKey": "6ffe51230a0acdb2c84d7adba6d6447244f7115686f5a7df36acc617423f691c",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30247
+        }
+      ],
+      "rasters": [],
+      "words": 14,
+      "pdfBytes": 30328
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.png",
+        "sha256": "50886f5f4bbf60ff7797f1e47b367a8ddbd82e94bb428700792334a744b49fd1"
+      },
+      "png": "50886f5f4bbf60ff7797f1e47b367a8ddbd82e94bb428700792334a744b49fd1",
+      "pdf": "804907404c1a2e8d476bd87c7d377c7182187ec967fdbde52feb075d64af7091",
+      "renderKey": "6340bd08d457757c5b0b5e4cddbca30f8f5733957ce706b96bcd89ea4ba411f4",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30247
+        }
+      ],
+      "rasters": [],
+      "words": 14,
+      "pdfBytes": 30333
+    }
+  },
+  "keys": null,
+  "review": {
+    "by": "Claude, from the pictures at 480 × 270 px",
+    "kind": "model",
+    "date": "2026-12-23",
+    "human": null
+  },
+  "accessibility": {
+    "items": 4,
+    "tableRows": 4,
+    "audioGraph": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "context unit missing": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row repeated": "order",
+      "fraction 1e308": "schema",
+      "fraction as text": "schema",
+      "fraction missing": "schema",
+      "fraction negative": "schema",
+      "fraction one million": "schema",
+      "fraction plus one half": "order",
+      "no rows": "schema",
+      "rows reversed": "order",
+      "threshold 1e308": "order",
+      "threshold as text": "schema",
+      "threshold missing": "schema",
+      "threshold one million": "order"
+    }
+  },
+  "diagnostics": [
+    {
+      "kind": "convention",
+      "message": "a fraction holds until the next threshold; nothing is interpolated between thresholds"
+    }
+  ],
+  "limits": [],
+  "source": {
+    "commit": "19cca823b0d9efe1603fa963e27ab14afa486d68",
+    "sources": "8bd92a063556c8ddf3ffe8127d909646cef1da68713da1d8a38c52fc46faffd2",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51478540921",
+    "systems": {
+      "macOS": "Version 27.0.1 (Build 26A434)",
+      "iOS simulator": "Version 27.2 (Build 24B8117)"
+    },
+    "styleRevision": "97ef93e4a77dd6d27c8fa0210e838748645e915f",
+    "rendererVersion": "3"
+  }
+}

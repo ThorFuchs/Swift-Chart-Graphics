@@ -1,0 +1,149 @@
+{
+  "selector": "fields/function-curve/sampled-function-curve",
+  "batch": "CG05",
+  "origin": "upstream-draft",
+  "state": "qualified",
+  "checks": {
+    "run": true,
+    "contract": true,
+    "semantics": true,
+    "accessibility": true,
+    "rendering/standard": true,
+    "renderingIOS/standard": true,
+    "export/standard": true,
+    "style/standard": true,
+    "rendering/editorial": true,
+    "renderingIOS/editorial": true,
+    "export/editorial": true,
+    "style/editorial": true,
+    "rendering/midnight": true,
+    "renderingIOS/midnight": true,
+    "export/midnight": true,
+    "style/midnight": true
+  },
+  "problems": {},
+  "input": "3c935c69053b4723398a8d90b31bff023f0eab04dfe53699f33172e1be81d4bd",
+  "plan": "712f00ccd7a7599986251db12f4bc53244c6020e569a4398d31eeaecb57b2a1c",
+  "contexts": {
+    "standard": {
+      "baseline": {
+        "file": "standard.png",
+        "sha256": "de48ccdd95535e9d2f153bf0f27e4e3567a01558e12202d16c9a87ac63f2e703"
+      },
+      "png": "de48ccdd95535e9d2f153bf0f27e4e3567a01558e12202d16c9a87ac63f2e703",
+      "pdf": "cad6601281db69d41cb2aef424c5bcd09f7df5544cc9597a56c8aa63c2cec750",
+      "renderKey": "7d9a33d1f142e9786457b9f16a7a4c050abea57830e1fe8c8ea712b8774eceb5",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30230
+        }
+      ],
+      "rasters": [],
+      "words": 18,
+      "pdfBytes": 30544
+    },
+    "editorial": {
+      "baseline": {
+        "file": "editorial.png",
+        "sha256": "de48ccdd95535e9d2f153bf0f27e4e3567a01558e12202d16c9a87ac63f2e703"
+      },
+      "png": "de48ccdd95535e9d2f153bf0f27e4e3567a01558e12202d16c9a87ac63f2e703",
+      "pdf": "ef03240e7d7129be6b6b0abd2ff3a1f42d257ef91bbd1522e760602dc5cda4d0",
+      "renderKey": "2d3edb80189591803f7a9083607f3e22729c1933bd3081c94d6a0a01ea5dc1b6",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30230
+        }
+      ],
+      "rasters": [],
+      "words": 18,
+      "pdfBytes": 30544
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.png",
+        "sha256": "5725ca4ad950d4cca0573354cf3f3a3aacf43ee3a255c0370bc8dfff7ad8e3a5"
+      },
+      "png": "5725ca4ad950d4cca0573354cf3f3a3aacf43ee3a255c0370bc8dfff7ad8e3a5",
+      "pdf": "bc73de5dc2e2bf7e75c58d5200224f4aedc4fe29176332250fe451ceffa87835",
+      "renderKey": "9dce8b1176299a605cb787e955f5032a5960d6ddcd5c954fe4b6058fee56271a",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30230
+        }
+      ],
+      "rasters": [],
+      "words": 18,
+      "pdfBytes": 30551
+    }
+  },
+  "keys": null,
+  "review": {
+    "by": "Claude, from the pictures at 480 × 270 px",
+    "kind": "model",
+    "date": "2026-12-23",
+    "human": null
+  },
+  "accessibility": {
+    "items": 5,
+    "tableRows": 5,
+    "audioGraph": true
+  },
+  "contract": {
+    "rejectedChanges": {
+      "context functionIdentity missing": "schema",
+      "context sampling missing": "schema",
+      "context valueUnit missing": "schema",
+      "context xUnit missing": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row repeated": "order",
+      "no rows": "schema",
+      "rows reversed": "order",
+      "value as text": "schema",
+      "value missing": "schema",
+      "x 1e308": "order",
+      "x as text": "schema",
+      "x missing": "schema",
+      "x negative": "declaration",
+      "x one million": "order",
+      "x plus one half": "duplicate"
+    }
+  },
+  "diagnostics": [
+    {
+      "kind": "convention",
+      "message": "straight segments join the samples; behaviour between them is not known"
+    }
+  ],
+  "limits": [],
+  "source": {
+    "commit": "19cca823b0d9efe1603fa963e27ab14afa486d68",
+    "sources": "8bd92a063556c8ddf3ffe8127d909646cef1da68713da1d8a38c52fc46faffd2",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51478540921",
+    "systems": {
+      "macOS": "Version 27.0.1 (Build 26A434)",
+      "iOS simulator": "Version 27.2 (Build 24B8117)"
+    },
+    "styleRevision": "97ef93e4a77dd6d27c8fa0210e838748645e915f",
+    "rendererVersion": "3"
+  }
+}

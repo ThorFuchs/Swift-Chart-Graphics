@@ -24,16 +24,16 @@
   },
   "problems": {},
   "input": "dd78e2f843c7307544a2cb5d2683c798ca1dd5962ea7b7f231d937357b5b3667",
-  "plan": "201f9054fb1868d96405eb3942f8a637fdc53eeb5e2b95ea2e2e0f633bb21a3f",
+  "plan": "6b75da028402657e6c19f2a361e7e4edf1d67c786221c84de519a17470a9ef44",
   "contexts": {
     "standard": {
       "baseline": {
         "file": "standard.png",
-        "sha256": "063f3919638dafcddac862e009a927c93ca72a67646deb63502f376096cb3cdd"
+        "sha256": "d4ca091fcb20b0eb02decdee090a90cb32ed62eead4d31d4faf3cfcec7cbc447"
       },
-      "png": "063f3919638dafcddac862e009a927c93ca72a67646deb63502f376096cb3cdd",
-      "pdf": "406ba45e32eb907f45ce020616184d2991925bca971413cd9a1a7f8d5bc0b495",
-      "renderKey": "51f8734707125b18e4318a13a76ed6bae4bc044c2e6977a960fc7dc4e80f8d9b",
+      "png": "d4ca091fcb20b0eb02decdee090a90cb32ed62eead4d31d4faf3cfcec7cbc447",
+      "pdf": "67e9d7fc370dd692e87310fceacf0e6c36539b7409418178ac06eeccbc491a9f",
+      "renderKey": "089861f1c29618a6238d140e4b720a94b805beff70f1999ce807a5e34baa28a5",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -52,16 +52,16 @@
       ],
       "rasters": [],
       "words": 17,
-      "pdfBytes": 56636
+      "pdfBytes": 56810
     },
     "editorial": {
       "baseline": {
         "file": "editorial.png",
-        "sha256": "063f3919638dafcddac862e009a927c93ca72a67646deb63502f376096cb3cdd"
+        "sha256": "d4ca091fcb20b0eb02decdee090a90cb32ed62eead4d31d4faf3cfcec7cbc447"
       },
-      "png": "063f3919638dafcddac862e009a927c93ca72a67646deb63502f376096cb3cdd",
-      "pdf": "95a0efe004acee55cba02d6a7180eb554b6ccc0ed1a749048e6aad0bccbb4ebb",
-      "renderKey": "da77c7f61da0744bf0f46978bbe0b91712f12676a7078735f18ab30def3a6855",
+      "png": "d4ca091fcb20b0eb02decdee090a90cb32ed62eead4d31d4faf3cfcec7cbc447",
+      "pdf": "7d9f741b48290edbb513c05ac2b0b23a06de484d851a44d81d3a3d34663ab634",
+      "renderKey": "8329593e010cbb908691f21ba24a8331eaa873da1797dd229cfd5a3b522cce32",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -80,16 +80,16 @@
       ],
       "rasters": [],
       "words": 17,
-      "pdfBytes": 56636
+      "pdfBytes": 56810
     },
     "midnight": {
       "baseline": {
         "file": "midnight.png",
-        "sha256": "f4d7055c8df43e3fa35d1b5477d8cdce68f66f4ad43db8feee6f115dce496ebf"
+        "sha256": "76ac4041ef5bd8bd66288c6326953109896db2c089cabbf0b6d0864271eb3ff0"
       },
-      "png": "f4d7055c8df43e3fa35d1b5477d8cdce68f66f4ad43db8feee6f115dce496ebf",
-      "pdf": "225e855f6911fe28a1b6df569a344cc691b290953579ab6b7139ffda8422884b",
-      "renderKey": "2ee6ce8d743ac8e26a280ff2dabf4ec438aff942688a68268b1b4ffce4e43674",
+      "png": "76ac4041ef5bd8bd66288c6326953109896db2c089cabbf0b6d0864271eb3ff0",
+      "pdf": "d954edf9034d6acfc23e18ffdae242a372d511c7984035dbe7c2d3a29f75529f",
+      "renderKey": "d76df2d5aa772678c578f6119f4e56d71a9fe14e43bec5c932e2cad2075c0073",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -108,12 +108,12 @@
       ],
       "rasters": [],
       "words": 17,
-      "pdfBytes": 56641
+      "pdfBytes": 56808
     }
   },
   "keys": {
     "file": "keys.png",
-    "sha256": "8a8d1c94ea92f9db43c718a77e0638877be4bf80efdb4480f2c273eb52113f2c"
+    "sha256": "42d55de93698b9275ad6c994eabea8033b915ac1b73264c345b52f9e31c16c68"
   },
   "review": {
     "by": "Claude, from the pictures at 480 × 270 px",
@@ -159,14 +159,14 @@
   "diagnostics": [],
   "limits": [],
   "source": {
-    "commit": "d0f28d93b6b0a8f975bd48cc0b55553dade01d52",
-    "sources": "fee99467af84aafd58fe38265c84d88f002b2c2c756c9227dc17537a3afcef98",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51553259593",
+    "commit": "f2d769d3719bc7f8537b1e66bed206a312f98979",
+    "sources": "142ca22c7165199853de046a8173bba04af23d7813124f473c602d94232d42f0",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51635043021",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"
     },
-    "styleRevision": "97ef93e4a77dd6d27c8fa0210e838748645e915f",
+    "styleRevision": "8670b8aa95f6b71df62f28668ba62bc7386a96ca",
     "rendererVersion": "3"
   }
 }

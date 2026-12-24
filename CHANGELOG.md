@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - The waterfall connects its bars with dashed lines at the running total.
 - A second look: `ChartTheme(profile: .rounded, context:)` draws rounded marks, small gaps and a light gradient in Apple's blue, green and orange, with Inter. The values come from `diagram-rounded-v1` in Swift-Styles. Colours that stand for a number stay flat, and the ends of a mark stay on their values. An app that uses it links `FontPackSans` from Swift-Fonts. `diagram-v1` draws as before.

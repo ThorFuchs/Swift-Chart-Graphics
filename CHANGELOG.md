@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - `ChartExport.image` notices when the system returns an image without any drawing, and draws it again. That happened once, just after a simulator had started. Before, the caller got a black image without an error.
 - The input contracts come from [Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog) from 0.1.0 up to 1.0.0. The copies in this repository are gone. For 35 profiles the catalogue has other schemas than before; six of them have other fields. A request may follow the contract or the earlier format, so existing requests keep working. The earlier format will be removed later. [The contract page](Contracts/README.md) lists the differences.

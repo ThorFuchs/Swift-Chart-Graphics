@@ -55,26 +55,28 @@ public struct ChartAppearance {
             roles: theme.bindings.typographyRoles,
             bindings: bindings, resolver: FaceResolver.bundled()
         )
-        // Every role is verified. Roles that share a face share its bytes.
+        // Every role is verified. Roles that share a face share its bytes. A variable face counts once per instance.
         var files: [String: CTFont] = [:]
         var faces: [TextRole: Face] = [:]
         for role in TextRole.allCases {
             let path = ChartTheme.typographyPath(role)
             guard let run = runs.first(where: { $0.role == path }) else { throw ChartThemeError.invalidRole(path.description) }
             let face = run.face
-            let key = "\(face.sha256)#\(face.faceIndex)"
+            let key = "\(face.sha256)#\(face.faceIndex)" + face.variation.map { "/\($0.tag)=\($0.value)" }.joined()
             if files[key] == nil {
                 guard let url = try file(face.faceID) else { throw ChartThemeError.unverifiedFace(path.description) }
                 let descriptor = try Self.descriptor(Data(contentsOf: url), url: url, sha256: face.sha256, index: Int(face.faceIndex), role: path.description)
-                let font = Self.fonts[key] ?? CTFontCreateWithFontDescriptor(descriptor, CGFloat(run.sizePoints), nil)
+                let font = Self.fonts[key] ?? CTFontCreateWithFontDescriptor(Self.instance(of: descriptor, at: face.variation), CGFloat(run.sizePoints), nil)
                 Self.fonts[key] = font
                 files[key] = font
             }
             guard let first = files[key] else { throw ChartThemeError.unverifiedFace(path.description) }
             let native = CTFontCreateCopyWithAttributes(first, CGFloat(run.sizePoints), nil, nil)
-            guard CTFontCopyPostScriptName(native) as String == face.postScriptName else {
-                throw ChartThemeError.unverifiedFace(path.description)
-            }
+            // Core Text makes up the name of an instance, so a variable face is checked by its coordinates instead.
+            let isExpected = face.variation.isEmpty
+                ? CTFontCopyPostScriptName(native) as String == face.postScriptName
+                : Self.coordinates(of: native, for: face.variation) == face.variation
+            guard isExpected else { throw ChartThemeError.unverifiedFace(path.description) }
             faces[role] = Face(font: native, tracking: run.letterSpacingPoints, lineHeight: run.lineHeightPoints)
         }
         self.theme = theme
@@ -88,6 +90,34 @@ public struct ChartAppearance {
               let all = CTFontManagerCreateFontDescriptorsFromURL(url as CFURL) as? [CTFontDescriptor],
               all.indices.contains(index) else { throw ChartThemeError.unverifiedFace(role) }
         return all[index]
+    }
+
+    /// The instance of a variable face, with every axis set. A static face stays as it is.
+    /// The optical size is fixed too, because Core Text would otherwise change it with the size of the text.
+    private static func instance(of descriptor: CTFontDescriptor, at variation: [FontAxisValue]) -> CTFontDescriptor {
+        guard !variation.isEmpty else { return descriptor }
+        let coordinates = Dictionary(uniqueKeysWithValues: variation.map { (axisNumber($0.tag), NSNumber(value: $0.value)) })
+        let opticalSize: Any = variation.first { $0.tag == "opsz" }.map { NSNumber(value: $0.value) } ?? ("none" as NSString)
+        return CTFontDescriptorCreateCopyWithAttributes(descriptor, [
+            kCTFontVariationAttribute: coordinates as NSDictionary,
+            kCTFontOpticalSizeAttribute: opticalSize,
+        ] as CFDictionary)
+    }
+
+    /// Where the font really stands on the axes of `variation`. Core Text leaves out an axis at its default.
+    static func coordinates(of font: CTFont, for variation: [FontAxisValue]) -> [FontAxisValue] {
+        let applied = (CTFontCopyVariation(font) as NSDictionary?) as? [NSNumber: NSNumber] ?? [:]
+        let axes = (CTFontCopyVariationAxes(font) as NSArray?) as? [[String: Any]] ?? []
+        return variation.compactMap { axis in
+            let number = axisNumber(axis.tag)
+            let standard = axes.first { $0[kCTFontVariationAxisIdentifierKey as String] as? NSNumber == number }?[kCTFontVariationAxisDefaultValueKey as String] as? NSNumber
+            return (applied[number] ?? standard).map { FontAxisValue(axis.tag, $0.doubleValue) }
+        }
+    }
+
+    /// The four letters of an axis as the number that Core Text uses for it.
+    private static func axisNumber(_ tag: String) -> NSNumber {
+        NSNumber(value: tag.utf8.reduce(UInt32(0)) { $0 << 8 | UInt32($1) })
     }
 
     func face(_ role: TextRole) -> Face {

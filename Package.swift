@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 import PackageDescription
 
-// Swift-Styles is exact: the evidence and ChartTheme.styleRevision belong to the
-// colours and fonts of this one version. Apple builds require exact faces.
+// The lower bound of Swift-Styles is the reviewed version: the evidence and
+// ChartTheme.styleRevision belong to its colours and fonts. Apple builds require exact faces.
+// Never pin a platform package to one version here: a host may need a newer one.
 #if os(macOS)
 let styleTraits: Set<Package.Dependency.Trait> = ["FontResolution"]
 let appleDependencies: [Package.Dependency] = [
-    .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", "0.3.2"..<"0.4.0"),
-    .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", "0.3.1"..<"0.4.0"),
+    .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", from: "0.3.2"),
+    .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.3.1"),
 ]
 let appleProducts: [Product] = [
     .library(name: "ChartGraphicsSwiftUI", targets: ["ChartGraphicsSwiftUI"]),
@@ -50,7 +51,7 @@ let package = Package(
     ] + appleProducts,
     dependencies: [
         .package(url: "https://github.com/ThorFuchs/Swift-Styles.git",
-                 exact: "0.1.1", traits: styleTraits),
+                 "0.1.1"..<"1.0.0", traits: styleTraits),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
     ] + appleDependencies,
     targets: [

@@ -50,6 +50,21 @@ private let columns = "keyed-measures/bar/vertical-category-column"
     }
 }
 
+/// Inter is a variable font. Every role is drawn at the coordinates that the style resolved, not at the first instance in the file.
+@MainActor @Test(arguments: ChartTheme.Context.allCases) func roundedRolesStandAtTheirCoordinates(_ context: ChartTheme.Context) throws {
+    let appearance = try GalleryStyles.appearance(context, profile: .rounded)
+    #expect(appearance.runs.count == 8)
+    for role in TextRole.allCases {
+        let run = try #require(appearance.runs.first { $0.role == ChartTheme.typographyPath(role) })
+        #expect(run.face.postScriptName == "Inter-Regular")
+        #expect(run.face.variation.map(\.tag) == ["opsz", "wght"])
+        let font = appearance.face(role).font
+        #expect(CTFontCopyFamilyName(font) as String == "Inter")
+        #expect(ChartAppearance.coordinates(of: font, for: run.face.variation) == run.face.variation)
+        #expect(run.face.variation.last?.value == Double(run.face.weight))
+    }
+}
+
 /// Without its binding or its font pack a role gets no other face.
 @MainActor @Test func missingFacesAreRefused() throws {
     let theme = try ChartTheme(profile: .v1, context: .standard), path = ChartTheme.typographyPath(.axisLabel)

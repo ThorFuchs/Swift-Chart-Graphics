@@ -51,8 +51,9 @@ public struct ChartAppearance {
             roles: theme.bindings.typographyRoles,
             bindings: bindings, resolver: FaceResolver.bundled()
         )
-        // Every role is verified. Roles that share a face share its bytes.
-        var files: [String: CTFontDescriptor] = [:]
+        // Every role is verified. Roles that share a face are sizes of one font object. Core Text sometimes makes two
+        // from one descriptor, and then a PDF holds the same font twice.
+        var files: [String: CTFont] = [:]
         var faces: [TextRole: Face] = [:]
         for role in TextRole.allCases {
             let path = ChartTheme.typographyPath(role)
@@ -61,10 +62,11 @@ public struct ChartAppearance {
             let key = "\(face.sha256)#\(face.faceIndex)"
             if files[key] == nil {
                 guard let url = try file(face.faceID) else { throw ChartThemeError.unverifiedFace(path.description) }
-                files[key] = try Self.descriptor(Data(contentsOf: url), url: url, sha256: face.sha256, index: Int(face.faceIndex), role: path.description)
+                let descriptor = try Self.descriptor(Data(contentsOf: url), url: url, sha256: face.sha256, index: Int(face.faceIndex), role: path.description)
+                files[key] = CTFontCreateWithFontDescriptor(descriptor, CGFloat(run.sizePoints), nil)
             }
-            guard let descriptor = files[key] else { throw ChartThemeError.unverifiedFace(path.description) }
-            let native = CTFontCreateWithFontDescriptor(descriptor, CGFloat(run.sizePoints), nil)
+            guard let first = files[key] else { throw ChartThemeError.unverifiedFace(path.description) }
+            let native = CTFontCreateCopyWithAttributes(first, CGFloat(run.sizePoints), nil, nil)
             guard CTFontCopyPostScriptName(native) as String == face.postScriptName else {
                 throw ChartThemeError.unverifiedFace(path.description)
             }

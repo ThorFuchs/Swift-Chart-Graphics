@@ -63,20 +63,30 @@ private let columns = "keyed-measures/bar/vertical-category-column"
 /// The same scene gives the same PDF every time, apart from the date and the identifier that the system writes into it.
 @MainActor @Test(arguments: selectors()) func pdfRepeats(_ selector: String) throws {
     let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard))
+    let first = try undatedPDF(scene)
+    for _ in 0..<5 { #expect(try undatedPDF(scene) == first) }
+}
+
+/// A style that is loaded again gives the same PDF, with every font in it once.
+@MainActor @Test(arguments: ChartTheme.Context.allCases) func pdfRepeatsWithAFreshStyle(_ context: ChartTheme.Context) throws {
     func page() throws -> Data {
-        var bytes = try ChartExport.pdf(scene, size: CGSize(width: 480, height: 270))
-        for (start, end) in [("(D:", ")"), ("/ID", "]")] {
-            var from = bytes.startIndex
-            while let open = bytes.range(of: Data(start.utf8), in: from..<bytes.endIndex),
-                  let close = bytes.range(of: Data(end.utf8), in: open.upperBound..<bytes.endIndex) {
-                bytes.removeSubrange(open.upperBound..<close.lowerBound)
-                from = open.upperBound
-            }
-        }
-        return bytes
+        try undatedPDF(GallerySamples.scene("fields/field-raster/categorical-field-raster", appearance: ChartAppearance(theme: ChartTheme(profile: .v1, context: context))))
     }
     let first = try page()
-    for _ in 0..<5 { #expect(try page() == first) }
+    for _ in 0..<10 { #expect(try page() == first) }
+}
+
+@MainActor private func undatedPDF(_ scene: ChartScene) throws -> Data {
+    var bytes = try ChartExport.pdf(scene, size: CGSize(width: 480, height: 270))
+    for (start, end) in [("(D:", ")"), ("/ID", "]")] {
+        var from = bytes.startIndex
+        while let open = bytes.range(of: Data(start.utf8), in: from..<bytes.endIndex),
+              let close = bytes.range(of: Data(end.utf8), in: open.upperBound..<bytes.endIndex) {
+            bytes.removeSubrange(open.upperBound..<close.lowerBound)
+            from = open.upperBound
+        }
+    }
+    return bytes
 }
 
 /// Names that two lines do not hold are reported, never cut in silence.

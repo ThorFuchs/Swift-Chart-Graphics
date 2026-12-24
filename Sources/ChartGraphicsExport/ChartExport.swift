@@ -42,7 +42,30 @@ public enum ChartExport {
         renderer.scale = scale
         renderer.isOpaque = true
         guard let image = renderer.cgImage else { throw ChartExportError.noPage }
+        // Just after a simulator had started, the system returned images without any drawing and without an error.
+        return try isUntouched(image) ? bitmap(scene, size: size, scale: scale) : image
+    }
+
+    /// The same picture drawn without the graphics processor.
+    static func bitmap(_ scene: ChartScene, size: CGSize, scale: Double) throws -> CGImage {
+        guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(data: nil, width: Int((size.width * scale).rounded()), height: Int((size.height * scale).rounded()), bitsPerComponent: 8,
+                                      bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { throw ChartExportError.missingContext }
+        context.scaleBy(x: scale, y: scale)
+        renderer(scene, size).render { _, draw in draw(context) }
+        guard let image = context.makeImage() else { throw ChartExportError.noPage }
         return image
+    }
+
+    /// True when the corner is black. The background covers the whole page, so only a black style has this in a drawn image.
+    static func isUntouched(_ image: CGImage) -> Bool {
+        var pixel: [UInt8] = [0, 0, 0, 0]
+        guard let corner = image.cropping(to: CGRect(x: 0, y: 0, width: 1, height: 1)), let space = CGColorSpace(name: CGColorSpace.sRGB) else { return true }
+        pixel.withUnsafeMutableBytes { buffer in
+            CGContext(data: buffer.baseAddress, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: space,
+                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)?.draw(corner, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        }
+        return pixel[..<3].allSatisfy { $0 == 0 }
     }
 
     public static func png(_ image: CGImage) throws -> Data {

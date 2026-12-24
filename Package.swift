@@ -40,6 +40,7 @@ let appleTargets: [Target] = [
         .product(name: "DesignTokens", package: "Swift-Styles"),
         .product(name: "DesignTokensCore", package: "Swift-Styles"),
         .product(name: "DocumentStyleTokens", package: "Swift-Styles"),
+        .product(name: "Typography", package: "Swift-Typography"),
     ]),
 ]
 #else

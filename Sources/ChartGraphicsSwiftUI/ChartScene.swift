@@ -108,7 +108,7 @@ public struct ChartScene {
             (try? appearance.theme.color(role)).map { "\(role)=\($0.red),\($0.green),\($0.blue),\($0.alpha)" }
         }.sorted()
         let shape = appearance.theme.shape == .plain ? [] : ["\(appearance.theme.shape)"]
-        let faces = appearance.runs.map { "\($0.role)=\($0.face.sha256)#\($0.face.faceIndex)@\($0.sizePoints)/\($0.letterSpacingPoints)/\($0.lineHeightPoints)" }
+        let faces = appearance.runs.map { "\($0.role)=\($0.face.sha256)#\($0.face.faceIndex)@\($0.sizePoints)/\($0.letterSpacingPoints)/\($0.lineHeightPoints)" + $0.face.variation.map { "/\($0.tag)=\($0.value)" }.joined() }
         let encoder = JSONEncoder()
         encoder.outputFormatting = .sortedKeys
         let parts: [String] = [

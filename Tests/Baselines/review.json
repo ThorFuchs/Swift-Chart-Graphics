@@ -956,10 +956,10 @@
   "indexed-series/waterfall/waterfall-contributions": {
    "limits": [],
    "images": {
-    "editorial.png": "063f3919638dafcddac862e009a927c93ca72a67646deb63502f376096cb3cdd",
-    "keys.png": "8a8d1c94ea92f9db43c718a77e0638877be4bf80efdb4480f2c273eb52113f2c",
-    "midnight.png": "f4d7055c8df43e3fa35d1b5477d8cdce68f66f4ad43db8feee6f115dce496ebf",
-    "standard.png": "063f3919638dafcddac862e009a927c93ca72a67646deb63502f376096cb3cdd"
+    "editorial.png": "d4ca091fcb20b0eb02decdee090a90cb32ed62eead4d31d4faf3cfcec7cbc447",
+    "keys.png": "42d55de93698b9275ad6c994eabea8033b915ac1b73264c345b52f9e31c16c68",
+    "midnight.png": "76ac4041ef5bd8bd66288c6326953109896db2c089cabbf0b6d0864271eb3ff0",
+    "standard.png": "d4ca091fcb20b0eb02decdee090a90cb32ed62eead4d31d4faf3cfcec7cbc447"
    }
   },
   "indexed-grids/heatmap-records/categorical-heatmap": {

@@ -12,6 +12,7 @@ import DocumentStyleTokens
 import Foundation
 import SwiftUI
 import Testing
+import struct Typography.FontAxisValue
 
 private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map(\.id) }
 private let columns = "keyed-measures/bar/vertical-category-column"
@@ -47,6 +48,21 @@ private let columns = "keyed-measures/bar/vertical-category-column"
     bytes[bytes.count / 2] ^= 1
     #expect(throws: ChartThemeError.unverifiedFace("axisLabel")) {
         _ = try ChartAppearance.descriptor(bytes, url: url, sha256: digest, index: 0, role: "axisLabel")
+    }
+}
+
+/// Inter is one file with many weights. Every role gets the regular one, not the first that the system lists.
+@MainActor @Test func theRoundedLookHasItsVerifiedFace() throws {
+    let appearance = try GalleryStyles.appearance(.standard, profile: .rounded)
+    #expect(appearance.runs.count == 8)
+    #expect(appearance.runs.allSatisfy { $0.face.faceID == "inter/regular" && $0.face.variation.contains(FontAxisValue("wght", 400)) })
+    let regular = appearance.face(.axisLabel)
+    #expect(CTFontCopyFamilyName(regular.font) as String == "Inter")
+    // Another position is another font, and an axis that the file doesn't have is refused.
+    let bold = try ChartAppearance.instance(regular.font, at: [FontAxisValue("opsz", 14), FontAxisValue("wght", 700)], role: "axisLabel")
+    #expect(ChartAppearance.Face(font: bold, tracking: 0, lineHeight: 15).size("Revenue").width > regular.size("Revenue").width)
+    #expect(throws: ChartThemeError.unverifiedFace("axisLabel")) {
+        _ = try ChartAppearance.instance(regular.font, at: [FontAxisValue("opsz", 14), FontAxisValue("wdth", 100)], role: "axisLabel")
     }
 }
 

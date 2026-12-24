@@ -62,17 +62,18 @@ public struct ChartAppearance {
             let path = ChartTheme.typographyPath(role)
             guard let run = runs.first(where: { $0.role == path }) else { throw ChartThemeError.invalidRole(path.description) }
             let face = run.face
-            let key = "\(face.sha256)#\(face.faceIndex)"
+            let key = (["\(face.sha256)#\(face.faceIndex)"] + face.variation.map { "\($0.tag)=\($0.value)" }).joined(separator: " ")
             if files[key] == nil {
                 guard let url = try file(face.faceID) else { throw ChartThemeError.unverifiedFace(path.description) }
                 let descriptor = try Self.descriptor(Data(contentsOf: url), url: url, sha256: face.sha256, index: Int(face.faceIndex), role: path.description)
-                let font = Self.fonts[key] ?? CTFontCreateWithFontDescriptor(descriptor, CGFloat(run.sizePoints), nil)
+                let font = try Self.fonts[key] ?? Self.instance(CTFontCreateWithFontDescriptor(descriptor, CGFloat(run.sizePoints), nil), at: face.variation, role: path.description)
                 Self.fonts[key] = font
                 files[key] = font
             }
             guard let first = files[key] else { throw ChartThemeError.unverifiedFace(path.description) }
             let native = CTFontCreateCopyWithAttributes(first, CGFloat(run.sizePoints), nil, nil)
-            guard CTFontCopyPostScriptName(native) as String == face.postScriptName else {
+            // The name of a variable face depends on its position, which `instance` has checked.
+            guard !face.variation.isEmpty || CTFontCopyPostScriptName(native) as String == face.postScriptName else {
                 throw ChartThemeError.unverifiedFace(path.description)
             }
             faces[role] = Face(font: native, tracking: run.letterSpacingPoints, lineHeight: run.lineHeightPoints)
@@ -88,6 +89,25 @@ public struct ChartAppearance {
               let all = CTFontManagerCreateFontDescriptorsFromURL(url as CFURL) as? [CTFontDescriptor],
               all.indices.contains(index) else { throw ChartThemeError.unverifiedFace(role) }
         return all[index]
+    }
+
+    /// A variable face at exactly the resolved position. Core Text lists the named instances of its file, and the first one
+    /// can be another weight, so every axis is set and read back. A static face stays as it is.
+    static func instance(_ font: CTFont, at position: [FontAxisValue], role: String) throws -> CTFont {
+        guard !position.isEmpty else { return font }
+        var wanted: [NSNumber: NSNumber] = [:]
+        for axis in position { wanted[NSNumber(value: axis.tag.utf8.reduce(UInt32(0)) { $0 << 8 | UInt32($1) })] = NSNumber(value: axis.value) }
+        let attributes = [kCTFontVariationAttribute: wanted as CFDictionary] as CFDictionary
+        let result = CTFontCreateCopyWithAttributes(font, 0, nil, CTFontDescriptorCreateWithAttributes(attributes))
+        // Core Text leaves an axis at its default out of the variation.
+        let set = CTFontCopyVariation(result) as? [NSNumber: NSNumber] ?? [:]
+        let axes = CTFontCopyVariationAxes(result) as? [[String: Any]] ?? []
+        guard axes.count == wanted.count, axes.allSatisfy({ axis in
+            guard let id = axis[kCTFontVariationAxisIdentifierKey as String] as? NSNumber, let value = wanted[id],
+                  let actual = set[id] ?? axis[kCTFontVariationAxisDefaultValueKey as String] as? NSNumber else { return false }
+            return abs(actual.doubleValue - value.doubleValue) < 0.001
+        }) else { throw ChartThemeError.unverifiedFace(role) }
+        return result
     }
 
     func face(_ role: TextRole) -> Face {

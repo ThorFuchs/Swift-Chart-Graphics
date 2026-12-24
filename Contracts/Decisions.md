@@ -1,6 +1,6 @@
-# Decisions for the 33 local drafts
+# Decisions
 
-The local drafts have no upstream specimen. This page fixes what their schemas leave open. The renderer enforces every rule below and reports the row that breaks it. It does not turn a local draft into an upstream contract.
+This page fixes what the schemas leave open. It began with 33 profiles that had no upstream specimen, called local drafts here. Their contracts are in Swift-Diagram-Catalog today, and the table uses the field names of the [earlier format](README.md#two-input-formats). The renderer enforces every rule below and reports the row that breaks it.
 
 General rules for all 33: order in the input is order on the page. A supplied value is never changed, a missing value is never drawn as zero, and an interval, density or position is never computed from other rows unless the table says so.
 
@@ -40,6 +40,14 @@ General rules for all 33: order in the input is order on the page. A supplied va
 | `fields/planar-path/planar-route-paths` | A position is a vertex of the path, not a station. One unit has the same length on both axes. |
 | `fields/tile-map/tile-grid-map` | Tiles have equal size. Neither position nor size says anything about area on the ground. |
 
+## Requests in the format of the catalogue
+
+- `bounded-value-gauge`: a value outside the scale is an error. Zones are checked, but not drawn, and the plan says so.
+- `concentric-progress-rings`: every ring starts at zero. At most 6 rings, although the contract allows 8.
+- `radial-hierarchy`: a single top part is the inner disc. Several top parts form the first ring around a disc that carries the unit and the sum. At most 8 levels with the disc.
+- `state-timing-traces`: a state lasts until the next change of its signal, the last one until `end`, or else until the last change of all signals. A change at the very end has no length and is reported.
+- `ordered-event-timeline`: every period is one position, and its name stands in front of the event. Sections are not drawn, and the plan says so.
+
 ## Decisions for upstream drafts
 
 Upstream constraints apply unchanged. Where they allow several readings, this package reads them as follows. Every reading that affects one drawing also appears in the notes or diagnostics of its plan.
@@ -49,4 +57,4 @@ Upstream constraints apply unchanged. Where they allow several readings, this pa
 - Areas of circles and polar sectors are proportional to the value, with a common maximum per chart.
 - A logarithmic colour scale needs positive values. `barycentric` splits each grid cell into two triangles and samples it in small steps.
 - `geography/choropleth/grid-choropleth` and `fields/tile-map/tile-grid-map` have one optional context field that upstream lacks: `regions` lists every region the map must show. Then a region that is missing or not declared is an error. Without the list a missing region cannot be noticed.
-- Image assets are plain identifiers that the host resolves. Paths and URLs are rejected.
+- Image assets are plain identifiers that the host resolves. Paths and URLs are rejected. A request in the format of the catalogue lists its pictures in the context; then the name is only a key.

@@ -1,7 +1,7 @@
 {
   "selector": "indexed-series/tensor-heatmap/diverging-value-stripes",
   "batch": "CG05",
-  "origin": "upstream-draft",
+  "origin": "Swift-Diagram-Engine",
   "state": "qualified",
   "checks": {
     "run": true,
@@ -31,7 +31,7 @@
         "sha256": "e51bfb182218bda1e7fe77c6660ec291b8ff5d209628ed11d91f46072ccb1858"
       },
       "png": "e51bfb182218bda1e7fe77c6660ec291b8ff5d209628ed11d91f46072ccb1858",
-      "pdf": "1953c8efee80e50d9ca96b6bfce96659facd208a9b739c3dfc94d1ec28018cb9",
+      "pdf": "1d8668fcf4f413b238835de87725f90e972eb5778078e8c6b8023d64d746b624",
       "renderKey": "154c55270d75d3f4967d9a4a88e952198da47bb3e1f4668f32d26fceb6eba7a1",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -59,7 +59,7 @@
         "sha256": "e51bfb182218bda1e7fe77c6660ec291b8ff5d209628ed11d91f46072ccb1858"
       },
       "png": "e51bfb182218bda1e7fe77c6660ec291b8ff5d209628ed11d91f46072ccb1858",
-      "pdf": "32fd8b7beca4c52a7361bf715575bbfc03e93935d7d3d7f05bc99a0c6e4b6a86",
+      "pdf": "c92541a28f3cce6aa9201131a8d896fdd4126524e801130adb481c2f9ba9a7ea",
       "renderKey": "d499300455b89c976b0e2c28397cd14f22b8610f539b76df7d7efd99f16c99f1",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -87,7 +87,7 @@
         "sha256": "73399d60dc1deac19d7c5d9b756a7436f7a8d9bfac219b56fef0eed8660dadba"
       },
       "png": "73399d60dc1deac19d7c5d9b756a7436f7a8d9bfac219b56fef0eed8660dadba",
-      "pdf": "3bbdc56953ec77b87365ec283b18d93f334dce2cb1106a3f26697c84ae1dd144",
+      "pdf": "417868027d352c29c2e223762c8379194fe29808952b748d76adf9e0394990f9",
       "renderKey": "3bc99a638312a318c25206cb57e1ac2ae99640156e5808c4802a9e03dbe72ebd",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -142,9 +142,9 @@
     "No audio graph, because the vertical axis is not one measured quantity."
   ],
   "source": {
-    "commit": "f2d769d3719bc7f8537b1e66bed206a312f98979",
-    "sources": "142ca22c7165199853de046a8173bba04af23d7813124f473c602d94232d42f0",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51635043021",
+    "commit": "e0759d8d07c819b723e94b96142b38122a4cbd5f",
+    "sources": "63669ffad0f0319cf7abb5a99b8c8a3152183d738fe044704d0d628e47a5bb5d",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51656819346",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

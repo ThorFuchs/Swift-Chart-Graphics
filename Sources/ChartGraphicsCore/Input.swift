@@ -4,7 +4,7 @@ import Foundation
 /// One schema-checked input row that remembers where it came from.
 struct Row {
     let index: Int
-    let values: [String: JSONValue]
+    var values: [String: JSONValue]
 
     func text(_ field: String) throws -> String {
         guard let value = values[field]?.stringValue else { throw issue(.schema, "expected text", field) }
@@ -40,28 +40,35 @@ struct Input {
 
     let selector: String
     let contract: ChartContract
-    let rows: [Row]
-    let context: [String: JSONValue]
+    /// The rows as supplied, for the table, and their fields in the order of the schema.
+    let supplied: [Row]
+    let fields: [String]
+    /// What the planner reads. For some profiles `CatalogueInput` derives these rows from the supplied ones.
+    var rows: [Row]
+    var context: [String: JSONValue]
     let parameters: [String: JSONValue]
     let format: ChartNumberFormat
+    /// What the plan reports besides the diagnostics of its planner.
+    var notices: [ChartDiagnostic] = []
 
     init(_ request: ChartRequest, format: ChartNumberFormat) throws {
         contract = try ChartContract.contract(for: request.selector)
         if let count = request.data.arrayValue?.count, count > Self.rowLimit {
             throw ChartIssue(.limit, "\(count) rows exceed the limit of \(Self.rowLimit)", path: "/data")
         }
-        try SchemaValidator.validate(request.data, contract.dataSchema, path: "/data")
-        try SchemaValidator.validate(request.context, contract.contextSchema, path: "/context")
-        try SchemaValidator.validate(request.parameters, contract.parameterSchema, path: "/parameters")
+        let (schemas, isEarlier) = try InputSchemas.matching(request, contract)
         selector = request.selector
-        rows = (request.data.arrayValue ?? []).enumerated().map { Row(index: $0, values: $1.objectValue ?? [:]) }
+        supplied = (request.data.arrayValue ?? []).enumerated().map { Row(index: $0, values: $1.objectValue ?? [:]) }
+        fields = schemas.fields
+        rows = supplied
         context = request.context.objectValue ?? [:]
         var parameters = request.parameters.objectValue ?? [:]
-        for (name, schema) in contract.parameterSchema["properties"]?.objectValue ?? [:] where parameters[name] == nil {
+        for (name, schema) in schemas.parameterSchema["properties"]?.objectValue ?? [:] where parameters[name] == nil {
             parameters[name] = schema["default"]
         }
         self.parameters = parameters
         self.format = format
+        if !isEarlier, let translate = CatalogueInput.translations[selector] { try translate(&self) }
     }
 
     // MARK: Context and parameters
@@ -209,6 +216,7 @@ struct Builder {
     init(_ input: Input, _ family: PlanFamily) {
         self.input = input
         self.family = family
+        diagnostics = input.notices
     }
 
     func text(_ value: Double) -> String { input.format.string(value) }
@@ -264,7 +272,7 @@ struct Builder {
     /// An item for an input row, described by its own fields.
     mutating func item(_ row: Row, x: PlanValue, y: PlanValue, extra: String? = nil) {
         var labels: [String] = [], values: [String] = []
-        for field in input.contract.fields {
+        for field in input.fields {
             switch row.values[field] {
             case .string(let s): labels.append(s)
             case .number(let n): values.append("\(field) \(exact(n))")
@@ -356,8 +364,8 @@ struct Builder {
     }
 
     func done() -> ChartPlan {
-        let fields = input.contract.fields
-        let rows = input.rows.map { row in
+        let fields = input.fields
+        let rows = input.supplied.map { row in
             fields.map { field in
                 switch row.values[field] {
                 case .string(let s): s

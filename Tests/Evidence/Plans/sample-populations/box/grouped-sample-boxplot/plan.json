@@ -43,6 +43,10 @@
   "notes" : [
     "Quartiles: linear-r7; whiskers: tukey-1.5-iqr"
   ],
+  "numberFormat" : {
+    "decimalSeparator" : ".",
+    "groupingSeparator" : ""
+  },
   "panelColumns" : 1,
   "panels" : [
     {

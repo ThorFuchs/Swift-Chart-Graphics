@@ -1,11 +1,28 @@
-# Offline contract fixtures
+# Input contracts
 
-Eleven JSON files group the 137 selectors by work package. Their tests run from this repository alone. The examples describe inputs to a renderer, not its output.
+The contracts live in [Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog), in the module `DiagramProfiles`. This package has no copy of them. A change of a contract is made there. `ChartContract` gives the purpose, the constraints, the schemas and the example of each of the 137 profiles.
 
-The 104 entries marked `upstream-draft` adapt [Swift-Diagram-Engine at 21f6cc8](https://github.com/ThorFuchs/Swift-Diagram-Engine/tree/21f6cc8b5738c918744a64996fc9502457966852/catalog) under the [Apache 2.0 license](../LICENSE). Each entry preserves the input schema, context schema, constraints, parameter schema and example values. The one addition is the optional context field `regions` of the grid choropleth, see [Decisions.md](Decisions.md). The format was converted from YAML to JSON. External rendering code and gallery references were omitted. The public [catalogue](https://github.com/ThorFuchs/Swift-Diagram-Engine/blob/21f6cc8b5738c918744a64996fc9502457966852/catalog/unified-x06/profiles.tsv) supplies purposes and qualified identities. The `spec` field of [Profiles.json](../Sources/ChartGraphicsCore/Profiles.json) identifies the original relative path.
+[Decisions.md](Decisions.md) says how the planners read what a schema leaves open.
 
-The 33 `local-draft` entries have no upstream specimen at that revision. They use small original examples and deliberately narrow schemas. [Decisions.md](Decisions.md) fixes what they leave open. Empty parameter objects describe the draft only. Do not treat these as upstream contracts or silently change their origin.
+## Two input formats
 
-Run `python3 Scripts/check-catalog.py` from the package root. With Python jsonschema installed use `python3 Scripts/check-catalog.py --schemas` to validate all three payloads per profile against JSON Schema Draft 2020-12. Neither command executes provider code or proves statistical correctness.
+Up to version 0.3.0 this package had its own contracts. The catalogue describes 102 of the 137 profiles with the same schemas, and 35 with others. For these 35 a request may follow the contract or the earlier format, which [EarlierInputs.json](../Sources/ChartGraphicsCore/EarlierInputs.json) keeps. A request that follows neither is reported against the format whose field names it uses.
 
-The package bundles a merged copy as `Sources/ChartGraphicsCore/Contracts.json`. After a change here, run `python3 Scripts/check-catalog.py --write`, then record and review the rejection fixture with `RECORD_REJECTIONS=1 swift test --filter rejections`.
+For 29 of the 35 both formats have the same fields. The catalogue is stricter with some values and orders some fields in another way. Six have other fields:
+
+| Profile | Contract in the catalogue | Earlier format |
+| --- | --- | --- |
+| `keyed-measures/gauge/bounded-value-gauge` | `label`, `value`; the scale and its zones in the context | `name`, `value`, `lower`, `upper` |
+| `keyed-measures/gauge/concentric-progress-rings` | `category`, `value`, `maximum` | `name`, `value`, `lower`, `upper`, `unit` |
+| `multivariate-observations/scatter/image-scatter` | the pictures in the context | names that the host resolves |
+| `trees/hierarchy-layout/radial-hierarchy` | `node`, `parent`, and `value` on the leaves | one root, `depth` and `weight` on every node |
+| `indexed-series/state-timing/state-timing-traces` | changes: `signal`, `time`, `state` | intervals: `trace`, `start`, `end`, `state` |
+| `indexed-series/timeline/ordered-event-timeline` | `period`, `event`, `section` | `index`, `label` |
+
+`CatalogueInput.swift` derives the rows that these six planners read. The data table and the errors keep the fields of the request. The earlier format is meant for a transition and will be removed in a later version.
+
+## Examples
+
+[Examples.json](../Sources/ChartGraphicsCore/Examples.json) holds one request per profile. The gallery, the reviewed pictures and the evidence draw these, so a new example in the catalogue does not outdate the pictures. The tests also draw the example of every contract.
+
+`python3 Scripts/check-catalog.py` checks the registry. With Python jsonschema, `--schemas` also checks all examples against the contracts. It reads them from the checkout that SwiftPM resolved, or else clones the lowest accepted version. After a change of the rules, record and review the rejection fixture with `RECORD_REJECTIONS=1 swift test --filter rejections`.

@@ -215,7 +215,8 @@ extension Planner {
         },
         "multivariate-observations/scatter/image-scatter": { input in
             guard try input.text("assetPolicy") == "host-local-only" else { throw ChartIssue(.unsupported, "assets come from the host only (host-local-only)", path: "/context/assetPolicy") }
-            for row in input.rows {
+            // A name that the context lists is only a key, whatever its characters.
+            for row in input.rows where input.context["pictures"] == nil {
                 let name = try row.text("asset")
                 guard name.count <= 128, name.unicodeScalars.allSatisfy({ $0.isASCII && ($0.properties.isAlphabetic || (48...57).contains($0.value) || "-_.".unicodeScalars.contains($0)) }), !name.hasPrefix(".") else {
                     throw row.issue(.reference, "an asset is a plain identifier, never a path or URL", "asset")
@@ -224,7 +225,7 @@ extension Planner {
             let size = try input.points("imageSize"), data = try points(input.rows, "x", "y")
             var b = Builder(input, .series)
             // The image size is in points and the plot is not known here; half an image on 300 by 150 points fits.
-            try scatterPanel(&b, input, grid: true, room: min(0.25, size / 200))
+            try scatterPanel(&b, input, grid: input.parameters["grid"]?.boolValue ?? true, room: min(0.25, size / 200))
             b.add(.images(try zip(input.rows, data).map { Layer.Image(id: "row\($0.index)", asset: try $0.text("asset"), x: $1.x, y: $1.y, size: size) }))
             return b.done()
         },

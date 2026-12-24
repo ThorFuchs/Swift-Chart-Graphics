@@ -43,6 +43,10 @@
   "notes" : [
 
   ],
+  "numberFormat" : {
+    "decimalSeparator" : ".",
+    "groupingSeparator" : ""
+  },
   "panelColumns" : 1,
   "panels" : [
     {
@@ -140,7 +144,7 @@
     "height" : 360,
     "width" : 640
   },
-  "summary" : "Locate individually recognizable entities in a quantitative coordinate plane. 2 data items. Horizontal axis: seconds. Vertical axis: score.",
+  "summary" : "Place things that readers recognise between two quantities. 2 data items. Horizontal axis: seconds. Vertical axis: score.",
   "table" : {
     "columns" : [
       "x",

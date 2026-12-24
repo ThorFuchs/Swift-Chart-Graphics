@@ -31,7 +31,7 @@
         "sha256": "36688f15e9f61bccdb1957f08f6bf233082a83dd081bb0553665dc821f7755fc"
       },
       "png": "5e18eb3cb92185e46f3ea91a0fe83b291ca6eb58664e00a538a1ede203f2a9f8",
-      "pdf": "c56a0153bfc0d5b7db1f61f1a50e27866ceb93fc251f3b2b291cda8c6caf87c7",
+      "pdf": "45656962446b61761f51b6f33fcc798264cbf8b1d479222a2fb52fc156a005c8",
       "renderKey": "ce37e955eabd64beb830889d4d87305196a91e2d1344d4b87da6c9bb8b69c1b7",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -63,7 +63,7 @@
         "sha256": "36688f15e9f61bccdb1957f08f6bf233082a83dd081bb0553665dc821f7755fc"
       },
       "png": "5e18eb3cb92185e46f3ea91a0fe83b291ca6eb58664e00a538a1ede203f2a9f8",
-      "pdf": "57453ad4109d30a3c06b5e9b89eaec9e1f718d06a9a959dac45ee13a90f1371d",
+      "pdf": "8b22efb4afe914a131753c418b824f4374d70d5e0b6da4ecd1917eb1a7dae499",
       "renderKey": "194207e70ebc02b7f5dc7eba0bdfefaabaa8ab62aa38041a40c2d355a27c8da1",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -95,7 +95,7 @@
         "sha256": "cb3f5c958466bb99b8bb1e3f4e84b80fad4a79df89cd77889d16162b8420c88f"
       },
       "png": "5456fb1fac4ec1d0941c67dedba8dca27fb0af5331bbabc83803d38a622c4184",
-      "pdf": "91367c00505c4dc4a64a590658bff91861777a3308b5fef7006cecdabf6eb972",
+      "pdf": "d69a8c4c95aece7b2c81d2c1864e901a36c5242c32744cf83534c02296f58b40",
       "renderKey": "bb25f501a9855d5c1370c6c71dddf70a228f4f920274fde43bb54691b134fd2e",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -157,9 +157,9 @@
     "Host images stay raster images in the PDF."
   ],
   "source": {
-    "commit": "19cca823b0d9efe1603fa963e27ab14afa486d68",
-    "sources": "8bd92a063556c8ddf3ffe8127d909646cef1da68713da1d8a38c52fc46faffd2",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51478540921",
+    "commit": "09955692a23f38834307feadbf665d4a10f62a30",
+    "sources": "974e31f597ab759c3fa2ee6a2d2e19bd2bc212f374ec9eff5cce0197c4e024f9",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51523244163",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

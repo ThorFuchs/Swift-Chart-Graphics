@@ -67,7 +67,17 @@ private let columns = "keyed-measures/bar/vertical-category-column"
     for _ in 0..<5 { #expect(try undatedPDF(scene) == first) }
 }
 
-/// A style that is loaded again gives the same PDF, with every font in it once.
+/// Text that was drawn before in another style brings no second copy of its font.
+@MainActor @Test(arguments: selectors()) func stylesShareTheirFonts(_ selector: String) throws {
+    let counts = try ChartTheme.Context.allCases.map { context in
+        let pdf = try undatedPDF(GallerySamples.scene(selector, appearance: GalleryStyles.appearance(context)))
+        return String(decoding: pdf, as: UTF8.self).components(separatedBy: "/FontFile").count - 1
+    }
+    #expect(counts[0] > 0)
+    #expect(Set(counts).count == 1, "\(counts)")
+}
+
+/// A style that is loaded again gives the same PDF.
 @MainActor @Test(arguments: ChartTheme.Context.allCases) func pdfRepeatsWithAFreshStyle(_ context: ChartTheme.Context) throws {
     func page() throws -> Data {
         try undatedPDF(GallerySamples.scene("fields/field-raster/categorical-field-raster", appearance: ChartAppearance(theme: ChartTheme(profile: .v1, context: context))))

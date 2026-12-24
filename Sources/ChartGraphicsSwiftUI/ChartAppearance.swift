@@ -36,6 +36,10 @@ public struct ChartAppearance {
     public let runs: [ResolvedTypography]
     let faces: [TextRole: Face]
 
+    /// One font object per verified face for all styles of the process. The system reuses the text of an earlier chart
+    /// when the font is equal, even if it is another object. A PDF would then hold the same font twice.
+    private static var fonts: [String: CTFont] = [:]
+
     public init(theme: ChartTheme) throws {
         let catalog = try FontCatalog.bundled()
         try self.init(theme: theme, bindings: theme.profile.fontBindings()) { id in
@@ -51,8 +55,7 @@ public struct ChartAppearance {
             roles: theme.bindings.typographyRoles,
             bindings: bindings, resolver: FaceResolver.bundled()
         )
-        // Every role is verified. Roles that share a face are sizes of one font object. Core Text sometimes makes two
-        // from one descriptor, and then a PDF holds the same font twice.
+        // Every role is verified. Roles that share a face share its bytes.
         var files: [String: CTFont] = [:]
         var faces: [TextRole: Face] = [:]
         for role in TextRole.allCases {
@@ -63,7 +66,9 @@ public struct ChartAppearance {
             if files[key] == nil {
                 guard let url = try file(face.faceID) else { throw ChartThemeError.unverifiedFace(path.description) }
                 let descriptor = try Self.descriptor(Data(contentsOf: url), url: url, sha256: face.sha256, index: Int(face.faceIndex), role: path.description)
-                files[key] = CTFontCreateWithFontDescriptor(descriptor, CGFloat(run.sizePoints), nil)
+                let font = Self.fonts[key] ?? CTFontCreateWithFontDescriptor(descriptor, CGFloat(run.sizePoints), nil)
+                Self.fonts[key] = font
+                files[key] = font
             }
             guard let first = files[key] else { throw ChartThemeError.unverifiedFace(path.description) }
             let native = CTFontCreateCopyWithAttributes(first, CGFloat(run.sizePoints), nil, nil)

@@ -1,7 +1,7 @@
 {
   "selector": "keyed-measures/gauge/concentric-progress-rings",
   "batch": "CG17",
-  "origin": "local-draft",
+  "origin": "Swift-Diagram-Engine",
   "state": "qualified",
   "checks": {
     "run": true,
@@ -23,7 +23,7 @@
   },
   "problems": {},
   "input": "19812e39c4a1c538fd8a1a7fdddfe5f32d9b1b698d9716ee50c05bdb18cc9d82",
-  "plan": "b85e04097ef107e36bb5e4cda355f9d711beac1ea109879c4d04fecc56f52ee8",
+  "plan": "89c6fbe84abbfb58d73528a4afc25c02d670204ce026c7c8ec8c0c3d4dce0600",
   "contexts": {
     "standard": {
       "baseline": {
@@ -31,8 +31,8 @@
         "sha256": "58ef95d217ccee55b89e02aca847dd9b0059d54c58422edce313a227323b77a7"
       },
       "png": "58ef95d217ccee55b89e02aca847dd9b0059d54c58422edce313a227323b77a7",
-      "pdf": "aa97eb7fab3fb573b2ec9d8a8bce775deec967e0e7b3e63032d25bbccf8cc652",
-      "renderKey": "c186afeb2072ea2e689bb0ddc105e254c4093066a3beace7bb703cfebf80e065",
+      "pdf": "fa3782867df5cb637dd84f17b935ba48a0a052bf7a25e52c65d9016422fbb7d0",
+      "renderKey": "b79dc816aaf6eac4a0df478917b2e01ebde675e60e7fe1dc58de123eee1bb47a",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -46,7 +46,7 @@
       ],
       "rasters": [],
       "words": 32,
-      "pdfBytes": 32038
+      "pdfBytes": 32035
     },
     "editorial": {
       "baseline": {
@@ -54,8 +54,31 @@
         "sha256": "58ef95d217ccee55b89e02aca847dd9b0059d54c58422edce313a227323b77a7"
       },
       "png": "58ef95d217ccee55b89e02aca847dd9b0059d54c58422edce313a227323b77a7",
-      "pdf": "c0bac5550bc82903c940575e9b20240fff5642dc3f6a47f316f74e30d2d6291b",
-      "renderKey": "f598b0f19193885315cb222379200fd119488675c342056160333ea5787cf64d",
+      "pdf": "b6a6326ac2aedd7b7df2393f7150a92ad3ff046ed6adc757fc9d52a465e7f715",
+      "renderKey": "b164021910a03c702ecc111e1aeb49571ddd42eebdf4e262e9eb445364a19eec",
+      "axisDeviationPoints": 0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30396
+        }
+      ],
+      "rasters": [],
+      "words": 32,
+      "pdfBytes": 32035
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.png",
+        "sha256": "0ffc1dbdd7f1dc687f0d59cbc70d49e381b1b2a01b7afbfd1483590c745e8300"
+      },
+      "png": "0ffc1dbdd7f1dc687f0d59cbc70d49e381b1b2a01b7afbfd1483590c745e8300",
+      "pdf": "439516330cdd0d53ed9ebdc0c57529283bac0e79dd80d2ed9da8b069e4266fee",
+      "renderKey": "76c4163c38bd89e00255846c206181e0a5aabdd70f40e6c83994fea5f1279b71",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -70,29 +93,6 @@
       "rasters": [],
       "words": 32,
       "pdfBytes": 32038
-    },
-    "midnight": {
-      "baseline": {
-        "file": "midnight.png",
-        "sha256": "0ffc1dbdd7f1dc687f0d59cbc70d49e381b1b2a01b7afbfd1483590c745e8300"
-      },
-      "png": "0ffc1dbdd7f1dc687f0d59cbc70d49e381b1b2a01b7afbfd1483590c745e8300",
-      "pdf": "f7f7df21f2e591163e3cdc18e74865ffd920a53725db06045aefe868869c62ed",
-      "renderKey": "06bfc234f422ce4fd897c7ea96f009302a0536e22ade4e0e4a07688cf19d80e3",
-      "axisDeviationPoints": 0,
-      "axisLabels": [
-        "horizontal"
-      ],
-      "fonts": [
-        {
-          "embedded": true,
-          "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30396
-        }
-      ],
-      "rasters": [],
-      "words": 32,
-      "pdfBytes": 32041
     }
   },
   "keys": null,
@@ -141,9 +141,9 @@
     "No audio graph, because the vertical axis is not one measured quantity."
   ],
   "source": {
-    "commit": "f2d769d3719bc7f8537b1e66bed206a312f98979",
-    "sources": "142ca22c7165199853de046a8173bba04af23d7813124f473c602d94232d42f0",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51635043021",
+    "commit": "e0759d8d07c819b723e94b96142b38122a4cbd5f",
+    "sources": "63669ffad0f0319cf7abb5a99b8c8a3152183d738fe044704d0d628e47a5bb5d",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51656819346",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

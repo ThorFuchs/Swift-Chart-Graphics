@@ -1,7 +1,7 @@
 {
   "selector": "indexed-series/financial/renko-price-chart",
   "batch": "CG08",
-  "origin": "upstream-draft",
+  "origin": "Swift-Diagram-Engine",
   "state": "qualified",
   "checks": {
     "run": true,
@@ -32,7 +32,7 @@
         "sha256": "0d5b239bcac17bb18d4ab68b8d6b9e7f7b6cf9ab05a78c0da5577b398f39ad9a"
       },
       "png": "0d5b239bcac17bb18d4ab68b8d6b9e7f7b6cf9ab05a78c0da5577b398f39ad9a",
-      "pdf": "30637c196b64e32d5442a9f1bd45e90da79985aaa52e5754990b5a715bc13011",
+      "pdf": "916629a1feae6806451c75b6de0be604a6dac75bcd1cdc16f1126d689821b761",
       "renderKey": "3e4bc6cedb7511bb64b8835980fe3775027216042e9d341f4c26956d6c9b69bc",
       "axisDeviationPoints": 0,
       "axisLabels": [
@@ -55,7 +55,7 @@
         "sha256": "0d5b239bcac17bb18d4ab68b8d6b9e7f7b6cf9ab05a78c0da5577b398f39ad9a"
       },
       "png": "0d5b239bcac17bb18d4ab68b8d6b9e7f7b6cf9ab05a78c0da5577b398f39ad9a",
-      "pdf": "a8404e8dd230dc72cd38363a2933707d009ea284abaf8a224d68522d6912fbc7",
+      "pdf": "f5d486f27d260ff038531e79ef1c3ecb68812c88b773f3f28b43092b2a3573df",
       "renderKey": "0e23ea970d8ffc75ea7bbec84bcda7cc01f6f5b9b169e1b50b69f87eebe02ecb",
       "axisDeviationPoints": 0,
       "axisLabels": [
@@ -78,7 +78,7 @@
         "sha256": "cc3cbccf2c0fc94eedaa4277622cef4b827b1634787bcf458717c26dfda0ae75"
       },
       "png": "cc3cbccf2c0fc94eedaa4277622cef4b827b1634787bcf458717c26dfda0ae75",
-      "pdf": "5f707dba20753ec38b40270458b44cb6bdc6baff6e8036f3ce574c7a630874cb",
+      "pdf": "37dbed43a00d665bf5823fcd22f4911d95526a15973bc0fa93f479784c5ad273",
       "renderKey": "17ce7576185aff6f1e7a09e957b4a44dc2e5c813e425237f3086ac5710ff66d0",
       "axisDeviationPoints": 0,
       "axisLabels": [
@@ -148,9 +148,9 @@
   "diagnostics": [],
   "limits": [],
   "source": {
-    "commit": "f2d769d3719bc7f8537b1e66bed206a312f98979",
-    "sources": "142ca22c7165199853de046a8173bba04af23d7813124f473c602d94232d42f0",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51635043021",
+    "commit": "e0759d8d07c819b723e94b96142b38122a4cbd5f",
+    "sources": "63669ffad0f0319cf7abb5a99b8c8a3152183d738fe044704d0d628e47a5bb5d",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51656819346",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

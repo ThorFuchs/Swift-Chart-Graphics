@@ -49,6 +49,9 @@ struct MarkLayer: ChartContent {
         }
     }
 
+    /// Swift Charts rounds bars by itself, so the plain style keeps that value.
+    private var radius: CGFloat { scene.surface.isPlain ? 2 : scene.surface.radius }
+
     @ChartContentBuilder private func bars(_ bars: [Layer.Bar], _ horizontal: Bool) -> some ChartContent {
         let seams = StackSeams.overlaps(bars)
         ForEach(Array(bars.enumerated()), id: \.offset) { index, bar in
@@ -58,18 +61,18 @@ struct MarkLayer: ChartContent {
             } else if horizontal {
                 if let dodge = bar.dodge {
                     BarMark(xStart: .value("Start", bar.start), xEnd: .value("End", bar.end), y: .value("Category", bar.category), height: bar.width.dimension)
-                        .position(by: .value("Group", dodge)).foregroundStyle(scene.color(bar.paint))
+                        .position(by: .value("Group", dodge)).foregroundStyle(scene.fill(bar.paint)).cornerRadius(radius)
                 } else {
                     BarMark(xStart: .value("Start", bar.start), xEnd: .value("End", bar.end), y: .value("Category", bar.category), height: bar.width.dimension)
-                        .foregroundStyle(scene.color(bar.paint))
+                        .foregroundStyle(scene.fill(bar.paint)).cornerRadius(radius)
                 }
             } else {
                 if let dodge = bar.dodge {
                     BarMark(x: .value("Category", bar.category), yStart: .value("Start", bar.start), yEnd: .value("End", bar.end), width: bar.width.dimension)
-                        .position(by: .value("Group", dodge)).foregroundStyle(scene.color(bar.paint))
+                        .position(by: .value("Group", dodge)).foregroundStyle(scene.fill(bar.paint)).cornerRadius(radius)
                 } else {
                     BarMark(x: .value("Category", bar.category), yStart: .value("Start", bar.start), yEnd: .value("End", bar.end), width: bar.width.dimension)
-                        .foregroundStyle(scene.color(bar.paint))
+                        .foregroundStyle(scene.fill(bar.paint)).cornerRadius(radius)
                 }
             }
         }
@@ -78,25 +81,26 @@ struct MarkLayer: ChartContent {
     /// A piece of a stack that continues for one point under its neighbour.
     /// The offsets of Swift Charts belong to the edges on the screen, left and right or top and bottom, not to the first and second value.
     @ChartContentBuilder private func stacked(_ bar: Layer.Bar, _ seam: (start: Double, end: Double), _ horizontal: Bool) -> some ChartContent {
-        let (low, high) = bar.start <= bar.end ? (seam.start, seam.end) : (seam.end, seam.start)
+        let gap = scene.surface.gap / 2
+        let (low, high) = scene.surface.gap > 0 ? (gap, -gap) : bar.start <= bar.end ? (seam.start, seam.end) : (seam.end, seam.start)
         if horizontal {
             BarMark(xStart: .value("Start", bar.start), xEnd: .value("End", bar.end), y: .value("Category", bar.category), height: bar.width.dimension)
-                .offset(xStart: low, xEnd: high).foregroundStyle(scene.color(bar.paint))
+                .offset(xStart: low, xEnd: high).foregroundStyle(scene.fill(bar.paint)).cornerRadius(radius)
         } else {
             // Values grow upwards, points downwards.
             BarMark(x: .value("Category", bar.category), yStart: .value("Start", bar.start), yEnd: .value("End", bar.end), width: bar.width.dimension)
-                .offset(yStart: -high, yEnd: -low).foregroundStyle(scene.color(bar.paint))
+                .offset(yStart: -high, yEnd: -low).foregroundStyle(scene.fill(bar.paint)).cornerRadius(radius)
         }
     }
 
     @ChartContentBuilder private func cells(_ cells: [Layer.Cell]) -> some ChartContent {
         ForEach(Array(cells.enumerated()), id: \.offset) { _, cell in
-            let w = cell.width.dimension, h = cell.height.dimension
+            let gap = scene.surface.gap / 2, w = gap > 0 && cell.width == .ratio(1) ? MarkDimension.inset(gap) : cell.width.dimension, h = gap > 0 && cell.height == .ratio(1) ? MarkDimension.inset(gap) : cell.height.dimension
             switch (cell.x, cell.y) {
-            case (.category(let x), .category(let y)): RectangleMark(x: .value("x", x), y: .value("y", y), width: w, height: h).foregroundStyle(scene.color(cell.paint))
-            case (.category(let x), .number(let y)): RectangleMark(x: .value("x", x), y: .value("y", y), width: w, height: h).foregroundStyle(scene.color(cell.paint))
-            case (.number(let x), .category(let y)): RectangleMark(x: .value("x", x), y: .value("y", y), width: w, height: h).foregroundStyle(scene.color(cell.paint))
-            case (.number(let x), .number(let y)): RectangleMark(x: .value("x", x), y: .value("y", y), width: w, height: h).foregroundStyle(scene.color(cell.paint))
+            case (.category(let x), .category(let y)): RectangleMark(x: .value("x", x), y: .value("y", y), width: w, height: h).foregroundStyle(scene.fill(cell.paint)).cornerRadius(scene.surface.radius / 2)
+            case (.category(let x), .number(let y)): RectangleMark(x: .value("x", x), y: .value("y", y), width: w, height: h).foregroundStyle(scene.fill(cell.paint)).cornerRadius(scene.surface.radius / 2)
+            case (.number(let x), .category(let y)): RectangleMark(x: .value("x", x), y: .value("y", y), width: w, height: h).foregroundStyle(scene.fill(cell.paint)).cornerRadius(scene.surface.radius / 2)
+            case (.number(let x), .number(let y)): RectangleMark(x: .value("x", x), y: .value("y", y), width: w, height: h).foregroundStyle(scene.fill(cell.paint)).cornerRadius(scene.surface.radius / 2)
             }
         }
     }
@@ -104,7 +108,7 @@ struct MarkLayer: ChartContent {
     @ChartContentBuilder private func blocks(_ blocks: [Layer.Block]) -> some ChartContent {
         ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
             RectangleMark(xStart: .value("x", block.x1), xEnd: .value("x", block.x2), yStart: .value("y", block.y1), yEnd: .value("y", block.y2))
-                .foregroundStyle(scene.color(block.paint))
+                .foregroundStyle(scene.fill(block.paint)).cornerRadius(scene.surface.radius / 2)
         }
         // Background lines separate neighbours without changing any extent.
         ForEach(Array(blocks.filter(\.outlined).enumerated()), id: \.offset) { _, block in
@@ -137,7 +141,7 @@ struct MarkLayer: ChartContent {
                 AreaMark(x: .value("x", s.x), yStart: .value("Low", s.low), yEnd: .value("High", s.high), series: .value("Series", area.id))
             }
             .interpolationMethod(.linear)
-            .foregroundStyle(scene.color(area.paint))
+            .foregroundStyle(scene.fill(area.paint))
         }
     }
 

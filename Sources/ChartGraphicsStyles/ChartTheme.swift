@@ -2,6 +2,7 @@
 import ChartGraphicsCore
 import ColorKit
 import DesignTokensCore
+import Foundation
 
 /// Swift-Color's sRGB codec under a name that cannot collide with the platform's `RGBColor`.
 public typealias ChartRGB = ColorKit.RGBColor
@@ -36,6 +37,12 @@ public struct ChartTheme: Sendable {
     public let muted: ChartRGB
     public let missing: ChartRGB
     public let strokeWidthPoints: Double
+    /// How filled marks look. Missing tokens keep the plain drawing.
+    public struct Surface: Sendable {
+        public var radius = 0.0, gap = 0.0, gradient = 0.0
+        public var isPlain: Bool { radius == 0 && gap == 0 && gradient == 0 }
+    }
+    public let surface: Surface
     private let colors: [ChartRGB]
     private let sequential: ColorGradient
     private let diverging: ColorGradient
@@ -47,7 +54,12 @@ public struct ChartTheme: Sendable {
     public static let divergingPalette = "diverging.blue-orange"
 
     public init(profile: DiagramProfile, context: Context) throws {
-        try self.init(profile: profile, context: context, bindings: profile.styleBindings(), resolver: profile.resolver(), palettes: .bundled())
+        try self.init(profile: profile, context: context, bindings: profile.styleBindings(), resolver: Self.prototypeResolver() ?? profile.resolver(), palettes: .bundled())
+    }
+
+    /// Prototype only: a DTCG resolver file in place of the profile's own.
+    static func prototypeResolver() throws -> DTCGResolver? {
+        try ProcessInfo.processInfo.environment["CHART_TOKENS"].map { try DTCGResolver(data: Data(contentsOf: URL(fileURLWithPath: $0))) }
     }
 
     /// The parts of a style one by one, so tests can leave some out.
@@ -85,6 +97,9 @@ public struct ChartTheme: Sendable {
         self.sequential = try Self.gradient(Self.sequentialPalette, .sequential, palettes)
         self.diverging = try Self.gradient(Self.divergingPalette, .diverging, palettes)
         self.strokeWidthPoints = px * 72 / 96
+        self.surface = Surface(radius: (tokens.dimension("component.mark.radius") ?? 0) * 72 / 96,
+                               gap: (tokens.dimension("component.mark.gap") ?? 0) * 72 / 96,
+                               gradient: tokens.number("component.mark.gradient") ?? 0)
         self.colors = resolved
     }
 

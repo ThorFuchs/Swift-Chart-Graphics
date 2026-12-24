@@ -493,8 +493,9 @@ private struct RingChart: View {
 
     var body: some View {
         Chart(ring, id: \.id) { sector in
-            SectorMark(angle: .value("Share", sector.end - sector.start), innerRadius: .ratio(sector.inner), outerRadius: .ratio(sector.outer), angularInset: ring.count > 1 ? 0.75 : 0)
-                .foregroundStyle(scene.color(sector.paint))
+            SectorMark(angle: .value("Share", sector.end - sector.start), innerRadius: .ratio(sector.inner), outerRadius: .ratio(sector.outer), angularInset: ring.count > 1 ? max(0.75, scene.surface.gap / 2) : 0)
+                .cornerRadius(scene.surface.radius / 1.5)
+                .foregroundStyle(scene.fill(sector.paint))
         }
         .chartLegend(.hidden)
         .chartXAxis(.hidden)

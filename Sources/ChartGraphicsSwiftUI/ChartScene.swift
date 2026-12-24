@@ -64,9 +64,22 @@ public struct ChartScene {
         let base = color(paint.role)
         return paint.opacity == 1 ? base : base.opacity(paint.opacity)
     }
+    var surface: ChartTheme.Surface { appearance.theme.surface }
+    /// The fill of a mark. Colours that stand for a quantity stay flat, so a value keeps its colour.
+    func fill(_ paint: Paint) -> AnyShapeStyle {
+        let base = color(paint)
+        switch paint.role {
+        case .area, .categorical:
+            guard surface.gradient > 0, let value = try? appearance.theme.color(paint.role) else { return AnyShapeStyle(base) }
+            func lift(_ c: Double) -> Double { c + (1 - c) * surface.gradient }
+            let top = SwiftUI.Color(.sRGB, red: lift(value.red), green: lift(value.green), blue: lift(value.blue), opacity: value.alpha * paint.opacity)
+            return AnyShapeStyle(LinearGradient(colors: [top, base], startPoint: .top, endPoint: .bottom))
+        default: return AnyShapeStyle(base)
+        }
+    }
     func style(_ stroke: ChartGraphicsCore.Stroke) -> StrokeStyle {
         let width = stroke.width ?? appearance.theme.strokeWidthPoints
-        return StrokeStyle(lineWidth: width, lineCap: .butt, lineJoin: .round, dash: stroke.dash.map { CGFloat($0 * max(1, width)) })
+        return StrokeStyle(lineWidth: width, lineCap: surface.isPlain || !stroke.dash.isEmpty ? .butt : .round, lineJoin: .round, dash: stroke.dash.map { CGFloat($0 * max(1, width)) })
     }
 
     /// Changes whenever anything that affects the drawing changes, and only then.

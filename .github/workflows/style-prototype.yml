@@ -1,0 +1,35 @@
+# Draws every profile with today's style and with a prototype of a rounded style. For a look only, not for main.
+name: Style prototype
+on:
+  push:
+    branches: [claude/project-thread-3stb4r]
+permissions:
+  contents: read
+jobs:
+  draw:
+    runs-on: ${{ vars.PROTOTYPE_RUNNER || 'macos-26' }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - run: swift --version
+      - run: swift Prototype/swatch.swift
+      - run: swift build --product chart-gallery
+      - run: |
+          mkdir -p out
+          swift run chart-gallery render out/today || true
+          CHART_TOKENS=$PWD/Prototype/apple.resolver.json swift run chart-gallery render out/apple-source || true
+          CHART_SYSTEM_FONT=1 CHART_TOKENS=$PWD/Prototype/apple.resolver.json swift run chart-gallery render out/apple || true
+          rm -rf out/graph; mkdir out/graph
+      - run: swift run --package-path Prototype/graph proto "$PWD/out/graph"
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: prototype
+          path: out

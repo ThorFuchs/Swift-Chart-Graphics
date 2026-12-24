@@ -2,6 +2,7 @@
 """Check every local fixture without a sibling checkout. Add --schemas for jsonschema,
 --style-tag to compare the Swift-Styles tag with the style revision (needs network).
 
+--style-version only prints the reviewed version of Swift-Styles.
 --write regenerates the bundled contract resource from Contracts/CG*.json."""
 from collections import Counter
 import json
@@ -40,12 +41,15 @@ if "--write" in sys.argv:
     bundle.write_text(text, encoding="utf-8")
 require(bundle.read_text(encoding="utf-8") == text, "Contracts.json is stale, run with --write")
 
-# The render key names the commit of the Swift-Styles version that Package.swift requires.
+# ChartTheme names the commit of the reviewed Swift-Styles version, the lower bound in Package.swift.
 theme = (root / "Sources/ChartGraphicsStyles/ChartTheme.swift").read_text(encoding="utf-8")
 manifest = (root / "Package.swift").read_text(encoding="utf-8")
 revision = theme.split('styleRevision = "')[1].split('"')[0]
-style = re.search(r'/Swift-Styles\.git",\s*exact: "([0-9.]+)"', manifest)
-require(style, "Package.swift needs one exact version of Swift-Styles")
+style = re.search(r'/Swift-Styles\.git",\s*"([0-9.]+)"\.\.<"1\.0\.0"', manifest)
+require(style, "Package.swift needs Swift-Styles from the reviewed version up to 1.0.0")
+if "--style-version" in sys.argv:
+    print(style[1])
+    sys.exit()
 if "--style-tag" in sys.argv:
     tag = f"refs/tags/{style[1]}"
     listed = subprocess.run(["git", "ls-remote", "https://github.com/ThorFuchs/Swift-Styles.git", tag, tag + "^{}"],

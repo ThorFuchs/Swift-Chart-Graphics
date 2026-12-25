@@ -428,7 +428,8 @@ extension Planner {
                 let tied = i > 0 && xs[i - 1] == x
                 heights.append(i > 0 && (tied || heights[i - 1] < levels) ? heights[i - 1] + 1 : 1)
             }
-            let pad = max(0.5, ((xs.last ?? 0) - xs[0]) * 0.08)
+            // With periods the outer events get more room, so that their labels fit above them instead of beside them, across the next line.
+            let pad = max(input.rows[0].values["period"] == nil ? 0.5 : 0.75, ((xs.last ?? 0) - xs[0]) * 0.08)
             let ticks = Array(Set(xs)).sorted()
             let step = (ticks.count + 11) / 12
             // The contract names the periods, the earlier format only their order. Upright names need a line of width each.

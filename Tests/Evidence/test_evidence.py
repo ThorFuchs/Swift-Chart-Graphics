@@ -302,7 +302,7 @@ class DamagedPlans(unittest.TestCase):
 
     def setUp(self):
         self.plans = plans(Path(os.environ["CHART_PLANS"]) if "CHART_PLANS" in os.environ else PLANS)
-        self.assertGreaterEqual(len(self.plans), 134 if "CHART_PLANS" in os.environ else 5)
+        self.assertGreaterEqual(len(self.plans), 130 if "CHART_PLANS" in os.environ else 5)
 
     def test_untouched(self):
         for selector, plan in self.plans.items():

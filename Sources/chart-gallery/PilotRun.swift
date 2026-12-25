@@ -26,6 +26,15 @@ enum PilotRun {
             }
             draw(request, name, root, &lines)
         }
+        // Every other profile, for the review group by group.
+        let all = root.appending(path: "all", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: all, withIntermediateDirectories: true)
+        for profile in try ChartProfile.catalog() where !known.contains(profile.id) {
+            do {
+                let example = try ChartContract.contract(for: profile.id).example
+                draw(ChartRequest(selector: profile.id, data: example.data, context: example.context, parameters: example.parameters), profile.id.replacingOccurrences(of: "/", with: "--"), all, &lines)
+            } catch { lines.append("\(profile.id): \(error)") }
+        }
         // Two choices that stay open: marks that differ without colour, and a drawing that says its title and notes itself.
         for context in [ChartTheme.Context.standard, .midnight] {
             for (selector, name, options) in [
@@ -47,7 +56,7 @@ enum PilotRun {
         for context in [ChartTheme.Context.standard, .midnight] {
             for (kind, options) in [("today", ChartOptions()), ("new", ChartOptions(showsNotes: false, finish: .refined))] {
                 do {
-                    let scene = try ChartScene(plan: ChartPlan(request), appearance: GalleryStyles.appearance(context, profile: .rounded, scales: kind == "new" ? .rounded : .v1), options: options)
+                    let scene = try ChartScene(plan: ChartPlan(request), appearance: GalleryStyles.appearance(context, profile: .rounded, scales: kind == "new" ? .rounded : .v1), options: options, assets: ChartPictures.images(in: request))
                     let image = try ChartExport.image(scene, size: CGSize(width: 640, height: 400), scale: 2)
                     try ChartExport.png(image).write(to: root.appending(path: "\(name).\(kind).\(context.rawValue).png"))
                     let omitted = scene.log.panels.values.flatMap(\.omittedLabels).sorted(), worst = scene.log.panels.values.map(\.deviation).max() ?? 0

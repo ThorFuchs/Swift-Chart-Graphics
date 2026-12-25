@@ -31,8 +31,8 @@
         "sha256": "f2eb91dc66e57d0451ae1963032e853ca23002ea84ddec2d53c4dc95f83cda5a"
       },
       "png": "f2eb91dc66e57d0451ae1963032e853ca23002ea84ddec2d53c4dc95f83cda5a",
-      "pdf": "51f861856e1e07404181c02f0dd722db6c2f22adb4c766f2d4f202383983ca29",
-      "renderKey": "79901e50b5a924b2b40bc581025e91f033da4bd895c5489c128cdd922b3d202f",
+      "pdf": "cc0cf982b76d2d73e027fc11af1c05b62486c04710af3e402b4f070f758bfd84",
+      "renderKey": "c71c71bafbc3b8a06a6fc836cac7cee3d41ec1fa9fde001e1b50e7a22382a054",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -54,8 +54,8 @@
         "sha256": "f2eb91dc66e57d0451ae1963032e853ca23002ea84ddec2d53c4dc95f83cda5a"
       },
       "png": "f2eb91dc66e57d0451ae1963032e853ca23002ea84ddec2d53c4dc95f83cda5a",
-      "pdf": "b9a3648e83f88ccd9ee3d241b34ab1bc0eb4e672b1f74d7b04bda3c95a78fca6",
-      "renderKey": "d164ec9c4236611b7b03fe06821352dc4008978143510cecfa33489821d18f89",
+      "pdf": "0026ab14886dd1c5ae0a049fa6d5efc3e347b457b3134a6a785a824364ca906a",
+      "renderKey": "b63a3ca35d635420e20115b094c9c371d24fa12d823623b3c4b885d9ee0f629a",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -77,8 +77,8 @@
         "sha256": "f892ff37608fbe9259c18ad0317131ace0e970abb62457d9fecdd18b9e1db54f"
       },
       "png": "f892ff37608fbe9259c18ad0317131ace0e970abb62457d9fecdd18b9e1db54f",
-      "pdf": "59944835b66af11b0ac5cf535af9d3d033cdf7472675994d76b6ea996f296f08",
-      "renderKey": "d82d08a56b2a3f20c5e84cd867e3bdacd05c3d7099ce73fec63987de266371a5",
+      "pdf": "86f9c319d7bf8d67952ae5abd6edfc875f4e6bc8aeba3224ba16d4a9e75cd96d",
+      "renderKey": "67a26ea4bb3ec21b126169bae5c0972e68d15d96b4464789adfd8aa00d7f28ba",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -132,14 +132,14 @@
   "diagnostics": [],
   "limits": [],
   "source": {
-    "commit": "024d263d4cae1eb5823a8000759f05b50083e800",
-    "sources": "242e6de6b9671d5cabc313ed91914d1ca6c1058ce1ea1c7ed48f4d39d87a8ab8",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51715791069",
+    "commit": "588b7762d207e262231e3c457eabd08caf6bf558",
+    "sources": "179fa7397af19df56aee2af77ca6a109ec83e289a37591b1d6f44afcc72204c7",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51828131630",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"
     },
-    "styleRevision": "8670b8aa95f6b71df62f28668ba62bc7386a96ca",
+    "styleRevision": "4aa9e2587e4e0a32ecbd64aa1a21cc20f0b94286",
     "rendererVersion": "4"
   }
 }

@@ -393,7 +393,11 @@ extension Planner {
             b.legend = [LegendEntry(label: "Observed", paint: Paint(.area), swatch: .fill), LegendEntry(label: "Target", paint: Paint(.label), swatch: .line(.dashed))]
         }
         b.add(.labels(widths.indices.map { i in
-            Layer.Label(text: target ? "\(b.text(widths[i])) of \(b.text(targets[i]))" : b.text(widths[i]), x: at(0), y: at(0.0 - Double(i)), paint: Paint(widths[i] > largest * 0.15 ? .contrast(on: .area) : .label))
+            let text = target ? "\(b.text(widths[i])) of \(b.text(targets[i]))" : b.text(widths[i]), y = at(0.0 - Double(i))
+            if widths[i] > largest * 0.15 { return Layer.Label(text: text, x: at(0), y: y, paint: Paint(.contrast(on: .area))) }
+            // A narrow stage has no room for its text, which stands to its right: beyond the target, or within a wide one.
+            let wider = max(widths[i], target ? targets[i] : 0)
+            return Layer.Label(text: text, x: at((wider <= largest * 0.7 ? wider : widths[i]) / 2), y: y, anchor: .trailing, distance: 6, movable: false)
         }))
         for (i, row) in rows.enumerated() { b.item(row, x: at(0), y: at(0.0 - Double(i)), extra: target ? "difference \(input.format.signed(widths[i] - targets[i]))" : nil) }
         return b.done()

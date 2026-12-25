@@ -13,6 +13,8 @@ Four profiles have a second form, chosen by a parameter of Swift-Diagram-Catalog
 - `chart-gallery examples` draws these forms too.
 - The package needs Swift-Diagram-Catalog 1.3.0.
 
+The text of a narrow funnel stage stands beside it. It was hard to read on the stage.
+
 Charts have a second look, off by default.
 
 - `ChartOptions.finish = .refined` draws the reviewed look: values at the bars where they fit, names at the ends of lines and beside areas, white text on blue, stronger lines, long names in several lines, and bars that are square at the zero line as in Swift Charts. `.plain` stays the default and draws as before.

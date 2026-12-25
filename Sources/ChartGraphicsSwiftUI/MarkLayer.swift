@@ -16,11 +16,20 @@ extension Extent {
 }
 
 extension ChartContent {
+    /// Corners of their own radius, for a bar that stands on its baseline.
+    @ChartContentBuilder func corners(_ corners: BarCorners) -> some ChartContent {
+        switch corners {
+        case .all(let radius): self.corners(radius)
+        case .some(let radii): cornerRadius(0).clipShape(UnevenRoundedRectangle(cornerRadii: radii, style: .continuous))
+        }
+    }
     /// `nil` keeps the corners that Swift Charts draws by itself.
     @ChartContentBuilder func corners(_ radius: Double?) -> some ChartContent {
         if let radius { cornerRadius(radius) } else { self }
     }
 }
+
+enum BarCorners { case all(Double?), some(RectangleCornerRadii) }
 
 /// The native marks of one layer. Bounds are always explicit, so Swift Charts never stacks or interpolates.
 /// Marks are told apart by their position in the layer, because a plan may use one identifier for several marks of an item.
@@ -87,11 +96,20 @@ struct MarkLayer: ChartContent {
         }
     }
 
-    private func corners(_ bars: [Layer.Bar], _ horizontal: Bool) -> [Double?] {
-        guard let marks = scene.marks else { return bars.map { _ in nil } }
+    private func corners(_ bars: [Layer.Bar], _ horizontal: Bool) -> [BarCorners] {
+        guard let marks = scene.marks else { return bars.map { _ in .all(nil) } }
         let groups = Double(max(1, Set(bars.compactMap(\.dodge)).count))
         let (band, length) = horizontal ? (unit.y, unit.x) : (unit.x, unit.y)
-        return bars.map { marks.corner(points($0.width, band: band) / ($0.dodge == nil ? 1 : groups), abs($0.end - $0.start) * length) }
+        let radii = bars.map { marks.corner(points($0.width, band: band) / ($0.dodge == nil ? 1 : groups), abs($0.end - $0.start) * length) }
+        guard scene.options.finish.refinesMarks else { return radii.map { .all($0) } }
+        // A bar is square on its baseline and where another piece of the stack goes on. Only its free end is round.
+        return zip(zip(bars, radii), MarkGaps.touching(bars)).map { pair, touches in
+            let (bar, radius) = pair, upwards = bar.end >= bar.start
+            let start = bar.start == 0 || touches.start ? 0 : radius, end = touches.end ? 0 : radius
+            let (low, high) = upwards ? (start, end) : (end, start)
+            return .some(horizontal ? RectangleCornerRadii(topLeading: low, bottomLeading: low, bottomTrailing: high, topTrailing: high)
+                : RectangleCornerRadii(topLeading: high, bottomLeading: low, bottomTrailing: low, topTrailing: high))
+        }
     }
 
     /// The offsets of Swift Charts belong to the edges on the screen, left and right or top and bottom, not to the first and second value.

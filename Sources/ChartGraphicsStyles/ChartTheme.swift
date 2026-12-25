@@ -48,7 +48,7 @@ public struct ChartTheme: Sendable {
     /// The Swift-Styles revision the evidence was drawn with, the lower bound in `Package.swift`.
     /// A host may resolve a newer version. The render key also holds the resolved colours and faces, so it
     /// changes with them.
-    public static let styleRevision = "8670b8aa95f6b71df62f28668ba62bc7386a96ca"
+    public static let styleRevision = "4aa9e2587e4e0a32ecbd64aa1a21cc20f0b94286"
 
     /// `scales` names the binding for quantities, missing values and help lines. With `nil`, help lines and notes have
     /// the label colour, and a chart that colours quantities or missing values is refused before it is drawn.
@@ -85,7 +85,8 @@ public struct ChartTheme: Sendable {
         self.scales = try binding?.scales(for: profile, context: context.modifiers)
         self.strokeWidthPoints = px * 72 / 96
         self.shape = try map.shape(in: tokens)
-        self.colors = resolved
+        // The scales made for the rounded profile carry more categories than its palette, in the same order.
+        self.colors = scales?.binding.id == ChartScaleProfile.rounded.rawValue ? scales?.categories ?? resolved : resolved
     }
 
     public func categorical(count: Int) throws -> [ChartRGB] {
@@ -114,6 +115,24 @@ public struct ChartTheme: Sendable {
         case .contrast(let fill):
             try Self.contrast(label, color(fill)) >= Self.contrast(background, color(fill)) ? label : background
         }
+    }
+
+    /// The text colour of `ChartFinish.FillText.white` on a fill. The style decides it with `component.markLabel`:
+    /// white from a contrast of 3 on in the rounded profile, otherwise the stronger of label and background colour.
+    /// A theme from `styled(_:)` follows the same rule with its own two colours.
+    public func white(on fill: ColorRole) throws -> ChartRGB {
+        guard own != nil else { return try bindings.markLabelColor(on: color(fill), in: theme) }
+        let white = ChartRGB(red: 1, green: 1, blue: 1)
+        return try Self.contrast(white, color(fill)) >= 3 ? white : color(.contrast(on: fill))
+    }
+
+    /// The colour moved towards the label colour until it can be read as text on the background.
+    public func readable(_ color: ChartRGB) -> ChartRGB {
+        func mixed(_ t: Double) -> ChartRGB {
+            ChartRGB(red: color.red + (label.red - color.red) * t, green: color.green + (label.green - color.green) * t, blue: color.blue + (label.blue - color.blue) * t)
+        }
+        let steps = (0...20).map { mixed(Double($0) / 20) }
+        return steps.first { Self.contrast($0, background) >= 4.5 } ?? label
     }
 
     /// The colour at the upper end of a filled mark, or `nil` when it is flat. A colour that stands for a number always is,

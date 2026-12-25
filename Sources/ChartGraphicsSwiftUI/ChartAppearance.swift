@@ -137,9 +137,10 @@ public struct ChartAppearance {
         return face
     }
 
-    func text(_ string: String, _ role: TextRole, _ color: SwiftUI.Color) -> some View {
-        let face = face(role)
-        return Text(verbatim: string).font(SwiftUI.Font(face.font)).tracking(face.tracking).lineSpacing(face.lineSpacing).foregroundStyle(color)
+    /// `scale` makes the text smaller where rows are closer than its lines.
+    func text(_ string: String, _ role: TextRole, _ color: SwiftUI.Color, scale: Double = 1) -> some View {
+        let face = face(role), font = scale == 1 ? face.font : CTFontCreateCopyWithAttributes(face.font, CTFontGetSize(face.font) * scale, nil, nil)
+        return Text(verbatim: string).font(SwiftUI.Font(font)).tracking(face.tracking).lineSpacing(face.lineSpacing).foregroundStyle(color)
     }
 }
 

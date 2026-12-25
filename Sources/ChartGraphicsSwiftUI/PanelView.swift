@@ -7,6 +7,7 @@ import SwiftUI
 struct PanelView: View {
     let scene: ChartScene
     let index: Int
+    let finished: FinishedPanel
     let keys: Bool
     @Binding var selection: ChartItem.ID?
     @Binding var viewport: ChartViewport
@@ -16,8 +17,9 @@ struct PanelView: View {
     @State private var magnification = 1.0
     @State private var translation = CGSize.zero
 
-    private var panel: Panel { scene.plan.panels[index].visible(viewport, format: scene.plan.numberFormat) }
+    private var panel: Panel { finished.panel.visible(viewport, format: scene.plan.numberFormat) }
     private var appearance: ChartAppearance { scene.appearance }
+    private var refines: Bool { scene.options.finish.refinesMarks }
 
     /// Rings share one angle scale per chart, so every ring becomes its own chart.
     private var rings: [[Layer.Sector]] {
@@ -27,6 +29,9 @@ struct PanelView: View {
     var body: some View {
         VStack(spacing: 4) {
             if let title = panel.title { appearance.text(title, .chartTitle, scene.color(.label)).lineLimit(1) }
+            if let caption = finished.caption {
+                appearance.text(caption, .axisLabel, scene.color(refines ? .muted : .label)).frame(maxWidth: .infinity, alignment: .leading)
+            }
             if rings.isEmpty {
                 GeometryReader { geometry in
                     chart(geometry.size)
@@ -98,7 +103,7 @@ struct PanelView: View {
         }
         .chartOverlay { proxy in
             measured(proxy) { plot, page, origin in
-                let _ = record(proxy, plot, origin, page, labelLayout, shortened(width))
+                let _ = record(proxy, plot, origin, page, labelLayout, shortened(width) + finished.cutNames)
                 overlay(plot: plot, page: page, layers: layers.above, front: true, available: size)
             }
         }
@@ -165,13 +170,16 @@ struct PanelView: View {
     // Every option that moves a label or a mark is therefore written out, so an app, a command and a test draw the same picture.
 
     private func axisTitle(_ axis: ChartGraphicsCore.Axis) -> AnyView? {
-        axis.title.isEmpty || axis.hidden ? nil : AnyView(appearance.text(axis.title, axis.role, scene.color(.label)))
+        axis.title.isEmpty || axis.hidden ? nil : AnyView(appearance.text(axis.title, axis.role, scene.color(refines ? .muted : .label)))
     }
 
     private func xLabels(_ width: Double) -> AxisLabelLayout {
         let face = appearance.face(panel.x.role)
         let texts: [String] = if case .category(let names) = panel.x.scale { names } else { panel.x.ticks.map(\.label) }
-        return .choose(panel.x, widths: texts.map { face.size($0).width }, plotWidth: max(1, width - yLabelWidth(width) - Self.labelGap))
+        let widths = texts.map { face.size($0).width }, plotWidth = max(1, width - yLabelWidth(width) - Self.labelGap)
+        if refines, let thinned = AxisLabelLayout.thinned(panel.x, widths: widths, plotWidth: plotWidth) { return thinned }
+        if !finished.lines.isEmpty { return .horizontal }
+        return .choose(panel.x, widths: widths, plotWidth: plotWidth)
     }
 
     private func yLabelWidth(_ width: Double) -> Double {
@@ -188,8 +196,11 @@ struct PanelView: View {
         return names.filter { face.size($0).width > limit * 1.6 }
     }
 
+    /// Numbers that measure step back behind names.
+    private func tickColor(_ axis: ChartGraphicsCore.Axis) -> SwiftUI.Color { scene.color(refines && axis.isQuantitative ? .muted : .label) }
+
     private func label(_ text: String, _ axis: ChartGraphicsCore.Axis) -> some View {
-        appearance.text(text, axis.role, scene.color(.label)).multilineTextAlignment(.center)
+        appearance.text(text, axis.role, tickColor(axis)).multilineTextAlignment(.center)
     }
 
     @AxisContentBuilder private func xAxis(_ layout: AxisLabelLayout) -> some AxisContent {
@@ -198,7 +209,7 @@ struct PanelView: View {
         case .category(let names):
             AxisMarks(preset: .aligned, position: .bottom, values: names) { mark in
                 AxisValueLabel(centered: true, anchor: vertical ? nil : .top, collisionResolution: .disabled, offsetsMarks: false, orientation: vertical ? .vertical : .horizontal) {
-                    if let name = mark.as(String.self) { label(name, panel.x) }
+                    if let name = mark.as(String.self), shows(names.firstIndex(of: name) ?? 0, layout) { label(finished.lines[name] ?? name, panel.x) }
                 }
             }
         case .number:
@@ -243,7 +254,7 @@ struct PanelView: View {
             for tick in panel.y.ticks where panel.y.grid && !panel.y.hidden {
                 guard let y = t.y(.number(tick.value)) else { continue }
                 path.move(to: CGPoint(x: t.frame.x, y: y))
-                path.addLine(to: CGPoint(x: t.frame.maxX, y: y))
+                path.addLine(to: CGPoint(x: finished.gridEnd.flatMap { t.x(.number($0)) }.map { min($0, t.frame.maxX) } ?? t.frame.maxX, y: y))
             }
         }
         .stroke(scene.color(.stroke), style: scene.style(.hairline))
@@ -251,10 +262,12 @@ struct PanelView: View {
 
     @ViewBuilder private func categoryNames(_ t: PlotTransform) -> some View {
         if case .category(let names) = panel.y.scale, !panel.y.hidden {
-            let limit = yLabelWidth(t.frame.maxX)
+            let limit = yLabelWidth(t.frame.maxX), line = appearance.face(panel.y.role).lineHeight
+            // Below three quarters nobody could read it, so names touch from there on.
+            let scale = refines ? min(1, max(0.75, t.frame.height / Double(max(1, names.count)) / line)) : 1
             ForEach(names, id: \.self) { name in
                 if let y = t.y(.category(name)) {
-                    wrapped(name, limit).position(x: t.frame.x - Self.labelGap - limit / 2, y: y)
+                    wrapped(name, limit, scale: scale).position(x: t.frame.x - Self.labelGap - limit / 2, y: y)
                 }
             }
         }
@@ -280,8 +293,8 @@ struct PanelView: View {
         return out
     }
 
-    private func wrapped(_ text: String, _ limit: Double) -> some View {
-        appearance.text(text, panel.y.role, scene.color(.label)).multilineTextAlignment(.trailing).lineLimit(2).frame(width: limit, alignment: .trailing)
+    private func wrapped(_ text: String, _ limit: Double, scale: Double = 1) -> some View {
+        appearance.text(text, panel.y.role, tickColor(panel.y), scale: scale).multilineTextAlignment(.trailing).lineLimit(2).frame(width: limit, alignment: .trailing)
     }
 
     private func tick(_ mark: AxisValue, _ axis: ChartGraphicsCore.Axis) -> Int? {
@@ -340,6 +353,7 @@ struct PanelView: View {
                     let labels = directLabels(t, size, available ?? size)
                     if keys { KeyLetters(scene: scene, panel: panel, transform: t, taken: labels.map(\.frame)) }
                     texts(labels)
+                    ends(t)
                     if interactive { selectionRing(t) }
                 }
             }
@@ -355,13 +369,14 @@ struct PanelView: View {
     private func directLabels(_ t: PlotTransform, _ size: CGSize, _ available: CGSize) -> [LabelLayout.Placed] {
         let all = panel.layers.flatMap { layer -> [Layer.Label] in if case .labels(let labels) = layer { labels } else { [] } }
         // Text of the hidden part is not left out, it is elsewhere.
-        let labels = viewport.isWhole ? all : all.filter { label in t.point(label.x, label.y).map { shows($0, t) } ?? true }
+        var labels = viewport.isWhole ? all : all.filter { label in t.point(label.x, label.y).map { shows($0, t) } ?? true }
+        if refines { labels = labels.map { LabelLayout.broken($0, unit: t.unit, measure: scene.measure) } }
         // Direct labels must not run into tick labels, so they stay within the plot when there are axes.
         // A plot with equal units may leave free space on both sides, which labels can use.
         let x = max(0, Double(available.width - size.width)), y = max(0, Double(available.height - size.height))
         let whole = PlanRect(x: -x / 2, y: -y / 2, width: Double(size.width) + x, height: Double(size.height) + y)
         let bounds = !viewport.isWhole ? t.frame : panel.x.hidden && panel.y.hidden ? whole : t.frame.grown(2)
-        let result = LabelLayout.place(labels, in: t, bounds: bounds, lines: labels.isEmpty ? [] : LabelLayout.lines(of: panel, in: t)) { appearance.face($0.role).size($0.text) }
+        let result = LabelLayout.place(labels, in: t, bounds: bounds, lines: labels.isEmpty ? [] : LabelLayout.lines(of: panel, in: t)) { scene.measure($0.text, $0.role) }
         if !labels.isEmpty {
             scene.log.panels[index]?.omittedLabels = result.omitted.map(\.text)
         }
@@ -371,9 +386,32 @@ struct PanelView: View {
     private func texts(_ labels: [LabelLayout.Placed]) -> some View {
         ForEach(Array(labels.enumerated()), id: \.offset) { _, item in
             appearance.text(item.label.text, item.label.role, scene.color(item.label.paint))
+                .multilineTextAlignment(.center)
                 .fixedSize()
                 .background(item.label.backed ? scene.color(.background) : .clear)
                 .position(x: item.frame.x + item.frame.width / 2, y: item.frame.y + item.frame.height / 2)
+        }
+    }
+
+    /// Values at bars stand still, names of series share the edge of the plot.
+    @ViewBuilder private func ends(_ t: PlotTransform) -> some View {
+        let gap = 6.0
+        ForEach(Array(finished.values.enumerated()), id: \.offset) { _, end in
+            if let p = t.point(end.x, end.y), viewport.isWhole || shows(p, t) {
+                let size = scene.measure(end.text, .axisLabel), w = size.width / 2 + gap, h = size.height / 2 + gap / 2
+                appearance.text(end.text, .axisLabel, scene.color(end.role)).fixedSize()
+                    .position(x: p.x + (end.side == .trailing ? w : end.side == .leading ? -w : 0), y: p.y + (end.side == .below ? h : end.side == .above ? -h : 0))
+            }
+        }
+        if viewport.isWhole, !finished.names.isEmpty {
+            let height = appearance.face(.legendLabel).lineHeight, points = finished.names.map { t.point($0.x, $0.y) ?? PlanPoint(0, 0) }
+            let edge = points.map(\.x).max() ?? 0
+            // Without room for all lines of text they stay at their wishes, because no name may disappear.
+            let places = LabelSpread.places(points.map(\.y), height: height, low: t.frame.y - height / 2, high: t.frame.maxY + height / 2) ?? points.map(\.y)
+            ForEach(Array(finished.names.enumerated()), id: \.offset) { i, end in
+                appearance.text(end.text, .legendLabel, scene.nameColor(end.role)).fixedSize()
+                    .position(x: edge + gap + 2 + scene.measure(end.text, .legendLabel).width / 2, y: places[i])
+            }
         }
     }
 

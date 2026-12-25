@@ -13,6 +13,12 @@ Four profiles have a second form, chosen by a parameter of Swift-Diagram-Catalog
 - `chart-gallery examples` draws these forms too.
 - The package needs Swift-Diagram-Catalog 1.3.0.
 
+Charts have a second look, off by default.
+
+- `ChartOptions.finish = .refined` draws the reviewed look: values at the bars where they fit, names at the ends of lines and beside areas, white text on blue, stronger lines, long names in several lines, and bars that are square at the zero line as in Swift Charts. `.plain` stays the default and draws as before.
+- `ChartOptions.title` puts a title into the picture, and `showsNotes` shows or hides the technical notes below it.
+- `ChartTheme(profile:context:scales:)` takes `scales: .rounded`: eight category colours and a blue scale. The package needs Swift-Styles 0.7.0.
+
 ## 0.5.0
 
 - The package needs Swift-Diagram-Catalog 1.0.0. Seven profiles were merged into others, so 130 are left, and 12 have a new key. Earlier keys still work: they lead to the profile of today, and `ChartContract.forward(from:)` names it. The rows of a merged profile have to follow the contract of the profile that it became; the error says what has changed.

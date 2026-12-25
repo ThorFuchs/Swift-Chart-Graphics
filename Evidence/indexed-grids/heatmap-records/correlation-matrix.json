@@ -1,6 +1,6 @@
 {
-  "selector": "geography/choropleth/grid-choropleth",
-  "batch": "CG10",
+  "selector": "indexed-grids/heatmap-records/correlation-matrix",
+  "batch": "CG09",
   "origin": "Swift-Diagram-Engine",
   "state": "qualified",
   "checks": {
@@ -22,17 +22,17 @@
     "style/midnight": true
   },
   "problems": {},
-  "input": "f535cd9317ed7ac546e962dcabaecd9a75fd189a89a52de8fb261ac6c6cf741d",
-  "plan": "c46be1267211b0bcba976510101a6a8c90cb4d0d84e3508edc339b346d2c402b",
+  "input": "3952ce97f55f7cc2a8d368a7b9a80c22c26929fbdf88995db99d26c8e441d942",
+  "plan": "b885fc6752d16ec6b4e4fb7c731c97a0cd8f581ce88d3ac066834b5d6c88694e",
   "contexts": {
     "standard": {
       "baseline": {
         "file": "standard.macOS-27.0.png",
-        "sha256": "1804ee46cd2008994ab44b68fc3ebc78c48c7fe38fba1c19bcec8ea1361ecd7e"
+        "sha256": "5146fb8ca26756910a4320af04f8c6bc55b7ffe6ad60626a8888e8bf1b1a1625"
       },
-      "png": "d42b5ac67f87a3fb7b6def4817c0fd10a473ab6fd0436f514843da7f0365c312",
-      "pdf": "b19d88ad61b2ae499de1b26313f1fed6b81c942fbb4401b811e2d3295c824ee8",
-      "renderKey": "c687dce8d812aa35f1426b672b7db44c62f546843e95f9e72987d29f93b93d59",
+      "png": "60762ee6f29d9a789c40dff2ff95bd4b0fa8bf1e1132ec5c1242fc3a506e03ef",
+      "pdf": "5918ef9004cc9829f929cbf62e6b6d67939c54c48799cec4c9153f9c7e5419bd",
+      "renderKey": "572c1ace1982aad295918b088caf14a7e75bc356394876219b877a982027fb04",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -41,21 +41,26 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30133
+          "programBytes": 30061
+        },
+        {
+          "embedded": true,
+          "name": "AAAAAC+SourceSans3-Regular",
+          "programBytes": 29576
         }
       ],
       "rasters": [],
-      "words": 17,
-      "pdfBytes": 34791
+      "words": 18,
+      "pdfBytes": 61347
     },
     "editorial": {
       "baseline": {
         "file": "editorial.macOS-27.0.png",
-        "sha256": "1804ee46cd2008994ab44b68fc3ebc78c48c7fe38fba1c19bcec8ea1361ecd7e"
+        "sha256": "5146fb8ca26756910a4320af04f8c6bc55b7ffe6ad60626a8888e8bf1b1a1625"
       },
-      "png": "d42b5ac67f87a3fb7b6def4817c0fd10a473ab6fd0436f514843da7f0365c312",
-      "pdf": "26e400a50cf2c1f7666c5a0da6e164b2b8f82bc320492a7d55d660bf6cbfbfbf",
-      "renderKey": "800ca74c79c3e9e71266ac40d8f2458e9d9bb52d5300a78d03bbb22222ef44e7",
+      "png": "60762ee6f29d9a789c40dff2ff95bd4b0fa8bf1e1132ec5c1242fc3a506e03ef",
+      "pdf": "024edf1b4435ba4c73a82ac832e8736a681121b09acbebc841ad298ad2bb4817",
+      "renderKey": "8a3a6b8f12e2eefe9b386b551553dde617bf863d36dcd70720996292cff47057",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -64,21 +69,26 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30133
+          "programBytes": 30061
+        },
+        {
+          "embedded": true,
+          "name": "AAAAAC+SourceSans3-Regular",
+          "programBytes": 29576
         }
       ],
       "rasters": [],
-      "words": 17,
-      "pdfBytes": 34791
+      "words": 18,
+      "pdfBytes": 61347
     },
     "midnight": {
       "baseline": {
         "file": "midnight.macOS-27.0.png",
-        "sha256": "ebfd1bc2c53f80557313167f92442249580cd4778a25866a8214d0f987960796"
+        "sha256": "a1c79da63eec7e4a7ba730284b6a1b24624378a59ce515df76eff61121f9711b"
       },
-      "png": "c0bf6c659fe2fc0857d9dedd8688069c8495be2928eff5f79680dcf2188ed101",
-      "pdf": "77d3e3fd72fbb984d114e90ba34e479bab7b010f15c594690bd052bc495fa2d4",
-      "renderKey": "f865c0d0fa06c73a9c3790b0ee892443bd646e752d6db1a61c9cdb25259ef1f9",
+      "png": "692bfb04f7fb125996ebfa70812b3ae631968ae58ddd4594e1fa5721b7d9e4d7",
+      "pdf": "47d22afe9c7d7caae90996c9fd3cebbb0e8c731141b7e866d62d8a1a032d300c",
+      "renderKey": "ff2686372ac30556fe3f3926a44bfd6ddc7d914ce6cfd4b8c880600d268b0d02",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -87,12 +97,17 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30133
+          "programBytes": 30061
+        },
+        {
+          "embedded": true,
+          "name": "AAAAAC+SourceSans3-Regular",
+          "programBytes": 29576
         }
       ],
       "rasters": [],
-      "words": 17,
-      "pdfBytes": 34798
+      "words": 18,
+      "pdfBytes": 61333
     }
   },
   "keys": null,
@@ -103,35 +118,33 @@
     "human": null
   },
   "accessibility": {
-    "items": 3,
-    "tableRows": 3,
+    "items": 4,
+    "tableRows": 4,
     "audioGraph": false
   },
   "contract": {
     "rejectedChanges": {
-      "column 1e308": "schema",
-      "column as text": "schema",
+      "column as number": "schema",
+      "column empty": "schema",
       "column missing": "schema",
-      "column negative": "schema",
-      "column one million": "limit",
-      "column plus one half": "schema",
-      "context layout missing": "schema",
-      "context unit missing": "schema",
+      "column unknown": "incomplete",
+      "context estimator missing": "schema",
+      "context missingData missing": "schema",
+      "correlation 1e308": "schema",
+      "correlation as text": "schema",
+      "correlation missing": "schema",
+      "correlation negative": "schema",
+      "correlation one million": "schema",
+      "correlation plus one half": "schema",
+      "correlation zero": "range",
       "extra field": "schema",
       "extra parameter": "schema",
       "first row repeated": "duplicate",
       "no rows": "schema",
-      "region as number": "schema",
-      "region empty": "schema",
-      "region missing": "schema",
-      "row 1e308": "schema",
-      "row as text": "schema",
+      "row as number": "schema",
+      "row empty": "schema",
       "row missing": "schema",
-      "row negative": "schema",
-      "row one million": "limit",
-      "row plus one half": "schema",
-      "value as text": "schema",
-      "value missing": "schema"
+      "row unknown": "incomplete"
     }
   },
   "diagnostics": [],

@@ -143,9 +143,15 @@ extension Planner {
     }
 
     static func level(_ input: Input) throws -> String {
+        // Some contracts leave the level open.
+        guard input.context["level"] != nil else { return "\(try input.text("interval")) interval" }
         let level = try input.number("level")
         guard level > 0, level < 1 else { throw input.declaration("level", "the level is a fraction between 0 and 1") }
         return "\(input.format.string(level * 100)) % \(try input.text("interval")) interval"
+    }
+
+    static func referenceNote(_ input: Input) -> String {
+        input.context["reference"]?.numberValue.map { "; reference \(input.format.string($0))" } ?? ""
     }
 
     static func symbolRadius(_ value: Double, _ largest: Double, _ limit: Double) -> Double {

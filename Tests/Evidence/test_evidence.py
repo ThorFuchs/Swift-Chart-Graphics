@@ -298,7 +298,7 @@ class DamagedPlans(unittest.TestCase):
     DECORATION = ("ring", "spoke", "grid", "halo", "chance", "equality", "start", "cap", "capacity", "link", "branch", "group", "sample", "station", "target")
     # Only one corner of an outline moves here, which leaves its size and direction as they are, or a dot without a fixed place.
     SMALL = {"graphs/network/arc-network", "keyed-measures/polar-area/radial-rose-area", "sample-populations/directional/directional-frequency-rose",
-             "trees/hierarchy-layout/prepared-circle-packing", "keyed-measures/unit-subset/count-proportion-unit-strip"}
+             "trees/hierarchy-layout/weighted-packed-containment", "keyed-measures/unit-subset/count-proportion-unit-strip"}
 
     def setUp(self):
         self.plans = plans(Path(os.environ["CHART_PLANS"]) if "CHART_PLANS" in os.environ else PLANS)

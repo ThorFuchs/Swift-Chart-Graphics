@@ -1,6 +1,6 @@
 {
-  "selector": "indexed-grids/tensor-heatmap/correlation-matrix",
-  "batch": "CG09",
+  "selector": "sample-populations/hexbin/rectangular-binned-bubble",
+  "batch": "CG07",
   "origin": "Swift-Diagram-Engine",
   "state": "qualified",
   "checks": {
@@ -22,17 +22,17 @@
     "style/midnight": true
   },
   "problems": {},
-  "input": "3952ce97f55f7cc2a8d368a7b9a80c22c26929fbdf88995db99d26c8e441d942",
-  "plan": "b885fc6752d16ec6b4e4fb7c731c97a0cd8f581ce88d3ac066834b5d6c88694e",
+  "input": "a05e3d567c6d16d3a73a2a5f64efd63e4ae77476ef8178bd4325bda5115d491b",
+  "plan": "130214a2b0aa34366ef75016366984e4f812ca31d9f2013b8e966a0d6332a55c",
   "contexts": {
     "standard": {
       "baseline": {
-        "file": "standard.macOS-27.0.png",
-        "sha256": "5146fb8ca26756910a4320af04f8c6bc55b7ffe6ad60626a8888e8bf1b1a1625"
+        "file": "standard.png",
+        "sha256": "54334c74ce4f2b999b8d15e0a0333dd205ef1e8ebc2c324f290d84f1968ed333"
       },
-      "png": "60762ee6f29d9a789c40dff2ff95bd4b0fa8bf1e1132ec5c1242fc3a506e03ef",
-      "pdf": "5918ef9004cc9829f929cbf62e6b6d67939c54c48799cec4c9153f9c7e5419bd",
-      "renderKey": "572c1ace1982aad295918b088caf14a7e75bc356394876219b877a982027fb04",
+      "png": "54334c74ce4f2b999b8d15e0a0333dd205ef1e8ebc2c324f290d84f1968ed333",
+      "pdf": "1ab84eb2f5f1bbf43db544f83989e06a05ade07d322ce59fa9a297c2bbc78e1a",
+      "renderKey": "d82913e3f4cbc5d3cae724667ddb4ccfeaebd313d6ae39f282a5c163fbb69e7b",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -41,7 +41,7 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30061
+          "programBytes": 30152
         },
         {
           "embedded": true,
@@ -50,17 +50,17 @@
         }
       ],
       "rasters": [],
-      "words": 18,
-      "pdfBytes": 61347
+      "words": 27,
+      "pdfBytes": 55886
     },
     "editorial": {
       "baseline": {
-        "file": "editorial.macOS-27.0.png",
-        "sha256": "5146fb8ca26756910a4320af04f8c6bc55b7ffe6ad60626a8888e8bf1b1a1625"
+        "file": "editorial.png",
+        "sha256": "54334c74ce4f2b999b8d15e0a0333dd205ef1e8ebc2c324f290d84f1968ed333"
       },
-      "png": "60762ee6f29d9a789c40dff2ff95bd4b0fa8bf1e1132ec5c1242fc3a506e03ef",
-      "pdf": "024edf1b4435ba4c73a82ac832e8736a681121b09acbebc841ad298ad2bb4817",
-      "renderKey": "8a3a6b8f12e2eefe9b386b551553dde617bf863d36dcd70720996292cff47057",
+      "png": "54334c74ce4f2b999b8d15e0a0333dd205ef1e8ebc2c324f290d84f1968ed333",
+      "pdf": "4d872bb54e8c4930f4fcab87e67cfa8bb85e7c1b06e1cd3c767177d35c663940",
+      "renderKey": "8fde2eef2db359ecc2eff064c63f195f1761a9be5b9de5b88b2b6a623a0c0575",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -69,7 +69,7 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30061
+          "programBytes": 30152
         },
         {
           "embedded": true,
@@ -78,17 +78,17 @@
         }
       ],
       "rasters": [],
-      "words": 18,
-      "pdfBytes": 61347
+      "words": 27,
+      "pdfBytes": 55886
     },
     "midnight": {
       "baseline": {
-        "file": "midnight.macOS-27.0.png",
-        "sha256": "a1c79da63eec7e4a7ba730284b6a1b24624378a59ce515df76eff61121f9711b"
+        "file": "midnight.png",
+        "sha256": "c2041f9ee99c80e6ff131f0d678cf3c879063b9c720aed4c8ef8760b19844b00"
       },
-      "png": "692bfb04f7fb125996ebfa70812b3ae631968ae58ddd4594e1fa5721b7d9e4d7",
-      "pdf": "47d22afe9c7d7caae90996c9fd3cebbb0e8c731141b7e866d62d8a1a032d300c",
-      "renderKey": "ff2686372ac30556fe3f3926a44bfd6ddc7d914ce6cfd4b8c880600d268b0d02",
+      "png": "c2041f9ee99c80e6ff131f0d678cf3c879063b9c720aed4c8ef8760b19844b00",
+      "pdf": "d4522c502ab1e44699d99a509f005ff7ef15ae2cbb442ba2f428efe7e44f8f3f",
+      "renderKey": "c54516c675605b1f258671aa138331163b2429a9f5039d819dbc7711fa4e9fb3",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -97,7 +97,7 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30061
+          "programBytes": 30152
         },
         {
           "embedded": true,
@@ -106,8 +106,8 @@
         }
       ],
       "rasters": [],
-      "words": 18,
-      "pdfBytes": 61333
+      "words": 27,
+      "pdfBytes": 55890
     }
   },
   "keys": null,
@@ -120,37 +120,34 @@
   "accessibility": {
     "items": 4,
     "tableRows": 4,
-    "audioGraph": false
+    "audioGraph": true
   },
   "contract": {
     "rejectedChanges": {
-      "column as number": "schema",
-      "column empty": "schema",
-      "column missing": "schema",
-      "column unknown": "incomplete",
-      "context estimator missing": "schema",
-      "context missingData missing": "schema",
-      "correlation 1e308": "schema",
-      "correlation as text": "schema",
-      "correlation missing": "schema",
-      "correlation negative": "schema",
-      "correlation one million": "schema",
-      "correlation plus one half": "schema",
-      "correlation zero": "range",
+      "context binWidthX missing": "schema",
+      "context binWidthX other text": "declaration",
+      "context binWidthY missing": "schema",
+      "context binWidthY other text": "declaration",
+      "context weightUnit missing": "schema",
+      "context xUnit missing": "schema",
+      "context yUnit missing": "schema",
+      "count as text": "schema",
+      "count missing": "schema",
+      "count negative": "schema",
       "extra field": "schema",
       "extra parameter": "schema",
       "first row repeated": "duplicate",
       "no rows": "schema",
-      "row as number": "schema",
-      "row empty": "schema",
-      "row missing": "schema",
-      "row unknown": "incomplete"
+      "x as text": "schema",
+      "x missing": "schema",
+      "x plus one half": "geometry",
+      "y as text": "schema",
+      "y missing": "schema",
+      "y plus one half": "geometry"
     }
   },
   "diagnostics": [],
-  "limits": [
-    "No audio graph, because the vertical axis is not one measured quantity."
-  ],
+  "limits": [],
   "source": {
     "commit": "e0759d8d07c819b723e94b96142b38122a4cbd5f",
     "sources": "63669ffad0f0319cf7abb5a99b8c8a3152183d738fe044704d0d628e47a5bb5d",

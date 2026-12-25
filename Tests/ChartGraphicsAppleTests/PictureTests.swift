@@ -14,7 +14,7 @@ private func request(_ image: String) -> ChartRequest {
                  context: ["xUnit": "a", "yUnit": "b", "pictures": [["picture": "p", "image": .string(image)]]])
 }
 
-private func picture(_ width: Int, _ height: Int) throws -> String {
+@MainActor private func picture(_ width: Int, _ height: Int) throws -> String {
     let context = try #require(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
                                          space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue))
     return try "data:image/png;base64," + ChartExport.png(#require(context.makeImage())).base64EncodedString()
@@ -32,7 +32,7 @@ private func picture(_ width: Int, _ height: Int) throws -> String {
     #expect(try ChartPictures.images(in: ChartRequest.example(selector)).isEmpty)
 }
 
-@Test func picturesAreChecked() throws {
+@MainActor @Test func picturesAreChecked() throws {
     #expect(try ChartPictures.images(in: request(picture(3, 2)))["p"].map { [$0.width, $0.height] } == [3, 2])
     let png = try picture(2, 2)
     for wrong in ["https://example.org/a.png", "data:image/png;base64,AAAA", png.replacingOccurrences(of: "image/png", with: "image/jpeg"), String(png.prefix(60))] {

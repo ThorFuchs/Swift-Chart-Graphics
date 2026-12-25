@@ -181,7 +181,8 @@ extension Planner {
             b.note("Width shows the group's share of all \(try input.text("unit")); height shows the share within the group")
             b.panel(x: Axis("", .number(lower: 0, upper: 1), ticks: spans.map { Tick(($0.1 + $0.2) / 2, "\($0.0) \(b.text((($0.2 - $0.1) * 1000).rounded() / 10)) %") }),
                     y: percentAxis("share within group", grid: false, format: input.format))
-            b.add(.blocks(try input.rows.map {
+            b.diagnose(.invisible, try input.rows.filter { try $0.number("y1") == $0.number("y2") }.map(\.identity), "zero has no field")
+            b.add(.blocks(try input.rows.filter { try $0.number("y1") < $0.number("y2") }.map {
                 let slot = slots[try $0.text("component")] ?? 0
                 return Layer.Block(id: "row\($0.index)", x1: try $0.number("x1"), x2: try $0.number("x2"), y1: try $0.number("y1"), y2: try $0.number("y2"), paint: Paint(.categorical(slot)), key: Builder.key(slot))
             }))
@@ -191,7 +192,7 @@ extension Planner {
             }
             return b.done()
         },
-        "keyed-measures/seat-layout/prepared-semicircular-seat-map": { input in
+        "keyed-measures/seat-layout/semicircular-seat-map": { input in
             try input.unique("seat")
             try input.unique("x", "y")
             let data = try points(input.rows, "x", "y")
@@ -207,12 +208,20 @@ extension Planner {
             for (row, p) in zip(input.rows, data) {
                 let slot = slots[try row.text("group")] ?? 0
                 b.add(.shapes([Layer.Shape(id: "row\(row.index)", steps: Geometry.circle(p, radius), fill: Paint(.categorical(slot)), key: Builder.key(slot))]))
-                b.item(row, x: at(p.x), y: at(p.y))
+                if !input.isCurrent { b.item(row, x: at(p.x), y: at(p.y)) }
+            }
+            if input.isCurrent {
+                for (name, rows) in try input.groups("group") {
+                    let seats = rows.map { data[$0.index] }, middle = seats[seats.count / 2]
+                    b.item(name, "\(rows.count) \(try input.text("unit"))", x: at(middle.x), y: at(middle.y))
+                }
+                return b.done()
             }
             for (name, rows) in try input.groups("group") { b.note("\(name): \(rows.count) \(try input.text("unit"))\(rows.count == 1 ? "" : "s")") }
             return b.done()
         },
         "keyed-measures/unit/isotype-unit": { input in
+            if input.isCurrent { return try symbols(input) }
             try input.unique("category", "position")
             let radius = try input.points("glyphSize") / 2
             let groups = try input.groups("category")
@@ -265,6 +274,34 @@ extension Planner {
             return b.done()
         },
     ]
+
+    /// Rows of equal symbols, each for the same amount.
+    static func symbols(_ input: Input) throws -> ChartPlan {
+        try input.unique("category")
+        let forms: [String: PlanSymbol] = ["circle": .circle, "square": .square, "triangle": .triangle, "diamond": .diamond]
+        let symbol = forms[input.title("symbol")] ?? .square, unit = try input.text("unit"), each = input.context["perSymbol"]?.numberValue ?? 1
+        let counts = try input.rows.map { row -> Int in
+            let amount = try row.number("value") / each
+            guard amount <= 2000 else { throw row.issue(.limit, "more than 2000 symbols", "value") }
+            guard near(amount, amount.rounded(), scale: amount) else { throw row.issue(.range, "the value is not a whole number of symbols of \(input.format.string(each))", "value") }
+            return Int(amount.rounded())
+        }
+        let all = counts.reduce(0, +)
+        guard all <= 2000 else { throw ChartIssue(.limit, "\(all) symbols exceed the limit of 2000", path: "/data") }
+        let most = max(1, counts.max() ?? 1), names = try input.names("category")
+        // About 500 pt are free for the longest row.
+        let radius = min(try input.points("glyphSize") / 2, 225 / Double(most))
+        var b = Builder(input, .categorical)
+        b.note(each == 1 ? "Each symbol is one of the \(unit)" : "Each symbol is \(b.exact(each)) \(unit)")
+        let ticks = Ticks.integers(0, most, format: input.format).map { Tick($0.value, b.text($0.value * each)) }
+        b.panel(x: Axis(unit, .number(lower: 0, upper: Double(most)), ticks: ticks), y: b.categories("", names))
+        for (name, (row, count)) in zip(names, zip(input.rows, counts)) {
+            b.add(.points((0..<count).map { Layer.Point(id: "row\(row.index)#\($0)", x: at(Double($0) + 0.5), y: category(name), radius: radius, symbol: symbol, paint: Paint(.area)) }))
+            b.item(row, x: at(max(0.5, Double(count) - 0.5)), y: category(name))
+        }
+        b.diagnose(.invisible, zip(names, counts).filter { $1 == 0 }.map(\.0), "zero has no symbol")
+        return b.done()
+    }
 
     /// Panel columns for a compact grid.
     static func columns(_ count: Int) -> Int { count <= 3 ? count : Int(Double(count).squareRoot().rounded(.up)) }

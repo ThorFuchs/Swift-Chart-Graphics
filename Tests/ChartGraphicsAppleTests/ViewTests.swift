@@ -116,13 +116,11 @@ private let columns = "keyed-measures/bar/vertical-category-column"
 
 /// Names that two lines do not hold are reported, never cut in silence.
 @MainActor @Test func shortenedNamesAreReported() throws {
-    let selector = "keyed-measures/dot/point-interval-estimate"
+    let selector = "keyed-measures/bar/horizontal-ranked-bar"
     let long = "An exceptionally long category name that nobody could fit beside a plot of this width, not even on two lines"
     var request = try ChartRequest.example(selector)
-    guard case .array(var rows) = request.data, case .object(var row) = rows[0] else { Issue.record("no rows"); return }
-    row["category"] = .string(long)
-    rows[0] = .object(row)
-    request.data = .array(rows)
+    request.data = [["category": .string(long), "value": 27], ["category": "Design", "value": 18]]
+    request.context = ["unit": "count", "categoryOrder": [.string(long), "Design"]]
     let appearance = try GalleryStyles.appearance(.standard), size = CGSize(width: 480, height: 270)
     let scene = try ChartScene(plan: ChartPlan(request), appearance: appearance), plain = try GallerySamples.scene(selector, appearance: appearance)
     _ = try ChartExport.image(scene, size: size)

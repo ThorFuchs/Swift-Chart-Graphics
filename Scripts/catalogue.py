@@ -1,7 +1,7 @@
-"""The contracts of the 137 profiles, from Swift-Diagram-Catalog.
+"""The contracts of the 130 profiles, from Swift-Diagram-Catalog.
 
-A checkout that SwiftPM resolved is used as it is. Without one, the lowest version that Package.swift accepts is cloned once
-into `.build/contracts`."""
+A checkout that SwiftPM resolved is used as it is. Without one, the lowest version that Package.swift accepts, or the branch that
+it names, is cloned once into `.build/contracts`."""
 import json
 from pathlib import Path
 import re
@@ -17,7 +17,7 @@ def folder():
     if resolved.is_dir():
         return resolved
     manifest = (ROOT / "Package.swift").read_text(encoding="utf-8")
-    version = re.search(re.escape(URL) + r'", from: "([0-9.]+)"', manifest)[1]
+    version = re.search(re.escape(URL) + r'", (?:from|branch): "([^"]+)"', manifest)[1]
     clone = ROOT / ".build/contracts" / version
     if not (clone / FOLDER).is_dir():
         subprocess.run(["git", "clone", "-q", "--depth", "1", "--branch", version, URL, str(clone)], check=True)

@@ -6,18 +6,16 @@ extension Planner {
     static let cg08: [String: Recipe] = cg08Areas.merging(cg08Finance) { a, _ in a }.merging(cg08Time) { a, _ in a }
 
     static let cg08Areas: [String: Recipe] = [
-        "indexed-series/area/centered-streamgraph": { input in try stackedArea(input, .centered) },
+        "indexed-series/area/streamgraph": { input in try stackedArea(input, input.choice("baseline") == "wiggle" ? .wiggle : .centered) },
         "indexed-series/area/faceted-area-series": { input in try facetedSeries(input, filled: true) },
         "indexed-series/line/faceted-series": { input in try facetedSeries(input, filled: false) },
-        "indexed-series/area/gapped-area": { input in try gapped(input, filled: true) },
-        "indexed-series/line/gapped-line": { input in try gapped(input, filled: false) },
         "indexed-series/area/rank-ribbon": { input in
             try input.unique("series", "x")
             try input.bounds(input.rows, "lower", "upper")
             let groups = try input.groups("series"), opacity = try input.setting("opacity")
             var b = Builder(input, .series)
             let slots = b.series(groups.map(\.name), as: .fill, opacity: opacity)
-            b.panel(x: try b.values("", try input.rows.map { try $0.number("x") }, grid: false),
+            b.panel(x: try b.values(input.title("xUnit"), try input.rows.map { try $0.number("x") }, grid: false),
                     y: try b.values(try input.text("unit"), try input.rows.flatMap { [try $0.number("lower"), try $0.number("upper")] }))
             for (name, rows) in groups {
                 try input.increasing(rows, "x")
@@ -496,28 +494,31 @@ extension Planner {
         return b.done()
     }
 
+    /// A curve whose rows without a value interrupt it.
     static func gapped(_ input: Input, filled: Bool) throws -> ChartPlan {
         try input.increasing(input.rows, "x")
         let observed = input.rows.compactMap { row in row.optional("y").map { (row, $0) } }
         guard !observed.isEmpty else { throw ChartIssue(.incomplete, "no observed value", path: "/data") }
-        if filled, let bad = observed.first(where: { $0.1 < 0 }) { throw bad.0.issue(.range, "an area shows nonnegative values", "y") }
         var b = Builder(input, .series)
-        b.panel(x: try b.values("", try input.rows.map { try $0.number("x") }, grid: false), y: try b.values(try input.text("unit"), observed.map(\.1), zero: filled))
+        let stepped = input.choice("curve") == "step"
+        if stepped { b.note("Each value holds until the next coordinate") }
+        b.panel(x: try b.values(try input.text("xUnit"), try input.rows.map { try $0.number("x") }, grid: false),
+                y: try b.values(try input.text("yUnit"), observed.map(\.1), zero: filled, grid: input.flag("grid")))
         var runs: [[PlanPoint]] = [[]]
         for row in input.rows {
             if let y = row.optional("y") { runs[runs.count - 1].append(PlanPoint(try row.number("x"), y)) } else { runs.append([]) }
         }
         runs.removeAll(where: \.isEmpty)
         b.diagnose(.missing, try input.rows.filter { $0.optional("y") == nil }.map { b.text(try $0.number("x")) }, "no observation, drawn as a gap at")
-        if filled { b.add(.areas(runs.filter { $0.count > 1 }.enumerated().map { Layer.Area(id: "run\($0)", samples: band($1), paint: Paint(.area, opacity: 0.3)) })) }
-        b.add(.lines(runs.filter { $0.count > 1 }.enumerated().map { Layer.Line(id: "run\($0)", points: $1, paint: Paint(.area)) }))
+        let paths = runs.filter { $0.count > 1 }.map { stepped ? steps($0) : $0 }
+        if filled { b.add(.areas(paths.enumerated().map { Layer.Area(id: "run\($0)", samples: band($1), paint: Paint(.area, opacity: 0.3)) })) }
+        b.add(.lines(paths.enumerated().map { Layer.Line(id: "run\($0)", points: $1, paint: Paint(.area)) }))
         if filled {
             // A single observation has no width, so a stem shows it.
             b.add(.rules(runs.filter { $0.count == 1 }.map { Layer.Rule(direction: .vertical, at: at($0[0].x), from: 0, to: $0[0].y, paint: Paint(.area)) }))
-            if input.flag("showZeroRule") { b.add(zeroRule()) }
+            b.add(zeroRule())
         }
-        let show = !filled && input.flag("showObservedMarkers")
-        b.add(.points(markers((show ? runs : runs.filter { $0.count == 1 }).flatMap(\.self), id: "observed", radius: 3)))
+        b.add(.points(markers((observed.count <= 60 ? runs : runs.filter { $0.count == 1 }).flatMap(\.self), id: "observed")))
         for (row, y) in observed { b.item(row, x: at(try row.number("x")), y: at(y)) }
         return b.done()
     }

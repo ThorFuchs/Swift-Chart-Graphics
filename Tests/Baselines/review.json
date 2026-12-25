@@ -9,7 +9,7 @@
   "The test process on macOS 27.0.1 draws 18 profiles up to half a point away from macOS 27.3. They have a second reviewed baseline; the cause is not known.",
   "No colour vision review of the palettes.",
   "The contexts standard and editorial of diagram-v1 have the same values, so their pictures are equal. Only midnight looks different.",
-  "A person approved the pictures in light and dark on an overview page. That leaves out the pictures with letters, the rounded look and the waterfall, whose connecting lines came later."
+  "No person has approved the pictures yet."
  ],
  "profiles": {
   "keyed-measures/bar/diverging-bar": {
@@ -111,18 +111,6 @@
     "keys.png": "38a1e0d4c65e07fc2a05a31b464ffd21429d98f53f81f37dc0f672e1cb79beec",
     "midnight.png": "c3529f2389f88930e187624eb9041279fa7fb5529e3e60f96a0528ed416e1e82",
     "standard.png": "8e501be8cabda7dcc860bf738acdf183697d413a3c6f5d7e189f7785d288009e"
-   },
-   "human": {
-    "date": "2026-12-24",
-    "kind": "approved the light and the dark picture on an overview of all profiles"
-   }
-  },
-  "keyed-measures/bar/pictorial-magnitude-bar": {
-   "limits": [],
-   "images": {
-    "editorial.png": "d0039a681180145553bce1c0d530054967e259758fe70cd422db79992343020e",
-    "midnight.png": "2b919c30eae7ad0d963750270c09a16014a4f8f890d9962dd1231ef78a43f840",
-    "standard.png": "d0039a681180145553bce1c0d530054967e259758fe70cd422db79992343020e"
    },
    "human": {
     "date": "2026-12-24",
@@ -284,18 +272,6 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "keyed-measures/dot/point-interval-estimate": {
-   "limits": [],
-   "images": {
-    "editorial.png": "e7b4bc220de084f460f30a21a58f97d8e4536fe4c71c67343a61f0d68550c3bf",
-    "midnight.png": "6f22b9731007691c60ec3def1d7228e07b7ff06fcb05473e3385dac7dbada802",
-    "standard.png": "e7b4bc220de084f460f30a21a58f97d8e4536fe4c71c67343a61f0d68550c3bf"
-   },
-   "human": {
-    "date": "2026-12-24",
-    "kind": "approved the light and the dark picture on an overview of all profiles"
-   }
-  },
   "keyed-measures/marimekko/marimekko": {
    "limits": [],
    "images": {
@@ -313,7 +289,7 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "keyed-measures/polar-area/directional-frequency-rose": {
+  "sample-populations/directional/directional-frequency-rose": {
    "limits": [],
    "images": {
     "editorial.png": "406459362955b9942a1ff2676c2c93e146f0e7b6ec678bb194c5a46776b9f136",
@@ -337,7 +313,7 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "keyed-measures/seat-layout/prepared-semicircular-seat-map": {
+  "keyed-measures/seat-layout/semicircular-seat-map": {
    "limits": [],
    "images": {
     "editorial.png": "cb897a531730405e093253f3ad130c660f9e4875c24a658eba182e61b8169db0",
@@ -441,18 +417,6 @@
     "editorial.png": "fa0bceb62746f6384b83dc4b7fa03a3de5c9c29805d74a7c48fe2ac9df090fff",
     "midnight.png": "0106a67c93f2cd640203866eae0c7f4d999ffc80aedfe464937bb06720d19e6e",
     "standard.png": "fa0bceb62746f6384b83dc4b7fa03a3de5c9c29805d74a7c48fe2ac9df090fff"
-   },
-   "human": {
-    "date": "2026-12-24",
-    "kind": "approved the light and the dark picture on an overview of all profiles"
-   }
-  },
-  "sample-populations/directional/directional-frequency-rose": {
-   "limits": [],
-   "images": {
-    "editorial.png": "7dfd45ffdd2ec08344c61c34bfcb881cf0f349e71df2fa62d5f694bc8ffe531d",
-    "midnight.png": "0da77076eebadb9daee7796fe91a1dd765e1ffd4a8b81f0d439c176631dc4f81",
-    "standard.png": "7dfd45ffdd2ec08344c61c34bfcb881cf0f349e71df2fa62d5f694bc8ffe531d"
    },
    "human": {
     "date": "2026-12-24",
@@ -672,7 +636,7 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "sample-populations/scatter/rectangular-binned-bubble": {
+  "sample-populations/hexbin/rectangular-binned-bubble": {
    "limits": [],
    "images": {
     "editorial.png": "54334c74ce4f2b999b8d15e0a0333dd205ef1e8ebc2c324f290d84f1968ed333",
@@ -684,7 +648,7 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "sample-populations/unit/stacked-observation-dots": {
+  "sample-populations/dot/stacked-observation-dots": {
    "limits": [],
    "images": {
     "editorial.png": "4d900b096bcf73396b627fb144a86603c9e5d81f8269a2de75b0c945d5775d22",
@@ -864,7 +828,7 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "indexed-series/area/centered-streamgraph": {
+  "indexed-series/area/streamgraph": {
    "limits": [],
    "images": {
     "editorial.png": "c712bfbac27f1209e05c514c9b1f8b14360921a3ec81f6aef5d3d741c70c08b0",
@@ -883,18 +847,6 @@
     "editorial.png": "b9b262155a41cfcc0175ea3ffb174eab2db87744c1b9d020691e3c5547af15d7",
     "midnight.png": "db4c1aac58229dd62635021560876f74f55c39bb5eb40ae2699089919c341a1e",
     "standard.png": "b9b262155a41cfcc0175ea3ffb174eab2db87744c1b9d020691e3c5547af15d7"
-   },
-   "human": {
-    "date": "2026-12-24",
-    "kind": "approved the light and the dark picture on an overview of all profiles"
-   }
-  },
-  "indexed-series/area/gapped-area": {
-   "limits": [],
-   "images": {
-    "editorial.png": "5ed0fc42962e9914634cae24cb45358a749bd862c846932f850512248e6794bc",
-    "midnight.png": "f7100a8e5463cf6b31f9b9de5d059ae5b3e602019d56857174797173cb481ddc",
-    "standard.png": "5ed0fc42962e9914634cae24cb45358a749bd862c846932f850512248e6794bc"
    },
    "human": {
     "date": "2026-12-24",
@@ -1163,18 +1115,6 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "indexed-series/line/gapped-line": {
-   "limits": [],
-   "images": {
-    "editorial.png": "f31788a5e5ebd576319a1f89a858ee1642afb9e56bb139c05d3706abbec08557",
-    "midnight.png": "6096dd29d959ad0e3134d3457582eb938f35db6df3c589cc5337bb6e52dc661f",
-    "standard.png": "f31788a5e5ebd576319a1f89a858ee1642afb9e56bb139c05d3706abbec08557"
-   },
-   "human": {
-    "date": "2026-12-24",
-    "kind": "approved the light and the dark picture on an overview of all profiles"
-   }
-  },
   "indexed-series/line/numeric-line": {
    "limits": [],
    "images": {
@@ -1326,7 +1266,7 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "indexed-series/tensor-heatmap/diverging-value-stripes": {
+  "indexed-grids/heatmap-records/diverging-value-stripes": {
    "limits": [],
    "images": {
     "editorial.png": "e51bfb182218bda1e7fe77c6660ec291b8ff5d209628ed11d91f46072ccb1858",
@@ -1377,7 +1317,7 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "indexed-series/timeline/temporal-period-column": {
+  "indexed-series/bar/temporal-period-column": {
    "limits": [],
    "images": {
     "editorial.png": "5a1fe2361ac3c908b61952abfec5e45310d09884c28575742135ef58eb4562dd",
@@ -1452,7 +1392,7 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "indexed-grids/scatter/ordinal-bubble-matrix": {
+  "indexed-grids/heatmap-records/ordinal-bubble-matrix": {
    "limits": [],
    "images": {
     "editorial.png": "64d28d9d26cf5f8eb44419f639726e768d6e13197aaf20d4ceaae4dd08e0bd5a",
@@ -1477,7 +1417,7 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "indexed-grids/tensor-heatmap/correlation-matrix": {
+  "indexed-grids/heatmap-records/correlation-matrix": {
    "limits": [],
    "images": {
     "editorial.macOS-27.0.png": "5146fb8ca26756910a4320af04f8c6bc55b7ffe6ad60626a8888e8bf1b1a1625",
@@ -1492,7 +1432,7 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "trees/hierarchy-layout/prepared-circle-packing": {
+  "trees/hierarchy-layout/weighted-packed-containment": {
    "limits": [],
    "images": {
     "editorial.png": "b9781622781c3e7257a862fc1a7dab43a50cd64c0140ab685411078d23b59eb9",
@@ -1504,7 +1444,7 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "trees/hierarchy-layout/prepared-icicle": {
+  "trees/hierarchy-layout/icicle": {
    "limits": [],
    "images": {
     "editorial.png": "d3a33d7799fbe2679d83f5376b4dacaa7fbc24812dc4d162b64a04793b84519f",
@@ -1516,7 +1456,7 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "trees/hierarchy-layout/prepared-treemap": {
+  "trees/hierarchy-layout/treemap": {
    "limits": [],
    "images": {
     "editorial.png": "0177dbe21e63f6ef44969222f7ad30bd2fc5f3bd4ef058ab285ad105d9364084",
@@ -1564,7 +1504,7 @@
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
   },
-  "graphs/network/prepared-directed-network": {
+  "graphs/network/directed-network": {
    "limits": [],
    "images": {
     "editorial.png": "3cdf53dbcf9922e94adf2ff1cd5870c24704cf9ee0c55488e56e53bf9a87458d",
@@ -1582,33 +1522,6 @@
     "editorial.png": "d3a6aa5ddd4bfa5b1bf611c830bfccd23770272d9cba5d7028e15b44f18fc93c",
     "midnight.png": "12dd7a02677aaf5df8df035c6db8c8579b20fdf382b2389d0c881d58c738f1e7",
     "standard.png": "d3a6aa5ddd4bfa5b1bf611c830bfccd23770272d9cba5d7028e15b44f18fc93c"
-   },
-   "human": {
-    "date": "2026-12-24",
-    "kind": "approved the light and the dark picture on an overview of all profiles"
-   }
-  },
-  "graphs/schematic-route/positioned-routes": {
-   "limits": [],
-   "images": {
-    "editorial.png": "6ec9643818ae83e5b0218b070bd06ed19e3690de8d876457eb262ba5359bc50f",
-    "midnight.png": "fe8c6b66b9be66c150c667c71e0319d194855c4d0b2bfe49015858d9cf843720",
-    "standard.png": "6ec9643818ae83e5b0218b070bd06ed19e3690de8d876457eb262ba5359bc50f"
-   },
-   "human": {
-    "date": "2026-12-24",
-    "kind": "approved the light and the dark picture on an overview of all profiles"
-   }
-  },
-  "geography/choropleth/grid-choropleth": {
-   "limits": [],
-   "images": {
-    "editorial.macOS-27.0.png": "1804ee46cd2008994ab44b68fc3ebc78c48c7fe38fba1c19bcec8ea1361ecd7e",
-    "editorial.png": "d42b5ac67f87a3fb7b6def4817c0fd10a473ab6fd0436f514843da7f0365c312",
-    "midnight.macOS-27.0.png": "ebfd1bc2c53f80557313167f92442249580cd4778a25866a8214d0f987960796",
-    "midnight.png": "c0bf6c659fe2fc0857d9dedd8688069c8495be2928eff5f79680dcf2188ed101",
-    "standard.macOS-27.0.png": "1804ee46cd2008994ab44b68fc3ebc78c48c7fe38fba1c19bcec8ea1361ecd7e",
-    "standard.png": "d42b5ac67f87a3fb7b6def4817c0fd10a473ab6fd0436f514843da7f0365c312"
    },
    "human": {
     "date": "2026-12-24",

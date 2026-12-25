@@ -1,6 +1,6 @@
 # Native chart implementation plan
 
-This page is the original plan and the definition of done. How a profile is qualified is described in [Evidence.md](Evidence.md), the remaining limits are in [Limits.md](Limits.md). The contracts have since moved to Swift-Diagram-Catalog; the links in the table show them as of version 0.3.0.
+This page is the original plan and the definition of done. How a profile is qualified is described in [Evidence.md](Evidence.md), the remaining limits are in [Limits.md](Limits.md). The contracts have since moved to Swift-Diagram-Catalog; the links in the table show them as of version 0.3.0. The catalogue has since merged seven of the 137 profiles into others; the numbers below are the original ones.
 
 Swift Charts handles the standard marks and scales. SwiftUI draws additional geometry when a profile needs it. Effort estimates assume a shared validator, style bridge, scene and export path.
 

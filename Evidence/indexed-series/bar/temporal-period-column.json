@@ -1,6 +1,6 @@
 {
-  "selector": "indexed-series/area/centered-streamgraph",
-  "batch": "CG08",
+  "selector": "indexed-series/bar/temporal-period-column",
+  "batch": "CG05",
   "origin": "Swift-Diagram-Engine",
   "state": "qualified",
   "checks": {
@@ -19,22 +19,21 @@
     "rendering/midnight": true,
     "renderingIOS/midnight": true,
     "export/midnight": true,
-    "style/midnight": true,
-    "rendering/keys": true
+    "style/midnight": true
   },
   "problems": {},
-  "input": "b247dcf7a5ded7055300ceedc6d4d8cf2934ba9c8ec7786acf01f8109667bc74",
-  "plan": "cf7277abe0d90d148bedf74c564371863cb692e059098337f817a63810244dde",
+  "input": "0301dabee358289942ab10c765a15cf849cf5a33e06928cf433bd4dbbe6929d0",
+  "plan": "d2676ae2df9f766f7d0a513bf6d8181799e2b11f75dcfabc4031500d83cb5d61",
   "contexts": {
     "standard": {
       "baseline": {
         "file": "standard.png",
-        "sha256": "c712bfbac27f1209e05c514c9b1f8b14360921a3ec81f6aef5d3d741c70c08b0"
+        "sha256": "5a1fe2361ac3c908b61952abfec5e45310d09884c28575742135ef58eb4562dd"
       },
-      "png": "02cd98cc47382cda618eb47de0e36e05c7cae310eb85087429eea7627574a61d",
-      "pdf": "2cfd955a385b7d59f47ef70a55446bf6fe76f4ec746522573f8965420c249873",
-      "renderKey": "f0735730a28d5408ab2e7621903c63566e7df4658c836699a4394588fa823869",
-      "axisDeviationPoints": 0.0,
+      "png": "5a1fe2361ac3c908b61952abfec5e45310d09884c28575742135ef58eb4562dd",
+      "pdf": "84c81b902c64b5aafb869823f28ef3363cac71f1330235d6621c72b2afae1f45",
+      "renderKey": "bb418ae9f7157f1062dc5dbd1fa5aa356c5f604cdbd3c39b2202c03ab47447b0",
+      "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
       ],
@@ -42,22 +41,22 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30202
+          "programBytes": 30227
         }
       ],
       "rasters": [],
       "words": 16,
-      "pdfBytes": 31940
+      "pdfBytes": 31771
     },
     "editorial": {
       "baseline": {
         "file": "editorial.png",
-        "sha256": "c712bfbac27f1209e05c514c9b1f8b14360921a3ec81f6aef5d3d741c70c08b0"
+        "sha256": "5a1fe2361ac3c908b61952abfec5e45310d09884c28575742135ef58eb4562dd"
       },
-      "png": "02cd98cc47382cda618eb47de0e36e05c7cae310eb85087429eea7627574a61d",
-      "pdf": "b1f1cf5aa4b763b8ed3c81a7b7f2bad2bd1d1f53f4aeacd4574015d5662e4097",
-      "renderKey": "521dc76c84f0016ee751e9079fd9315401a6eff077f4a52415314dadc323e95e",
-      "axisDeviationPoints": 0.0,
+      "png": "5a1fe2361ac3c908b61952abfec5e45310d09884c28575742135ef58eb4562dd",
+      "pdf": "040f50995548a8e1c19ede06315d15c1752209768d335daff78a6dd0bb42952f",
+      "renderKey": "e55e70ae88c03ce59ff93ef0a4c16b932c9ea8bb0a152328161fe334a7a4a593",
+      "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
       ],
@@ -65,22 +64,22 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30202
+          "programBytes": 30227
         }
       ],
       "rasters": [],
       "words": 16,
-      "pdfBytes": 31940
+      "pdfBytes": 31771
     },
     "midnight": {
       "baseline": {
         "file": "midnight.png",
-        "sha256": "da360611e1e5f1ceb2230736957c3029230a88e6118f321763ffe0fb9061fed5"
+        "sha256": "7cdd00194ddeaa35215340454646ac9d9f33ea626e007c48f53a42bf552d2007"
       },
-      "png": "ea895e9669f9dd07331c1d97073ecefcbb6db7c96b584cda9c8597b382cbb0f4",
-      "pdf": "f7b8dc77e144f5e6ec393a9c97201b67b741d820637b4d9cfbf7af21bdb4d981",
-      "renderKey": "37e0d3a163f4605d3395a23d419b9eff71b72e5ac29d9c8722d672c1af50b866",
-      "axisDeviationPoints": 0.0,
+      "png": "7cdd00194ddeaa35215340454646ac9d9f33ea626e007c48f53a42bf552d2007",
+      "pdf": "21710378b14312cc7d7fc8f55dbe074274631eb38571a0ab59d6420e43808098",
+      "renderKey": "eac402352ae9580a8e1887c845de77b54c447c2aeba44eab50f3284ef63cf790",
+      "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
       ],
@@ -88,18 +87,15 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30202
+          "programBytes": 30227
         }
       ],
       "rasters": [],
       "words": 16,
-      "pdfBytes": 31940
+      "pdfBytes": 31775
     }
   },
-  "keys": {
-    "file": "keys.png",
-    "sha256": "9dca2b31a1f44af24cd674c9b41f76ae9f38b50747b9946d555cf2ca21a67f88"
-  },
+  "keys": null,
   "review": {
     "by": "Claude, from the pictures at 480 × 270 px",
     "kind": "model",
@@ -107,39 +103,36 @@
     "human": null
   },
   "accessibility": {
-    "items": 6,
-    "tableRows": 6,
-    "audioGraph": false
+    "items": 2,
+    "tableRows": 2,
+    "audioGraph": true
   },
   "contract": {
     "rejectedChanges": {
+      "context calendar missing": "schema",
+      "context calendar other text": "unsupported",
+      "context timeZone missing": "schema",
+      "context timeZone other text": "declaration",
       "context unit missing": "schema",
+      "end as number": "schema",
+      "end empty": "schema",
+      "end missing": "schema",
+      "end unknown": "schema",
       "extra field": "schema",
       "extra parameter": "schema",
-      "first row missing": "incomplete",
-      "first row only": "incomplete",
-      "first row repeated": "duplicate",
+      "first row repeated": "order",
       "no rows": "schema",
       "rows reversed": "order",
-      "series as number": "schema",
-      "series empty": "schema",
-      "series missing": "schema",
-      "series unknown": "incomplete",
+      "start as number": "schema",
+      "start empty": "schema",
+      "start missing": "schema",
+      "start unknown": "schema",
       "value as text": "schema",
-      "value missing": "schema",
-      "value negative": "schema",
-      "x 1e308": "order",
-      "x as text": "schema",
-      "x missing": "schema",
-      "x negative": "incomplete",
-      "x one million": "order",
-      "x plus one half": "incomplete"
+      "value missing": "schema"
     }
   },
   "diagnostics": [],
-  "limits": [
-    "No audio graph, because the vertical axis is not one measured quantity."
-  ],
+  "limits": [],
   "source": {
     "commit": "e0759d8d07c819b723e94b96142b38122a4cbd5f",
     "sources": "63669ffad0f0319cf7abb5a99b8c8a3152183d738fe044704d0d628e47a5bb5d",

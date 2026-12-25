@@ -1,6 +1,6 @@
 {
-  "selector": "indexed-grids/scatter/ordinal-bubble-matrix",
-  "batch": "CG05",
+  "selector": "sample-populations/dot/stacked-observation-dots",
+  "batch": "CG04",
   "origin": "Swift-Diagram-Engine",
   "state": "qualified",
   "checks": {
@@ -22,18 +22,18 @@
     "style/midnight": true
   },
   "problems": {},
-  "input": "fedc6af8a90c8ee8d8927824d56e8a25f16e69b16e3fc612cc30dcf9c3b63cec",
-  "plan": "83ef025675c1b0bf5de72d7cf309247a075d53c922945ca2e22191797a5178d0",
+  "input": "9926bd537f9c6bc5d66059f57f847082da52e95771bb0270b089cac2d84d7290",
+  "plan": "13fbf0283836b6190469f62ab3cfe3ac1271c80111ecff79156db080b2714cc0",
   "contexts": {
     "standard": {
       "baseline": {
         "file": "standard.png",
-        "sha256": "64d28d9d26cf5f8eb44419f639726e768d6e13197aaf20d4ceaae4dd08e0bd5a"
+        "sha256": "4d900b096bcf73396b627fb144a86603c9e5d81f8269a2de75b0c945d5775d22"
       },
-      "png": "64d28d9d26cf5f8eb44419f639726e768d6e13197aaf20d4ceaae4dd08e0bd5a",
-      "pdf": "5959728afc4ce06231b18dd397b039de1657fb8c05b728f68c3ce41e30709543",
-      "renderKey": "d47613f01decc9f412bb19855bb6e9c8f632fa67f4ba1bc59e8289a6219770d5",
-      "axisDeviationPoints": 0,
+      "png": "4d900b096bcf73396b627fb144a86603c9e5d81f8269a2de75b0c945d5775d22",
+      "pdf": "31b52ca8fdcf60dcdd6ccb617b91752eb2e75b75512ad61f53c3c2fd9b58018c",
+      "renderKey": "5ae708c33c03c126b9e8170fbfae4cdf91181b28924462fda7abf67a65c69bda",
+      "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
       ],
@@ -41,22 +41,22 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30047
+          "programBytes": 30150
         }
       ],
       "rasters": [],
-      "words": 12,
-      "pdfBytes": 30717
+      "words": 8,
+      "pdfBytes": 30096
     },
     "editorial": {
       "baseline": {
         "file": "editorial.png",
-        "sha256": "64d28d9d26cf5f8eb44419f639726e768d6e13197aaf20d4ceaae4dd08e0bd5a"
+        "sha256": "4d900b096bcf73396b627fb144a86603c9e5d81f8269a2de75b0c945d5775d22"
       },
-      "png": "64d28d9d26cf5f8eb44419f639726e768d6e13197aaf20d4ceaae4dd08e0bd5a",
-      "pdf": "1809e7295b5a446064b91256f9117166ca409b8cb4718724051ee83f8a402f45",
-      "renderKey": "51d3b38b40029559a9f0aef1c516b810a4d8e33d91731296e9b95f3456293940",
-      "axisDeviationPoints": 0,
+      "png": "4d900b096bcf73396b627fb144a86603c9e5d81f8269a2de75b0c945d5775d22",
+      "pdf": "0a76862711ba82020ecc51f8721ff45ccd59af6e56b5f0e872a28dcfa72157e2",
+      "renderKey": "03207070667ca41070622ea366735a4281c515be7cfbde9eef27d44323ac1eba",
+      "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
       ],
@@ -64,22 +64,22 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30047
+          "programBytes": 30150
         }
       ],
       "rasters": [],
-      "words": 12,
-      "pdfBytes": 30717
+      "words": 8,
+      "pdfBytes": 30096
     },
     "midnight": {
       "baseline": {
         "file": "midnight.png",
-        "sha256": "2ef8d8cea0e58c2e078110b9497338a535995e669e6be9db61fe74a428e1ea78"
+        "sha256": "3c54e9c318556cf576287fbacbc0d06d6f22835b59281c42ab7ef78b64fc4ea4"
       },
-      "png": "2ef8d8cea0e58c2e078110b9497338a535995e669e6be9db61fe74a428e1ea78",
-      "pdf": "67922efdef0600a12c8677a67ca40adf9d4ed1fa7bd58f0bb462e6b3dceb30a3",
-      "renderKey": "3191fe927bf42771f8eadbdbb85e09baf752c31f8fbc85fe3c2f63b328e0d2b7",
-      "axisDeviationPoints": 0,
+      "png": "3c54e9c318556cf576287fbacbc0d06d6f22835b59281c42ab7ef78b64fc4ea4",
+      "pdf": "ee89203d73d5770ab296f2b76d54240b7ac8f7e230000d5c8e4308d40edaa9c4",
+      "renderKey": "b526bdcd773118ce02088f9dca544dc754ed8afd4fd51ed53fab799683225ad8",
+      "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
       ],
@@ -87,12 +87,12 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30047
+          "programBytes": 30150
         }
       ],
       "rasters": [],
-      "words": 12,
-      "pdfBytes": 30722
+      "words": 8,
+      "pdfBytes": 30102
     }
   },
   "keys": null,
@@ -104,36 +104,31 @@
   },
   "accessibility": {
     "items": 3,
-    "tableRows": 3,
-    "audioGraph": false
+    "tableRows": 4,
+    "audioGraph": true
   },
   "contract": {
     "rejectedChanges": {
-      "column as number": "schema",
-      "column empty": "schema",
-      "column missing": "schema",
+      "bin as number": "schema",
+      "bin empty": "schema",
+      "bin missing": "schema",
+      "bin unknown": "incomplete",
       "context unit missing": "schema",
       "extra field": "schema",
       "extra parameter": "schema",
+      "first row missing": "incomplete",
       "first row repeated": "duplicate",
-      "magnitude as text": "schema",
-      "magnitude missing": "schema",
-      "magnitude negative": "schema",
-      "no rows": "schema",
-      "row as number": "schema",
-      "row empty": "schema",
-      "row missing": "schema"
+      "level 1e308": "schema",
+      "level as text": "schema",
+      "level missing": "schema",
+      "level negative": "schema",
+      "level one million": "incomplete",
+      "level plus one half": "schema",
+      "no rows": "schema"
     }
   },
-  "diagnostics": [
-    {
-      "kind": "missing",
-      "message": "no value supplied, position left empty: Y · B"
-    }
-  ],
-  "limits": [
-    "No audio graph, because the vertical axis is not one measured quantity."
-  ],
+  "diagnostics": [],
+  "limits": [],
   "source": {
     "commit": "e0759d8d07c819b723e94b96142b38122a4cbd5f",
     "sources": "63669ffad0f0319cf7abb5a99b8c8a3152183d738fe044704d0d628e47a5bb5d",

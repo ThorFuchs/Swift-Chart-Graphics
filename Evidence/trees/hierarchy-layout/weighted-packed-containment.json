@@ -1,6 +1,6 @@
 {
-  "selector": "trees/hierarchy-layout/prepared-treemap",
-  "batch": "CG10",
+  "selector": "trees/hierarchy-layout/weighted-packed-containment",
+  "batch": "CG12",
   "origin": "Swift-Diagram-Engine",
   "state": "qualified",
   "checks": {
@@ -22,17 +22,17 @@
     "style/midnight": true
   },
   "problems": {},
-  "input": "d0175d8128684dab3afd1f183be9c2ed37fadae3d99c69bb6902933ae2f0df3e",
-  "plan": "6a2d109e35941eba9eb87363a0e31e481fb86dff5c1ead1c6f371d95cb60d09b",
+  "input": "ac00ca13f18468736914a6a38b9dcc5e8e510e316295943ff27f2f846b6d2ccb",
+  "plan": "209b4800a43c5f72c0168522482f4f63d4c4e6a2a0fc678010baf30545db1f92",
   "contexts": {
     "standard": {
       "baseline": {
         "file": "standard.png",
-        "sha256": "0177dbe21e63f6ef44969222f7ad30bd2fc5f3bd4ef058ab285ad105d9364084"
+        "sha256": "b9781622781c3e7257a862fc1a7dab43a50cd64c0140ab685411078d23b59eb9"
       },
-      "png": "0177dbe21e63f6ef44969222f7ad30bd2fc5f3bd4ef058ab285ad105d9364084",
-      "pdf": "60adddc9a1c601a6ce25233566ee57e1b6520a791a34d7f8bc556953a95bc12d",
-      "renderKey": "0988beb0ae9079d5a320ff2549692a112829d59b0167d3827b64fcc3a54f0784",
+      "png": "1f47a8390a5506ecb2e62d5b09fe06d885e752580b2f5b5a3f9fc28ebfb246c5",
+      "pdf": "c2813c36b42a5e0a38e23f73b9cc01e9d2e1e461f753d4b03f0a88ee498bee1d",
+      "renderKey": "83cc3bc92fde709fb1033648593a802d9c21cedf86b78a393763897f7d20d8c6",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -41,21 +41,21 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30116
+          "programBytes": 30085
         }
       ],
       "rasters": [],
-      "words": 17,
-      "pdfBytes": 29947
+      "words": 20,
+      "pdfBytes": 30890
     },
     "editorial": {
       "baseline": {
         "file": "editorial.png",
-        "sha256": "0177dbe21e63f6ef44969222f7ad30bd2fc5f3bd4ef058ab285ad105d9364084"
+        "sha256": "b9781622781c3e7257a862fc1a7dab43a50cd64c0140ab685411078d23b59eb9"
       },
-      "png": "0177dbe21e63f6ef44969222f7ad30bd2fc5f3bd4ef058ab285ad105d9364084",
-      "pdf": "bbb4c63102148af038d8ca84ac699167d4b560f61f90fedaf533d3ac6b6c75b0",
-      "renderKey": "6ce03bd1d2ab4737397109b4a3877fe3221bdd13e0157b8ba45ac0b5b926f1d5",
+      "png": "1f47a8390a5506ecb2e62d5b09fe06d885e752580b2f5b5a3f9fc28ebfb246c5",
+      "pdf": "af35554a13ad8dd7168575b232e9025da03edb088d624cad39d81bcec8f92238",
+      "renderKey": "236b272a3647530c5e26907075600c9853a218935c0238bbdb754cee3e6eeee4",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -64,21 +64,21 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30116
+          "programBytes": 30085
         }
       ],
       "rasters": [],
-      "words": 17,
-      "pdfBytes": 29947
+      "words": 20,
+      "pdfBytes": 30890
     },
     "midnight": {
       "baseline": {
         "file": "midnight.png",
-        "sha256": "d3f59b02a92e0ea28fe0e78cbd9e6e140761583e2a5354b6e39ba82949a51ada"
+        "sha256": "3ba66bdaaefe6af9d8e7155bfd86986b83dca133080438b7215384ba44edb151"
       },
-      "png": "d3f59b02a92e0ea28fe0e78cbd9e6e140761583e2a5354b6e39ba82949a51ada",
-      "pdf": "1d696689cbb164d835824200722ac4485a8dab2f81abb683853d0e16dfe6ac46",
-      "renderKey": "6b9ccc2d128d911ce4263b5ac379b8d31a23c83c1c1f3e9ac4554418aace9059",
+      "png": "5bcf700a5719def5c42fb7bc21f6dae94a9d0d8cc73aab98a2ce7023f849f71a",
+      "pdf": "90cb77981033f1fba0a5efee31d90ce16b93d9aa8c94202ce2d6d8fd798931e3",
+      "renderKey": "7b46813787045e414eaef32b32e6b15a02b31df1273bf1a5eead9104b50987a5",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -87,12 +87,12 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30116
+          "programBytes": 30085
         }
       ],
       "rasters": [],
-      "words": 17,
-      "pdfBytes": 29952
+      "words": 20,
+      "pdfBytes": 30890
     }
   },
   "keys": null,
@@ -103,14 +103,15 @@
     "human": null
   },
   "accessibility": {
-    "items": 5,
-    "tableRows": 5,
+    "items": 3,
+    "tableRows": 3,
     "audioGraph": false
   },
   "contract": {
     "rejectedChanges": {
+      "context coordinateSpace missing": "schema",
+      "context coordinateSpace other text": "declaration",
       "context layout missing": "schema",
-      "context paddingPolicy missing": "schema",
       "context rootSentinel missing": "schema",
       "context rootSentinel other text": "reference",
       "context weightUnit missing": "schema",
@@ -133,6 +134,12 @@
       "parent empty": "schema",
       "parent missing": "schema",
       "parent unknown": "reference",
+      "r 1e308": "geometry",
+      "r as text": "schema",
+      "r missing": "schema",
+      "r negative": "schema",
+      "r one million": "geometry",
+      "r zero": "schema",
       "weight 1e308": "sum",
       "weight as text": "schema",
       "weight missing": "schema",
@@ -140,32 +147,18 @@
       "weight one million": "sum",
       "weight plus one half": "sum",
       "weight zero": "schema",
-      "x0 1e308": "schema",
-      "x0 as text": "schema",
-      "x0 missing": "schema",
-      "x0 negative": "schema",
-      "x0 one million": "schema",
-      "x0 plus one half": "geometry",
-      "x1 1e308": "schema",
-      "x1 as text": "schema",
-      "x1 missing": "schema",
-      "x1 negative": "schema",
-      "x1 one million": "schema",
-      "x1 plus one half": "schema",
-      "x1 zero": "geometry",
-      "y0 1e308": "schema",
-      "y0 as text": "schema",
-      "y0 missing": "schema",
-      "y0 negative": "schema",
-      "y0 one million": "schema",
-      "y0 plus one half": "geometry",
-      "y1 1e308": "schema",
-      "y1 as text": "schema",
-      "y1 missing": "schema",
-      "y1 negative": "schema",
-      "y1 one million": "schema",
-      "y1 plus one half": "schema",
-      "y1 zero": "geometry"
+      "x 1e308": "geometry",
+      "x as text": "schema",
+      "x missing": "schema",
+      "x negative": "schema",
+      "x one million": "geometry",
+      "x zero": "geometry",
+      "y 1e308": "geometry",
+      "y as text": "schema",
+      "y missing": "schema",
+      "y negative": "schema",
+      "y one million": "geometry",
+      "y zero": "geometry"
     }
   },
   "diagnostics": [],

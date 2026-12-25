@@ -1,5 +1,5 @@
 {
-  "selector": "graphs/network/prepared-directed-network",
+  "selector": "graphs/network/directed-network",
   "batch": "CG12",
   "origin": "Swift-Diagram-Engine",
   "state": "qualified",

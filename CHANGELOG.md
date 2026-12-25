@@ -4,7 +4,7 @@
 
 - `ChartOptions.finish = .refined` draws the reviewed look: values at the bars where they fit, names at the ends of lines and beside areas, white text on blue, stronger lines, long names in several lines, and bars that are square at the zero line as in Swift Charts. `.plain` stays the default and draws as before.
 - `ChartOptions.title` puts a title into the picture, and `showsNotes` shows or hides the technical notes below it.
-- `ChartTheme(profile:context:scales:)` takes `scales: .rounded`: eight category colours and a blue scale.
+- `ChartTheme(profile:context:scales:)` takes `scales: .rounded`: eight category colours and a blue scale. The package needs Swift-Styles 0.7.0.
 
 ## 0.5.0
 

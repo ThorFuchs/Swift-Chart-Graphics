@@ -37,6 +37,6 @@
 
 ## Versions
 
-- The evidence belongs to the colours and fonts of Swift-Styles 0.2.1. The package accepts every version up to 1.0.0, so an app can use a newer one. If that version changes colours or fonts of `diagram-v1`, the charts follow it, but their pictures have not been reviewed with it.
+- The evidence belongs to the colours and fonts of Swift-Styles 0.7.0. The package accepts every version up to 1.0.0, so an app can use a newer one. If that version changes colours or fonts of `diagram-v1`, the charts follow it, but their pictures have not been reviewed with it.
 - Before 1.0 a minor version may change the API.
 - The contracts come from the resolved version of Swift-Diagram-Catalog. For 74 profiles the package also accepts its [earlier input format](../Contracts/README.md#two-input-formats), which will be removed later.

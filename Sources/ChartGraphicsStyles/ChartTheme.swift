@@ -43,7 +43,7 @@ public struct ChartTheme: Sendable {
     /// The Swift-Styles revision the evidence was drawn with, the lower bound in `Package.swift`.
     /// A host may resolve a newer version. The render key also holds the resolved colours and faces, so it
     /// changes with them.
-    public static let styleRevision = "8670b8aa95f6b71df62f28668ba62bc7386a96ca"
+    public static let styleRevision = "4aa9e2587e4e0a32ecbd64aa1a21cc20f0b94286"
 
     /// `scales` names the binding for quantities, missing values and help lines. With `nil`, help lines and notes have
     /// the label colour, and a chart that colours quantities or missing values is refused before it is drawn.

@@ -206,7 +206,7 @@ table({
         ("arrow", {"fromX": "x", "fromY": "y", "toX": lambda r: r["x"] + r["u"], "toY": lambda r: r["y"] + r["v"]}), ("point", XY)),
     "indexed-grids/heatmap-records/categorical-heatmap": each(("cell", {"x": "column", "y": "row", "value": "value"})),
     "indexed-grids/raster-grid/continuous-grid-heatmap": each(("block", {k: k for k in ("x1", "x2", "y1", "y2", "value")})),
-    "indexed-grids/tensor-heatmap/correlation-matrix": each(
+    "indexed-grids/heatmap-records/correlation-matrix": each(
         ("cell", {"x": "column", "y": "row", "value": "correlation"}),
         ("label", {"x": "column", "y": "row", "text": lambda r: f"{r['correlation']:g}".replace("-", "\u2212")})),
     "indexed-series/area/faceted-area-series": each(
@@ -284,7 +284,7 @@ RULES["sample-populations/histogram/stacked-frequency-histogram"] = stacked(
     "block", "lo", "component", "count", lambda r, a, b: {"x1": r["lo"], "x2": r["hi"], "y1": a, "y2": b})
 
 
-@rule("indexed-series/area/centered-streamgraph")
+@rule("indexed-series/area/streamgraph")
 def _(rows, context):
     out = []
     for x, members in grouped(rows, "x").items():
@@ -293,24 +293,6 @@ def _(rows, context):
             out.append(fact("sample", series=r["series"], x=x, low=sofar, high=sofar + r["value"]))
             sofar += r["value"]
     return out
-
-
-def gapped(*kinds):
-    """A missing value is a gap: no mark stands at its place."""
-    def make(rows, context):
-        out = []
-        for r in rows:
-            if r["y"] is None:
-                out.append(("count", lambda m, x=r["x"]: m["kind"] in ("vertex", "point", "sample") and close(m["x"], x), 0, f"marks at the missing x {r['x']}"))
-            else:
-                out += [fact(kind, x=r["x"], **({"low": 0, "high": r["y"]} if kind == "sample" else {"y": r["y"]})) for kind in kinds]
-        # Two runs, so no line crosses the gap.
-        return out + [("runs", len({m for m in range(len(rows)) if rows[m]["y"] is not None and (m == 0 or rows[m - 1]["y"] is None)}))]
-    return make
-
-
-RULES["indexed-series/area/gapped-area"] = gapped("sample", "vertex")
-RULES["indexed-series/line/gapped-line"] = gapped("vertex", "point")
 
 
 @rule("indexed-series/difference/difference-area")
@@ -420,11 +402,6 @@ def _(rows, context):
     return [fact("bar", category=r["category"], start=a, end=b, series=r[part]) for r, a, b in shares(rows, "category")]
 
 
-@rule("keyed-measures/bar/pictorial-magnitude-bar")
-def _(rows, context):
-    return [fact("point", x=i + 0.5, y=r["category"]) for r in rows for i in range(r["value"])]
-
-
 @rule("keyed-measures/bullet/target-bullet")
 def _(rows, context):
     return [f for r in rows for f in (fact("bar", category=r["category"], start=0, end=r["capacity"]),
@@ -450,7 +427,6 @@ def interval(name):
         fact("rule", at=name(r), **{"from": r["lower"], "to": r["upper"]}), fact("point", x=r["estimate"], y=name(r)))]
 
 
-RULES["keyed-measures/dot/point-interval-estimate"] = interval(lambda r: r["category"])
 RULES["sample-populations/estimate-interval/forest-effect-interval"] = interval(lambda r: f"Group {r['groupID']}")
 RULES["sample-populations/estimate-interval/point-interval-estimate"] = interval(lambda r: f"Group {r['groupID']}")
 
@@ -461,7 +437,7 @@ def _(rows, context):
                                       fact("tick", axis="x", at=(r["x1"] + r["x2"]) / 2, text=f"{r['group']} {(r['x2'] - r['x1']) * 100:g} %"))]
 
 
-@rule("keyed-measures/polar-area/directional-frequency-rose")
+@rule("sample-populations/directional/directional-frequency-rose")
 def _(rows, context):
     top = max(r["weight"] for r in rows)
     return [fact("shape", relreach=r["weight"] / top, bearing=(r["startDeg"] + r["endDeg"]) / 2) for r in rows]
@@ -474,13 +450,7 @@ def _(rows, context):
                                       fact("label", text=r["category"], bearing=r["sector"] * 360 / len(rows)))]
 
 
-@rule("sample-populations/directional/directional-frequency-rose")
-def _(rows, context):
-    top = max(r["count"] for r in rows)
-    return [fact("shape", relreach=math.sqrt(r["count"] / top), bearing=r["bearing"]) for r in rows]
-
-
-@rule("keyed-measures/seat-layout/prepared-semicircular-seat-map")
+@rule("keyed-measures/seat-layout/semicircular-seat-map")
 def _(rows, context):
     return [fact("shape", cx=r["x"], cy=r["y"], series=r["group"]) for r in rows]
 
@@ -500,7 +470,7 @@ def _(rows, context):
     return [fact("block", cx=r["column"], cy=-r["row"], series=r["state"]) for r in rows]
 
 
-@rule("geography/choropleth/grid-choropleth", "fields/tile-map/tile-grid-map")
+@rule("fields/tile-map/tile-grid-map")
 def _(rows, context):
     return [f for r in rows for f in (fact("block", cx=r["column"], cy=-r["row"], value=r["value"]),
                                       fact("label", x=r["column"], y=-r["row"], text=r["region"]))]
@@ -614,12 +584,12 @@ def bubbles(size, x="x", y="y"):
     return lambda rows, context: [fact("point", x=r[x], y=r[y], relradius=math.sqrt(r[size] / max(q[size] for q in rows))) for r in rows]
 
 
-RULES["sample-populations/scatter/rectangular-binned-bubble"] = bubbles("count")
+RULES["sample-populations/hexbin/rectangular-binned-bubble"] = bubbles("count")
 RULES["multivariate-observations/scatter/proportional-area-bubble"] = bubbles("size")
-RULES["indexed-grids/scatter/ordinal-bubble-matrix"] = bubbles("magnitude", "column", "row")
+RULES["indexed-grids/heatmap-records/ordinal-bubble-matrix"] = bubbles("magnitude", "column", "row")
 
 
-@rule("sample-populations/unit/stacked-observation-dots")
+@rule("sample-populations/dot/stacked-observation-dots")
 def _(rows, context):
     return [fact("point", x=r["bin"], y=r["level"] + 0.5) for r in rows]
 
@@ -785,7 +755,7 @@ def _(rows, context):
                                       fact("tick", axis="y", at=-traces.index(r["trace"]), text=r["trace"]))]
 
 
-@rule("indexed-series/tensor-heatmap/diverging-value-stripes")
+@rule("indexed-grids/heatmap-records/diverging-value-stripes")
 def _(rows, context):
     return [f for i, r in enumerate(rows) for f in (fact("block", x1=i, x2=i + 1, y1=0, y2=1, value=r["anomaly"]), fact("tick", axis="x", at=i + 0.5, text=r["period"]))]
 
@@ -795,7 +765,7 @@ def _(rows, context):
     return [f for i, r in enumerate(rows) for f in (fact("block", x1=days(r["start"]), x2=days(r["end"]), cy=-i), fact("tick", axis="y", at=-i, text=r["label"]))]
 
 
-@rule("indexed-series/timeline/temporal-period-column")
+@rule("indexed-series/bar/temporal-period-column")
 def _(rows, context):
     return [fact("block", x1=days(r["start"]), x2=days(r["end"]), y1=0, y2=r["value"]) for r in rows]
 
@@ -815,20 +785,20 @@ def _(rows, context):
     return [fact("cell", x=str(r["slot"]), y=r["period"], value=r["value"]) for r in rows]
 
 
-@rule("trees/hierarchy-layout/prepared-circle-packing")
+@rule("trees/hierarchy-layout/weighted-packed-containment")
 def _(rows, context):
     parents = {r["parent"] for r in rows}
     return [fact("shape", cx=r["x"], cy=-r["y"], dx=2 * r["r"], dy=2 * r["r"]) for r in rows] + [
         fact("label", text=f"{r['node']} {r['weight']:g}", x=r["x"], y=-r["y"]) for r in rows if r["node"] not in parents]
 
 
-@rule("trees/hierarchy-layout/prepared-icicle")
+@rule("trees/hierarchy-layout/icicle")
 def _(rows, context):
     return [f for r in rows for f in (fact("block", x1=r["x0"], x2=r["x1"], y1=-r["depth"] - 1, y2=-r["depth"]),
                                       fact("label", text=f"{r['node']} {r['weight']:g}", x=(r["x0"] + r["x1"]) / 2, y=-r["depth"] - 0.5))]
 
 
-@rule("trees/hierarchy-layout/prepared-treemap")
+@rule("trees/hierarchy-layout/treemap")
 def _(rows, context):
     parents = {r["parent"] for r in rows}
     return [fact("block", x1=r["x0"], x2=r["x1"], y1=-r["y1"], y2=-r["y0"]) for r in rows] + [
@@ -858,13 +828,13 @@ def _(rows, context):
     return [fact("shape", path=[at[r["source"]], at[r["target"]]]) for r in rows] + [f for name, (x, y) in at.items() for f in node(name, x, y)]
 
 
-@rule("graphs/network/prepared-directed-network")
+@rule("graphs/network/directed-network")
 def _(rows, context):
     return [f for r in rows for f in (fact("arrow", fromX=r["x1"], fromY=r["y1"], toX=r["x2"], toY=r["y2"]),
                                       *node(r["source"], r["x1"], r["y1"]), *node(r["target"], r["x2"], r["y2"]))]
 
 
-@rule("fields/planar-path/planar-route-paths", "graphs/schematic-route/positioned-routes")
+@rule("fields/planar-path/planar-route-paths")
 def _(rows, context):
     return [fact("shape", series=name, path=[(r["x"], r["y"]) for r in sorted(members, key=lambda r: r["sequence"])])
             for name, members in grouped(rows, "route").items()]
@@ -1023,9 +993,7 @@ ITEMS = {
         ("A, 1", "fraction 0.5, 2 equal observations"), ("A, 3", "fraction 0.75"), ("A, 5", "fraction 1"),
         ("B, 2", "fraction 0.333333"), ("B, 4", "fraction 0.666667"), ("B, 6", "fraction 1")],
     "sample-populations/histogram/sample-frequency-histogram": [("0 to 10", "count 2"), ("10 to 20", "count 3"), ("20 to 30", "count 5"), ("30 to 40", "count 1")],
-    "sample-populations/unit/stacked-observation-dots": [("2", "2 observations"), ("3", "1 observation"), ("4", "1 observation")],
-    "indexed-series/area/gapped-area": [("Row 1", "x 0, y 2"), ("Row 2", "x 1, y 4"), ("Row 4", "x 3, y 3"), ("Row 5", "x 4, y 5")],
-    "indexed-series/line/gapped-line": [("Row 1", "x 0, y 2"), ("Row 2", "x 1, y 3"), ("Row 4", "x 3, y 4"), ("Row 5", "x 4, y 7")],
+    "sample-populations/dot/stacked-observation-dots": [("2", "2 observations"), ("3", "1 observation"), ("4", "1 observation")],
     "indexed-series/rank-frames/ranked-bar-sequence": [("Birch", "rank 1, value 9"), ("Cedar", "rank 2, value 5"), ("Pine", "rank 3, value 4")],
     "trees/tree/cluster-dendrogram": [("A", "child of root, 2 children"), ("B", "child of root, leaf"), ("a", "child of A, leaf"),
                                       ("b", "child of A, leaf"), ("root", "root, 2 children")],
@@ -1035,15 +1003,15 @@ ITEMS = {
 }
 # Fields whose content is spoken in other words, or that only place a mark on the page. The table still has every one of them.
 UNSPOKEN = {
-    "graphs/network/prepared-directed-network": {"x1", "x2", "y1", "y2"},
+    "graphs/network/directed-network": {"x1", "x2", "y1", "y2"},
     "keyed-measures/polar-area/radial-rose-area": {"sector"},
     "multivariate-observations/parallel-coordinates/parallel-coordinate-profile": {"axis"},
     "multivariate-observations/radar/radar-profile": {"axis"},
-    "trees/hierarchy-layout/prepared-circle-packing": {"parent", "x", "y", "r"},
-    "trees/hierarchy-layout/prepared-icicle": {"parent", "x0", "x1"},
+    "trees/hierarchy-layout/weighted-packed-containment": {"parent", "x", "y", "r"},
+    "trees/hierarchy-layout/icicle": {"parent", "x0", "x1"},
     # The parent is spoken as "in", for the root there is none.
     "trees/hierarchy-layout/radial-hierarchy": {"parent"},
-    "trees/hierarchy-layout/prepared-treemap": {"parent", "x0", "x1", "y0", "y1"},
+    "trees/hierarchy-layout/treemap": {"parent", "x0", "x1", "y0", "y1"},
 }
 
 

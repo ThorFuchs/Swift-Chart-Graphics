@@ -1,6 +1,6 @@
 {
-  "selector": "keyed-measures/seat-layout/prepared-semicircular-seat-map",
-  "batch": "CG06",
+  "selector": "indexed-grids/heatmap-records/ordinal-bubble-matrix",
+  "batch": "CG05",
   "origin": "Swift-Diagram-Engine",
   "state": "qualified",
   "checks": {
@@ -19,22 +19,21 @@
     "rendering/midnight": true,
     "renderingIOS/midnight": true,
     "export/midnight": true,
-    "style/midnight": true,
-    "rendering/keys": true
+    "style/midnight": true
   },
   "problems": {},
-  "input": "8d63c2100ecc61da9ab3e2f786f131ec5dfc719630f7ef116cd233bff0b3f559",
-  "plan": "68dfa95403a4bdf80a4cb769eb9414c945f311ec226881b68a7bd9c024f94676",
+  "input": "fedc6af8a90c8ee8d8927824d56e8a25f16e69b16e3fc612cc30dcf9c3b63cec",
+  "plan": "83ef025675c1b0bf5de72d7cf309247a075d53c922945ca2e22191797a5178d0",
   "contexts": {
     "standard": {
       "baseline": {
         "file": "standard.png",
-        "sha256": "cb897a531730405e093253f3ad130c660f9e4875c24a658eba182e61b8169db0"
+        "sha256": "64d28d9d26cf5f8eb44419f639726e768d6e13197aaf20d4ceaae4dd08e0bd5a"
       },
-      "png": "6e8ee49bc422f4adbdd3c4de104845b56c03842c858716478783aaa13ee0c6f9",
-      "pdf": "52d6f63bf3b3a782fd69e876a3c1ba96c0208892e316da4fbd0e9ce8e6a9d8f5",
-      "renderKey": "78aee6ed927c090764000a213c0da6fcf8218e8a34581a2975dc28a126da0e01",
-      "axisDeviationPoints": 0.0,
+      "png": "64d28d9d26cf5f8eb44419f639726e768d6e13197aaf20d4ceaae4dd08e0bd5a",
+      "pdf": "5959728afc4ce06231b18dd397b039de1657fb8c05b728f68c3ce41e30709543",
+      "renderKey": "d47613f01decc9f412bb19855bb6e9c8f632fa67f4ba1bc59e8289a6219770d5",
+      "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
       ],
@@ -42,22 +41,22 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30092
+          "programBytes": 30047
         }
       ],
       "rasters": [],
-      "words": 20,
-      "pdfBytes": 31091
+      "words": 12,
+      "pdfBytes": 30717
     },
     "editorial": {
       "baseline": {
         "file": "editorial.png",
-        "sha256": "cb897a531730405e093253f3ad130c660f9e4875c24a658eba182e61b8169db0"
+        "sha256": "64d28d9d26cf5f8eb44419f639726e768d6e13197aaf20d4ceaae4dd08e0bd5a"
       },
-      "png": "6e8ee49bc422f4adbdd3c4de104845b56c03842c858716478783aaa13ee0c6f9",
-      "pdf": "46a45bf37c05c0cdceb8c610addcff8e0f5990e12bd5c5a0eb866c01a040fc07",
-      "renderKey": "8948c9ea5adfb1de3b822fb8b0f9c0a0e5b774b930346adba7eef369d9444591",
-      "axisDeviationPoints": 0.0,
+      "png": "64d28d9d26cf5f8eb44419f639726e768d6e13197aaf20d4ceaae4dd08e0bd5a",
+      "pdf": "1809e7295b5a446064b91256f9117166ca409b8cb4718724051ee83f8a402f45",
+      "renderKey": "51d3b38b40029559a9f0aef1c516b810a4d8e33d91731296e9b95f3456293940",
+      "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
       ],
@@ -65,22 +64,22 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30092
+          "programBytes": 30047
         }
       ],
       "rasters": [],
-      "words": 20,
-      "pdfBytes": 31091
+      "words": 12,
+      "pdfBytes": 30717
     },
     "midnight": {
       "baseline": {
         "file": "midnight.png",
-        "sha256": "8976476f0fc0afcecec889b2d41a925d95778c1471677c2d7f93e3155474b8b5"
+        "sha256": "2ef8d8cea0e58c2e078110b9497338a535995e669e6be9db61fe74a428e1ea78"
       },
-      "png": "2ac5186e3ba1583ee636443bfc0ac0a2e062a57fbf9edc92f062170cff18124b",
-      "pdf": "fcf42bd5e40354d669c733d0c4ab7b3f2978a9cb927b3e0273fa321cd1917c6c",
-      "renderKey": "1a81c942bb727e6e26de47445402099d02928d79ab6090ad0226884e694ff783",
-      "axisDeviationPoints": 0.0,
+      "png": "2ef8d8cea0e58c2e078110b9497338a535995e669e6be9db61fe74a428e1ea78",
+      "pdf": "67922efdef0600a12c8677a67ca40adf9d4ed1fa7bd58f0bb462e6b3dceb30a3",
+      "renderKey": "3191fe927bf42771f8eadbdbb85e09baf752c31f8fbc85fe3c2f63b328e0d2b7",
+      "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
       ],
@@ -88,18 +87,15 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30092
+          "programBytes": 30047
         }
       ],
       "rasters": [],
-      "words": 20,
-      "pdfBytes": 31092
+      "words": 12,
+      "pdfBytes": 30722
     }
   },
-  "keys": {
-    "file": "keys.png",
-    "sha256": "40b4da957e84241fa1f4ba2be98466addcd2f14a4813264c8689a08d131ebaa8"
-  },
+  "keys": null,
   "review": {
     "by": "Claude, from the pictures at 480 × 270 px",
     "kind": "model",
@@ -107,37 +103,34 @@
     "human": null
   },
   "accessibility": {
-    "items": 6,
-    "tableRows": 6,
+    "items": 3,
+    "tableRows": 3,
     "audioGraph": false
   },
   "contract": {
     "rejectedChanges": {
-      "context layout missing": "schema",
-      "context ordering missing": "schema",
+      "column as number": "schema",
+      "column empty": "schema",
+      "column missing": "schema",
       "context unit missing": "schema",
       "extra field": "schema",
       "extra parameter": "schema",
       "first row repeated": "duplicate",
-      "group as number": "schema",
-      "group empty": "schema",
-      "group missing": "schema",
+      "magnitude as text": "schema",
+      "magnitude missing": "schema",
+      "magnitude negative": "schema",
       "no rows": "schema",
-      "seat as number": "schema",
-      "seat empty": "schema",
-      "seat missing": "schema",
-      "x 1e308": "geometry",
-      "x as text": "schema",
-      "x missing": "schema",
-      "x one million": "geometry",
-      "y 1e308": "geometry",
-      "y as text": "schema",
-      "y missing": "schema",
-      "y negative": "geometry",
-      "y one million": "geometry"
+      "row as number": "schema",
+      "row empty": "schema",
+      "row missing": "schema"
     }
   },
-  "diagnostics": [],
+  "diagnostics": [
+    {
+      "kind": "missing",
+      "message": "no value supplied, position left empty: Y · B"
+    }
+  ],
   "limits": [
     "No audio graph, because the vertical axis is not one measured quantity."
   ],

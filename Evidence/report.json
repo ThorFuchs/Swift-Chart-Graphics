@@ -177,7 +177,7 @@
       "failed": []
     },
     {
-      "selector": "keyed-measures/polar-area/directional-frequency-rose",
+      "selector": "sample-populations/directional/directional-frequency-rose",
       "state": "qualified",
       "failed": []
     },
@@ -187,7 +187,7 @@
       "failed": []
     },
     {
-      "selector": "keyed-measures/seat-layout/prepared-semicircular-seat-map",
+      "selector": "keyed-measures/seat-layout/semicircular-seat-map",
       "state": "qualified",
       "failed": []
     },
@@ -322,12 +322,12 @@
       "failed": []
     },
     {
-      "selector": "sample-populations/scatter/rectangular-binned-bubble",
+      "selector": "sample-populations/hexbin/rectangular-binned-bubble",
       "state": "qualified",
       "failed": []
     },
     {
-      "selector": "sample-populations/unit/stacked-observation-dots",
+      "selector": "sample-populations/dot/stacked-observation-dots",
       "state": "qualified",
       "failed": []
     },
@@ -402,7 +402,7 @@
       "failed": []
     },
     {
-      "selector": "indexed-series/area/centered-streamgraph",
+      "selector": "indexed-series/area/streamgraph",
       "state": "qualified",
       "failed": []
     },
@@ -587,7 +587,7 @@
       "failed": []
     },
     {
-      "selector": "indexed-series/tensor-heatmap/diverging-value-stripes",
+      "selector": "indexed-grids/heatmap-records/diverging-value-stripes",
       "state": "qualified",
       "failed": []
     },
@@ -607,7 +607,7 @@
       "failed": []
     },
     {
-      "selector": "indexed-series/timeline/temporal-period-column",
+      "selector": "indexed-series/bar/temporal-period-column",
       "state": "qualified",
       "failed": []
     },
@@ -637,7 +637,7 @@
       "failed": []
     },
     {
-      "selector": "indexed-grids/scatter/ordinal-bubble-matrix",
+      "selector": "indexed-grids/heatmap-records/ordinal-bubble-matrix",
       "state": "qualified",
       "failed": []
     },
@@ -647,22 +647,22 @@
       "failed": []
     },
     {
-      "selector": "indexed-grids/tensor-heatmap/correlation-matrix",
+      "selector": "indexed-grids/heatmap-records/correlation-matrix",
       "state": "qualified",
       "failed": []
     },
     {
-      "selector": "trees/hierarchy-layout/prepared-circle-packing",
+      "selector": "trees/hierarchy-layout/weighted-packed-containment",
       "state": "qualified",
       "failed": []
     },
     {
-      "selector": "trees/hierarchy-layout/prepared-icicle",
+      "selector": "trees/hierarchy-layout/icicle",
       "state": "qualified",
       "failed": []
     },
     {
-      "selector": "trees/hierarchy-layout/prepared-treemap",
+      "selector": "trees/hierarchy-layout/treemap",
       "state": "qualified",
       "failed": []
     },
@@ -682,7 +682,7 @@
       "failed": []
     },
     {
-      "selector": "graphs/network/prepared-directed-network",
+      "selector": "graphs/network/directed-network",
       "state": "qualified",
       "failed": []
     },

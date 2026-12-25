@@ -16,7 +16,7 @@ One `ChartPlan` type carries all profiles. It holds panels with explicit axes an
 
 ## Input and ownership
 
-1. Select the complete model/family/profile key. Reject unqualified names. In particular, point-interval-estimate and directional-frequency-rose each occur in two model contexts.
+1. Select the complete model/family/profile key. Reject unqualified names. A key from before a type was renamed or merged leads to the type of today, as the catalogue says.
 2. Check data, context and parameters against the [contract](../Contracts/README.md), then enforce semantic constraints. `CatalogueInput` derives the rows of six planners whose shape differs from the contract. Report the offending field and row, with the original identity. Do not repair missing observations, interpolate gaps or recompute prepared estimates implicitly. Samples and already summarized inputs carry different obligations.
 3. Produce an immutable plan with data identity, declared ordering, quantitative domains and units. Resolve topology and coordinate conventions before styling. Keep ordering stable for ties and time zone or calendar explicit for civil data.
 4. Bind style by role. Map semantic coordinates to Charts marks. Additional overlays use the measured plot frame with one forward and reverse transform. Clip deliberately. Label collision, selection and accessible navigation need the same transform.

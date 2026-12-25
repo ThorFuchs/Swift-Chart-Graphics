@@ -1,14 +1,14 @@
 # Decisions
 
-This page fixes what the schemas leave open. It began with 33 profiles that had no upstream specimen, called local drafts here. Their contracts are in Swift-Diagram-Catalog today, and the table uses the field names of the [earlier format](README.md#two-input-formats). The renderer enforces every rule below and reports the row that breaks it.
+This page fixes what the schemas leave open. It began with 33 profiles that had no upstream specimen, called local drafts here. Two of them have since been merged into others. Their contracts are in Swift-Diagram-Catalog today, and the table uses the field names of the [earlier format](README.md#two-input-formats). The renderer enforces every rule below and reports the row that breaks it.
 
-General rules for all 33: order in the input is order on the page. A supplied value is never changed, a missing value is never drawn as zero, and an interval, density or position is never computed from other rows unless the table says so.
+General rules for all of them: order in the input is order on the page. A supplied value is never changed, a missing value is never drawn as zero, and an interval, density or position is never computed from other rows unless the table says so.
 
 | Profile | Fixed by this package |
 | --- | --- |
 | `keyed-measures/bar/faceted-category-column` | One value axis and one category order for all panels. A category that a panel lacks keeps its empty place and is reported. |
-| `keyed-measures/bar/pictorial-magnitude-bar` | One full symbol per unit. `symbol` is circle, square, triangle or diamond. At most 2000 symbols. |
-| `keyed-measures/polar-area/directional-frequency-rose` | `encoding` is `radius` or `area`. Bins have equal widths, run clockwise from north and may cover part of the circle. The uncovered part is reported. |
+| `keyed-measures/unit/isotype-unit` | `perSymbol` says how much one symbol stands for; every value is a whole number of symbols. `symbol` is circle, square, triangle or diamond. At most 2000 symbols. |
+| `sample-populations/directional/directional-frequency-rose` | `encoding` is `radius` or `area`. Bins have equal widths, run clockwise from north and may cover part of the circle. The uncovered part is reported. |
 | `sample-populations/box/prepared-boxplot` | The five numbers are drawn as supplied. The whisker policy is shown as a note and is not checked against data. |
 | `sample-populations/density/violin-density` | One common density scale for all groups. The width of the widest density is 84 % of its lane. |
 | `sample-populations/estimate-interval/forest-effect-interval` | The no-effect reference is a dashed line. Level and interval type are shown as a note. |
@@ -36,7 +36,6 @@ General rules for all 33: order in the input is order on the page. A supplied va
 | `indexed-grids/matrix-of-views/matrix-of-views` | The child view is a sparkline. All children share one value scale. A missing cell stays empty and is reported. |
 | `indexed-grids/seat-grid/seat-grid` | Positions without a seat are aisles. |
 | `graphs/network/positioned-network` | Links have no direction. Self loops are rejected. Nodes without links are drawn. |
-| `graphs/schematic-route/positioned-routes` | Stations are drawn at every position, transfer points where routes share one. |
 | `fields/planar-path/planar-route-paths` | A position is a vertex of the path, not a station. One unit has the same length on both axes. |
 | `fields/tile-map/tile-grid-map` | Tiles have equal size. Neither position nor size says anything about area on the ground. |
 
@@ -56,5 +55,7 @@ Upstream constraints apply unchanged. Where they allow several readings, this pa
 - Bearings run clockwise from north. Another convention is rejected.
 - Areas of circles and polar sectors are proportional to the value, with a common maximum per chart.
 - A logarithmic colour scale needs positive values. `barycentric` splits each grid cell into two triangles and samples it in small steps.
-- `geography/choropleth/grid-choropleth` and `fields/tile-map/tile-grid-map` have one optional context field that upstream lacks: `regions` lists every region the map must show. Then a region that is missing or not declared is an error. Without the list a missing region cannot be noticed.
+- `fields/tile-map/tile-grid-map` has one optional context field that upstream lacks: `regions` lists every region the map must show. Then a region that is missing or not declared is an error. Without the list a missing region cannot be noticed.
+- Where a contract asks only for amounts and relations, `CatalogueLayout.swift` finds the positions. The same rows always give the same layout. A treemap is squarified for the declared width and height. Packed circles have areas in proportion to their values and never overlap; the space between them has no meaning. A dendrogram aligns its leaves in the order of the rows. A directed network stands in columns from left to right, and only arrows that close a circle run back. Seats and waffle cells are shared out by the largest remainder.
+- `fields/planar-path/planar-route-paths` with `showStops` draws a station at every position, and a transfer point where routes share one.
 - Image assets are plain identifiers that the host resolves. Paths and URLs are rejected. A request in the format of the catalogue lists its pictures in the context; then the name is only a key.

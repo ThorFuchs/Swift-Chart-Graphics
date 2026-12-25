@@ -35,12 +35,15 @@ public struct ChartContract: Sendable {
                           parameters: try contract.example.parameters.map { try JSONValue($0) } ?? [:])
     }
 
-    /// The contracts of the profiles in this package. The catalogue describes more types.
-    private static let bundled = Result { () throws -> [String: ChartContract] in
-        let catalogue: DiagramCatalogue
-        do { catalogue = try DiagramCatalogue.bundled() } catch {
+    private static let source = Result { () throws -> DiagramCatalogue in
+        do { return try DiagramCatalogue.bundled() } catch {
             throw ChartIssue(.missingCatalog, "the diagram catalogue cannot be read: \(error)")
         }
+    }
+
+    /// The contracts of the profiles in this package. The catalogue describes more types.
+    private static let bundled = Result { () throws -> [String: ChartContract] in
+        let catalogue = try source.get()
         var contracts: [String: ChartContract] = [:]
         for profile in try ChartProfile.catalog() {
             guard let type = DiagramType(profile.id), let contract = catalogue.contracts[type] else {
@@ -53,8 +56,15 @@ public struct ChartContract: Sendable {
 
     public static func all() throws -> [String: ChartContract] { try bundled.get() }
 
+    /// Where a key of an earlier version of the catalogue leads, and what else changes in the input. Nil for any other key.
+    public static func forward(from selector: String) throws -> (selector: String, change: String?)? {
+        guard let forward = try DiagramType(selector).flatMap({ try source.get().forwards[$0] }) else { return nil }
+        return (forward.to.description, forward.change)
+    }
+
+    /// Also takes the keys of earlier versions of the catalogue.
     public static func contract(for selector: String) throws -> ChartContract {
-        guard let contract = try bundled.get()[selector] else {
+        guard let contract = try bundled.get()[forward(from: selector)?.selector ?? selector] else {
             throw ChartIssue(.unknownSelector, "'\(selector)' is not a qualified selector of this package")
         }
         return contract
@@ -158,6 +168,7 @@ public struct ChartRequest: Hashable, Sendable, Codable {
     /// The request that the gallery, the reviewed pictures and the evidence of this package draw. It stays the same when the
     /// catalogue changes an example. ``ChartContract/example`` is the one of the contract.
     public static func example(_ selector: String) throws -> ChartRequest {
+        let selector = try ChartContract.forward(from: selector)?.selector ?? selector
         guard let example = try examples.get()[selector] else {
             throw ChartIssue(.unknownSelector, "'\(selector)' is not a qualified selector of this package")
         }

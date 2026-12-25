@@ -1,6 +1,6 @@
 {
-  "selector": "keyed-measures/dot/point-interval-estimate",
-  "batch": "CG04",
+  "selector": "indexed-grids/heatmap-records/diverging-value-stripes",
+  "batch": "CG05",
   "origin": "Swift-Diagram-Engine",
   "state": "qualified",
   "checks": {
@@ -22,17 +22,17 @@
     "style/midnight": true
   },
   "problems": {},
-  "input": "efa8b6829b26170cf525d6153530247a165f659ee1a65919812978394061a8b3",
-  "plan": "d577c84a0234a023a2471775706f58bfa2d6adeb3a2f06b65e6fa1649bc9c6dd",
+  "input": "178da90013f0fe19031b786de924892d1ccba3020efb50ebd72b317764ab487d",
+  "plan": "9aac57a8b9d77930754ebb8a2ba566517e9de8f2d1184dc7fe29c0a1efdf327b",
   "contexts": {
     "standard": {
       "baseline": {
         "file": "standard.png",
-        "sha256": "e7b4bc220de084f460f30a21a58f97d8e4536fe4c71c67343a61f0d68550c3bf"
+        "sha256": "e51bfb182218bda1e7fe77c6660ec291b8ff5d209628ed11d91f46072ccb1858"
       },
-      "png": "e7b4bc220de084f460f30a21a58f97d8e4536fe4c71c67343a61f0d68550c3bf",
-      "pdf": "71f4a39398e612a2a6d9230c92f43c10f0003563b2cb49ce8cdab2e14faeeab9",
-      "renderKey": "0fbeefc8fa76c32b985c86592e2e96aa1f67d6ae27354b1ded70b45933644dbf",
+      "png": "e51bfb182218bda1e7fe77c6660ec291b8ff5d209628ed11d91f46072ccb1858",
+      "pdf": "1d8668fcf4f413b238835de87725f90e972eb5778078e8c6b8023d64d746b624",
+      "renderKey": "154c55270d75d3f4967d9a4a88e952198da47bb3e1f4668f32d26fceb6eba7a1",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -41,21 +41,26 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30158
+          "programBytes": 30118
+        },
+        {
+          "embedded": true,
+          "name": "AAAAAC+SourceSans3-Regular",
+          "programBytes": 29576
         }
       ],
       "rasters": [],
-      "words": 13,
-      "pdfBytes": 30249
+      "words": 10,
+      "pdfBytes": 61117
     },
     "editorial": {
       "baseline": {
         "file": "editorial.png",
-        "sha256": "e7b4bc220de084f460f30a21a58f97d8e4536fe4c71c67343a61f0d68550c3bf"
+        "sha256": "e51bfb182218bda1e7fe77c6660ec291b8ff5d209628ed11d91f46072ccb1858"
       },
-      "png": "e7b4bc220de084f460f30a21a58f97d8e4536fe4c71c67343a61f0d68550c3bf",
-      "pdf": "32f3a781cef76628bc8f3e651356af602f82c927ab340318bbf5e818ed1a806b",
-      "renderKey": "d9f43ce3e5662607ae9b97ce39fc764f034e8f7162798a359af610af7a7141c9",
+      "png": "e51bfb182218bda1e7fe77c6660ec291b8ff5d209628ed11d91f46072ccb1858",
+      "pdf": "c92541a28f3cce6aa9201131a8d896fdd4126524e801130adb481c2f9ba9a7ea",
+      "renderKey": "d499300455b89c976b0e2c28397cd14f22b8610f539b76df7d7efd99f16c99f1",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -64,21 +69,26 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30158
+          "programBytes": 30118
+        },
+        {
+          "embedded": true,
+          "name": "AAAAAC+SourceSans3-Regular",
+          "programBytes": 29576
         }
       ],
       "rasters": [],
-      "words": 13,
-      "pdfBytes": 30249
+      "words": 10,
+      "pdfBytes": 61117
     },
     "midnight": {
       "baseline": {
         "file": "midnight.png",
-        "sha256": "6f22b9731007691c60ec3def1d7228e07b7ff06fcb05473e3385dac7dbada802"
+        "sha256": "73399d60dc1deac19d7c5d9b756a7436f7a8d9bfac219b56fef0eed8660dadba"
       },
-      "png": "6f22b9731007691c60ec3def1d7228e07b7ff06fcb05473e3385dac7dbada802",
-      "pdf": "d513b2d3f8222c32c7e6e102a613df9b8dadf85862332ff360f633187f622bd1",
-      "renderKey": "5c2dca467a1eeafcc4dd2ec923dcc12ad70ba315e59889509357b9703a017dcb",
+      "png": "73399d60dc1deac19d7c5d9b756a7436f7a8d9bfac219b56fef0eed8660dadba",
+      "pdf": "417868027d352c29c2e223762c8379194fe29808952b748d76adf9e0394990f9",
+      "renderKey": "3bc99a638312a318c25206cb57e1ac2ae99640156e5808c4802a9e03dbe72ebd",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -87,12 +97,17 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30158
+          "programBytes": 30118
+        },
+        {
+          "embedded": true,
+          "name": "AAAAAC+SourceSans3-Regular",
+          "programBytes": 29576
         }
       ],
       "rasters": [],
-      "words": 13,
-      "pdfBytes": 30251
+      "words": 10,
+      "pdfBytes": 61120
     }
   },
   "keys": null,
@@ -109,29 +124,17 @@
   },
   "contract": {
     "rejectedChanges": {
-      "category as number": "schema",
-      "category empty": "schema",
-      "category missing": "schema",
-      "context intervalMeaning missing": "schema",
+      "anomaly as text": "schema",
+      "anomaly missing": "schema",
+      "context reference missing": "schema",
       "context unit missing": "schema",
-      "estimate 1e308": "range",
-      "estimate as text": "schema",
-      "estimate missing": "schema",
-      "estimate negative": "range",
-      "estimate one million": "range",
-      "estimate zero": "range",
       "extra field": "schema",
       "extra parameter": "schema",
       "first row repeated": "duplicate",
-      "lower 1e308": "range",
-      "lower as text": "schema",
-      "lower missing": "schema",
-      "lower one million": "range",
       "no rows": "schema",
-      "upper as text": "schema",
-      "upper missing": "schema",
-      "upper negative": "range",
-      "upper zero": "range"
+      "period as number": "schema",
+      "period empty": "schema",
+      "period missing": "schema"
     }
   },
   "diagnostics": [],

@@ -14,7 +14,6 @@ private func issue(_ selector: String, _ context: [String: JSONValue] = [:], dat
 @Test func contradictingStatementsAreRejected() throws {
     let wrong: [(String, String, String)] = [
         ("sample-populations/histogram/empirical-cdf", "weightPolicy", "weighted by population"),
-        ("sample-populations/directional/directional-frequency-rose", "bearingConvention", "north clockwise radians"),
         ("keyed-measures/composition/radial-part-to-whole", "order", "value descending"),
         ("keyed-measures/unit-subset/count-proportion-unit-strip", "placement", "random jitter"),
         ("indexed-series/directional/directional-line-profile", "bearingConvention", "north clockwise radians"),
@@ -25,7 +24,6 @@ private func issue(_ selector: String, _ context: [String: JSONValue] = [:], dat
         ("fields/field-raster/categorical-field-raster", "classification", "majority filter"),
         ("fields/field-raster/sampled-field-raster", "sampling", "scattered stations"),
         ("fields/planar-path/planar-route-paths", "frame", "WGS84"),
-        ("graphs/schematic-route/positioned-routes", "frame", "WGS84"),
         ("graphs/network/arc-network", "layout", "force directed"),
         ("trees/tree/cluster-dendrogram", "layout", "radial"),
     ]

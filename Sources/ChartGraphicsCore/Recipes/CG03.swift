@@ -160,6 +160,7 @@ extension Planner {
     }
 
     static func curve(_ input: Input, x: String, y: String, xTitle: String, yTitle: String, filled: Bool) throws -> ChartPlan {
+        if input.rows.contains(where: { $0.optional(y) == nil }) { return try gapped(input, filled: filled) }
         var b = Builder(input, .series)
         let data = try points(input.rows, x, y)
         let stepped = input.choice("curve") == "step"

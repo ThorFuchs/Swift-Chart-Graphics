@@ -22,12 +22,23 @@ enum ExampleRun {
         return try ChartAppearance(theme: ChartTheme(profile: .rounded, context: context).styled(style))
     }
 
+    /// The colours of the profile with a gradient and patterns.
+    private static func filledStyle(_ context: ChartTheme.Context) throws -> ChartAppearance {
+        let theme = try ChartTheme(profile: .rounded, context: context)
+        let first = try theme.categorical(count: 1)[0], light = ChartRGB(red: (1 + first.red) / 2, green: (1 + first.green) / 2, blue: (1 + first.blue) / 2)
+        var style = ChartStyle()
+        style.fills = [.gradient(angle: 90, stops: [.init(offset: 0, color: light), .init(offset: 1, color: first)])]
+            + ["stripes.diagonal", "dots.fine", "grids.crosses", "checks.diamonds", "curves.wave", "masonry.brick", "tessellation.hexagon"].map { .pattern($0) }
+        return try ChartAppearance(theme: theme.styled(style))
+    }
+
     static func render(to root: URL) throws {
         var lines: [String] = [], failed = 0
         let profiles = try ChartProfile.catalog()
         let looks = try [
             ("standard", GalleryStyles.appearance(.standard, profile: .rounded)), ("midnight", GalleryStyles.appearance(.midnight, profile: .rounded)),
             ("own-light", ownStyle(.standard)), ("own-dark", ownStyle(.midnight)),
+            ("filled-light", filledStyle(.standard)), ("filled-dark", filledStyle(.midnight)),
         ]
         for profile in profiles {
             let folder = root.appending(path: profile.id, directoryHint: .isDirectory)

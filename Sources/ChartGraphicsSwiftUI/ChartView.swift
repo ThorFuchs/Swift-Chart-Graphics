@@ -213,7 +213,7 @@ struct LegendSwatch: View {
         switch entry.swatch {
         case .fill:
             // A key needs a wider swatch, or it would hide the colour.
-            RoundedRectangle(cornerRadius: scene.marks?.corner(14, 14, tiled: true) ?? 0).fill(color).frame(width: keys && entry.key != nil ? 26 : 14, height: 14).overlay {
+            RoundedRectangle(cornerRadius: scene.marks?.corner(14, 14, tiled: true) ?? 0).fill(scene.swatch(entry.paint)).frame(width: keys && entry.key != nil ? 26 : 14, height: 14).overlay {
                 if keys, let key = entry.key { scene.appearance.text(key, .legendLabel, scene.color(.label)).background(scene.color(.background).opacity(0.8)) }
             }
         case .line(let stroke):

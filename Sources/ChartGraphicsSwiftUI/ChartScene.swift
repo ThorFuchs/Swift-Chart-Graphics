@@ -6,6 +6,7 @@ import CryptoKit
 import DesignTokensCore
 import Foundation
 import SwiftUI
+import enum Paint.TilePrimitive
 
 public struct ChartOptions: Hashable, Sendable, Codable {
     /// Letters or signs inside filled marks. `nil` follows "Differentiate Without Color".
@@ -70,6 +71,8 @@ public struct ChartScene {
     /// The colours as text on the background.
     private let names: [ColorRole: SwiftUI.Color]
     private let lifted: [ColorRole: SwiftUI.Color]
+    /// Gradients and patterns of a host.
+    private let fills: [ColorRole: ResolvedFill]
 
     /// Images come from the host under their identifier. Nothing is loaded from a path or the network.
     public init(plan: ChartPlan, appearance: ChartAppearance, options: ChartOptions = .init(), assets: [String: CGImage] = [:]) throws {
@@ -88,6 +91,9 @@ public struct ChartScene {
         var lifted: [ColorRole: SwiftUI.Color] = [:]
         for role in palette.keys { lifted[role] = try appearance.theme.gradientStart(role).map { SwiftUI.Color(chartRGB: $0) } }
         self.lifted = lifted
+        var fills: [ColorRole: ResolvedFill] = [:]
+        for role in palette.keys { fills[role] = try appearance.theme.fill(role) }
+        self.fills = fills
     }
 
     func color(_ role: ColorRole) -> SwiftUI.Color {
@@ -105,8 +111,23 @@ public struct ChartScene {
     }
     /// The fill of a mark, a shape or an area.
     func fill(_ paint: Paint) -> AnyShapeStyle {
+        switch fills[paint.role] {
+        case .gradient(let stops, let start, let end)?:
+            let colors = stops.map { Gradient.Stop(color: SwiftUI.Color(chartRGB: $0.color).opacity(paint.opacity), location: $0.offset) }
+            return AnyShapeStyle(LinearGradient(stops: colors, startPoint: UnitPoint(x: start.x, y: start.y), endPoint: UnitPoint(x: end.x, y: end.y)))
+        case .tile(let tile)?:
+            return AnyShapeStyle(ImagePaint(image: tile.image(opacity: paint.opacity)))
+        case nil: break
+        }
         guard let top = lifted[paint.role] else { return AnyShapeStyle(color(paint)) }
         return AnyShapeStyle(LinearGradient(colors: [top.opacity(paint.opacity), color(paint)], startPoint: .top, endPoint: .bottom))
+    }
+    /// The swatch of a legend shows a gradient or a pattern of the host, otherwise the colour alone.
+    func swatch(_ paint: Paint) -> AnyShapeStyle { fills[paint.role] == nil ? AnyShapeStyle(color(paint)) : fill(paint) }
+    /// The plate under a text on a pattern, in the colour of the category.
+    func plate(_ paint: Paint) -> SwiftUI.Color? {
+        guard case .contrast(let fill) = paint.role, case .tile? = fills[fill] else { return nil }
+        return color(fill)
     }
     /// Corners and gaps in points, or `nil` for a plain style.
     var marks: MarkShape? { MarkShape(appearance.theme.shape) }
@@ -135,7 +156,7 @@ public struct ChartScene {
             try plan.debugJSON(pretty: false), String(decoding: try encoder.encode(options), as: UTF8.self),
             "\(Double(size.width))x\(Double(size.height))", output, appearance.theme.profile.rawValue, appearance.theme.context.rawValue,
             ChartTheme.styleRevision, appearance.theme.scaleIdentity, Self.rendererVersion,
-        ] + palette + shape + faces + images
+        ] + palette + shape + appearance.theme.fillIdentity + faces + images
         return Self.hex(Data(parts.joined(separator: "\u{1F}").utf8))
     }
 
@@ -144,5 +165,42 @@ public struct ChartScene {
 
     private static func hex(_ data: Data) -> String {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+}
+
+extension ChartTile {
+    /// One tile as a drawing, not as pixels. Shapes that cross an edge go on at the opposite one.
+    func image(opacity: Double) -> Image {
+        Image(size: CGSize(width: width, height: height), opaque: opacity == 1, colorMode: .nonLinear) { context in
+            context.opacity = opacity
+            // One layer, or shapes that lie over each other would show through.
+            context.drawLayer { layer in
+                layer.fill(Path(CGRect(x: 0, y: 0, width: width, height: height)), with: .color(SwiftUI.Color(chartRGB: background)))
+                for shape in shapes {
+                    for x in -1...1 {
+                        for y in -1...1 {
+                            layer.fill(shape.outline.path(width, height, x, y), with: .color(SwiftUI.Color(chartRGB: shape.color)), style: FillStyle(eoFill: true))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+extension TilePrimitive {
+    fileprivate func path(_ width: Double, _ height: Double, _ column: Int, _ row: Int) -> Path {
+        func point(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: (x + Double(column)) * width, y: (y + Double(row)) * height) }
+        switch self {
+        case .rectangle(let x, let y, let w, let h):
+            return Path(CGRect(origin: point(x, y), size: CGSize(width: w * width, height: h * height)))
+        case .circle(let x, let y, let radius):
+            return Path(ellipseIn: CGRect(origin: point(x - radius, y - radius), size: CGSize(width: 2 * radius * width, height: 2 * radius * height)))
+        case .polygon(let values):
+            return Path { path in
+                path.addLines(stride(from: 0, to: values.count - 1, by: 2).map { point(values[$0], values[$0 + 1]) })
+                path.closeSubpath()
+            }
+        }
     }
 }

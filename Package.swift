@@ -26,6 +26,7 @@ let appleTargets: [Target] = [
         .product(name: "Typography", package: "Swift-Typography"),
         .product(name: "Fonts", package: "Swift-Fonts"),
         .product(name: "ColorKit", package: "Swift-Color"),
+        .product(name: "Paint", package: "Swift-Color"),
     ]),
     .target(name: "ChartGraphicsExport", dependencies: ["ChartGraphicsSwiftUI"]),
     // The rounded style needs Inter. An app that uses it links this pack itself.
@@ -72,6 +73,7 @@ let package = Package(
             "ChartGraphicsCore",
             .product(name: "DesignTokensCore", package: "Swift-Styles"),
             .product(name: "ColorKit", package: "Swift-Color"),
+            .product(name: "Paint", package: "Swift-Color"),
         ]),
         .testTarget(name: "ChartGraphicsTests", dependencies: [
             "ChartGraphicsCore", "ChartGraphicsStyles",

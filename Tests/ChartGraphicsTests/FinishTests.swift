@@ -95,3 +95,17 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
     #expect(LabelSpread.places([99, 98], height: 10, low: 0, high: 100) == [95, 85])
     #expect(LabelSpread.places([1, 2, 3], height: 40, low: 0, high: 100) == nil)
 }
+
+@Test func longTextBreaksIntoLines() {
+    func width(_ text: String) -> Double { Double(text.count) }
+    #expect(TextLines.broken("Road maintenance and lighting", width: 12, most: 4, measure: width) == ("Road\nmaintenance\nand lighting", true))
+    #expect(TextLines.broken("Dampfschifffahrt", width: 8, most: 4, measure: width) == ("Dampfsc-\nhifffah-\nrt", true))
+    #expect(TextLines.broken("one two three four", width: 5, most: 2, measure: width) == ("one\ntwo…", false))
+}
+
+@Test func thousandsAreGroupedFromFiveDigits() {
+    #expect(ChartNumberFormat.posix.grouped("48200.5") == "48,200.5")
+    #expect(ChartNumberFormat.posix.grouped("\u{2212}1234567") == "\u{2212}1,234,567")
+    #expect(ChartNumberFormat.posix.grouped("2025") == "2025")
+    #expect(ChartNumberFormat.german.grouped("48.200") == "48.200")
+}

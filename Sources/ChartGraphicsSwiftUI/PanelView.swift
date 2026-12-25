@@ -103,7 +103,7 @@ struct PanelView: View {
         }
         .chartOverlay { proxy in
             measured(proxy) { plot, page, origin in
-                let _ = record(proxy, plot, origin, page, labelLayout, shortened(width))
+                let _ = record(proxy, plot, origin, page, labelLayout, shortened(width) + finished.cutNames)
                 overlay(plot: plot, page: page, layers: layers.above, front: true, available: size)
             }
         }
@@ -178,6 +178,7 @@ struct PanelView: View {
         let texts: [String] = if case .category(let names) = panel.x.scale { names } else { panel.x.ticks.map(\.label) }
         let widths = texts.map { face.size($0).width }, plotWidth = max(1, width - yLabelWidth(width) - Self.labelGap)
         if refines, let thinned = AxisLabelLayout.thinned(panel.x, widths: widths, plotWidth: plotWidth) { return thinned }
+        if !finished.lines.isEmpty { return .horizontal }
         return .choose(panel.x, widths: widths, plotWidth: plotWidth)
     }
 
@@ -208,7 +209,7 @@ struct PanelView: View {
         case .category(let names):
             AxisMarks(preset: .aligned, position: .bottom, values: names) { mark in
                 AxisValueLabel(centered: true, anchor: vertical ? nil : .top, collisionResolution: .disabled, offsetsMarks: false, orientation: vertical ? .vertical : .horizontal) {
-                    if let name = mark.as(String.self), shows(names.firstIndex(of: name) ?? 0, layout) { label(name, panel.x) }
+                    if let name = mark.as(String.self), shows(names.firstIndex(of: name) ?? 0, layout) { label(finished.lines[name] ?? name, panel.x) }
                 }
             }
         case .number:
@@ -261,10 +262,12 @@ struct PanelView: View {
 
     @ViewBuilder private func categoryNames(_ t: PlotTransform) -> some View {
         if case .category(let names) = panel.y.scale, !panel.y.hidden {
-            let limit = yLabelWidth(t.frame.maxX)
+            let limit = yLabelWidth(t.frame.maxX), line = appearance.face(panel.y.role).lineHeight
+            // Below three quarters nobody could read it, so names touch from there on.
+            let scale = refines ? min(1, max(0.75, t.frame.height / Double(max(1, names.count)) / line)) : 1
             ForEach(names, id: \.self) { name in
                 if let y = t.y(.category(name)) {
-                    wrapped(name, limit).position(x: t.frame.x - Self.labelGap - limit / 2, y: y)
+                    wrapped(name, limit, scale: scale).position(x: t.frame.x - Self.labelGap - limit / 2, y: y)
                 }
             }
         }
@@ -290,8 +293,8 @@ struct PanelView: View {
         return out
     }
 
-    private func wrapped(_ text: String, _ limit: Double) -> some View {
-        appearance.text(text, panel.y.role, tickColor(panel.y)).multilineTextAlignment(.trailing).lineLimit(2).frame(width: limit, alignment: .trailing)
+    private func wrapped(_ text: String, _ limit: Double, scale: Double = 1) -> some View {
+        appearance.text(text, panel.y.role, tickColor(panel.y), scale: scale).multilineTextAlignment(.trailing).lineLimit(2).frame(width: limit, alignment: .trailing)
     }
 
     private func tick(_ mark: AxisValue, _ axis: ChartGraphicsCore.Axis) -> Int? {
@@ -366,13 +369,14 @@ struct PanelView: View {
     private func directLabels(_ t: PlotTransform, _ size: CGSize, _ available: CGSize) -> [LabelLayout.Placed] {
         let all = panel.layers.flatMap { layer -> [Layer.Label] in if case .labels(let labels) = layer { labels } else { [] } }
         // Text of the hidden part is not left out, it is elsewhere.
-        let labels = viewport.isWhole ? all : all.filter { label in t.point(label.x, label.y).map { shows($0, t) } ?? true }
+        var labels = viewport.isWhole ? all : all.filter { label in t.point(label.x, label.y).map { shows($0, t) } ?? true }
+        if refines { labels = labels.map { LabelLayout.broken($0, unit: t.unit, measure: scene.measure) } }
         // Direct labels must not run into tick labels, so they stay within the plot when there are axes.
         // A plot with equal units may leave free space on both sides, which labels can use.
         let x = max(0, Double(available.width - size.width)), y = max(0, Double(available.height - size.height))
         let whole = PlanRect(x: -x / 2, y: -y / 2, width: Double(size.width) + x, height: Double(size.height) + y)
         let bounds = !viewport.isWhole ? t.frame : panel.x.hidden && panel.y.hidden ? whole : t.frame.grown(2)
-        let result = LabelLayout.place(labels, in: t, bounds: bounds, lines: labels.isEmpty ? [] : LabelLayout.lines(of: panel, in: t)) { appearance.face($0.role).size($0.text) }
+        let result = LabelLayout.place(labels, in: t, bounds: bounds, lines: labels.isEmpty ? [] : LabelLayout.lines(of: panel, in: t)) { scene.measure($0.text, $0.role) }
         if !labels.isEmpty {
             scene.log.panels[index]?.omittedLabels = result.omitted.map(\.text)
         }
@@ -382,6 +386,7 @@ struct PanelView: View {
     private func texts(_ labels: [LabelLayout.Placed]) -> some View {
         ForEach(Array(labels.enumerated()), id: \.offset) { _, item in
             appearance.text(item.label.text, item.label.role, scene.color(item.label.paint))
+                .multilineTextAlignment(.center)
                 .fixedSize()
                 .background(item.label.backed ? scene.color(.background) : .clear)
                 .position(x: item.frame.x + item.frame.width / 2, y: item.frame.y + item.frame.height / 2)

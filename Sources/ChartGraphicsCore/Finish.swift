@@ -50,6 +50,10 @@ public struct FinishedPanel: Hashable, Sendable {
     public var values: [End] = []
     /// Names of series. They may move along the edge of the plot so that none covers another.
     public var names: [End] = []
+    /// Long names under the plot, broken into lines. Without an entry a name stands as it is.
+    public var lines: [String: String] = [:]
+    /// Names that even four lines cannot hold. They end with an ellipsis.
+    public var cutNames: [String] = []
     /// Where horizontal lines of the grid stop, in units of the x axis. `nil` is the end of the plot.
     public var gridEnd: Double?
 
@@ -105,6 +109,8 @@ extension ChartPlan {
         if finish.refinesMarks {
             out.panel.trimAxis(numberFormat)
             out.panel.refineMarks(plainLines: !names.isEmpty && !keepsDashes)
+            out.panel.x.groupDigits(numberFormat)
+            out.panel.y.groupDigits(numberFormat)
         }
         // What the names on the y axis leave of the width.
         let beside: Double = {
@@ -119,6 +125,16 @@ extension ChartPlan {
                 out.gridEnd = high
                 out.panel.x.scale = .number(lower: low, upper: high + room * (high - low) / max(1, width - beside - room))
                 out.panel.endRules(low, high)
+            }
+        }
+        if finish.refinesMarks, !out.panel.x.hidden, case .category(let categories) = out.panel.x.scale {
+            let role = out.panel.x.role, band = (width - beside) / Double(max(1, categories.count)) - 8
+            if band >= 56, categories.contains(where: { measure($0, role).width > band + 2 }) {
+                for name in categories {
+                    let (text, whole) = TextLines.broken(name, width: band, most: 4) { measure($0, role).width }
+                    out.lines[name] = text
+                    if !whole { out.cutNames.append(name) }
+                }
             }
         }
         if finish.valueLabels == .whenReadable { labelBars(&out, width: width, height: height, beside: beside, measure: measure) }
@@ -148,7 +164,7 @@ extension ChartPlan {
         }
         let labels = ends.map { end in
             // A sum has no more digits than its parts need; `string` rounds the rest away.
-            (category: end.category, value: end.value, text: single ? numberFormat.exact(end.value) : numberFormat.string(end.value))
+            (category: end.category, value: end.value, text: numberFormat.grouped(single ? numberFormat.exact(end.value) : numberFormat.string(end.value)))
         }
         let sizes = labels.map { measure($0.text, .axisLabel) }
         let line = sizes.map(\.height).max() ?? 0, widest = sizes.map(\.width).max() ?? 0
@@ -182,7 +198,85 @@ extension ChartPlan {
     }
 }
 
+extension Axis {
+    fileprivate mutating func groupDigits(_ format: ChartNumberFormat) {
+        guard isQuantitative else { return }
+        ticks = ticks.map { Tick($0.value, format.grouped($0.label)) }
+    }
+}
+
+extension [PlanPoint] {
+    /// The points on both sides of a step that is much longer than usual.
+    fileprivate var besideGaps: [PlanPoint] {
+        let steps = zip(self, dropFirst()).map { $1.x - $0.x }
+        guard steps.count >= 4 else { return [] }
+        let usual = steps.sorted()[steps.count / 2]
+        return steps.indices.filter { steps[$0] > usual * 1.5 }.flatMap { [self[$0], self[$0 + 1]] }
+    }
+}
+
+extension ChartNumberFormat {
+    /// Separators between thousands from five digits on, so years stay as they are. A format with its own separators is left alone.
+    public func grouped(_ text: String) -> String {
+        guard groupingSeparator.isEmpty, !text.contains("e") else { return text }
+        let digits = text.drop { !$0.isNumber }.prefix { $0.isNumber }
+        guard digits.count >= 5 else { return text }
+        var out = ""
+        for (i, digit) in digits.enumerated() {
+            if i > 0, (digits.count - i) % 3 == 0 { out += decimalSeparator == "." ? "," : "." }
+            out.append(digit)
+        }
+        return text[..<digits.startIndex] + out + text[digits.endIndex...]
+    }
+}
+
+public enum TextLines {
+    /// Breaks a text between words, and a word that is too long with a hyphen. `whole` is false when the last line had to end early.
+    public static func broken(_ text: String, width: Double, most: Int, splitsWords: Bool = true, measure: (String) -> Double) -> (text: String, whole: Bool) {
+        var lines: [String] = [], line = "", whole = true
+        for word in text.split(separator: " ").map(String.init) {
+            if measure(line.isEmpty ? word : line + " " + word) <= width { line += (line.isEmpty ? "" : " ") + word; continue }
+            if !line.isEmpty { lines.append(line) }
+            line = word
+            while splitsWords, measure(line) > width, line.count > 4 {
+                var head = line.count - 2
+                while head > 2, measure(line.prefix(head) + "-") > width { head -= 1 }
+                lines.append(line.prefix(head) + "-")
+                line = String(line.dropFirst(head))
+            }
+        }
+        if !line.isEmpty { lines.append(line) }
+        if lines.count > most {
+            whole = false
+            lines = Array(lines.prefix(most))
+            var end = lines[most - 1]
+            while end.count > 1, measure(end + "…") > width { end.removeLast() }
+            lines[most - 1] = end + "…"
+        }
+        return (lines.joined(separator: "\n"), whole)
+    }
+}
+
+extension LabelLayout {
+    /// Text that must fit a mark, in as many lines as the mark has room for, with a margin to its edges.
+    public static func broken(_ label: Layer.Label, unit: PlanPoint, margin: Double = 5, measure: (String, TextRole) -> (width: Double, height: Double)) -> Layer.Label {
+        guard let fit = label.fit, label.anchor == .center else { return label }
+        let size = measure(label.text, label.role), room = fit.x * unit.x - 2 * margin
+        guard size.width > room else { return label }
+        let most = Int((fit.y * unit.y - margin) / size.height)
+        guard most >= 2 else { return label }
+        let (text, whole) = TextLines.broken(label.text, width: room, most: most, splitsWords: false) { measure($0, label.role).width }
+        guard whole, text.split(separator: "\n").allSatisfy({ measure(String($0), label.role).width <= room }) else { return label }
+        var label = label
+        label.text = text
+        return label
+    }
+}
+
 extension Panel {
+    /// The hole of a ring when a request does not say one. The refined ring is slimmer, so its lengths are easier to compare.
+    private static let contractHole = 0.35
+
     fileprivate var firstCoordinate: Double? { coordinates.min() }
 
     private var coordinates: [Double] {
@@ -234,13 +328,18 @@ extension Panel {
     /// Lines get stronger and lose the dots on their points; the last one stays. Dots without a line stay too.
     fileprivate mutating func refineMarks(plainLines: Bool) {
         func isData(_ role: ColorRole) -> Bool { if case .categorical = role { true } else { role == .area } }
-        var drawn: [ColorRole: Set<PlanPoint>] = [:], last: [ColorRole: PlanPoint] = [:]
+        var drawn: [ColorRole: Set<PlanPoint>] = [:], last: [ColorRole: PlanPoint] = [:], gaps: [ColorRole: Set<PlanPoint>] = [:]
         for case .lines(let lines) in layers {
             for line in lines where isData(line.paint.role) {
                 drawn[line.paint.role, default: []].formUnion(line.points)
+                gaps[line.paint.role, default: []].formUnion(line.points.besideGaps)
                 if let end = line.points.last, end.x >= last[line.paint.role]?.x ?? -.infinity { last[line.paint.role] = end }
             }
         }
+        let free = layers.flatMap { layer -> [Layer.Point] in if case .points(let points) = layer { points } else { [] } }
+        // Later marks cover earlier ones. Where they share their place, the lower one gets larger and shows as a ring.
+        let top = Dictionary(free.enumerated().map { ([$1.x, $1.y], $0) }, uniquingKeysWith: max)
+        var position = 0
         layers = layers.compactMap { layer in
             switch layer {
             case .lines(let lines):
@@ -254,17 +353,27 @@ extension Panel {
             case .points(let points) where !drawn.isEmpty:
                 let kept = points.compactMap { point -> Layer.Point? in
                     guard case .number(let x) = point.x, case .number(let y) = point.y, drawn[point.paint.role]?.contains(PlanPoint(x, y)) == true else { return point }
-                    guard last[point.paint.role] == PlanPoint(x, y) else { return nil }
+                    let place = PlanPoint(x, y), ends = last[point.paint.role] == place
+                    // A line runs straight over missing values. Dots on both sides show where it does.
+                    guard ends || gaps[point.paint.role]?.contains(place) == true else { return nil }
                     var point = point
-                    (point.radius, point.outlined) = (4, true)
+                    (point.radius, point.outlined) = (ends ? 4 : 3, true)
                     if plainLines { point.symbol = .circle }
                     return point
                 }
                 return kept.isEmpty ? nil : .points(kept)
-            case .points(let points) where points.allSatisfy({ $0.radius == 3.5 }):
+            case .points(let points) where drawn.isEmpty && free.allSatisfy({ $0.radius == 3.5 }):
                 // Many observations need smaller dots, few can have larger ones. The edge keeps neighbours apart.
-                let radius = points.count <= 40 ? 4.5 : points.count <= 150 ? 3.75 : 3
-                return .points(points.map { var p = $0; (p.radius, p.outlined) = (radius, true); return p })
+                let radius = free.count <= 40 ? 4.5 : free.count <= 150 ? 3.75 : 3
+                return .points(points.map { point in
+                    defer { position += 1 }
+                    var point = point
+                    let covered = top[[point.x, point.y]].map { $0 > position && free[$0].paint != point.paint } ?? false
+                    (point.radius, point.outlined) = (covered ? radius * 1.7 : radius, true)
+                    return point
+                })
+            case .sectors(let sectors) where sectors.allSatisfy({ $0.inner == Self.contractHole && $0.outer == sectors[0].outer }):
+                return .sectors(sectors.map { var s = $0; s.inner = 0.6 * s.outer; return s })
             default: return layer
             }
         }

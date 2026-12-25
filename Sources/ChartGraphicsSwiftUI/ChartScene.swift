@@ -99,7 +99,10 @@ public struct ChartScene {
         return paint.opacity == 1 ? base : base.opacity(paint.opacity)
     }
     func nameColor(_ role: ColorRole) -> SwiftUI.Color { names[role] ?? color(.label) }
-    func measure(_ text: String, _ role: TextRole) -> (width: Double, height: Double) { appearance.face(role).size(text) }
+    func measure(_ text: String, _ role: TextRole) -> (width: Double, height: Double) {
+        let face = appearance.face(role), lines = text.split(separator: "\n", omittingEmptySubsequences: false).map { face.size(String($0)) }
+        return (lines.map(\.width).max() ?? 0, face.lineHeight * Double(max(1, lines.count)))
+    }
     /// The fill of a mark, a shape or an area.
     func fill(_ paint: Paint) -> AnyShapeStyle {
         guard let top = lifted[paint.role] else { return AnyShapeStyle(color(paint)) }

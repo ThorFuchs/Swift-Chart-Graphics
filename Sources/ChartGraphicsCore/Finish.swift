@@ -109,6 +109,7 @@ extension ChartPlan {
         if finish.refinesMarks {
             out.panel.trimAxis(numberFormat)
             out.panel.refineMarks(plainLines: !names.isEmpty && !keepsDashes)
+            out.panel.showLinesOnEdges()
             out.panel.x.groupDigits(numberFormat)
             out.panel.y.groupDigits(numberFormat)
         }
@@ -322,6 +323,21 @@ extension Panel {
                 (rule.from, rule.to) = (low, high)
                 return rule
             })
+        }
+    }
+
+    /// A white line inside a bar cannot be seen on the bar's edge, where half of it lies on the background. There it takes the label colour.
+    fileprivate mutating func showLinesOnEdges() {
+        var edges: [String: Set<Double>] = [:]
+        for case .bars(let bars, horizontal: false) in layers { for bar in bars { edges[bar.category, default: []].formUnion([bar.start, bar.end]) } }
+        layers = layers.map { layer in
+            guard case .cells(var cells) = layer else { return layer }
+            for i in cells.indices {
+                guard case .contrast = cells[i].paint.role, case .points = cells[i].height, case .category(let name) = cells[i].x, case .number(let y) = cells[i].y,
+                      edges[name]?.contains(y) == true else { continue }
+                cells[i].paint = Paint(.label)
+            }
+            return .cells(cells)
         }
     }
 

@@ -119,3 +119,12 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
     #expect(throws: ChartThemeError.self) { try theme.categorical(count: 9) }
     #expect(try theme.white(on: .categorical(0)) == ChartRGB(red: 1, green: 1, blue: 1))
 }
+
+@Test func aMedianOnTheEdgeOfItsBoxStaysVisible() throws {
+    let values: [JSONValue] = [3, 4, 4, 5, 9].map { ["group": "Edge", "value": $0] } + [1, 2, 5, 8, 9].map { ["group": "Inside", "value": $0] }
+    let request = ChartRequest(selector: "sample-populations/box/grouped-sample-boxplot", data: .array(values), context: ["unit": "days", "groupOrder": ["Edge", "Inside"], "quartileMethod": "linear-r7", "whiskerPolicy": "tukey-1.5-iqr"])
+    let medians = finished(try ChartPlan(request)).panel.layers.flatMap { layer in
+        if case .cells(let cells) = layer { cells.filter { $0.id.hasPrefix("median:") } } else { [Layer.Cell]() }
+    }
+    #expect(medians.map(\.paint.role) == [.label, .contrast(on: .area)])
+}

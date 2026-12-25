@@ -10,10 +10,17 @@ import SwiftUI
 public struct ChartOptions: Hashable, Sendable, Codable {
     /// Letters or signs inside filled marks. `nil` follows "Differentiate Without Color".
     public var redundancyKeys: Bool?
+    /// Units, methods and definitions under the drawing. A document that says them itself turns them off;
+    /// they stay in ``ChartPlan/notes``.
     public var showsNotes: Bool
-    public init(redundancyKeys: Bool? = nil, showsNotes: Bool = true) {
+    /// Written over the drawing. `nil` leaves the title to the document around it.
+    public var title: String?
+    public var finish: ChartFinish
+    public init(redundancyKeys: Bool? = nil, showsNotes: Bool = true, title: String? = nil, finish: ChartFinish = .plain) {
         self.redundancyKeys = redundancyKeys
         self.showsNotes = showsNotes
+        self.title = title
+        self.finish = finish
     }
 }
 
@@ -60,6 +67,8 @@ public struct ChartScene {
     public let log = ChartLayoutLog()
     let assets: [String: CGImage]
     private let colors: [ColorRole: SwiftUI.Color]
+    /// The colours as text on the background.
+    private let names: [ColorRole: SwiftUI.Color]
     private let lifted: [ColorRole: SwiftUI.Color]
 
     /// Images come from the host under their identifier. Nothing is loaded from a path or the network.
@@ -69,7 +78,12 @@ public struct ChartScene {
         self.appearance = appearance
         self.options = options
         self.assets = assets.filter { plan.assets.contains($0.key) }
-        let palette = try appearance.theme.palette(for: plan)
+        var palette = try appearance.theme.palette(for: plan)
+        if options.finish.refinesMarks { palette[.muted] = try appearance.theme.color(.muted) }
+        if options.finish.fillText == .white {
+            for case .contrast(let fill) in Array(palette.keys) where !fill.isQuantitative { palette[.contrast(on: fill)] = try appearance.theme.white(on: fill) }
+        }
+        self.names = options.finish.seriesNames == .never ? [:] : palette.mapValues { SwiftUI.Color(chartRGB: appearance.theme.readable($0)) }
         self.colors = palette.mapValues { SwiftUI.Color(chartRGB: $0) }
         var lifted: [ColorRole: SwiftUI.Color] = [:]
         for role in palette.keys { lifted[role] = try appearance.theme.gradientStart(role).map { SwiftUI.Color(chartRGB: $0) } }
@@ -84,6 +98,8 @@ public struct ChartScene {
         let base = color(paint.role)
         return paint.opacity == 1 ? base : base.opacity(paint.opacity)
     }
+    func nameColor(_ role: ColorRole) -> SwiftUI.Color { names[role] ?? color(.label) }
+    func measure(_ text: String, _ role: TextRole) -> (width: Double, height: Double) { appearance.face(role).size(text) }
     /// The fill of a mark, a shape or an area.
     func fill(_ paint: Paint) -> AnyShapeStyle {
         guard let top = lifted[paint.role] else { return AnyShapeStyle(color(paint)) }

@@ -1,0 +1,51 @@
+{
+ "selector": "keyed-measures/bar/horizontal-ranked-bar",
+ "data": [
+  {
+   "category": "Interdisciplinary research and early childhood education",
+   "value": 184
+  },
+  {
+   "category": "Road maintenance, winter service and street lighting",
+   "value": 171
+  },
+  {
+   "category": "Culture",
+   "value": 96
+  },
+  {
+   "category": "Donaudampfschifffahrtsgesellschaft",
+   "value": 88
+  },
+  {
+   "category": "Parks, playgrounds and allotment gardens",
+   "value": 73
+  },
+  {
+   "category": "Public health office",
+   "value": 64
+  },
+  {
+   "category": "Fire brigade and civil protection in the outer districts",
+   "value": 41
+  },
+  {
+   "category": "IT",
+   "value": 12
+  }
+ ],
+ "context": {
+  "unit": "employees",
+  "categoryOrder": [
+   "Interdisciplinary research and early childhood education",
+   "Road maintenance, winter service and street lighting",
+   "Culture",
+   "Donaudampfschifffahrtsgesellschaft",
+   "Parks, playgrounds and allotment gardens",
+   "Public health office",
+   "Fire brigade and civil protection in the outer districts",
+   "IT"
+  ]
+ },
+ "parameters": {}
+}

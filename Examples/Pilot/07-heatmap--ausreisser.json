@@ -1,0 +1,288 @@
+{
+ "selector": "indexed-grids/heatmap-records/temporal-heatmap",
+ "data": [
+  {
+   "period": "Mon",
+   "slot": 8,
+   "value": 15
+  },
+  {
+   "period": "Mon",
+   "slot": 9,
+   "value": 18
+  },
+  {
+   "period": "Mon",
+   "slot": 10,
+   "value": 2
+  },
+  {
+   "period": "Mon",
+   "slot": 11,
+   "value": 12
+  },
+  {
+   "period": "Mon",
+   "slot": 12,
+   "value": 17
+  },
+  {
+   "period": "Mon",
+   "slot": 13,
+   "value": 18
+  },
+  {
+   "period": "Mon",
+   "slot": 14,
+   "value": 26
+  },
+  {
+   "period": "Mon",
+   "slot": 15,
+   "value": 15
+  },
+  {
+   "period": "Mon",
+   "slot": 16,
+   "value": 3
+  },
+  {
+   "period": "Mon",
+   "slot": 17,
+   "value": 12
+  },
+  {
+   "period": "Mon",
+   "slot": 18,
+   "value": 25
+  },
+  {
+   "period": "Tue",
+   "slot": 8,
+   "value": 26
+  },
+  {
+   "period": "Tue",
+   "slot": 9,
+   "value": 5
+  },
+  {
+   "period": "Tue",
+   "slot": 10,
+   "value": 23
+  },
+  {
+   "period": "Tue",
+   "slot": 11,
+   "value": 27
+  },
+  {
+   "period": "Tue",
+   "slot": 12,
+   "value": 22
+  },
+  {
+   "period": "Tue",
+   "slot": 13,
+   "value": 19
+  },
+  {
+   "period": "Tue",
+   "slot": 14,
+   "value": 8
+  },
+  {
+   "period": "Tue",
+   "slot": 15,
+   "value": 26
+  },
+  {
+   "period": "Tue",
+   "slot": 16,
+   "value": 25
+  },
+  {
+   "period": "Tue",
+   "slot": 17,
+   "value": 29
+  },
+  {
+   "period": "Tue",
+   "slot": 18,
+   "value": 23
+  },
+  {
+   "period": "Wed",
+   "slot": 8,
+   "value": 17
+  },
+  {
+   "period": "Wed",
+   "slot": 9,
+   "value": 14
+  },
+  {
+   "period": "Wed",
+   "slot": 10,
+   "value": 5
+  },
+  {
+   "period": "Wed",
+   "slot": 11,
+   "value": 6
+  },
+  {
+   "period": "Wed",
+   "slot": 12,
+   "value": 12
+  },
+  {
+   "period": "Wed",
+   "slot": 13,
+   "value": 9
+  },
+  {
+   "period": "Wed",
+   "slot": 14,
+   "value": 20
+  },
+  {
+   "period": "Wed",
+   "slot": 15,
+   "value": 27
+  },
+  {
+   "period": "Wed",
+   "slot": 16,
+   "value": 19
+  },
+  {
+   "period": "Wed",
+   "slot": 17,
+   "value": 27
+  },
+  {
+   "period": "Wed",
+   "slot": 18,
+   "value": 24
+  },
+  {
+   "period": "Thu",
+   "slot": 8,
+   "value": 7
+  },
+  {
+   "period": "Thu",
+   "slot": 9,
+   "value": 27
+  },
+  {
+   "period": "Thu",
+   "slot": 10,
+   "value": 12
+  },
+  {
+   "period": "Thu",
+   "slot": 11,
+   "value": 17
+  },
+  {
+   "period": "Thu",
+   "slot": 12,
+   "value": 12
+  },
+  {
+   "period": "Thu",
+   "slot": 13,
+   "value": 24
+  },
+  {
+   "period": "Thu",
+   "slot": 14,
+   "value": 940
+  },
+  {
+   "period": "Thu",
+   "slot": 15,
+   "value": 9
+  },
+  {
+   "period": "Thu",
+   "slot": 16,
+   "value": 16
+  },
+  {
+   "period": "Thu",
+   "slot": 17,
+   "value": 3
+  },
+  {
+   "period": "Thu",
+   "slot": 18,
+   "value": 25
+  },
+  {
+   "period": "Fri",
+   "slot": 8,
+   "value": 25
+  },
+  {
+   "period": "Fri",
+   "slot": 9,
+   "value": 17
+  },
+  {
+   "period": "Fri",
+   "slot": 10,
+   "value": 8
+  },
+  {
+   "period": "Fri",
+   "slot": 11,
+   "value": 2
+  },
+  {
+   "period": "Fri",
+   "slot": 12,
+   "value": 18
+  },
+  {
+   "period": "Fri",
+   "slot": 13,
+   "value": 2
+  },
+  {
+   "period": "Fri",
+   "slot": 14,
+   "value": 20
+  },
+  {
+   "period": "Fri",
+   "slot": 15,
+   "value": 3
+  },
+  {
+   "period": "Fri",
+   "slot": 16,
+   "value": 19
+  },
+  {
+   "period": "Fri",
+   "slot": 17,
+   "value": 14
+  },
+  {
+   "period": "Fri",
+   "slot": 18,
+   "value": 7
+  }
+ ],
+ "context": {
+  "unit": "calls",
+  "calendar": "gregorian",
+  "timeZone": "Europe/Berlin",
+  "periodMeaning": "weekday",
+  "slotMeaning": "hour of the day"
+ },
+ "parameters": {}
+}

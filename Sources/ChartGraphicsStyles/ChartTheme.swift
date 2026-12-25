@@ -111,6 +111,22 @@ public struct ChartTheme: Sendable {
         }
     }
 
+    /// The text colour of `ChartFinish.FillText.white` on a fill. 3 is the least contrast that WCAG accepts for large text and
+    /// for parts of a drawing; Apple's blue has 3.5.
+    public func white(on fill: ColorRole) throws -> ChartRGB {
+        let white = ChartRGB(red: 1, green: 1, blue: 1), under = try color(fill)
+        return Self.contrast(white, under) >= 3 ? white : try color(.contrast(on: fill))
+    }
+
+    /// The colour moved towards the label colour until it can be read as text on the background.
+    public func readable(_ color: ChartRGB) -> ChartRGB {
+        func mixed(_ t: Double) -> ChartRGB {
+            ChartRGB(red: color.red + (label.red - color.red) * t, green: color.green + (label.green - color.green) * t, blue: color.blue + (label.blue - color.blue) * t)
+        }
+        let steps = (0...20).map { mixed(Double($0) / 20) }
+        return steps.first { Self.contrast($0, background) >= 4.5 } ?? label
+    }
+
     /// The colour at the upper end of a filled mark, or `nil` when it is flat. A colour that stands for a number always is,
     /// because another shade would be another value.
     public func gradientStart(_ role: ColorRole) throws -> ChartRGB? {

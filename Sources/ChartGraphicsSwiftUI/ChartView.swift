@@ -41,14 +41,18 @@ public struct ChartView: View {
     private var plan: ChartPlan { scene.plan }
     private var keys: Bool { scene.options.redundancyKeys ?? withoutColor }
 
+    private var finish: ChartFinish { scene.options.finish }
+
     public var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if !plan.legend.isEmpty { LegendView(scene: scene, keys: keys) }
-            panels.frame(maxWidth: .infinity, maxHeight: .infinity)
-            if let scale = plan.colorScale { ColorScaleView(scene: scene, scale: scale) }
-            if scene.options.showsNotes, !plan.notes.isEmpty {
-                scene.appearance.text(plan.notes.joined(separator: " · "), .swatchCaption, scene.color(.muted))
-                    .fixedSize(horizontal: false, vertical: true)
+        // A finish depends on the size. The plain drawing does without the reader, whose rounding could move it.
+        Group {
+            if finish == .plain {
+                content(legend: !plan.legend.isEmpty)
+            } else {
+                GeometryReader { geometry in
+                    content(legend: !plan.legend.isEmpty && plan.namesAtEnds(finish, width: Double(geometry.size.width), measure: scene.measure).isEmpty)
+                        .frame(width: geometry.size.width, height: geometry.size.height)
+                }
             }
         }
         .padding(12)
@@ -62,6 +66,36 @@ public struct ChartView: View {
         .onChange(of: selection) { _, id in
             if zoomable, let item = plan.items.first(where: { $0.id == id }), let place = plan.place(of: item) { viewport = viewport.revealing(place) }
         }
+    }
+
+    private func content(legend: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if let title = scene.options.title, !title.isEmpty {
+                scene.appearance.text(title, .chartTitle, scene.color(.label)).fixedSize(horizontal: false, vertical: true)
+            }
+            if legend, finish.refinesMarks, !shares.isEmpty {
+                // A ring leaves half of the width free, and its shares are read together with the names.
+                HStack(spacing: 28) {
+                    panels.aspectRatio(1, contentMode: .fit)
+                    ShareList(scene: scene, shares: shares, keys: keys)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                if legend { LegendView(scene: scene, keys: keys) }
+                panels.frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            if let scale = plan.colorScale { ColorScaleView(scene: scene, scale: scale) }
+            if scene.options.showsNotes, !plan.notes.isEmpty {
+                scene.appearance.text(plan.notes.joined(separator: " · "), .swatchCaption, scene.color(.muted))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    /// The parts of a single ring with their share of the whole, one for every entry of the legend.
+    private var shares: [Double] {
+        guard plan.panels.count == 1, plan.panels[0].layers.count == 1, case .sectors(let sectors) = plan.panels[0].layers[0] else { return [] }
+        return plan.legend.map { entry in sectors.filter { $0.paint.role == entry.paint.role }.reduce(0) { $0 + $1.end - $1.start } }
     }
 
     @ViewBuilder private var panels: some View {
@@ -82,8 +116,19 @@ public struct ChartView: View {
         }
     }
 
-    private func panel(_ index: Int) -> some View {
-        PanelView(scene: scene, index: index, keys: keys, selection: $selection, viewport: $viewport, interactive: interactive, zoomable: zoomable)
+    @ViewBuilder private func panel(_ index: Int) -> some View {
+        if finish == .plain {
+            panel(index, plan.finished(index, .plain, width: 0, height: 0) { _, _ in (0, 0) })
+        } else {
+            GeometryReader { geometry in
+                panel(index, plan.finished(index, finish, width: Double(geometry.size.width), height: Double(geometry.size.height), keepsDashes: keys, measure: scene.measure))
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+            }
+        }
+    }
+
+    private func panel(_ index: Int, _ finished: FinishedPanel) -> some View {
+        PanelView(scene: scene, index: index, finished: finished, keys: keys, selection: $selection, viewport: $viewport, interactive: interactive, zoomable: zoomable)
     }
 }
 
@@ -155,7 +200,15 @@ struct LegendView: View {
         }
     }
 
-    @ViewBuilder private func swatch(_ entry: LegendEntry) -> some View {
+    @ViewBuilder private func swatch(_ entry: LegendEntry) -> some View { LegendSwatch(scene: scene, entry: entry, keys: keys) }
+}
+
+struct LegendSwatch: View {
+    let scene: ChartScene
+    let entry: LegendEntry
+    let keys: Bool
+
+    @ViewBuilder var body: some View {
         let color = scene.color(entry.paint)
         switch entry.swatch {
         case .fill:
@@ -168,6 +221,28 @@ struct LegendView: View {
                 .stroke(color, style: scene.style(stroke)).frame(width: 24, height: 14)
         case .symbol(let symbol):
             SymbolShape(symbol: symbol).fill(color).frame(width: 9, height: 9)
+        }
+    }
+}
+
+/// The legend of a ring: every part with its share, one under the other.
+struct ShareList: View {
+    let scene: ChartScene
+    let shares: [Double]
+    let keys: Bool
+
+    var body: some View {
+        Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 16, verticalSpacing: 8) {
+            ForEach(Array(zip(scene.plan.legend, shares).enumerated()), id: \.offset) { _, part in
+                GridRow {
+                    HStack(alignment: .center, spacing: 8) {
+                        LegendSwatch(scene: scene, entry: part.0, keys: keys)
+                        scene.appearance.text(part.0.label, .legendLabel, scene.color(.label)).lineLimit(2)
+                    }
+                    scene.appearance.text(scene.plan.numberFormat.string((part.1 * 1000).rounded() / 10) + " %", .legendLabel, scene.color(.muted))
+                        .fixedSize().gridColumnAlignment(.trailing)
+                }
+            }
         }
     }
 }
@@ -187,7 +262,7 @@ struct ColorScaleView: View {
                 .frame(height: 10)
                 ZStack {
                     ForEach(Array(scale.ticks.enumerated()), id: \.offset) { i, tick in
-                        scene.appearance.text(tick.label, .legendLabel, scene.color(.label))
+                        scene.appearance.text(tick.label, .legendLabel, scene.color(scene.options.finish.refinesMarks ? .muted : .label))
                             .frame(maxWidth: .infinity, alignment: scale.ticks.count == 1 ? .center : i == 0 ? .leading : i == scale.ticks.count - 1 ? .trailing : .center)
                     }
                 }

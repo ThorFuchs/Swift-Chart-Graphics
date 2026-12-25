@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: Apache-2.0
+import ChartGraphicsCore
+import Testing
+
+private func plan(_ selector: String) throws -> ChartPlan {
+    let example = try ChartContract.contract(for: selector).example
+    return try ChartPlan(ChartRequest(selector: selector, data: example.data, context: example.context, parameters: example.parameters))
+}
+private func finished(_ plan: ChartPlan, _ finish: ChartFinish = .refined, width: Double = 600, height: Double = 350) -> FinishedPanel {
+    plan.finished(0, finish, width: width, height: height) { text, _ in (Double(text.count) * 6.5, 15) }
+}
+
+private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: Double) { (Double(text.count) * 6.5, 15) }
+
+@Test func aPlainFinishChangesNothing() throws {
+    for profile in try ChartProfile.catalog() {
+        let plan = try plan(profile.id)
+        for index in plan.panels.indices {
+            let out = plan.finished(index, .plain, width: 600, height: 350) { _, _ in (10, 10) }
+            #expect(out.panel == plan.panels[index] && out.values.isEmpty && out.names.isEmpty && out.caption == nil, "\(profile.id)")
+        }
+    }
+}
+
+@Test func valuesReplaceTheAxisOfBars() throws {
+    let plan = try plan("keyed-measures/bar/horizontal-ranked-bar"), out = finished(plan)
+    #expect(out.values.map(\.text).first == "412")
+    #expect(out.values.count == 10 && out.values.allSatisfy { $0.side == .trailing })
+    #expect(out.panel.x.hidden && !out.panel.x.grid && out.caption == "sold per week")
+    // The longest bar and its value end with the plot.
+    guard case .number(let low, let high) = out.panel.x.scale else { Issue.record("no numbers"); return }
+    #expect(low == 0 && high > 412)
+    // Ten rows of 15 points do not fit into 100.
+    let low100 = finished(plan, height: 100)
+    #expect(low100.values.isEmpty && low100.panel.x == plan.panels[0].x && low100.caption == nil)
+    var never = ChartFinish.refined
+    never.valueLabels = .never
+    #expect(finished(plan, never).values.isEmpty)
+}
+
+@Test func valuesBelowZeroStandOnTheOtherSide() throws {
+    let data: JSONValue = [["category": "A", "value": 12.4], ["category": "B", "value": 0], ["category": "C", "value": -7.9]]
+    let request = ChartRequest(selector: "keyed-measures/bar/horizontal-ranked-bar", data: data, context: ["unit": "percent", "categoryOrder": ["A", "B", "C"]])
+    let out = finished(try ChartPlan(request))
+    #expect(out.values.map(\.text) == ["12.4", "0", "\u{2212}7.9"])
+    #expect(out.values.map(\.side) == [.trailing, .trailing, .leading])
+    guard case .number(let low, let high) = out.panel.x.scale else { Issue.record("no numbers"); return }
+    #expect(low < -7.9 && high > 12.4)
+}
+
+@Test func aStackKeepsItsAxisAndGetsTotals() throws {
+    let plan = try plan("keyed-measures/bar/stacked-absolute-column"), out = finished(plan)
+    #expect(out.values.first?.text == "245" && out.values.count == 5)
+    #expect(!out.panel.y.hidden && out.panel.y.ticks == plan.panels[0].y.ticks && out.caption == nil)
+}
+
+@Test func linesEndWithTheirNames() throws {
+    let plan = try plan("indexed-series/line/numeric-multiseries-line"), out = finished(plan)
+    #expect(plan.namesAtEnds(.refined, width: 600, measure: wide) == ["Recipes", "Travel", "Garden"] && plan.namesAtEnds(.plain, width: 600, measure: wide).isEmpty)
+    #expect(out.names.map(\.text) == ["Recipes", "Travel", "Garden"])
+    #expect(out.panel.x.ticks.map(\.label) == (1...12).map(String.init) && out.gridEnd == 12)
+    for case .lines(let lines) in out.panel.layers { #expect(lines.allSatisfy { $0.stroke.dash.isEmpty && $0.stroke.width == 2.25 }) }
+    // Only the last dot of every line is left.
+    let dots = out.panel.layers.flatMap { layer -> [Layer.Point] in if case .points(let p) = layer { p } else { [] } }
+    #expect(dots.count == 3 && dots.allSatisfy { $0.x == .number(12) })
+    // Without colour the dashes have to tell the series apart.
+    let keyed = plan.finished(0, .refined, width: 600, height: 350, keepsDashes: true) { text, _ in (Double(text.count) * 6.5, 15) }
+    let dashes = keyed.panel.layers.flatMap { layer -> [Bool] in if case .lines(let l) = layer { l.map { !$0.stroke.dash.isEmpty } } else { [] } }
+    #expect(dashes == [false, true, true])
+    // A narrow drawing has no room beside the lines, so the legend stays.
+    #expect(plan.namesAtEnds(.refined, width: 100) { _, _ in (60, 15) }.isEmpty)
+}
+
+@Test func marksStayOnTheirValues() throws {
+    for profile in try ChartProfile.catalog() {
+        let plan = try plan(profile.id)
+        for index in plan.panels.indices {
+            let out = plan.finished(index, .refined, width: 600, height: 350) { text, _ in (Double(text.count) * 6.5, 15) }.panel
+            func bars(_ panel: Panel) -> [Layer.Bar] { panel.layers.flatMap { layer -> [Layer.Bar] in if case .bars(let b, _) = layer { b } else { [] } } }
+            func lines(_ panel: Panel) -> [[PlanPoint]] { panel.layers.flatMap { layer -> [[PlanPoint]] in if case .lines(let l) = layer { l.map(\.points) } else { [] } } }
+            #expect(bars(out) == bars(plan.panels[index]) && lines(out) == lines(plan.panels[index]), "\(profile.id)")
+            // Nothing that was inside the plot is outside now.
+            for item in plan.items where item.panel == index {
+                let t = PlotTransform(panel: out, frame: PlanRect(x: 0, y: 0, width: 100, height: 100)), before = PlotTransform(panel: plan.panels[index], frame: PlanRect(x: 0, y: 0, width: 100, height: 100))
+                guard let p = t.point(item.x, item.y), let q = before.point(item.x, item.y), (0...100).contains(q.x), (0...100).contains(q.y) else { continue }
+                #expect((-1e-6...100.000001).contains(p.x) && (-1e-6...100.000001).contains(p.y), "\(profile.id) \(item.label)")
+            }
+        }
+    }
+}
+
+@Test func namesMoveApartAsLittleAsPossible() {
+    #expect(LabelSpread.places([10, 50, 90], height: 15, low: 0, high: 100) == [10, 50, 90])
+    #expect(LabelSpread.places([50, 50, 50], height: 10, low: 0, high: 100) == [40, 50, 60])
+    #expect(LabelSpread.places([99, 98], height: 10, low: 0, high: 100) == [95, 85])
+    #expect(LabelSpread.places([1, 2, 3], height: 40, low: 0, high: 100) == nil)
+}

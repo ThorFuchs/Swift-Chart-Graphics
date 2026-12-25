@@ -1,0 +1,1510 @@
+{
+ "selector": "multivariate-observations/scatter/grouped-scatter",
+ "data": [
+  {
+   "group": "Compact",
+   "x": 1384,
+   "y": 5.4
+  },
+  {
+   "group": "Compact",
+   "x": 1249,
+   "y": 3.9
+  },
+  {
+   "group": "Compact",
+   "x": 1071,
+   "y": 5.8
+  },
+  {
+   "group": "Compact",
+   "x": 1148,
+   "y": 4.9
+  },
+  {
+   "group": "Compact",
+   "x": 1241,
+   "y": 4.3
+  },
+  {
+   "group": "Compact",
+   "x": 1152,
+   "y": 5.3
+  },
+  {
+   "group": "Compact",
+   "x": 1175,
+   "y": 5.9
+  },
+  {
+   "group": "Compact",
+   "x": 1266,
+   "y": 6.0
+  },
+  {
+   "group": "Compact",
+   "x": 1280,
+   "y": 4.3
+  },
+  {
+   "group": "Compact",
+   "x": 1015,
+   "y": 6.1
+  },
+  {
+   "group": "Compact",
+   "x": 1061,
+   "y": 4.9
+  },
+  {
+   "group": "Compact",
+   "x": 1225,
+   "y": 4.6
+  },
+  {
+   "group": "Compact",
+   "x": 1022,
+   "y": 5.3
+  },
+  {
+   "group": "Compact",
+   "x": 1246,
+   "y": 3.7
+  },
+  {
+   "group": "Compact",
+   "x": 1102,
+   "y": 4.6
+  },
+  {
+   "group": "Compact",
+   "x": 1217,
+   "y": 5.7
+  },
+  {
+   "group": "Compact",
+   "x": 1138,
+   "y": 5.1
+  },
+  {
+   "group": "Compact",
+   "x": 967,
+   "y": 6.5
+  },
+  {
+   "group": "Compact",
+   "x": 1028,
+   "y": 5.0
+  },
+  {
+   "group": "Compact",
+   "x": 1222,
+   "y": 5.2
+  },
+  {
+   "group": "Compact",
+   "x": 1104,
+   "y": 5.9
+  },
+  {
+   "group": "Compact",
+   "x": 1132,
+   "y": 6.2
+  },
+  {
+   "group": "Compact",
+   "x": 1359,
+   "y": 6.0
+  },
+  {
+   "group": "Compact",
+   "x": 921,
+   "y": 4.8
+  },
+  {
+   "group": "Compact",
+   "x": 1116,
+   "y": 4.5
+  },
+  {
+   "group": "Compact",
+   "x": 1265,
+   "y": 5.3
+  },
+  {
+   "group": "Compact",
+   "x": 840,
+   "y": 4.6
+  },
+  {
+   "group": "Compact",
+   "x": 1217,
+   "y": 4.1
+  },
+  {
+   "group": "Compact",
+   "x": 1205,
+   "y": 5.0
+  },
+  {
+   "group": "Compact",
+   "x": 1225,
+   "y": 5.6
+  },
+  {
+   "group": "Compact",
+   "x": 1051,
+   "y": 4.9
+  },
+  {
+   "group": "Compact",
+   "x": 1136,
+   "y": 4.1
+  },
+  {
+   "group": "Compact",
+   "x": 1245,
+   "y": 6.5
+  },
+  {
+   "group": "Compact",
+   "x": 1122,
+   "y": 5.7
+  },
+  {
+   "group": "Compact",
+   "x": 1229,
+   "y": 5.6
+  },
+  {
+   "group": "Compact",
+   "x": 1317,
+   "y": 5.0
+  },
+  {
+   "group": "Compact",
+   "x": 1250,
+   "y": 4.3
+  },
+  {
+   "group": "Compact",
+   "x": 1254,
+   "y": 4.9
+  },
+  {
+   "group": "Compact",
+   "x": 1179,
+   "y": 3.9
+  },
+  {
+   "group": "Compact",
+   "x": 1257,
+   "y": 4.5
+  },
+  {
+   "group": "Compact",
+   "x": 1145,
+   "y": 4.9
+  },
+  {
+   "group": "Compact",
+   "x": 1123,
+   "y": 5.5
+  },
+  {
+   "group": "Compact",
+   "x": 1209,
+   "y": 5.2
+  },
+  {
+   "group": "Compact",
+   "x": 1057,
+   "y": 4.2
+  },
+  {
+   "group": "Compact",
+   "x": 1174,
+   "y": 3.8
+  },
+  {
+   "group": "Compact",
+   "x": 1244,
+   "y": 5.3
+  },
+  {
+   "group": "Compact",
+   "x": 991,
+   "y": 4.9
+  },
+  {
+   "group": "Compact",
+   "x": 1151,
+   "y": 5.4
+  },
+  {
+   "group": "Compact",
+   "x": 1124,
+   "y": 5.4
+  },
+  {
+   "group": "Compact",
+   "x": 1174,
+   "y": 4.9
+  },
+  {
+   "group": "Compact",
+   "x": 1142,
+   "y": 5.7
+  },
+  {
+   "group": "Compact",
+   "x": 1251,
+   "y": 5.6
+  },
+  {
+   "group": "Compact",
+   "x": 997,
+   "y": 5.1
+  },
+  {
+   "group": "Compact",
+   "x": 1152,
+   "y": 5.8
+  },
+  {
+   "group": "Compact",
+   "x": 1257,
+   "y": 3.7
+  },
+  {
+   "group": "Compact",
+   "x": 1124,
+   "y": 5.3
+  },
+  {
+   "group": "Compact",
+   "x": 1366,
+   "y": 4.9
+  },
+  {
+   "group": "Compact",
+   "x": 1166,
+   "y": 4.6
+  },
+  {
+   "group": "Compact",
+   "x": 1112,
+   "y": 4.7
+  },
+  {
+   "group": "Compact",
+   "x": 1010,
+   "y": 5.5
+  },
+  {
+   "group": "Saloon",
+   "x": 1337,
+   "y": 7.5
+  },
+  {
+   "group": "Saloon",
+   "x": 1373,
+   "y": 5.5
+  },
+  {
+   "group": "Saloon",
+   "x": 1419,
+   "y": 6.6
+  },
+  {
+   "group": "Saloon",
+   "x": 1216,
+   "y": 6.5
+  },
+  {
+   "group": "Saloon",
+   "x": 1627,
+   "y": 5.6
+  },
+  {
+   "group": "Saloon",
+   "x": 1317,
+   "y": 7.3
+  },
+  {
+   "group": "Saloon",
+   "x": 1380,
+   "y": 5.9
+  },
+  {
+   "group": "Saloon",
+   "x": 1305,
+   "y": 6.5
+  },
+  {
+   "group": "Saloon",
+   "x": 1439,
+   "y": 5.5
+  },
+  {
+   "group": "Saloon",
+   "x": 1421,
+   "y": 6.5
+  },
+  {
+   "group": "Saloon",
+   "x": 1425,
+   "y": 7.6
+  },
+  {
+   "group": "Saloon",
+   "x": 1437,
+   "y": 7.1
+  },
+  {
+   "group": "Saloon",
+   "x": 1438,
+   "y": 6.8
+  },
+  {
+   "group": "Saloon",
+   "x": 1578,
+   "y": 7.1
+  },
+  {
+   "group": "Saloon",
+   "x": 1432,
+   "y": 7.1
+  },
+  {
+   "group": "Saloon",
+   "x": 1369,
+   "y": 5.7
+  },
+  {
+   "group": "Saloon",
+   "x": 1348,
+   "y": 6.0
+  },
+  {
+   "group": "Saloon",
+   "x": 1405,
+   "y": 6.4
+  },
+  {
+   "group": "Saloon",
+   "x": 1465,
+   "y": 5.4
+  },
+  {
+   "group": "Saloon",
+   "x": 1376,
+   "y": 5.3
+  },
+  {
+   "group": "Saloon",
+   "x": 1560,
+   "y": 5.2
+  },
+  {
+   "group": "Saloon",
+   "x": 1325,
+   "y": 6.1
+  },
+  {
+   "group": "Saloon",
+   "x": 1425,
+   "y": 6.0
+  },
+  {
+   "group": "Saloon",
+   "x": 1390,
+   "y": 6.5
+  },
+  {
+   "group": "Saloon",
+   "x": 1430,
+   "y": 7.3
+  },
+  {
+   "group": "Saloon",
+   "x": 1558,
+   "y": 6.9
+  },
+  {
+   "group": "Saloon",
+   "x": 1277,
+   "y": 5.3
+  },
+  {
+   "group": "Saloon",
+   "x": 1525,
+   "y": 4.9
+  },
+  {
+   "group": "Saloon",
+   "x": 1432,
+   "y": 6.2
+  },
+  {
+   "group": "Saloon",
+   "x": 1458,
+   "y": 5.2
+  },
+  {
+   "group": "Saloon",
+   "x": 1298,
+   "y": 4.8
+  },
+  {
+   "group": "Saloon",
+   "x": 1353,
+   "y": 7.3
+  },
+  {
+   "group": "Saloon",
+   "x": 1487,
+   "y": 5.4
+  },
+  {
+   "group": "Saloon",
+   "x": 1367,
+   "y": 5.7
+  },
+  {
+   "group": "Saloon",
+   "x": 1377,
+   "y": 6.0
+  },
+  {
+   "group": "Saloon",
+   "x": 1491,
+   "y": 4.2
+  },
+  {
+   "group": "Saloon",
+   "x": 1629,
+   "y": 7.8
+  },
+  {
+   "group": "Saloon",
+   "x": 1526,
+   "y": 6.0
+  },
+  {
+   "group": "Saloon",
+   "x": 1363,
+   "y": 5.2
+  },
+  {
+   "group": "Saloon",
+   "x": 1558,
+   "y": 6.6
+  },
+  {
+   "group": "Saloon",
+   "x": 1291,
+   "y": 6.1
+  },
+  {
+   "group": "Saloon",
+   "x": 1469,
+   "y": 6.3
+  },
+  {
+   "group": "Saloon",
+   "x": 1484,
+   "y": 6.1
+  },
+  {
+   "group": "Saloon",
+   "x": 1313,
+   "y": 5.9
+  },
+  {
+   "group": "Saloon",
+   "x": 1484,
+   "y": 7.9
+  },
+  {
+   "group": "Saloon",
+   "x": 1276,
+   "y": 6.4
+  },
+  {
+   "group": "Saloon",
+   "x": 1392,
+   "y": 6.7
+  },
+  {
+   "group": "Saloon",
+   "x": 1312,
+   "y": 6.3
+  },
+  {
+   "group": "Saloon",
+   "x": 1408,
+   "y": 6.7
+  },
+  {
+   "group": "Saloon",
+   "x": 1410,
+   "y": 5.9
+  },
+  {
+   "group": "Saloon",
+   "x": 1336,
+   "y": 6.3
+  },
+  {
+   "group": "Saloon",
+   "x": 1520,
+   "y": 5.5
+  },
+  {
+   "group": "Saloon",
+   "x": 1353,
+   "y": 6.8
+  },
+  {
+   "group": "Saloon",
+   "x": 1439,
+   "y": 5.6
+  },
+  {
+   "group": "Saloon",
+   "x": 1258,
+   "y": 5.6
+  },
+  {
+   "group": "Saloon",
+   "x": 1576,
+   "y": 5.3
+  },
+  {
+   "group": "Saloon",
+   "x": 1363,
+   "y": 5.5
+  },
+  {
+   "group": "Saloon",
+   "x": 1218,
+   "y": 5.9
+  },
+  {
+   "group": "Saloon",
+   "x": 1615,
+   "y": 6.1
+  },
+  {
+   "group": "Saloon",
+   "x": 1646,
+   "y": 4.7
+  },
+  {
+   "group": "Estate",
+   "x": 1435,
+   "y": 6.1
+  },
+  {
+   "group": "Estate",
+   "x": 1490,
+   "y": 6.0
+  },
+  {
+   "group": "Estate",
+   "x": 1686,
+   "y": 7.0
+  },
+  {
+   "group": "Estate",
+   "x": 1610,
+   "y": 5.5
+  },
+  {
+   "group": "Estate",
+   "x": 1847,
+   "y": 6.2
+  },
+  {
+   "group": "Estate",
+   "x": 1312,
+   "y": 6.4
+  },
+  {
+   "group": "Estate",
+   "x": 1363,
+   "y": 5.4
+  },
+  {
+   "group": "Estate",
+   "x": 1579,
+   "y": 6.6
+  },
+  {
+   "group": "Estate",
+   "x": 1557,
+   "y": 7.3
+  },
+  {
+   "group": "Estate",
+   "x": 1588,
+   "y": 6.3
+  },
+  {
+   "group": "Estate",
+   "x": 1607,
+   "y": 8.0
+  },
+  {
+   "group": "Estate",
+   "x": 1581,
+   "y": 5.5
+  },
+  {
+   "group": "Estate",
+   "x": 1668,
+   "y": 7.4
+  },
+  {
+   "group": "Estate",
+   "x": 1621,
+   "y": 6.1
+  },
+  {
+   "group": "Estate",
+   "x": 1464,
+   "y": 5.9
+  },
+  {
+   "group": "Estate",
+   "x": 1538,
+   "y": 6.2
+  },
+  {
+   "group": "Estate",
+   "x": 1403,
+   "y": 5.9
+  },
+  {
+   "group": "Estate",
+   "x": 1588,
+   "y": 6.9
+  },
+  {
+   "group": "Estate",
+   "x": 1613,
+   "y": 5.4
+  },
+  {
+   "group": "Estate",
+   "x": 1356,
+   "y": 6.0
+  },
+  {
+   "group": "Estate",
+   "x": 1615,
+   "y": 6.2
+  },
+  {
+   "group": "Estate",
+   "x": 1482,
+   "y": 7.8
+  },
+  {
+   "group": "Estate",
+   "x": 1748,
+   "y": 8.0
+  },
+  {
+   "group": "Estate",
+   "x": 1528,
+   "y": 6.3
+  },
+  {
+   "group": "Estate",
+   "x": 1641,
+   "y": 7.5
+  },
+  {
+   "group": "Estate",
+   "x": 1552,
+   "y": 5.5
+  },
+  {
+   "group": "Estate",
+   "x": 1406,
+   "y": 7.1
+  },
+  {
+   "group": "Estate",
+   "x": 1807,
+   "y": 5.7
+  },
+  {
+   "group": "Estate",
+   "x": 1505,
+   "y": 7.4
+  },
+  {
+   "group": "Estate",
+   "x": 1590,
+   "y": 6.4
+  },
+  {
+   "group": "Estate",
+   "x": 1498,
+   "y": 6.0
+  },
+  {
+   "group": "Estate",
+   "x": 1605,
+   "y": 6.4
+  },
+  {
+   "group": "Estate",
+   "x": 1415,
+   "y": 6.6
+  },
+  {
+   "group": "Estate",
+   "x": 1655,
+   "y": 6.8
+  },
+  {
+   "group": "Estate",
+   "x": 1653,
+   "y": 5.7
+  },
+  {
+   "group": "Estate",
+   "x": 1594,
+   "y": 6.0
+  },
+  {
+   "group": "Estate",
+   "x": 1690,
+   "y": 6.7
+  },
+  {
+   "group": "Estate",
+   "x": 1585,
+   "y": 6.4
+  },
+  {
+   "group": "Estate",
+   "x": 1509,
+   "y": 6.2
+  },
+  {
+   "group": "Estate",
+   "x": 1599,
+   "y": 6.2
+  },
+  {
+   "group": "Estate",
+   "x": 1476,
+   "y": 5.9
+  },
+  {
+   "group": "Estate",
+   "x": 1447,
+   "y": 7.2
+  },
+  {
+   "group": "Estate",
+   "x": 1682,
+   "y": 5.8
+  },
+  {
+   "group": "Estate",
+   "x": 1440,
+   "y": 6.8
+  },
+  {
+   "group": "Estate",
+   "x": 1576,
+   "y": 7.2
+  },
+  {
+   "group": "Estate",
+   "x": 1530,
+   "y": 5.0
+  },
+  {
+   "group": "Estate",
+   "x": 1422,
+   "y": 6.3
+  },
+  {
+   "group": "Estate",
+   "x": 1610,
+   "y": 6.3
+  },
+  {
+   "group": "Estate",
+   "x": 1618,
+   "y": 7.7
+  },
+  {
+   "group": "Estate",
+   "x": 1440,
+   "y": 7.4
+  },
+  {
+   "group": "Estate",
+   "x": 1527,
+   "y": 6.3
+  },
+  {
+   "group": "Estate",
+   "x": 1587,
+   "y": 7.3
+  },
+  {
+   "group": "Estate",
+   "x": 1802,
+   "y": 5.5
+  },
+  {
+   "group": "Estate",
+   "x": 1414,
+   "y": 7.0
+  },
+  {
+   "group": "Estate",
+   "x": 1707,
+   "y": 7.8
+  },
+  {
+   "group": "Estate",
+   "x": 1487,
+   "y": 6.2
+  },
+  {
+   "group": "Estate",
+   "x": 1542,
+   "y": 5.9
+  },
+  {
+   "group": "Estate",
+   "x": 1418,
+   "y": 6.7
+  },
+  {
+   "group": "Estate",
+   "x": 1534,
+   "y": 7.2
+  },
+  {
+   "group": "Estate",
+   "x": 1607,
+   "y": 6.6
+  },
+  {
+   "group": "Van",
+   "x": 1953,
+   "y": 8.8
+  },
+  {
+   "group": "Van",
+   "x": 1826,
+   "y": 8.9
+  },
+  {
+   "group": "Van",
+   "x": 1875,
+   "y": 8.2
+  },
+  {
+   "group": "Van",
+   "x": 1851,
+   "y": 7.5
+  },
+  {
+   "group": "Van",
+   "x": 1910,
+   "y": 6.6
+  },
+  {
+   "group": "Van",
+   "x": 2019,
+   "y": 8.8
+  },
+  {
+   "group": "Van",
+   "x": 1695,
+   "y": 8.0
+  },
+  {
+   "group": "Van",
+   "x": 2025,
+   "y": 6.9
+  },
+  {
+   "group": "Van",
+   "x": 1939,
+   "y": 7.9
+  },
+  {
+   "group": "Van",
+   "x": 1931,
+   "y": 8.5
+  },
+  {
+   "group": "Van",
+   "x": 1770,
+   "y": 8.3
+  },
+  {
+   "group": "Van",
+   "x": 2067,
+   "y": 9.2
+  },
+  {
+   "group": "Van",
+   "x": 1994,
+   "y": 6.7
+  },
+  {
+   "group": "Van",
+   "x": 1787,
+   "y": 7.8
+  },
+  {
+   "group": "Van",
+   "x": 1960,
+   "y": 8.9
+  },
+  {
+   "group": "Van",
+   "x": 2018,
+   "y": 8.5
+  },
+  {
+   "group": "Van",
+   "x": 2017,
+   "y": 9.6
+  },
+  {
+   "group": "Van",
+   "x": 1937,
+   "y": 8.4
+  },
+  {
+   "group": "Van",
+   "x": 2097,
+   "y": 8.2
+  },
+  {
+   "group": "Van",
+   "x": 1707,
+   "y": 8.3
+  },
+  {
+   "group": "Van",
+   "x": 1967,
+   "y": 7.9
+  },
+  {
+   "group": "Van",
+   "x": 2073,
+   "y": 9.8
+  },
+  {
+   "group": "Van",
+   "x": 1910,
+   "y": 9.5
+  },
+  {
+   "group": "Van",
+   "x": 1812,
+   "y": 8.5
+  },
+  {
+   "group": "Van",
+   "x": 1917,
+   "y": 9.8
+  },
+  {
+   "group": "Van",
+   "x": 1887,
+   "y": 8.6
+  },
+  {
+   "group": "Van",
+   "x": 1900,
+   "y": 8.8
+  },
+  {
+   "group": "Van",
+   "x": 1922,
+   "y": 8.7
+  },
+  {
+   "group": "Van",
+   "x": 1784,
+   "y": 8.5
+  },
+  {
+   "group": "Van",
+   "x": 1761,
+   "y": 8.2
+  },
+  {
+   "group": "Van",
+   "x": 1938,
+   "y": 9.5
+  },
+  {
+   "group": "Van",
+   "x": 1693,
+   "y": 8.2
+  },
+  {
+   "group": "Van",
+   "x": 1834,
+   "y": 9.7
+  },
+  {
+   "group": "Van",
+   "x": 1820,
+   "y": 9.5
+  },
+  {
+   "group": "Van",
+   "x": 2004,
+   "y": 7.7
+  },
+  {
+   "group": "Van",
+   "x": 1753,
+   "y": 9.5
+  },
+  {
+   "group": "Van",
+   "x": 1974,
+   "y": 9.1
+  },
+  {
+   "group": "Van",
+   "x": 1699,
+   "y": 7.9
+  },
+  {
+   "group": "Van",
+   "x": 1769,
+   "y": 7.9
+  },
+  {
+   "group": "Van",
+   "x": 1690,
+   "y": 8.7
+  },
+  {
+   "group": "Van",
+   "x": 1969,
+   "y": 7.2
+  },
+  {
+   "group": "Van",
+   "x": 1616,
+   "y": 9.4
+  },
+  {
+   "group": "Van",
+   "x": 1901,
+   "y": 8.6
+  },
+  {
+   "group": "Van",
+   "x": 1901,
+   "y": 8.0
+  },
+  {
+   "group": "Van",
+   "x": 1888,
+   "y": 9.1
+  },
+  {
+   "group": "Van",
+   "x": 1891,
+   "y": 10.0
+  },
+  {
+   "group": "Van",
+   "x": 2083,
+   "y": 8.6
+  },
+  {
+   "group": "Van",
+   "x": 1771,
+   "y": 7.6
+  },
+  {
+   "group": "Van",
+   "x": 1998,
+   "y": 8.9
+  },
+  {
+   "group": "Van",
+   "x": 1844,
+   "y": 7.8
+  },
+  {
+   "group": "Van",
+   "x": 2127,
+   "y": 7.2
+  },
+  {
+   "group": "Van",
+   "x": 1613,
+   "y": 8.8
+  },
+  {
+   "group": "Van",
+   "x": 1878,
+   "y": 8.3
+  },
+  {
+   "group": "Van",
+   "x": 2116,
+   "y": 7.8
+  },
+  {
+   "group": "Van",
+   "x": 1964,
+   "y": 9.3
+  },
+  {
+   "group": "Van",
+   "x": 1801,
+   "y": 8.5
+  },
+  {
+   "group": "Van",
+   "x": 1922,
+   "y": 8.6
+  },
+  {
+   "group": "Van",
+   "x": 1928,
+   "y": 9.0
+  },
+  {
+   "group": "Van",
+   "x": 1818,
+   "y": 7.8
+  },
+  {
+   "group": "Van",
+   "x": 1885,
+   "y": 9.9
+  },
+  {
+   "group": "Sports",
+   "x": 1390,
+   "y": 8.9
+  },
+  {
+   "group": "Sports",
+   "x": 1295,
+   "y": 8.6
+  },
+  {
+   "group": "Sports",
+   "x": 1417,
+   "y": 10.6
+  },
+  {
+   "group": "Sports",
+   "x": 1317,
+   "y": 9.2
+  },
+  {
+   "group": "Sports",
+   "x": 1360,
+   "y": 9.5
+  },
+  {
+   "group": "Sports",
+   "x": 1522,
+   "y": 9.4
+  },
+  {
+   "group": "Sports",
+   "x": 1278,
+   "y": 9.0
+  },
+  {
+   "group": "Sports",
+   "x": 1347,
+   "y": 9.0
+  },
+  {
+   "group": "Sports",
+   "x": 1441,
+   "y": 9.7
+  },
+  {
+   "group": "Sports",
+   "x": 1405,
+   "y": 8.6
+  },
+  {
+   "group": "Sports",
+   "x": 1574,
+   "y": 9.2
+  },
+  {
+   "group": "Sports",
+   "x": 1377,
+   "y": 9.3
+  },
+  {
+   "group": "Sports",
+   "x": 1579,
+   "y": 9.8
+  },
+  {
+   "group": "Sports",
+   "x": 1554,
+   "y": 9.2
+  },
+  {
+   "group": "Sports",
+   "x": 1311,
+   "y": 9.2
+  },
+  {
+   "group": "Sports",
+   "x": 1501,
+   "y": 8.0
+  },
+  {
+   "group": "Sports",
+   "x": 1527,
+   "y": 10.3
+  },
+  {
+   "group": "Sports",
+   "x": 1468,
+   "y": 10.1
+  },
+  {
+   "group": "Sports",
+   "x": 1542,
+   "y": 10.3
+  },
+  {
+   "group": "Sports",
+   "x": 1557,
+   "y": 9.9
+  },
+  {
+   "group": "Sports",
+   "x": 1277,
+   "y": 8.5
+  },
+  {
+   "group": "Sports",
+   "x": 1248,
+   "y": 10.7
+  },
+  {
+   "group": "Sports",
+   "x": 1557,
+   "y": 9.8
+  },
+  {
+   "group": "Sports",
+   "x": 1491,
+   "y": 9.4
+  },
+  {
+   "group": "Sports",
+   "x": 1584,
+   "y": 10.3
+  },
+  {
+   "group": "Sports",
+   "x": 1551,
+   "y": 9.0
+  },
+  {
+   "group": "Sports",
+   "x": 1060,
+   "y": 8.3
+  },
+  {
+   "group": "Sports",
+   "x": 1485,
+   "y": 10.3
+  },
+  {
+   "group": "Sports",
+   "x": 1429,
+   "y": 9.3
+  },
+  {
+   "group": "Sports",
+   "x": 1465,
+   "y": 9.1
+  },
+  {
+   "group": "Sports",
+   "x": 1348,
+   "y": 9.4
+  },
+  {
+   "group": "Sports",
+   "x": 1298,
+   "y": 8.3
+  },
+  {
+   "group": "Sports",
+   "x": 1561,
+   "y": 10.8
+  },
+  {
+   "group": "Sports",
+   "x": 1525,
+   "y": 9.0
+  },
+  {
+   "group": "Sports",
+   "x": 1410,
+   "y": 9.3
+  },
+  {
+   "group": "Sports",
+   "x": 1333,
+   "y": 9.2
+  },
+  {
+   "group": "Sports",
+   "x": 1423,
+   "y": 9.2
+  },
+  {
+   "group": "Sports",
+   "x": 1173,
+   "y": 8.2
+  },
+  {
+   "group": "Sports",
+   "x": 1277,
+   "y": 10.0
+  },
+  {
+   "group": "Sports",
+   "x": 1343,
+   "y": 9.4
+  },
+  {
+   "group": "Sports",
+   "x": 1415,
+   "y": 9.9
+  },
+  {
+   "group": "Sports",
+   "x": 1485,
+   "y": 8.0
+  },
+  {
+   "group": "Sports",
+   "x": 1523,
+   "y": 9.1
+  },
+  {
+   "group": "Sports",
+   "x": 1133,
+   "y": 9.9
+  },
+  {
+   "group": "Sports",
+   "x": 1362,
+   "y": 10.0
+  },
+  {
+   "group": "Sports",
+   "x": 1303,
+   "y": 8.8
+  },
+  {
+   "group": "Sports",
+   "x": 1541,
+   "y": 8.3
+  },
+  {
+   "group": "Sports",
+   "x": 1521,
+   "y": 9.8
+  },
+  {
+   "group": "Sports",
+   "x": 1501,
+   "y": 11.3
+  },
+  {
+   "group": "Sports",
+   "x": 1308,
+   "y": 11.2
+  },
+  {
+   "group": "Sports",
+   "x": 1486,
+   "y": 9.3
+  },
+  {
+   "group": "Sports",
+   "x": 1362,
+   "y": 8.7
+  },
+  {
+   "group": "Sports",
+   "x": 1427,
+   "y": 8.8
+  },
+  {
+   "group": "Sports",
+   "x": 1475,
+   "y": 9.8
+  },
+  {
+   "group": "Sports",
+   "x": 1320,
+   "y": 9.2
+  },
+  {
+   "group": "Sports",
+   "x": 1148,
+   "y": 8.8
+  },
+  {
+   "group": "Sports",
+   "x": 1286,
+   "y": 9.1
+  },
+  {
+   "group": "Sports",
+   "x": 1379,
+   "y": 10.7
+  },
+  {
+   "group": "Sports",
+   "x": 1329,
+   "y": 9.4
+  },
+  {
+   "group": "Sports",
+   "x": 1337,
+   "y": 10.4
+  }
+ ],
+ "context": {
+  "xUnit": "weight in kg",
+  "yUnit": "litres per 100 km"
+ },
+ "parameters": {}
+}

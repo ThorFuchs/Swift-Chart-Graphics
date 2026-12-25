@@ -1,0 +1,252 @@
+{
+ "selector": "trees/hierarchy-layout/treemap",
+ "data": [
+  {
+   "node": "Groceries"
+  },
+  {
+   "node": "Groceries 1",
+   "parent": "Groceries",
+   "value": 401.0
+  },
+  {
+   "node": "Groceries 2",
+   "parent": "Groceries",
+   "value": 175.1
+  },
+  {
+   "node": "Groceries 3",
+   "parent": "Groceries",
+   "value": 108.0
+  },
+  {
+   "node": "Groceries 4",
+   "parent": "Groceries",
+   "value": 76.8
+  },
+  {
+   "node": "Groceries 5",
+   "parent": "Groceries",
+   "value": 59.0
+  },
+  {
+   "node": "Groceries 6",
+   "parent": "Groceries",
+   "value": 47.6
+  },
+  {
+   "node": "Groceries 7",
+   "parent": "Groceries",
+   "value": 39.7
+  },
+  {
+   "node": "Groceries 8",
+   "parent": "Groceries",
+   "value": 34.0
+  },
+  {
+   "node": "Groceries 9",
+   "parent": "Groceries",
+   "value": 29.6
+  },
+  {
+   "node": "Groceries 10",
+   "parent": "Groceries",
+   "value": 26.2
+  },
+  {
+   "node": "Household"
+  },
+  {
+   "node": "Household 1",
+   "parent": "Household",
+   "value": 201.0
+  },
+  {
+   "node": "Household 2",
+   "parent": "Household",
+   "value": 88.1
+  },
+  {
+   "node": "Household 3",
+   "parent": "Household",
+   "value": 54.5
+  },
+  {
+   "node": "Household 4",
+   "parent": "Household",
+   "value": 38.9
+  },
+  {
+   "node": "Household 5",
+   "parent": "Household",
+   "value": 30.0
+  },
+  {
+   "node": "Household 6",
+   "parent": "Household",
+   "value": 24.3
+  },
+  {
+   "node": "Household 7",
+   "parent": "Household",
+   "value": 20.4
+  },
+  {
+   "node": "Household 8",
+   "parent": "Household",
+   "value": 17.5
+  },
+  {
+   "node": "Household 9",
+   "parent": "Household",
+   "value": 15.3
+  },
+  {
+   "node": "Electronics"
+  },
+  {
+   "node": "Electronics 1",
+   "parent": "Electronics",
+   "value": 134.3
+  },
+  {
+   "node": "Electronics 2",
+   "parent": "Electronics",
+   "value": 59.0
+  },
+  {
+   "node": "Electronics 3",
+   "parent": "Electronics",
+   "value": 36.7
+  },
+  {
+   "node": "Electronics 4",
+   "parent": "Electronics",
+   "value": 26.3
+  },
+  {
+   "node": "Electronics 5",
+   "parent": "Electronics",
+   "value": 20.3
+  },
+  {
+   "node": "Electronics 6",
+   "parent": "Electronics",
+   "value": 16.5
+  },
+  {
+   "node": "Electronics 7",
+   "parent": "Electronics",
+   "value": 13.9
+  },
+  {
+   "node": "Electronics 8",
+   "parent": "Electronics",
+   "value": 12.0
+  },
+  {
+   "node": "Clothing"
+  },
+  {
+   "node": "Clothing 1",
+   "parent": "Clothing",
+   "value": 101.0
+  },
+  {
+   "node": "Clothing 2",
+   "parent": "Clothing",
+   "value": 44.5
+  },
+  {
+   "node": "Clothing 3",
+   "parent": "Clothing",
+   "value": 27.8
+  },
+  {
+   "node": "Clothing 4",
+   "parent": "Clothing",
+   "value": 19.9
+  },
+  {
+   "node": "Clothing 5",
+   "parent": "Clothing",
+   "value": 15.5
+  },
+  {
+   "node": "Clothing 6",
+   "parent": "Clothing",
+   "value": 12.6
+  },
+  {
+   "node": "Clothing 7",
+   "parent": "Clothing",
+   "value": 10.7
+  },
+  {
+   "node": "Garden"
+  },
+  {
+   "node": "Garden 1",
+   "parent": "Garden",
+   "value": 81.0
+  },
+  {
+   "node": "Garden 2",
+   "parent": "Garden",
+   "value": 35.8
+  },
+  {
+   "node": "Garden 3",
+   "parent": "Garden",
+   "value": 22.4
+  },
+  {
+   "node": "Garden 4",
+   "parent": "Garden",
+   "value": 16.2
+  },
+  {
+   "node": "Garden 5",
+   "parent": "Garden",
+   "value": 12.6
+  },
+  {
+   "node": "Garden 6",
+   "parent": "Garden",
+   "value": 10.3
+  },
+  {
+   "node": "Toys"
+  },
+  {
+   "node": "Toys 1",
+   "parent": "Toys",
+   "value": 67.7
+  },
+  {
+   "node": "Toys 2",
+   "parent": "Toys",
+   "value": 30.0
+  },
+  {
+   "node": "Toys 3",
+   "parent": "Toys",
+   "value": 18.8
+  },
+  {
+   "node": "Toys 4",
+   "parent": "Toys",
+   "value": 13.6
+  },
+  {
+   "node": "Toys 5",
+   "parent": "Toys",
+   "value": 10.7
+  }
+ ],
+ "context": {
+  "unit": "thousand euros"
+ },
+ "parameters": {}
+}

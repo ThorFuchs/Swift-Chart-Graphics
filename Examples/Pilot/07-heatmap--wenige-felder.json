@@ -1,0 +1,43 @@
+{
+ "selector": "indexed-grids/heatmap-records/temporal-heatmap",
+ "data": [
+  {
+   "period": "First half of the year",
+   "slot": 1,
+   "value": -3.5
+  },
+  {
+   "period": "First half of the year",
+   "slot": 2,
+   "value": 0
+  },
+  {
+   "period": "First half of the year",
+   "slot": 3,
+   "value": 2.1
+  },
+  {
+   "period": "Second half of the year",
+   "slot": 1,
+   "value": 4.8
+  },
+  {
+   "period": "Second half of the year",
+   "slot": 2,
+   "value": -0.4
+  },
+  {
+   "period": "Second half of the year",
+   "slot": 3,
+   "value": 7.2
+  }
+ ],
+ "context": {
+  "unit": "change in percent",
+  "calendar": "gregorian",
+  "timeZone": "Europe/Berlin",
+  "periodMeaning": "half-year",
+  "slotMeaning": "shop"
+ },
+ "parameters": {}
+}

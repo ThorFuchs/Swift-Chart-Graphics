@@ -1,0 +1,42 @@
+{
+ "selector": "trees/hierarchy-layout/treemap",
+ "data": [
+  {
+   "node": "Storage"
+  },
+  {
+   "node": "Videos",
+   "parent": "Storage",
+   "value": 890
+  },
+  {
+   "node": "Photos",
+   "parent": "Storage",
+   "value": 61
+  },
+  {
+   "node": "Music",
+   "parent": "Storage",
+   "value": 12
+  },
+  {
+   "node": "Mail",
+   "parent": "Storage",
+   "value": 4
+  },
+  {
+   "node": "Notes",
+   "parent": "Storage",
+   "value": 0.5
+  },
+  {
+   "node": "Calendar",
+   "parent": "Storage",
+   "value": 0.1
+  }
+ ],
+ "context": {
+  "unit": "GB"
+ },
+ "parameters": {}
+}

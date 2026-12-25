@@ -1,0 +1,329 @@
+{
+ "selector": "indexed-series/area/stacked-absolute-area",
+ "data": [
+  {
+   "x": 2010,
+   "series": "Petrol",
+   "value": 300
+  },
+  {
+   "x": 2011,
+   "series": "Petrol",
+   "value": 291
+  },
+  {
+   "x": 2012,
+   "series": "Petrol",
+   "value": 282
+  },
+  {
+   "x": 2013,
+   "series": "Petrol",
+   "value": 273
+  },
+  {
+   "x": 2014,
+   "series": "Petrol",
+   "value": 264
+  },
+  {
+   "x": 2015,
+   "series": "Petrol",
+   "value": 255
+  },
+  {
+   "x": 2016,
+   "series": "Petrol",
+   "value": 246
+  },
+  {
+   "x": 2017,
+   "series": "Petrol",
+   "value": 237
+  },
+  {
+   "x": 2018,
+   "series": "Petrol",
+   "value": 228
+  },
+  {
+   "x": 2019,
+   "series": "Petrol",
+   "value": 219
+  },
+  {
+   "x": 2020,
+   "series": "Petrol",
+   "value": 210
+  },
+  {
+   "x": 2021,
+   "series": "Petrol",
+   "value": 201
+  },
+  {
+   "x": 2022,
+   "series": "Petrol",
+   "value": 192
+  },
+  {
+   "x": 2023,
+   "series": "Petrol",
+   "value": 183
+  },
+  {
+   "x": 2024,
+   "series": "Petrol",
+   "value": 174
+  },
+  {
+   "x": 2025,
+   "series": "Petrol",
+   "value": 165
+  },
+  {
+   "x": 2010,
+   "series": "Diesel",
+   "value": 260
+  },
+  {
+   "x": 2011,
+   "series": "Diesel",
+   "value": 248
+  },
+  {
+   "x": 2012,
+   "series": "Diesel",
+   "value": 236
+  },
+  {
+   "x": 2013,
+   "series": "Diesel",
+   "value": 224
+  },
+  {
+   "x": 2014,
+   "series": "Diesel",
+   "value": 212
+  },
+  {
+   "x": 2015,
+   "series": "Diesel",
+   "value": 200
+  },
+  {
+   "x": 2016,
+   "series": "Diesel",
+   "value": 188
+  },
+  {
+   "x": 2017,
+   "series": "Diesel",
+   "value": 176
+  },
+  {
+   "x": 2018,
+   "series": "Diesel",
+   "value": 164
+  },
+  {
+   "x": 2019,
+   "series": "Diesel",
+   "value": 152
+  },
+  {
+   "x": 2020,
+   "series": "Diesel",
+   "value": 140
+  },
+  {
+   "x": 2021,
+   "series": "Diesel",
+   "value": 128
+  },
+  {
+   "x": 2022,
+   "series": "Diesel",
+   "value": 116
+  },
+  {
+   "x": 2023,
+   "series": "Diesel",
+   "value": 104
+  },
+  {
+   "x": 2024,
+   "series": "Diesel",
+   "value": 92
+  },
+  {
+   "x": 2025,
+   "series": "Diesel",
+   "value": 80
+  },
+  {
+   "x": 2010,
+   "series": "Hydrogen",
+   "value": 0.0
+  },
+  {
+   "x": 2011,
+   "series": "Hydrogen",
+   "value": 0.1
+  },
+  {
+   "x": 2012,
+   "series": "Hydrogen",
+   "value": 0.2
+  },
+  {
+   "x": 2013,
+   "series": "Hydrogen",
+   "value": 0.3
+  },
+  {
+   "x": 2014,
+   "series": "Hydrogen",
+   "value": 0.4
+  },
+  {
+   "x": 2015,
+   "series": "Hydrogen",
+   "value": 0.5
+  },
+  {
+   "x": 2016,
+   "series": "Hydrogen",
+   "value": 0.6
+  },
+  {
+   "x": 2017,
+   "series": "Hydrogen",
+   "value": 0.7
+  },
+  {
+   "x": 2018,
+   "series": "Hydrogen",
+   "value": 0.8
+  },
+  {
+   "x": 2019,
+   "series": "Hydrogen",
+   "value": 0.9
+  },
+  {
+   "x": 2020,
+   "series": "Hydrogen",
+   "value": 1.0
+  },
+  {
+   "x": 2021,
+   "series": "Hydrogen",
+   "value": 1.1
+  },
+  {
+   "x": 2022,
+   "series": "Hydrogen",
+   "value": 1.2
+  },
+  {
+   "x": 2023,
+   "series": "Hydrogen",
+   "value": 1.3
+  },
+  {
+   "x": 2024,
+   "series": "Hydrogen",
+   "value": 1.4
+  },
+  {
+   "x": 2025,
+   "series": "Hydrogen",
+   "value": 1.5
+  },
+  {
+   "x": 2010,
+   "series": "Electric",
+   "value": 0
+  },
+  {
+   "x": 2011,
+   "series": "Electric",
+   "value": 0
+  },
+  {
+   "x": 2012,
+   "series": "Electric",
+   "value": 0
+  },
+  {
+   "x": 2013,
+   "series": "Electric",
+   "value": 0
+  },
+  {
+   "x": 2014,
+   "series": "Electric",
+   "value": 0
+  },
+  {
+   "x": 2015,
+   "series": "Electric",
+   "value": 0
+  },
+  {
+   "x": 2016,
+   "series": "Electric",
+   "value": 0
+  },
+  {
+   "x": 2017,
+   "series": "Electric",
+   "value": 3
+  },
+  {
+   "x": 2018,
+   "series": "Electric",
+   "value": 12
+  },
+  {
+   "x": 2019,
+   "series": "Electric",
+   "value": 27
+  },
+  {
+   "x": 2020,
+   "series": "Electric",
+   "value": 48
+  },
+  {
+   "x": 2021,
+   "series": "Electric",
+   "value": 75
+  },
+  {
+   "x": 2022,
+   "series": "Electric",
+   "value": 108
+  },
+  {
+   "x": 2023,
+   "series": "Electric",
+   "value": 147
+  },
+  {
+   "x": 2024,
+   "series": "Electric",
+   "value": 192
+  },
+  {
+   "x": 2025,
+   "series": "Electric",
+   "value": 243
+  }
+ ],
+ "context": {
+  "unit": "thousand cars"
+ },
+ "parameters": {}
+}

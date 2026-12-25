@@ -32,6 +32,11 @@ case "examples" where arguments.count == 2:
         FileHandle.standardError.write(Data("\(error)\n".utf8))
         exit(1)
     }
+case "pilot" where arguments.count == 3:
+    do { try PilotRun.render(URL(fileURLWithPath: arguments[1], isDirectory: true), to: URL(fileURLWithPath: arguments[2], isDirectory: true)) } catch {
+        FileHandle.standardError.write(Data("\(error)\n".utf8))
+        exit(1)
+    }
 case "measure" where arguments.count == 2:
     do { try LargeRun.measure(into: URL(fileURLWithPath: arguments[1])) } catch {
         FileHandle.standardError.write(Data("\(error)\n".utf8))
@@ -43,7 +48,7 @@ case "measure-one" where arguments.count == 3:
         exit(1)
     }
 default:
-    print("usage: chart-gallery               open the gallery\n       chart-gallery render DIR    draw every profile as PNG and PDF with a report\n       chart-gallery examples DIR  draw the example of every contract in the rounded look\n       chart-gallery measure FILE  time and memory of large inputs")
+    print("usage: chart-gallery               open the gallery\n       chart-gallery render DIR    draw every profile as PNG and PDF with a report\n       chart-gallery examples DIR  draw the example of every contract in the rounded look\n       chart-gallery pilot IN OUT  draw the requests of a folder as they are and with the refined finish\n       chart-gallery measure FILE  time and memory of large inputs")
     exit(2)
 }
 #else

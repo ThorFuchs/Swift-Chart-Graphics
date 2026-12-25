@@ -54,7 +54,16 @@ let style = ChartStyle(background: paper, label: ink, accent: brand, palette: [b
 let appearance = try ChartAppearance(theme: ChartTheme(profile: .rounded, context: .standard).styled(style))
 ```
 
-The host links the font pack that holds the family. Text sizes, corners and gaps stay with the profile.
+The host links the font pack that holds the family. Text sizes stay with the profile.
+
+A style can also fill its categories with gradients and patterns, and set corners, gaps and the width of lines:
+
+```swift
+style.fills = [.plain, .pattern("stripes.diagonal"), .gradient(stops: [.init(offset: 0, color: light), .init(offset: 1, color: dark)])]
+style.radius = 3
+```
+
+The patterns are the tiles of Swift-Color. A mark whose colour stands for a number is always plain.
 
 `plan.diagnostics` tells what the reader should know about accepted data, for example missing or hidden values.
 

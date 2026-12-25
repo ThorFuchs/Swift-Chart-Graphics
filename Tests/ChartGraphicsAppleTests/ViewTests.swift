@@ -64,6 +64,21 @@ private let columns = "keyed-measures/bar/vertical-category-column"
     #expect(try ChartScene(plan: plan, appearance: own).renderKey(size: size, output: "pdf") != ChartScene(plan: plan, appearance: plain).renderKey(size: size, output: "pdf"))
 }
 
+/// Patterns and gradients are drawings in the PDF too, not pixels.
+@MainActor @Test(arguments: ["keyed-measures/bar/vertical-category-column", "keyed-measures/bar/stacked-absolute-column"]) func fillsStayVectors(_ selector: String) throws {
+    var style = ChartStyle()
+    style.fills = [.pattern("stripes.diagonal", size: 8), .gradient(stops: [.init(offset: 0, color: ChartRGB(red: 1, green: 1, blue: 1)), .init(offset: 1, color: ChartRGB(red: 0, green: 0, blue: 1))]), .pattern("dots.fine", size: 8)]
+    let theme = try ChartTheme(profile: .rounded, context: .standard), plan = try ChartPlan(.example(selector))
+    let filled = try ChartScene(plan: plan, appearance: ChartAppearance(theme: theme.styled(style))), plain = try ChartScene(plan: plan, appearance: ChartAppearance(theme: theme))
+    let size = CGSize(width: 480, height: 300), pdf = try PDFInspection(ChartExport.pdf(filled, size: size))
+    #expect(pdf.pages == 1 && pdf.rasters.isEmpty, "\(pdf.rasters)")
+    #expect(try filled.renderKey(size: size, output: "pdf") != plain.renderKey(size: size, output: "pdf"))
+    let (page, picture) = try PDFPicture.both(filled)
+    // A page and a picture may start a pattern at different places, so squares that hold whole tiles are compared.
+    let far = try #require(page.farthestSquare(picture, side: 16))
+    #expect(far <= 12, "\(far) of 255")
+}
+
 /// Inter is a variable font. Every role is drawn at the coordinates that the style resolved, not at the first instance in the file.
 @MainActor @Test(arguments: ChartTheme.Context.allCases) func roundedRolesStandAtTheirCoordinates(_ context: ChartTheme.Context) throws {
     let appearance = try GalleryStyles.appearance(context, profile: .rounded)

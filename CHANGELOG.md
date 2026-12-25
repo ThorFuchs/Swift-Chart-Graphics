@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+Four profiles have a second form, chosen by a parameter of Swift-Diagram-Catalog 1.3.0. Without it they draw as before.
+
+- `grouped-column` with `orientation: horizontal` draws horizontal bars, the first category on top.
+- `numeric-line` with `orientation: vertical` lets x run down.
+- `overlapping-frequency-histogram` with `mark: lines` draws a line through the middles of the bins for each group.
+- `temporal-period-column` with `mirrored: true` draws every column as far below zero as above it. It refuses values below zero.
+- `chart-gallery examples` draws these forms too.
+
+Charts have a second look, off by default.
+
 - `ChartOptions.finish = .refined` draws the reviewed look: values at the bars where they fit, names at the ends of lines and beside areas, white text on blue, stronger lines, long names in several lines, and bars that are square at the zero line as in Swift Charts. `.plain` stays the default and draws as before.
 - `ChartOptions.title` puts a title into the picture, and `showsNotes` shows or hides the technical notes below it.
 - `ChartTheme(profile:context:scales:)` takes `scales: .rounded`: eight category colours and a blue scale. The package needs Swift-Styles 0.7.0.

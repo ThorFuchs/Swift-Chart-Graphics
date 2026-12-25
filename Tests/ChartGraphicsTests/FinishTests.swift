@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import ChartGraphicsCore
 import ChartGraphicsStyles
+import Foundation
 import Testing
 
 private func plan(_ selector: String) throws -> ChartPlan {
@@ -127,4 +128,21 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
         if case .cells(let cells) = layer { cells.filter { $0.id.hasPrefix("median:") } } else { [Layer.Cell]() }
     }
     #expect(medians.map(\.paint.role) == [.label, .contrast(on: .area)])
+}
+
+/// The second forms keep their axes: their labels are not the numbers of the axis.
+@Test func theFinishKeepsMirroredAndTurnedAxes() throws {
+    for (selector, parameter, value) in [("indexed-series/bar/temporal-period-column", "mirrored", true), ("indexed-series/line/numeric-line", "orientation", "vertical"),
+                                         ("keyed-measures/bar/grouped-column", "orientation", "horizontal"), ("sample-populations/histogram/overlapping-frequency-histogram", "mark", "lines")] as [(String, String, JSONValue)] {
+        let example = try ChartContract.contract(for: selector).example
+        var parameters = example.parameters.objectValue ?? [:]
+        parameters[parameter] = value
+        let plan = try ChartPlan(ChartRequest(selector: selector, data: example.data, context: example.context, parameters: .object(parameters)))
+        let out = finished(plan)
+        #expect(!out.values.contains { $0.text.hasPrefix("\u{2212}") }, "\(selector)")
+        for (new, old) in [(out.panel.x, plan.panels[0].x), (out.panel.y, plan.panels[0].y)] {
+            let labels = Dictionary(old.ticks.map { ($0.value, $0.label) }, uniquingKeysWith: { a, _ in a })
+            #expect(new.ticks.allSatisfy { labels[$0.value] == nil || labels[$0.value] == $0.label.replacingOccurrences(of: ",", with: "") }, "\(selector)")
+        }
+    }
 }

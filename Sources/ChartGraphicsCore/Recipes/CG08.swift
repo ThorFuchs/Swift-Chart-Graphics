@@ -523,6 +523,7 @@ extension Planner {
         }
         b.add(.points(markers((observed.count <= 60 ? runs : runs.filter { $0.count == 1 }).flatMap(\.self), id: "observed")))
         for (row, y) in observed { b.item(row, x: at(try row.number("x")), y: at(y)) }
+        if input.choice("orientation") == "vertical" { b.turnDown() }
         return b.done()
     }
 }

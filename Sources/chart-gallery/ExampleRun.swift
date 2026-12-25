@@ -4,6 +4,7 @@ import ChartGraphicsCore
 import ChartGraphicsExport
 import ChartGraphicsGallery
 import ChartGraphicsStyles
+import ChartGraphicsSwiftUI
 import CoreGraphics
 import Foundation
 
@@ -32,8 +33,21 @@ enum ExampleRun {
                 }
             }
         }
+        for (index, form) in GallerySamples.forms.enumerated() {
+            for context in [ChartTheme.Context.standard, .midnight] {
+                do {
+                    let scene = try ChartScene(plan: ChartPlan(GallerySamples.form(index)), appearance: GalleryStyles.appearance(context, profile: .rounded))
+                    let image = try ChartExport.image(scene, size: CGSize(width: 640, height: 400), scale: 2)
+                    try ChartExport.png(image).write(to: root.appending(path: "\(form.selector)/\(form.parameter)-\(context.rawValue).png"))
+                } catch {
+                    failed += 1
+                    lines.append("\(form.selector) \(form.parameter) \(context.rawValue): \(error)")
+                }
+            }
+        }
+        let count = (profiles.count + GallerySamples.forms.count) * 2
         try Data((lines.joined(separator: "\n") + "\n").utf8).write(to: root.appending(path: "report.txt"))
-        print("\(profiles.count * 2 - failed) of \(profiles.count * 2) drawings")
+        print("\(count - failed) of \(count) drawings")
         if failed > 0 { throw ChartExportError.noPage }
     }
 }

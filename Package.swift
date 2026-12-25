@@ -60,7 +60,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Styles.git",
                  "0.7.0"..<"1.0.0", traits: styleTraits),
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
-        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.0.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", branch: "claude/project-thread-dbmtyi"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
     ] + appleDependencies,
     targets: [

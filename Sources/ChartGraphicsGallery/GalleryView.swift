@@ -5,7 +5,7 @@ import ChartGraphicsSwiftUI
 import DesignTokensCore
 import SwiftUI
 
-/// Every profile of the registry with its contract example. Works offline on macOS and iOS.
+/// Every profile of the registry with the example of its contract. Works offline on macOS and iOS.
 public struct GalleryView: View {
     @State private var profiles: [ChartProfile] = []
     @State private var selected: String?
@@ -63,6 +63,7 @@ struct GalleryDetail: View {
     let selector: String
     @State private var look = DiagramProfile.rounded
     @State private var context = ChartTheme.Context.standard
+    @State private var showsReviewed = false
     @State private var showsTable = false
     @State private var keys = false
     @State private var selection: ChartItem.ID?
@@ -81,6 +82,7 @@ struct GalleryDetail: View {
                         ForEach(ChartTheme.Context.allCases, id: \.self) { Text(verbatim: $0.rawValue.capitalized).tag($0) }
                     }
                     .pickerStyle(.segmented).frame(maxWidth: 320)
+                    Toggle("Test data", isOn: $showsReviewed)
                     Toggle("Table", isOn: $showsTable)
                     Toggle("Keys", isOn: $keys)
                     Button("Show all") { viewport = .whole }.disabled(viewport.isWhole)
@@ -93,12 +95,16 @@ struct GalleryDetail: View {
             .padding()
         }
         .navigationTitle(Text(verbatim: GalleryText.title(selector)))
+        // The other example has other items.
+        .onChange(of: showsReviewed) { (selection, viewport) = (nil, .whole) }
     }
 
     private var content: Result<ChartScene, any Error> {
         Result {
             let appearance = try GalleryStyles.appearance(context, profile: look)
-            return try GallerySamples.scene(selector, appearance: appearance, options: ChartOptions(redundancyKeys: keys ? true : nil))
+            let options = ChartOptions(redundancyKeys: keys ? true : nil)
+            return showsReviewed ? try GallerySamples.scene(selector, appearance: appearance, options: options)
+                : try GallerySamples.contractScene(selector, appearance: appearance, options: options)
         }
     }
 

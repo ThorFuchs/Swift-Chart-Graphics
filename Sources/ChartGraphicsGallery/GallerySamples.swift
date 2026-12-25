@@ -8,7 +8,14 @@ import Foundation
 /// Offline material for the gallery, the tests and the evidence run.
 @MainActor
 public enum GallerySamples {
-    /// The contract's own example, ready to draw.
+    /// The example of the contract in Swift-Diagram-Catalog, with its own pictures.
+    public static func contractScene(_ selector: String, appearance: ChartAppearance, options: ChartOptions = .init()) throws -> ChartScene {
+        let example = try ChartContract.contract(for: selector).example
+        let request = ChartRequest(selector: selector, data: example.data, context: example.context, parameters: example.parameters)
+        return try ChartScene(plan: ChartPlan(request), appearance: appearance, options: options, assets: ChartPictures.images(in: request))
+    }
+
+    /// The small request behind the reviewed pictures and the evidence of this package, ready to draw.
     public static func scene(_ selector: String, appearance: ChartAppearance, options: ChartOptions = .init()) throws -> ChartScene {
         let plan = try ChartPlan(ChartRequest.example(selector))
         return try ChartScene(plan: plan, appearance: appearance, options: options, assets: assets(for: plan))

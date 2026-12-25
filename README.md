@@ -2,7 +2,7 @@
 
 Native charts for prepared data, drawn with Swift Charts and SwiftUI and styled by Swift-Styles. Swift 6.4 · macOS 15+ · iOS 18+.
 
-The package draws 130 chart profiles. Each one has an input contract, checks its data, and gives the same drawing on screen and in a PDF. All of them are qualified by [automatic evidence](Documentation/Evidence.md), listed in the [report](Evidence/report.json). The pictures were reviewed by Claude, not yet by a person. Open points are listed in [Limits](Documentation/Limits.md).
+The package draws 130 chart profiles. Each one has an input contract, checks its data, and gives the same drawing on screen and in a PDF. All of them are qualified by [automatic evidence](Documentation/Evidence.md), listed in the [report](Evidence/report.json). The pictures were reviewed by Claude, and a person approved most of them on an overview. Open points are listed in [Limits](Documentation/Limits.md).
 
 [Architecture](Documentation/Architecture.md) · [Profile index](Documentation/Profiles.md) · [Evidence](Documentation/Evidence.md) · [Limits](Documentation/Limits.md) · [Performance](Documentation/Performance.md) · [Plan](Documentation/Plan.md) · [Contracts](Contracts/README.md)
 
@@ -64,6 +64,7 @@ Resolve one `ChartAppearance` per style context and share it. All errors come fr
 ```sh
 swift run chart-gallery                 # the gallery on macOS
 swift run chart-gallery render DIR      # every profile as PNG and PDF, with a report
+swift run chart-gallery examples DIR    # the example of every contract in the rounded look
 swift test                              # portable tests on Linux, all tests on macOS
 python3 Scripts/check-catalog.py        # registry and contracts
 python3 Scripts/build-evidence.py verify # is the evidence still about these files?

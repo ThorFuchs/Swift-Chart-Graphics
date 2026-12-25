@@ -48,8 +48,6 @@ enum CatalogueInput {
             guard zip([lower] + ends, ends).allSatisfy({ $0 < $1 }), ends.last == upper else {
                 throw input.declaration("zones", "zones end one after another, the last one at the end of the scale")
             }
-            let named = ends.map { input.format.exact($0) }.joined(separator: ", ")
-            input.notices.append(ChartDiagnostic(kind: .invisible, message: "the zones up to \(named) are not drawn"))
         },
         "keyed-measures/gauge/concentric-progress-rings": { input in
             try input.unique("category")
@@ -68,6 +66,11 @@ enum CatalogueInput {
             guard Set(names).count == names.count else { throw input.declaration("pictures", "a picture is listed once") }
             for row in input.rows where !names.contains(try row.text("asset")) {
                 throw row.issue(.reference, "the picture is not listed in context.pictures", "asset")
+            }
+            let sizes = Dictionary(uniqueKeysWithValues: zip(names, (input.context["pictures"]?.arrayValue ?? []).map { $0["image"]?.stringValue?.utf8.count ?? 0 }))
+            let total = try input.rows.reduce(0) { $0 + (sizes[try $1.text("asset")] ?? 0) }
+            guard total <= 3_000_000 else {
+                throw ChartIssue(.limit, "the drawn pictures take \(total) characters together; at most 3000000 are allowed", path: "/context/pictures")
             }
             input.context["assetPolicy"] = "host-local-only"
         },
@@ -288,7 +291,7 @@ enum CatalogueInput {
         input.rows = intervals
     }
 
-    /// Events in periods. The planner reads a position and a label: the period stands in front of the event.
+    /// Events in periods. The planner reads a position and a label. The period and the section stay in the row.
     private static func periods(_ input: inout Input) throws {
         var seen: [String: Set<String>] = [:], sections: Set<String> = [], position = 0
         var before: (period: String, section: String?)?
@@ -306,9 +309,8 @@ enum CatalogueInput {
             guard seen[period, default: []].insert(event).inserted else { throw row.issue(.duplicate, "the period has this event already", "event") }
             before = (period, section)
             input.rows[i].values["index"] = .number(Double(position))
-            input.rows[i].values["label"] = .string("\(period): \(event)")
+            input.rows[i].values["label"] = .string(event)
         }
         input.context["domain"] = "ordinal"
-        if sectioned { input.notices.append(ChartDiagnostic(kind: .invisible, message: "sections are not drawn; the table names them")) }
     }
 }

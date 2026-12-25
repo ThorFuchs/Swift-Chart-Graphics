@@ -32,7 +32,7 @@ General rules for all of them: order in the input is order on the page. A suppli
 | `indexed-series/timeline/ordered-event-timeline` | Only the ordinal domain is supported. Events with one position stack in input order. |
 | `trees/hierarchy-layout/radial-hierarchy` | The angle of a node is its share of the parent's angle, in input order and clockwise from the top. No prepared angles are needed, because they follow from the weights alone. The root is the inner disc and every level below it a ring of the same width. Two or three main branches have a colour each. With another number, leaves and inner nodes differ in tone. Names that do not fit are left out of the drawing and reported by the layout log. |
 | `keyed-measures/gauge/bounded-value-gauge` | One value. The arc starts at the lower bound, also when that is not zero, and spans 270°. `overflowPolicy` is `reject` or `mark`. With `mark` the arc ends at the bound, the text keeps the value, and the plan reports it. |
-| `keyed-measures/gauge/concentric-progress-rings` | Every ring has its own bounds and unit. 270° are 100 %. The first row is the outer ring. At most 6 rings. `overflowPolicy` works as in the gauge. |
+| `keyed-measures/gauge/concentric-progress-rings` | Every ring has its own bounds and unit. 270° are 100 %. The first row is the outer ring. At most 8 rings. `overflowPolicy` works as in the gauge. |
 | `indexed-grids/matrix-of-views/matrix-of-views` | The child view is a sparkline. All children share one value scale. A missing cell stays empty and is reported. |
 | `indexed-grids/seat-grid/seat-grid` | Positions without a seat are aisles. |
 | `graphs/network/positioned-network` | Links have no direction. Self loops are rejected. Nodes without links are drawn. |
@@ -41,11 +41,12 @@ General rules for all of them: order in the input is order on the page. A suppli
 
 ## Requests in the format of the catalogue
 
-- `bounded-value-gauge`: a value outside the scale is an error. Zones are checked, but not drawn, and the plan says so.
-- `concentric-progress-rings`: every ring starts at zero. At most 6 rings, although the contract allows 8.
+- `bounded-value-gauge`: a value outside the scale is an error. Lines across the arc and numbers beside it mark the limits between the zones, and the accessible item names the zone of the value.
+- `concentric-progress-rings`: every ring starts at zero.
 - `radial-hierarchy`: a single top part is the inner disc. Several top parts form the first ring around a disc that carries the unit and the sum. At most 8 levels with the disc.
 - `state-timing-traces`: a state lasts until the next change of its signal, the last one until `end`, or else until the last change of all signals. A change at the very end has no length and is reported.
-- `ordered-event-timeline`: every period is one position, and its name stands in front of the event. Sections are not drawn, and the plan says so.
+- `ordered-event-timeline`: every period is one position, with its name on the axis. A section has a heading over its periods. With more than four events the labels use three heights.
+- `image-scatter`: the pictures that are drawn take at most 3 000 000 characters together, each counted as often as it is drawn.
 
 ## Decisions for upstream drafts
 

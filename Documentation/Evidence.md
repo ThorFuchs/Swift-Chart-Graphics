@@ -18,7 +18,7 @@ A profile is `qualified` only if every check below passes. A check without evide
 
 ## Review of the pictures
 
-The tests compare pictures automatically. `Tests/Baselines/review.json` says who has looked at them, bound to the digest of each file. A changed picture has to be looked at again. The field `kind` is `model` for a review by Claude. A review by a person goes into the field `human` of a profile. None exists yet, and `qualified` does not claim one.
+The tests compare pictures automatically. `Tests/Baselines/review.json` says who has looked at them, bound to the digest of each file. A changed picture has to be looked at again. The field `kind` is `model` for a review by Claude. A review by a person goes into the field `human` of a profile, with what it covered. It exists for the light and dark pictures of all profiles except the waterfall, whose connecting lines came later. `qualified` does not depend on it.
 
 ## New evidence
 

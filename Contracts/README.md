@@ -18,6 +18,6 @@ A key that the catalogue has renamed or merged leads to the type of today. The d
 
 ## Examples
 
-[Examples.json](../Sources/ChartGraphicsCore/Examples.json) holds one request per profile. The gallery, the reviewed pictures and the evidence draw these, so a new example in the catalogue does not outdate the pictures. The tests also draw the example of every contract.
+[Examples.json](../Sources/ChartGraphicsCore/Examples.json) holds one small request per profile. The reviewed pictures and the evidence draw these, so a new example in the catalogue does not outdate them. The gallery shows the examples of the contracts, and the tests draw them too.
 
 `python3 Scripts/check-catalog.py` checks the registry. With Python jsonschema, `--schemas` also checks all examples against the contracts. It reads them from the checkout that SwiftPM resolved, or else clones the lowest accepted version. After a change of the rules, record and review the rejection fixture with `RECORD_REJECTIONS=1 swift test --filter rejections`.

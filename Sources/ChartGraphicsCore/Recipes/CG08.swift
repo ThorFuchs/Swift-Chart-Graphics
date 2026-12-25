@@ -130,7 +130,9 @@ extension Planner {
             var b = Builder(input, .series)
             b.note("Ranks: \(policy); the distance between ranks is not a difference in magnitude")
             let slots = b.series(entities, legend: false, as: .line)
-            b.panel(x: Axis("stage", .number(lower: Double(stages[0]) - 0.3, upper: Double(stages[stages.count - 1]) + 0.3), ticks: Ticks.integers(stages[0], stages[stages.count - 1], format: input.format)),
+            // The names stand to the right of the last stage, and long ones need more room there.
+            let longest = Double(entities.map(\.count).max() ?? 0), room = Double(stages[stages.count - 1] - stages[0]) * min(0.35, longest * 0.016)
+            b.panel(x: Axis("stage", .number(lower: Double(stages[0]) - 0.3, upper: Double(stages[stages.count - 1]) + max(0.3, room)), ticks: Ticks.integers(stages[0], stages[stages.count - 1], format: input.format)),
                     y: Axis("rank", .number(lower: -Double(last) - 0.4, upper: -0.6), ticks: Ticks.integers(1, last, format: input.format).map { Tick(-$0.value, $0.label) }, grid: true))
             for (name, rows) in try input.groups("entity") {
                 let slot = slots[name] ?? 0
@@ -421,16 +423,35 @@ extension Planner {
             var b = Builder(input, .series)
             b.note("Positions show order, not elapsed time")
             let xs = try input.rows.map { try $0.number("index") }
-            // Ties climb in input order; neighbours alternate so their labels stay apart.
+            // Ties climb in input order; neighbours alternate so their labels stay apart, over three heights when there are many.
             var heights: [Double] = []
+            let levels = xs.count > 4 ? 3.0 : 2
             for (i, x) in xs.enumerated() {
                 let tied = i > 0 && xs[i - 1] == x
-                heights.append(tied ? heights[i - 1] + 1 : (i > 0 && heights[i - 1] == 1 ? 2 : 1))
+                heights.append(i > 0 && (tied || heights[i - 1] < levels) ? heights[i - 1] + 1 : 1)
             }
-            let pad = max(0.5, ((xs.last ?? 0) - xs[0]) * 0.08)
+            // With periods the outer events get more room, so that their labels fit above them instead of beside them, across the next line.
+            let pad = max(input.rows[0].values["period"] == nil ? 0.5 : 0.75, ((xs.last ?? 0) - xs[0]) * 0.08)
             let ticks = Array(Set(xs)).sorted()
             let step = (ticks.count + 11) / 12
-            b.panel(x: Axis("order", .number(lower: xs[0] - pad, upper: (xs.last ?? 0) + pad), ticks: stride(from: 0, to: ticks.count, by: step).map { Tick(ticks[$0], b.text(ticks[$0])) }), y: b.frame(0, (heights.max() ?? 1) + 0.8))
+            // The contract names the periods, the earlier format only their order. Upright names need a line of width each.
+            let periods = Dictionary(zip(xs, input.rows.map { $0.values["period"]?.stringValue })) { first, _ in first }
+            let axis: [Tick] = periods.values.contains(nil)
+                ? stride(from: 0, to: ticks.count, by: step).map { Tick(ticks[$0], b.text(ticks[$0])) }
+                : stride(from: 0, to: ticks.count, by: (ticks.count + 29) / 30).map { Tick(ticks[$0], periods[ticks[$0]].flatMap(\.self) ?? "") }
+            if !periods.values.contains(nil), ticks.count > 30 { b.diagnose(.invisible, "the axis names \(axis.count) of \(ticks.count) periods; the table has all") }
+            // Sections span their periods above the events.
+            var sections: [(name: String, from: Double, to: Double)] = []
+            for (row, x) in zip(input.rows, xs) {
+                guard let name = row.values["section"]?.stringValue else { continue }
+                if sections.last?.name == name { sections[sections.count - 1].to = x } else { sections.append((name, x, x)) }
+            }
+            let head = (heights.max() ?? 1) + 0.8, top = sections.isEmpty ? head : head + 0.7
+            b.panel(x: Axis(input.rows[0].values["period"] == nil ? "order" : "", .number(lower: xs[0] - pad, upper: (xs.last ?? 0) + pad), ticks: axis), y: b.frame(0, top))
+            b.add(.rules(sections.map { Layer.Rule(direction: .horizontal, at: at(head), from: $0.from - 0.4, to: $0.to + 0.4, paint: Paint(.label)) }))
+            b.add(.labels(sections.map {
+                Layer.Label(text: $0.name, x: at(($0.from + $0.to) / 2), y: at(head), role: .legendLabel, anchor: .above, distance: 3, fit: PlanPoint($0.to - $0.from + 0.95, 1), movable: false)
+            }))
             b.add(.rules(zip(xs, heights).map { Layer.Rule(direction: .vertical, at: at($0), from: 0, to: $1, paint: Paint(.muted), stroke: .hairline) }))
             b.add(zeroRule())
             b.add(.points(zip(xs, heights).enumerated().map { Layer.Point(id: "row\($0)", x: at($1.0), y: at($1.1), radius: 4, paint: Paint(.area)) }))

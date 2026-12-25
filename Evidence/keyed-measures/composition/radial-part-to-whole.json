@@ -32,8 +32,8 @@
         "sha256": "4d5ab83e4ded5830b834429bc67d822f02bcf8997a18f93dde63182b3bdfd45d"
       },
       "png": "013bcabd7fd7fa87367703c67905781bd173ae569f0546d9e54571b3a5c7280a",
-      "pdf": "535504e8e1932255c5198ac0738ac6cbd7a9e0daee6c3f77afb516717952a16f",
-      "renderKey": "235ff01118cad1409cd015a11c719afa8450120b722aae82c8679b7406c49de2",
+      "pdf": "ba74080ed19945df8f2f9475e420544483d4c5ac00f8d13d9c66a8e85867c979",
+      "renderKey": "2ea43c32ad4ef8ba7640c170b480f70e828f11f54d42041add01f787715d721f",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -55,8 +55,8 @@
         "sha256": "4d5ab83e4ded5830b834429bc67d822f02bcf8997a18f93dde63182b3bdfd45d"
       },
       "png": "013bcabd7fd7fa87367703c67905781bd173ae569f0546d9e54571b3a5c7280a",
-      "pdf": "ba981e8a6aeafd707b1c1527585a4a2b5a70bf7dab4c9fbd13fe460c27a555d6",
-      "renderKey": "c7fb27805d598a70a8dc380dcc9a9373606e5316cd43cb56d58ad90efca916cc",
+      "pdf": "26182c25e74ab1a0fda5bc5772f4a091a89022dab44fd30adea921a1d7c96863",
+      "renderKey": "c6710b48598c3d0d226ae91e227ca951adf52be5903114fe3347794268622afb",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -78,8 +78,8 @@
         "sha256": "9e61f370364e05ee06c31bd61b5df6d018e6964782c360b9249947f142d31031"
       },
       "png": "c66856a42b9c14a6a9c03efbdebef7ccfecb0ce6604ec71a987b43898a7b6e9d",
-      "pdf": "6d9ad6440419a197be7b7fbe9916f50f93b1194c884bf8287e6bc4d9a301949d",
-      "renderKey": "85b1c93116d17d784598be1483b6721d43ae48cd05a5fb061eecc3f5a0b86508",
+      "pdf": "4d636b3a06d7c0f2e74fb28720fb2a76eeede8bc7a78439854650b4bae6a9530",
+      "renderKey": "31b52827ffb19dbc23d7a42f08af32c18220b4280641c7bb8866c60d7f526416",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -104,7 +104,10 @@
     "by": "Claude, from the pictures at 480 × 270 px",
     "kind": "model",
     "date": "2026-12-23",
-    "human": null
+    "human": {
+      "date": "2026-12-24",
+      "kind": "approved the light and the dark picture on an overview of all profiles"
+    }
   },
   "accessibility": {
     "items": 3,
@@ -116,7 +119,6 @@
       "category as number": "schema",
       "category empty": "schema",
       "category missing": "schema",
-      "context order missing": "schema",
       "context order other text": "unsupported",
       "context unit missing": "schema",
       "extra field": "schema",
@@ -134,14 +136,14 @@
     "No audio graph, because the vertical axis is not one measured quantity."
   ],
   "source": {
-    "commit": "e0759d8d07c819b723e94b96142b38122a4cbd5f",
-    "sources": "63669ffad0f0319cf7abb5a99b8c8a3152183d738fe044704d0d628e47a5bb5d",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51656819346",
+    "commit": "024d263d4cae1eb5823a8000759f05b50083e800",
+    "sources": "242e6de6b9671d5cabc313ed91914d1ca6c1058ce1ea1c7ed48f4d39d87a8ab8",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51715791069",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"
     },
     "styleRevision": "8670b8aa95f6b71df62f28668ba62bc7386a96ca",
-    "rendererVersion": "3"
+    "rendererVersion": "4"
   }
 }

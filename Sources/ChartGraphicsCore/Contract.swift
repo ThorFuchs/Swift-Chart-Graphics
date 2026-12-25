@@ -165,7 +165,7 @@ public struct ChartRequest: Hashable, Sendable, Codable {
         return try JSONDecoder().decode([String: ChartContract.Example].self, from: Data(contentsOf: url))
     }
 
-    /// The request that the gallery, the reviewed pictures and the evidence of this package draw. It stays the same when the
+    /// The request that the reviewed pictures and the evidence of this package draw. It stays the same when the
     /// catalogue changes an example. ``ChartContract/example`` is the one of the contract.
     public static func example(_ selector: String) throws -> ChartRequest {
         let selector = try ChartContract.forward(from: selector)?.selector ?? selector

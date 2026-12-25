@@ -31,8 +31,8 @@
         "sha256": "0910fdacc978bfc8deaf6b01353ac410a67ac29690e07f70921b7d137b5b9601"
       },
       "png": "0910fdacc978bfc8deaf6b01353ac410a67ac29690e07f70921b7d137b5b9601",
-      "pdf": "ae5c34cc30eb339914dd5ffedb534a32dff49928710d89f4536eacbdc0624fdf",
-      "renderKey": "406eaccb19bbe236d6fee11be09efefc35b5b02b5486e7487f2c37a88a2257cc",
+      "pdf": "feb9e3c39a538e570ceed5848d73b843e21f9c68b91d59f98282f36d6a48161b",
+      "renderKey": "54a09e340cf056919c00864bcbca78e9ccb3f50f0c3ece916337e8b705c5b668",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -54,8 +54,8 @@
         "sha256": "0910fdacc978bfc8deaf6b01353ac410a67ac29690e07f70921b7d137b5b9601"
       },
       "png": "0910fdacc978bfc8deaf6b01353ac410a67ac29690e07f70921b7d137b5b9601",
-      "pdf": "b869e17c5dbb9cad53c609dbf81fdb2b7c542c38515ec7014df2bd46deaa34ab",
-      "renderKey": "a68e89e0a9f4031fc1061f7a79e6e59065662c9cf016fb41a1ee2dcd611b8a0b",
+      "pdf": "abaa34b30aa35da560ff071b7d2be3c31c8a52b6cdda7f7507022e71ed4d6e0c",
+      "renderKey": "6971e0242b36f29338438ed7015c6382f171430e5009c198fc2d83f99203909d",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -77,8 +77,8 @@
         "sha256": "006550f2ee6eb36823fdc3851bc1595711dc4b633dc8e6f1a3da7b4dd5088638"
       },
       "png": "006550f2ee6eb36823fdc3851bc1595711dc4b633dc8e6f1a3da7b4dd5088638",
-      "pdf": "9860252064f1e4e9c3878be1deb1c278d4d478cd9c5c676640702acf36013710",
-      "renderKey": "991b2946a6d76503d817739aa1899fb5cf044714f6ba5fa8be33650bbe56cbcb",
+      "pdf": "54516ae53203b9777c4dbb601ca7f1559dbe831100e2cc63159d1ac26ffcaf8e",
+      "renderKey": "74e164a2ed71354ecfc90fa506d3124e4db48b0efcb6f82aaa6741288f9b8639",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -100,7 +100,10 @@
     "by": "Claude, from the pictures at 480 × 270 px",
     "kind": "model",
     "date": "2026-12-23",
-    "human": null
+    "human": {
+      "date": "2026-12-24",
+      "kind": "approved the light and the dark picture on an overview of all profiles"
+    }
   },
   "accessibility": {
     "items": 6,
@@ -138,14 +141,14 @@
   "diagnostics": [],
   "limits": [],
   "source": {
-    "commit": "e0759d8d07c819b723e94b96142b38122a4cbd5f",
-    "sources": "63669ffad0f0319cf7abb5a99b8c8a3152183d738fe044704d0d628e47a5bb5d",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51656819346",
+    "commit": "024d263d4cae1eb5823a8000759f05b50083e800",
+    "sources": "242e6de6b9671d5cabc313ed91914d1ca6c1058ce1ea1c7ed48f4d39d87a8ab8",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51715791069",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"
     },
     "styleRevision": "8670b8aa95f6b71df62f28668ba62bc7386a96ca",
-    "rendererVersion": "3"
+    "rendererVersion": "4"
   }
 }

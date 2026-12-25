@@ -23,7 +23,7 @@
   },
   "problems": {},
   "input": "d9d04654daa98dec7f39f2598c53358e6bc68d0f223b1d4a4ea4a8afa4ca787c",
-  "plan": "fbab4d3c78b4c18763deddba33d257995554bd9a65a3528d2923cbdf037d509d",
+  "plan": "22858b00c2096126638aad33b600abec000381156b0ada1d7285e647b62a7ee5",
   "contexts": {
     "standard": {
       "baseline": {
@@ -31,8 +31,8 @@
         "sha256": "d3a33d7799fbe2679d83f5376b4dacaa7fbc24812dc4d162b64a04793b84519f"
       },
       "png": "d3a33d7799fbe2679d83f5376b4dacaa7fbc24812dc4d162b64a04793b84519f",
-      "pdf": "a637ec0290681458192d8fbe01c47aa7d745bb7b6252b58ae073817a2b9b397a",
-      "renderKey": "8a3fd0c05603e815c0f74c64507168f2ad86bdec82bca73e7a2807da46414187",
+      "pdf": "7667aa3db6b68ffdcb36dbb22f92d80f757e0b68515d95a9d1f203865d31411f",
+      "renderKey": "efc3b21b58646da96b50add4cd08e7c7229029687bdb391a99b36207cf48f1ae",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -46,7 +46,7 @@
       ],
       "rasters": [],
       "words": 25,
-      "pdfBytes": 30316
+      "pdfBytes": 30320
     },
     "editorial": {
       "baseline": {
@@ -54,8 +54,8 @@
         "sha256": "d3a33d7799fbe2679d83f5376b4dacaa7fbc24812dc4d162b64a04793b84519f"
       },
       "png": "d3a33d7799fbe2679d83f5376b4dacaa7fbc24812dc4d162b64a04793b84519f",
-      "pdf": "ae6e911884cb7716902fd41a4edcc8432dba3262cbe4adf1d91cd90b2a2c4338",
-      "renderKey": "1bb6b00e3899a2face039aaae145e0c777a8bda8678d5b65bde2acfef324d444",
+      "pdf": "accfb0e32d43f43e1202a99fd46c2c6b973fe499f5af20f27178f8ce4f4f25b3",
+      "renderKey": "e1967b1b52c9ee6ea5cab1f6b99419dfa635ab90fe2e22b0e8e38804482db1b2",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -69,7 +69,7 @@
       ],
       "rasters": [],
       "words": 25,
-      "pdfBytes": 30316
+      "pdfBytes": 30320
     },
     "midnight": {
       "baseline": {
@@ -77,8 +77,8 @@
         "sha256": "43863765bd07c815349c4538fd3245e4eb9a354fc8e8ed931f95c05fe777f767"
       },
       "png": "43863765bd07c815349c4538fd3245e4eb9a354fc8e8ed931f95c05fe777f767",
-      "pdf": "601664f6440572dce1b1905ffa64417107bde2059a68286b60f38a1bf7eb8197",
-      "renderKey": "63572f71a8928f099b5208daa566e2b29c3be54dfdc72a5f2480d3dc20895179",
+      "pdf": "d9d1f1cf9d02b14db12ab2f9e47a5a1424a9bbde23c808e3de51a36910764a98",
+      "renderKey": "6ea14908d33baf8c402aedb947a19273beaf46024a6037ce2aaf6831d1131d61",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -92,7 +92,7 @@
       ],
       "rasters": [],
       "words": 25,
-      "pdfBytes": 30308
+      "pdfBytes": 30312
     }
   },
   "keys": null,
@@ -100,7 +100,10 @@
     "by": "Claude, from the pictures at 480 × 270 px",
     "kind": "model",
     "date": "2026-12-23",
-    "human": null
+    "human": {
+      "date": "2026-12-24",
+      "kind": "approved the light and the dark picture on an overview of all profiles"
+    }
   },
   "accessibility": {
     "items": 5,
@@ -159,14 +162,14 @@
     "No audio graph, because the vertical axis is not one measured quantity."
   ],
   "source": {
-    "commit": "e0759d8d07c819b723e94b96142b38122a4cbd5f",
-    "sources": "63669ffad0f0319cf7abb5a99b8c8a3152183d738fe044704d0d628e47a5bb5d",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51656819346",
+    "commit": "024d263d4cae1eb5823a8000759f05b50083e800",
+    "sources": "242e6de6b9671d5cabc313ed91914d1ca6c1058ce1ea1c7ed48f4d39d87a8ab8",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51715791069",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"
     },
     "styleRevision": "8670b8aa95f6b71df62f28668ba62bc7386a96ca",
-    "rendererVersion": "3"
+    "rendererVersion": "4"
   }
 }

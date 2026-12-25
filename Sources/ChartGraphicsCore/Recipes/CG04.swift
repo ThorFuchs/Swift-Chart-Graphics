@@ -126,7 +126,7 @@ extension Planner {
                 Layer.Point(id: "row\($0.index)", x: category(try $0.text("category")), y: at(try $0.number("value")), radius: radius, paint: Paint(.area, opacity: 0.75))
             }))
             for group in try input.groups("category") {
-                coincident(&b, try group.rows.map { PlanPoint(0, try $0.number("value")) })
+                coincident(&b, try group.rows.map { PlanPoint(0, try $0.number("value")) }, in: group.name)
             }
             for row in input.rows { b.item(row, x: category(try row.text("category")), y: at(try row.number("value"))) }
             return b.done()

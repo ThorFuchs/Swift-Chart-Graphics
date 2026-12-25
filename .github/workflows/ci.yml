@@ -4,6 +4,10 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      catalogue:
+        description: Branch of Swift-Diagram-Catalog whose examples are drawn, instead of the resolved version
+        default: ""
 permissions:
   contents: read
 concurrency:
@@ -105,6 +109,17 @@ jobs:
             # A bundle that runs no test would pass as well.
             grep -Eq 'Test run with [1-9][0-9]* tests? .*passed' "$RUNNER_TEMP/$bundle.log"
           done
+      - name: Draw the examples of the contracts
+        if: ${{ !cancelled() }}
+        # For looking at them, in the folder "examples" of the artifact. This is the last step, because it may change the catalogue.
+        env:
+          CATALOGUE: ${{ inputs.catalogue }}
+        run: |
+          if [ -n "$CATALOGUE" ]; then
+            git clone --depth 1 --branch "$CATALOGUE" https://github.com/ThorFuchs/Swift-Diagram-Catalog.git "$RUNNER_TEMP/Swift-Diagram-Catalog"
+            swift package edit Swift-Diagram-Catalog --path "$RUNNER_TEMP/Swift-Diagram-Catalog"
+          fi
+          swift run chart-gallery examples "$RUNNER_TEMP/out/examples"
       # Scripts/build-evidence.py turns this into Evidence/.
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}

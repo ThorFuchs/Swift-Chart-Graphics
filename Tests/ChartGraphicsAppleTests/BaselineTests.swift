@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import ChartGraphicsCore
-import ChartGraphicsExport
+@testable import ChartGraphicsExport
 import ChartGraphicsGallery
 import ChartGraphicsStyles
 import ChartGraphicsSwiftUI
@@ -127,6 +127,19 @@ private struct ScaleProbe: View {
     }
 }
 #endif
+
+/// An image that the system leaves empty is drawn again on another way, which gives the same chart.
+@MainActor @Test func anEmptyImageIsNoticed() throws {
+    let scene = try GallerySamples.scene("keyed-measures/bar/vertical-category-column", appearance: GalleryStyles.appearance(.midnight))
+    let size = CGSize(width: 480, height: 270)
+    let empty = try #require(CGContext(data: nil, width: 480, height: 270, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                       bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)?.makeImage())
+    #expect(ChartExport.isUntouched(empty))
+    let image = try ChartExport.image(scene, size: size), again = try ChartExport.bitmap(scene, size: size, scale: 1)
+    #expect(!ChartExport.isUntouched(image) && !ChartExport.isUntouched(again))
+    // Only the edges of the letters may differ.
+    #expect(try Pixels(image).difference(Pixels(again)) < 0.02)
+}
 
 /// The comparison itself notices a moved bar and forgives antialiasing.
 @MainActor @Test func comparisonIsSensitive() throws {

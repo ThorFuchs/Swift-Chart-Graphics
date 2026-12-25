@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+The refined finish says more numbers at the marks, so the value axis can go.
+
+- Values stand at grouped, mirrored and stacked bars, at dots and lollipops, and at the columns of periods.
+- Shares stand in the pieces of a bar only when all of them fit. Otherwise the axis stays.
+- Of two overlapping bars the front one is solid. Dots are larger and have a guide line to their name.
+
 ## 0.6.0
 
 - `ChartTheme.styled(_:)` draws every chart in colours and a font of the host. `ChartStyle` holds background, text, lines, accent, palette and family. Scales for quantities, missing values and help lines are mixed from them. Without it every drawing is the same as before.

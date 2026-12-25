@@ -47,6 +47,15 @@ Resolve one `ChartAppearance` per style context and share it. All errors come fr
 - `ChartIssue` names the rejected field, row and identity.
 - `ChartThemeError` covers a missing style role, a changed font file, a missing image and more categories than the palette has colours.
 
+A chart can have the colours and the font of its document. What you leave out stays with the profile or is mixed from the rest:
+
+```swift
+let style = ChartStyle(background: paper, label: ink, accent: brand, palette: [brand, second, third], fontFamily: "Lora")
+let appearance = try ChartAppearance(theme: ChartTheme(profile: .rounded, context: .standard).styled(style))
+```
+
+The host links the font pack that holds the family. Text sizes, corners and gaps stay with the profile.
+
 `plan.diagnostics` tells what the reader should know about accepted data, for example missing or hidden values.
 
 ## Products

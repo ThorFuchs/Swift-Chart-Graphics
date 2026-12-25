@@ -134,7 +134,7 @@ public struct ChartScene {
             // The plan carries selector, data, context, parameters and number locale.
             try plan.debugJSON(pretty: false), String(decoding: try encoder.encode(options), as: UTF8.self),
             "\(Double(size.width))x\(Double(size.height))", output, appearance.theme.profile.rawValue, appearance.theme.context.rawValue,
-            ChartTheme.styleRevision, appearance.theme.scales?.identity ?? "no chart scales", Self.rendererVersion,
+            ChartTheme.styleRevision, appearance.theme.scaleIdentity, Self.rendererVersion,
         ] + palette + shape + faces + images
         return Self.hex(Data(parts.joined(separator: "\u{1F}").utf8))
     }

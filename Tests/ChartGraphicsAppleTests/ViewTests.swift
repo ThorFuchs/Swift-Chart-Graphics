@@ -50,6 +50,20 @@ private let columns = "keyed-measures/bar/vertical-category-column"
     }
 }
 
+/// A family of the host replaces the faces of every role. One that Swift-Fonts does not have leaves those of the profile.
+@MainActor @Test func aStyleBringsItsOwnFont() throws {
+    let theme = try ChartTheme(profile: .rounded, context: .standard), plain = try ChartAppearance(theme: theme)
+    let own = try ChartAppearance(theme: theme.styled(ChartStyle(fontFamily: "Cascadia Mono")))
+    #expect(own.runs.count == 8 && own.runs.allSatisfy { $0.face.postScriptName.hasPrefix("CascadiaMono") })
+    #expect(own.runs.map(\.sizePoints) == plain.runs.map(\.sizePoints))
+    #expect(try ChartAppearance(theme: theme.styled(ChartStyle(fontFamily: "No Such Font"))).runs == plain.runs)
+    let plan = try ChartPlan(.example(columns)), size = CGSize(width: 480, height: 300)
+    let pdf = try PDFInspection(ChartExport.pdf(ChartScene(plan: plan, appearance: own), size: size))
+    let embedded = !pdf.fonts.isEmpty && pdf.fonts.allSatisfy { $0.embedded && $0.name.contains("CascadiaMono") }
+    #expect(embedded, "\(pdf.fonts)")
+    #expect(try ChartScene(plan: plan, appearance: own).renderKey(size: size, output: "pdf") != ChartScene(plan: plan, appearance: plain).renderKey(size: size, output: "pdf"))
+}
+
 /// Inter is a variable font. Every role is drawn at the coordinates that the style resolved, not at the first instance in the file.
 @MainActor @Test(arguments: ChartTheme.Context.allCases) func roundedRolesStandAtTheirCoordinates(_ context: ChartTheme.Context) throws {
     let appearance = try GalleryStyles.appearance(context, profile: .rounded)

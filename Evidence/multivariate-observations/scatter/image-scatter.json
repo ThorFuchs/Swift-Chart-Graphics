@@ -31,8 +31,8 @@
         "sha256": "36688f15e9f61bccdb1957f08f6bf233082a83dd081bb0553665dc821f7755fc"
       },
       "png": "5e18eb3cb92185e46f3ea91a0fe83b291ca6eb58664e00a538a1ede203f2a9f8",
-      "pdf": "1c6add50a687da852db0431872d1e14f58885d7c5ad0dfefd4a1bd7d212e4639",
-      "renderKey": "03361cefef46677aeea2d11ebd74d2c5c27f0e7535c7989998537abbc93ce6f8",
+      "pdf": "5a49397a4a2d8ac8a66f08feaba2ee6a77166917132b04977156fe5d3e5dff70",
+      "renderKey": "b6f3e640d2db70228ff8bd898ef8c112139c46feedc622e694e18f3a8b68059c",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -63,8 +63,8 @@
         "sha256": "36688f15e9f61bccdb1957f08f6bf233082a83dd081bb0553665dc821f7755fc"
       },
       "png": "5e18eb3cb92185e46f3ea91a0fe83b291ca6eb58664e00a538a1ede203f2a9f8",
-      "pdf": "fb64175dfcea178007fb71c3f7cef9b1afae4b9da1e2ce4e14ca01b9bd34639c",
-      "renderKey": "354df5f1f065ea0944ceb4bef5081338f4e46584d5351162270c8d930bfcfb65",
+      "pdf": "7f73109fa602c2dadc546eefdf26025581a4fefe8b258bc781c3b106e6140ff7",
+      "renderKey": "46d32f26274ec60184fec5a1bc9d91739b77696bfda02291a61519c13ef8467b",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -95,8 +95,8 @@
         "sha256": "cb3f5c958466bb99b8bb1e3f4e84b80fad4a79df89cd77889d16162b8420c88f"
       },
       "png": "5456fb1fac4ec1d0941c67dedba8dca27fb0af5331bbabc83803d38a622c4184",
-      "pdf": "fe2525b1ac1a8aeb48f7047bd147547ce05a324973fc963f4d268bb6752a6160",
-      "renderKey": "280c2bd7c6a63e4e0c76d99f26ee4be6f9685eefc3ba70551fc3623370dbd2cf",
+      "pdf": "793d9b0d47d4a823c1969458bc04a17393ba37157b1a4d49d297a5a6421ec173",
+      "renderKey": "6c30cb4b67fa1eb2f437aaaac32b72c65e3b1f7183dd1bf8dfc53ec052ffed87",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -127,7 +127,10 @@
     "by": "Claude, from the pictures at 480 × 270 px",
     "kind": "model",
     "date": "2026-12-23",
-    "human": null
+    "human": {
+      "date": "2026-12-24",
+      "kind": "approved the light and the dark picture on an overview of all profiles"
+    }
   },
   "accessibility": {
     "items": 2,
@@ -157,14 +160,14 @@
     "Host images stay raster images in the PDF."
   ],
   "source": {
-    "commit": "e0759d8d07c819b723e94b96142b38122a4cbd5f",
-    "sources": "63669ffad0f0319cf7abb5a99b8c8a3152183d738fe044704d0d628e47a5bb5d",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51656819346",
+    "commit": "024d263d4cae1eb5823a8000759f05b50083e800",
+    "sources": "242e6de6b9671d5cabc313ed91914d1ca6c1058ce1ea1c7ed48f4d39d87a8ab8",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51715791069",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"
     },
     "styleRevision": "8670b8aa95f6b71df62f28668ba62bc7386a96ca",
-    "rendererVersion": "3"
+    "rendererVersion": "4"
   }
 }

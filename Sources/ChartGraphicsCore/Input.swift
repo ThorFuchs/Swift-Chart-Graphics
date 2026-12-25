@@ -373,6 +373,32 @@ struct Builder {
         return scale
     }
 
+    /// Lets x run down, the smallest on top, and y to the right. Values grow upwards on the page, so x changes its sign there.
+    /// For charts of lines and points.
+    mutating func turnDown() {
+        func turned(_ x: PlanValue, _ y: PlanValue) -> (x: PlanValue, y: PlanValue) {
+            guard case .number(let value) = x else { return (y, x) }
+            return (y, .number(0 - value))
+        }
+        for i in panels.indices {
+            (panels[i].x, panels[i].y) = (panels[i].y, panels[i].x)
+            if case .number(let lower, let upper) = panels[i].y.scale { panels[i].y.scale = .number(lower: 0 - upper, upper: 0 - lower) }
+            panels[i].y.ticks = panels[i].y.ticks.reversed().map { Tick(0 - $0.value, $0.label) }
+            panels[i].layers = panels[i].layers.map { layer in
+                switch layer {
+                case .lines(var lines):
+                    for l in lines.indices { lines[l].points = lines[l].points.map { PlanPoint($0.y, 0 - $0.x) } }
+                    return .lines(lines)
+                case .points(var points):
+                    for p in points.indices { (points[p].x, points[p].y) = turned(points[p].x, points[p].y) }
+                    return .points(points)
+                default: return layer
+                }
+            }
+        }
+        for i in items.indices { (items[i].x, items[i].y) = turned(items[i].x, items[i].y) }
+    }
+
     func done() -> ChartPlan {
         let fields = input.fields
         let rows = input.supplied.map { row in

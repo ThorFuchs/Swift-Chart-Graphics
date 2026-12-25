@@ -9,6 +9,7 @@ Four profiles have a second form, chosen by a parameter of Swift-Diagram-Catalog
 - `overlapping-frequency-histogram` with `mark: lines` draws a line through the middles of the bins for each group.
 - `temporal-period-column` with `mirrored: true` draws every column as far below zero as above it. It refuses values below zero.
 - `chart-gallery examples` draws these forms too.
+- The package needs Swift-Diagram-Catalog 1.3.0.
 
 ## 0.5.0
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `ChartTheme.styled(_:)` draws every chart in colours and a font of the host. `ChartStyle` holds background, text, lines, accent, palette and family. Scales for quantities, missing values and help lines are mixed from them. Without it every drawing is the same as before.
+
 ## 0.5.0
 
 - The package needs Swift-Diagram-Catalog 1.0.0. Seven profiles were merged into others, so 130 are left, and 12 have a new key. Earlier keys still work: they lead to the profile of today, and `ChartContract.forward(from:)` names it. The rows of a merged profile have to follow the contract of the profile that it became; the error says what has changed.

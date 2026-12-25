@@ -29,16 +29,21 @@ public struct ChartTheme: Sendable {
     public let context: Context
     public let bindings: StyleBindings
     public let theme: PortableTheme
-    public let background: ChartRGB
-    public let label: ChartRGB
-    public let stroke: ChartRGB
-    public let areaFill: ChartRGB
+    public internal(set) var background: ChartRGB
+    public internal(set) var label: ChartRGB
+    public internal(set) var stroke: ChartRGB
+    public internal(set) var areaFill: ChartRGB
     /// Swift-Styles' colours for quantities, missing values and help lines, or `nil`.
     public let scales: ChartScales?
     public let strokeWidthPoints: Double
     /// Corners, gaps and gradient of filled marks in CSS pixels. `diagram-v1` is plain.
     public let shape: DiagramShape
-    private let colors: [ChartRGB]
+    /// The categories in their order. `styled(_:)` puts the colours of the host first.
+    var colors: [ChartRGB]
+    /// The scales of `styled(_:)`, or `nil` for those of Swift-Styles.
+    var own: OwnScales?
+    /// The family that `styled(_:)` asks for, or `nil` for the fonts of the profile.
+    public internal(set) var fontFamily: String?
 
     /// The Swift-Styles revision the evidence was drawn with, the lower bound in `Package.swift`.
     /// A host may resolve a newer version. The render key also holds the resolved colours and faces, so it
@@ -101,11 +106,11 @@ public struct ChartTheme: Sendable {
         case .label: label
         case .stroke: stroke
         case .background: background
-        case .muted: scales?.guideLine ?? label
-        case .missing: try chosen().missing
+        case .muted: own?.guide ?? scales?.guideLine ?? label
+        case .missing: try own?.missing ?? chosen().missing
         case .categorical(let slot): try categorical(count: slot + 1)[slot]
-        case .sequential(let t): try chosen().sequential(at: t)
-        case .diverging(let t): try chosen().diverging(at: t)
+        case .sequential(let t): try own.map { try Self.sample($0.sequential, at: t) } ?? chosen().sequential(at: t)
+        case .diverging(let t): try own.map { try Self.sample($0.diverging, at: (t + 1) / 2) } ?? chosen().diverging(at: t)
         case .contrast(let fill):
             try Self.contrast(label, color(fill)) >= Self.contrast(background, color(fill)) ? label : background
         }
@@ -134,6 +139,11 @@ public struct ChartTheme: Sendable {
         if !plan.notes.isEmpty || roles.contains(where: \.isQuantitative) { roles.insert(.muted) }
         for role in roles { out[role] = try color(role) }
         return out
+    }
+
+    /// Everything that decides the colours for quantities, as text for a render key.
+    public var scaleIdentity: String {
+        own.map { "\($0)" } ?? scales?.identity ?? "no chart scales"
     }
 
     /// The theme path of a text role.

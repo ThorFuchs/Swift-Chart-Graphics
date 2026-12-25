@@ -42,9 +42,21 @@ public struct ChartAppearance {
 
     public init(theme: ChartTheme) throws {
         let catalog = try FontCatalog.bundled()
-        try self.init(theme: theme, bindings: theme.profile.fontBindings()) { id in
+        func file(_ id: String) throws -> URL? {
             try catalog.runtimeFamilies.flatMap(\.faces).first { $0.faceID.rawValue == id }.map { try catalog.url(of: $0) }
         }
+        let bindings = try theme.profile.fontBindings()
+        if let name = theme.fontFamily?.lowercased(),
+           let entry = catalog.entries.first(where: { $0.displayName.lowercased() == name || $0.familyID.rawValue == name }) {
+            var own = bindings
+            for role in own.bindings.keys { own.bindings[role]?.query = .familyID(entry.familyID.rawValue) }
+            // A family without the weights of the profile, or in a pack that is not linked, leaves the fonts of the profile.
+            if let made = try? Self(theme: theme, bindings: own, file: file) {
+                self = made
+                return
+            }
+        }
+        try self.init(theme: theme, bindings: bindings, file: file)
     }
 
     /// `file` finds the file of a face, or nothing when its pack is not installed. Tests leave faces out.

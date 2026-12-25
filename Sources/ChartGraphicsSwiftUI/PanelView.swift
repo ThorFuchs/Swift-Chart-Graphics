@@ -386,7 +386,7 @@ struct PanelView: View {
     private func texts(_ labels: [LabelLayout.Placed]) -> some View {
         ForEach(Array(labels.enumerated()), id: \.offset) { _, item in
             appearance.text(item.label.text, item.label.role, scene.color(item.label.paint))
-                .multilineTextAlignment(.center)
+                .multilineTextAlignment(refines ? .center : .leading)
                 .fixedSize()
                 .background(item.label.backed ? scene.color(.background) : .clear)
                 .position(x: item.frame.x + item.frame.width / 2, y: item.frame.y + item.frame.height / 2)

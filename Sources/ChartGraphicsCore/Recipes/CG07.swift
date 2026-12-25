@@ -110,8 +110,7 @@ extension Planner {
         },
         "sample-populations/estimate-interval/forest-effect-interval": { input in try groupIntervals(input) },
         "sample-populations/estimate-interval/mean-error-band": { input in
-            let reference = try input.number("reference")
-            return try centerWithBand(input, center: "estimate", note: "\(try level(input)); reference \(input.format.string(reference))", opacity: 0.3, reference: reference)
+            return try centerWithBand(input, center: "estimate", note: try level(input) + referenceNote(input), opacity: 0.3, reference: input.context["reference"]?.numberValue)
         },
         "sample-populations/histogram/barcode-distribution": { input in
             let groups = try input.groups("group"), opacity = try input.setting("tickOpacity")
@@ -252,7 +251,7 @@ extension Planner {
             for (row, p) in zip(input.rows, data) { b.item(row, x: at(p.x), y: at(p.y)) }
             return b.done()
         },
-        "sample-populations/scatter/rectangular-binned-bubble": { input in
+        "sample-populations/hexbin/rectangular-binned-bubble": { input in
             try input.unique("x", "y")
             let widths = [try input.declaredNumber("binWidthX"), try input.declaredNumber("binWidthY")]
             for (field, width) in zip(["x", "y"], widths) {
@@ -266,7 +265,7 @@ extension Planner {
             let sizes = try input.rows.map { try $0.number("count") }, largest = sizes.max() ?? 0
             let data = try points(input.rows, "x", "y")
             var b = Builder(input, .statistical)
-            b.note("Area shows \(try input.text("weightUnit")); the largest circle is \(b.text(largest))")
+            b.note("Area shows \(try input.text(input.isCurrent ? "countUnit" : "weightUnit")); the largest circle is \(b.text(largest))")
             b.note("Bins of \(b.text(widths[0])) by \(b.text(widths[1]))")
             func axis(_ title: String, _ values: [Double], _ width: Double) -> Axis {
                 exact(b, title, (values.min() ?? 0) - width / 2, (values.max() ?? 0) + width / 2, grid: true)

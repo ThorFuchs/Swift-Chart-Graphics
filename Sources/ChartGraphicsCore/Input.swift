@@ -48,6 +48,8 @@ struct Input {
     var context: [String: JSONValue]
     let parameters: [String: JSONValue]
     let format: ChartNumberFormat
+    /// Whether the request follows the contract of today, not the format before it.
+    let isCurrent: Bool
     /// What the plan reports besides the diagnostics of its planner.
     var notices: [ChartDiagnostic] = []
 
@@ -68,7 +70,10 @@ struct Input {
         }
         self.parameters = parameters
         self.format = format
-        if !isEarlier, let translate = CatalogueInput.translations[selector] { try translate(&self) }
+        isCurrent = !isEarlier
+        guard isCurrent else { return }
+        for (key, value) in CatalogueInput.constants[selector] ?? [:] { context[key] = .string(value) }
+        try CatalogueInput.translations[selector]?(&self)
     }
 
     // MARK: Context and parameters
@@ -87,14 +92,19 @@ struct Input {
         guard Set(names).count == names.count else { throw declaration(key, "names must be unique") }
         return names
     }
-    /// A number that the contract carries as text, such as a threshold.
+    /// The name of an axis, which some contracts leave out.
+    func title(_ key: String) -> String { context[key]?.stringValue ?? "" }
+
+    /// A number that the earlier formats carry as text, such as a threshold.
     func declaredNumber(_ key: String) throws -> Double {
+        if let value = context[key]?.numberValue { return value }
         let raw = try text(key).trimmingCharacters(in: .whitespaces)
         guard let value = Double(raw), value.isFinite else { throw declaration(key, "'\(raw)' is not a number") }
         return value
     }
-    /// An order that the contract carries as text: `A,B,C` or `0: speed; 1: quality`.
+    /// An order that the earlier formats carry as text: `A,B,C` or `0: speed; 1: quality`.
     func declaredList(_ key: String) throws -> [String] {
+        if context[key]?.arrayValue != nil { return try list(key) }
         let raw = try text(key)
         let numbered = raw.contains(";")
         let parts = raw.split(separator: numbered ? ";" : ",", omittingEmptySubsequences: false)
@@ -400,7 +410,19 @@ enum Planner {
     static let recipes: [String: Recipe] = [cg03, cg04, cg05, cg06, cg07, cg08, cg09, cg10, cg11, cg12, cg17]
         .reduce(into: [:]) { $0.merge($1) { first, _ in first } }
 
+    /// A key of an earlier version of the catalogue leads to the type of today. If its input changed too, the error says how.
     static func plan(_ request: ChartRequest, format: ChartNumberFormat) throws -> ChartPlan {
+        guard let forward = try ChartContract.forward(from: request.selector) else { return try draw(request, format: format) }
+        var current = request
+        current.selector = forward.selector
+        do { return try draw(current, format: format) } catch let issue as ChartIssue {
+            guard issue.code == .schema, let change = forward.change else { throw issue }
+            throw ChartIssue(issue.code, "\(issue.message); '\(request.selector)' is '\(forward.selector)' now: \(change)",
+                             path: issue.path, row: issue.row, identity: issue.identity)
+        }
+    }
+
+    private static func draw(_ request: ChartRequest, format: ChartNumberFormat) throws -> ChartPlan {
         let input = try Input(request, format: format)
         guard let recipe = recipes[request.selector] else {
             throw ChartIssue(.unsupported, "'\(request.selector)' has a contract but no renderer yet")

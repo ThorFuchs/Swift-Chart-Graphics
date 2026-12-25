@@ -22,17 +22,17 @@
     "style/midnight": true
   },
   "problems": {},
-  "input": "4b1d991a973f40d4e72e4c10e0748b9900f6f90708d9bb2d363817bed56369b0",
-  "plan": "0421c0b6d566a624b2ca56489f612159f91f90d99a02cbabc027c22fc4072298",
+  "input": "e3ca692e709e2c9101a8809a6b39b2871cfb91821520daca3185778553dbe58f",
+  "plan": "1b5c1fe1a0cae70aae1234218d73c691703cdaf08110d9c74a4d4196a3e767c6",
   "contexts": {
     "standard": {
       "baseline": {
         "file": "standard.png",
-        "sha256": "7dfd45ffdd2ec08344c61c34bfcb881cf0f349e71df2fa62d5f694bc8ffe531d"
+        "sha256": "406459362955b9942a1ff2676c2c93e146f0e7b6ec678bb194c5a46776b9f136"
       },
-      "png": "7dfd45ffdd2ec08344c61c34bfcb881cf0f349e71df2fa62d5f694bc8ffe531d",
-      "pdf": "f09ea5ee688a38b946a5aab661f272b3e5b2d9a7b652294f6f69982edc65a5ec",
-      "renderKey": "3b270cb7a3c40af3852cf725fd786724478e739f474f9add6c603022d4c1528d",
+      "png": "96ea2e569312740a991a7dbf71fc59a711d8a4ff5f121961d821483d004befcd",
+      "pdf": "14d9f2d3912d1a38f392ddc410b7f5117ebb41fc37ec27cdb846287a0d7843c4",
+      "renderKey": "6eb0953bbe83b6e484c069767d326baee5a3c0491f2261140a90cf1c47ed0df9",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -41,21 +41,21 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30329
+          "programBytes": 30056
         }
       ],
       "rasters": [],
-      "words": 19,
-      "pdfBytes": 31173
+      "words": 9,
+      "pdfBytes": 30397
     },
     "editorial": {
       "baseline": {
         "file": "editorial.png",
-        "sha256": "7dfd45ffdd2ec08344c61c34bfcb881cf0f349e71df2fa62d5f694bc8ffe531d"
+        "sha256": "406459362955b9942a1ff2676c2c93e146f0e7b6ec678bb194c5a46776b9f136"
       },
-      "png": "7dfd45ffdd2ec08344c61c34bfcb881cf0f349e71df2fa62d5f694bc8ffe531d",
-      "pdf": "894a23e25854386329d12ff150059eb7a815244b1bedad557c1c4bcb4b08f3d5",
-      "renderKey": "54c309baa075b0dc51c2b5a60205e60ea4e4d6ba6c50bbf76b21c33cab4ca40e",
+      "png": "96ea2e569312740a991a7dbf71fc59a711d8a4ff5f121961d821483d004befcd",
+      "pdf": "16a5eed40c7e575979da0bb665220bb6f11beb8c1888bce808440e288a4fc481",
+      "renderKey": "6600e539cb38f9d5a5e756e23cf45e65f06bd6f9d3bb4f2cad60af3c5a27d252",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -64,21 +64,21 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30329
+          "programBytes": 30056
         }
       ],
       "rasters": [],
-      "words": 19,
-      "pdfBytes": 31173
+      "words": 9,
+      "pdfBytes": 30397
     },
     "midnight": {
       "baseline": {
         "file": "midnight.png",
-        "sha256": "0da77076eebadb9daee7796fe91a1dd765e1ffd4a8b81f0d439c176631dc4f81"
+        "sha256": "c669b0a36b5ae658f7b4d5a87b8fc8e3a5411b8207d6e7448a392b98e2991c92"
       },
-      "png": "62cf3eb15d6ed864d37bde9d6330ac9a105d838f31e5150b846f48d9a2ff982d",
-      "pdf": "a1b59657faa18e59bf13cda64ff9329489c9e9463953d066e38a88b9c0bb3885",
-      "renderKey": "fec5d24e3902246d51405ec915fc111587d52d306ff5bfafa576f2fe11b53b0d",
+      "png": "c669b0a36b5ae658f7b4d5a87b8fc8e3a5411b8207d6e7448a392b98e2991c92",
+      "pdf": "2e55efa5f4080c4e35c23be085b164d9798a6ab846eb438334a8557cae0ae653",
+      "renderKey": "e50007948ee2f07c069962c237e4ead6d5036592048ef328ec4fdf8c320dd03d",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -87,12 +87,12 @@
         {
           "embedded": true,
           "name": "AAAAAB+SourceSans3-Regular",
-          "programBytes": 30329
+          "programBytes": 30056
         }
       ],
       "rasters": [],
-      "words": 19,
-      "pdfBytes": 31174
+      "words": 9,
+      "pdfBytes": 30397
     }
   },
   "keys": null,
@@ -103,33 +103,43 @@
     "human": null
   },
   "accessibility": {
-    "items": 4,
-    "tableRows": 4,
+    "items": 2,
+    "tableRows": 2,
     "audioGraph": false
   },
   "contract": {
     "rejectedChanges": {
-      "bearing 1e308": "schema",
-      "bearing as text": "schema",
-      "bearing missing": "schema",
-      "bearing negative": "schema",
-      "bearing one million": "schema",
-      "bearing plus one half": "geometry",
-      "context bearingConvention missing": "schema",
-      "context bearingConvention other text": "unsupported",
-      "context sectorWidthDeg missing": "schema",
-      "context sectorWidthDeg other text": "declaration",
-      "context weightUnit missing": "schema",
-      "count as text": "schema",
-      "count missing": "schema",
-      "count negative": "schema",
+      "context encoding missing": "schema",
+      "context encoding other text": "declaration",
+      "context unit missing": "schema",
+      "endDeg 1e308": "range",
+      "endDeg as text": "schema",
+      "endDeg missing": "schema",
+      "endDeg negative": "range",
+      "endDeg one million": "range",
+      "endDeg plus one half": "range",
+      "endDeg zero": "range",
       "extra field": "schema",
       "extra parameter": "schema",
-      "first row repeated": "duplicate",
-      "no rows": "schema"
+      "first row repeated": "geometry",
+      "no rows": "schema",
+      "startDeg 1e308": "range",
+      "startDeg as text": "schema",
+      "startDeg missing": "schema",
+      "startDeg negative": "range",
+      "startDeg one million": "range",
+      "startDeg plus one half": "range",
+      "weight as text": "schema",
+      "weight missing": "schema",
+      "weight negative": "range"
     }
   },
-  "diagnostics": [],
+  "diagnostics": [
+    {
+      "kind": "missing",
+      "message": "the bins cover 180 of 360 degrees; the rest is not supplied"
+    }
+  ],
   "limits": [
     "No audio graph, because the vertical axis is not one measured quantity."
   ],

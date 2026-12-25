@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
 
-/// Prepared graphs, hierarchies and fields. Positions always come from the input; nothing is laid out here.
+/// Graphs, hierarchies and fields. The positions come from the input or, in the format of the catalogue, from `CatalogueLayout`.
 extension Planner {
     static let cg12: [String: Recipe] = [
-        "trees/hierarchy-layout/prepared-circle-packing": { input in
+        "trees/hierarchy-layout/weighted-packed-containment": { input in
             let nodes = try tree(input)
             // For example "320 by 320 inner pixels".
             let numbers = try input.text("coordinateSpace").split(whereSeparator: { !$0.isNumber && $0 != "." }).compactMap { Double($0) }
@@ -35,9 +35,16 @@ extension Planner {
             b.add(.shapes(ordered.map { i in
                 Layer.Shape(id: "row\(i)", steps: Geometry.circle(PlanPoint(circles[i].x, -circles[i].y), circles[i].r), fill: nodes[i].children.isEmpty ? Paint(.area) : Paint(.missing, opacity: 0.6), line: Paint(.muted), stroke: .hairline)
             }))
+            let amounts = input.parameters["showValues"]?.boolValue ?? true
             b.add(.labels(leaves.map { i in
-                Layer.Label(text: "\(nodes[i].name) \(b.text(nodes[i].weight))", x: at(circles[i].x), y: at(-circles[i].y), role: .nodeLabel, paint: Paint(.contrast(on: .area)), fit: PlanPoint(circles[i].r * 1.8, circles[i].r))
+                Layer.Label(text: nodes[i].name + (amounts ? " \(b.text(nodes[i].weight))" : ""), x: at(circles[i].x), y: at(-circles[i].y), role: .nodeLabel, paint: Paint(.contrast(on: .area)), fit: PlanPoint(circles[i].r * 1.8, circles[i].r))
             }))
+            // The layout keeps room for the name of a group at the top of its circle.
+            if input.isCurrent {
+                b.add(.labels(nodes.indices.filter { !nodes[$0].children.isEmpty && nodes[$0].row.index < input.supplied.count }.map { i in
+                    Layer.Label(text: nodes[i].name, x: at(circles[i].x), y: at(circles[i].r * 0.86 - circles[i].y), role: .nodeLabel, paint: Paint(.contrast(on: .missing)), fit: PlanPoint(circles[i].r, circles[i].r * 0.24))
+                }))
+            }
             treeItems(&b, nodes) { PlanPoint(circles[$0].x, -circles[$0].y) }
             return b.done()
         },
@@ -79,21 +86,24 @@ extension Planner {
                 let a = PlanPoint(try row.number("x1"), try row.number("y1")), c = PlanPoint(try row.number("x2"), try row.number("y2"))
                 return Layer.Shape(id: "row\(row.index)", steps: Geometry.polyline([a, PlanPoint(a.x, c.y), c]), line: Paint(.area))
             }))
-            let names = place.keys.sorted()
+            let names = place.keys.sorted(), labels = input.context["labels"]?.objectValue ?? [:]
+            func shown(_ name: String) -> String { labels[name]?.stringValue ?? name }
             if input.flag("showEndpointDots") { b.add(.points(names.compactMap { n in place[n].map { Layer.Point(id: "node:\(n)", x: at($0.x), y: at($0.y), radius: 3, paint: Paint(.area)) } })) }
             b.add(.labels(names.compactMap { n in
-                place[n].map { Layer.Label(text: n, x: at($0.x), y: at($0.y), role: .nodeLabel, anchor: roots.contains(n) ? .leading : .trailing, distance: 6, backed: parents.contains(n)) }
+                place[n].map { Layer.Label(text: shown(n), x: at($0.x), y: at($0.y), role: .nodeLabel, anchor: roots.contains(n) ? .leading : .trailing, distance: 6, backed: parents.contains(n)) }
             }))
             for name in names {
                 guard let p = place[name] else { continue }
                 let children = try input.rows.filter { try $0.text("parent") == name }.count
-                b.item(name, (parent[name].map { "child of \($0)" } ?? "root") + (children > 0 ? ", \(children) children" : ", leaf"), x: at(p.x), y: at(p.y))
+                b.item(shown(name), (parent[name].map { "child of \(shown($0))" } ?? "root") + (children > 0 ? ", \(children) children" : ", leaf"), x: at(p.x), y: at(p.y))
             }
             return b.done()
         },
         "graphs/network/arc-network": { input in
             var ordinal: [String: Int] = [:]
             var owner: [Int: String] = [:]
+            // Also the things without a link have their place.
+            for (i, name) in (input.isCurrent ? try input.list("nodeOrder") : []).enumerated() { (ordinal[name], owner[i]) = (i, name) }
             for row in input.rows {
                 for (name, field) in [("source", "a"), ("target", "b")] {
                     let node = try row.text(name), i = try row.integer(field)
@@ -148,7 +158,7 @@ extension Planner {
             for (row, a, c) in edges { b.item("\(try row.text("source")) and \(try row.text("target"))", "link", x: at((a.x + c.x) / 2), y: at((a.y + c.y) / 2)) }
             return b.done()
         },
-        "graphs/network/prepared-directed-network": { input in
+        "graphs/network/directed-network": { input in
             let radius = try input.points("nodeRadius")
             var place: [String: PlanPoint] = [:], order: [String] = []
             for row in input.rows {
@@ -175,7 +185,6 @@ extension Planner {
             for row in input.rows { b.item("\(try row.text("source")) to \(try row.text("target"))", "directed edge", x: at((try row.number("x1") + row.number("x2")) / 2), y: at((try row.number("y1") + row.number("y2")) / 2)) }
             return b.done()
         },
-        "graphs/schematic-route/positioned-routes": { input in try routes(input, stations: true) },
         "fields/field-raster/sampled-field-raster": { input in
             try input.unique("x", "y")
             let log = input.choice("colorScale") == "log", smooth = input.choice("interpolation") == "barycentric"

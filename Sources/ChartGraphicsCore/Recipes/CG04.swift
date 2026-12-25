@@ -72,11 +72,6 @@ extension Planner {
             for row in input.rows { b.item(row, x: category(try row.text("category")), y: at(try row.number("value"))) }
             return b.done()
         },
-        "keyed-measures/dot/point-interval-estimate": { input in
-            try input.unique("category")
-            return try intervals(input, names: try input.names("category"), name: { try $0.text("category") },
-                                 radius: try input.points("dotRadius"), note: "Interval: \(try input.text("intervalMeaning"))", reference: nil)
-        },
         "keyed-measures/unit/waffle-composition": { input in
             try input.unique("column", "row")
             let columns = try input.rows.map { try $0.integer("column") }, rows = try input.rows.map { try $0.integer("row") }
@@ -176,7 +171,8 @@ extension Planner {
             for row in input.rows { b.item(row, x: at(try row.number("x")), y: at(try row.number("empirical"))) }
             return b.done()
         },
-        "sample-populations/unit/stacked-observation-dots": { input in
+        "sample-populations/dot/stacked-observation-dots": { input in
+            if input.isCurrent { return try dotStacks(input) }
             try input.unique("bin", "level")
             let radius = try input.points("dotRadius")
             var b = Builder(input, .statistical)
@@ -300,12 +296,30 @@ extension Planner {
         return b.done()
     }
 
+    /// Observations at their values, equal ones on each other.
+    static func dotStacks(_ input: Input) throws -> ChartPlan {
+        let values = try input.rows.map { try $0.number("value") }
+        let stacks = Dictionary(grouping: input.rows.indices) { values[$0] }.sorted { $0.key < $1.key }
+        let top = stacks.map(\.value.count).max() ?? 1
+        // About 250 pt are free for the highest stack.
+        let radius = min(try input.points("dotRadius"), 125 / Double(top))
+        var b = Builder(input, .statistical)
+        b.panel(x: Builder.roomy(try b.values(try input.text("unit"), values, grid: false), below: 0.03, above: 0.03),
+                y: Axis("observations", .number(lower: 0, upper: Double(top) + 0.5), ticks: Ticks.integers(0, top, limit: 6, format: input.format), grid: true))
+        b.add(.points(stacks.flatMap { value, rows in
+            rows.enumerated().map { Layer.Point(id: "row\($1)", x: at(value), y: at(Double($0) + 0.5), radius: radius, paint: Paint(.area)) }
+        }))
+        b.add(zeroRule())
+        for (value, rows) in stacks { b.item(b.exact(value), "\(rows.count) observation\(rows.count == 1 ? "" : "s")", x: at(value), y: at(Double(rows.count) - 0.5)) }
+        return b.done()
+    }
+
     static func groupIntervals(_ input: Input) throws -> ChartPlan {
-        try input.unique("groupID")
-        let name = { (row: Row) in "Group \(try row.integer("groupID"))" }
-        let reference = try input.number("reference")
+        // The earlier format numbers the groups.
+        try input.unique(input.isCurrent ? "group" : "groupID")
+        let name = { (row: Row) in input.isCurrent ? try row.text("group") : "Group \(try row.integer("groupID"))" }
         return try intervals(input, names: try input.rows.map(name), name: name, radius: 3.75,
-                             note: "\(try level(input)); reference \(input.format.string(reference))", reference: reference)
+                             note: try level(input) + referenceNote(input), reference: input.context["reference"]?.numberValue)
     }
 
     static func histogramAxis(_ b: Builder, _ title: String, _ edges: [(Double, Double)]) -> Axis {

@@ -6,7 +6,6 @@
 enum Statements {
     static let supported: [String: [String: [String]]] = [
         "sample-populations/histogram/empirical-cdf": ["weightPolicy": ["one row one observation"]],
-        "sample-populations/directional/directional-frequency-rose": ["bearingConvention": ["north clockwise degrees"]],
         "keyed-measures/composition/radial-part-to-whole": ["order": ["declared input order"]],
         "keyed-measures/unit-subset/count-proportion-unit-strip": ["placement": ["deterministic illustrative layout"]],
         "indexed-series/directional/directional-line-profile": ["bearingConvention": ["north clockwise degrees"]],
@@ -16,7 +15,6 @@ enum Statements {
         "fields/field-raster/categorical-field-raster": ["classification": ["nearest sample"]],
         "fields/field-raster/sampled-field-raster": ["sampling": ["regular grid", "rectilinear grid"]],
         "fields/planar-path/planar-route-paths": ["frame": ["cartesian"]],
-        "graphs/schematic-route/positioned-routes": ["frame": ["cartesian"]],
         "graphs/network/arc-network": ["layout": ["ordinal endpoints"]],
         "trees/tree/cluster-dendrogram": ["layout": ["aligned-leaf"]],
     ]

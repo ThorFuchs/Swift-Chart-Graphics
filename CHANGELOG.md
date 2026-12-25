@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- The package needs Swift-Diagram-Catalog 1.0.0. Seven profiles were merged into others, so 130 are left, and 12 have a new key. Earlier keys still work: they lead to the profile of today, and `ChartContract.forward(from:)` names it. The rows of a merged profile have to follow the contract of the profile that it became; the error says what has changed.
+- Hierarchies, directed networks, seat maps, waffles, waterfalls, Marimekko charts, rank ribbons, arc networks and dendrograms are drawn from measured rows. The package calculates the positions. Requests with prepared positions still work.
+- For 74 profiles a request may follow the contract or the earlier format. The earlier format will be removed later.
+- A numeric line and an area leave a gap where a value is missing. A streamgraph can lie around the centre or follow the calmest baseline. Isotype symbols can stand for more than one unit.
+- A treemap with two or three main branches has a colour for each.
+
 ## 0.4.0
 
 - The input contracts come from [Swift-Diagram-Catalog](https://github.com/ThorFuchs/Swift-Diagram-Catalog) from 0.1.0 up to 1.0.0. The copies in this repository are gone. For 35 profiles the catalogue has other schemas than before; six of them have other fields. A request may follow the contract or the earlier format, so existing requests keep working. The earlier format will be removed later. [The contract page](Contracts/README.md) lists the differences.

@@ -59,7 +59,7 @@ private func code(_ body: () throws -> Void) -> ChartIssue.Code? {
 }
 
 @Test func missingIsNotZero() throws {
-    var request = try ChartRequest.example("indexed-series/line/gapped-line")
+    var request = try ChartRequest.example("indexed-series/line/numeric-line")
     request.data = [["x": 0, "y": 1], ["x": 1, "y": 2], ["x": 2, "y": .null], ["x": 3, "y": 4], ["x": 4, "y": 5]]
     let plan = try ChartPlan(request)
     let lines = plan.panels[0].layers.flatMap { layer -> [Layer.Line] in if case .lines(let l) = layer { l } else { [] } }

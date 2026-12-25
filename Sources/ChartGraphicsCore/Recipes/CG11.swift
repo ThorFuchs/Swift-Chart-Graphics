@@ -66,27 +66,6 @@ extension Planner {
     }
 
     static let cg11: [String: Recipe] = [
-        "keyed-measures/bar/pictorial-magnitude-bar": { input in
-            try input.unique("category")
-            let symbols: [String: PlanSymbol] = ["circle": .circle, "square": .square, "triangle": .triangle, "diamond": .diamond]
-            guard let symbol = symbols[try input.text("symbol")] else { throw ChartIssue(.unsupported, "symbol '\(try input.text("symbol"))' is not available; use \(symbols.keys.sorted().joined(separator: ", "))", path: "/context/symbol") }
-            let counts = try input.rows.map { row -> Int in
-                let n = try row.integer("value")
-                guard n >= 0 else { throw row.issue(.range, "a count is never negative", "value") }
-                return n
-            }
-            guard counts.reduce(0, +) <= 2000 else { throw ChartIssue(.limit, "\(counts.reduce(0, +)) symbols exceed the limit of 2000", path: "/data") }
-            let most = max(1, counts.max() ?? 1), names = try input.names("category")
-            var b = Builder(input, .categorical)
-            b.note("Each symbol is one of the \(try input.text("unit"))")
-            b.panel(x: Axis(try input.text("unit"), .number(lower: 0, upper: Double(most)), ticks: Ticks.integers(0, most, format: input.format)), y: b.categories("", names))
-            for (name, (row, count)) in zip(names, zip(input.rows, counts)) {
-                b.add(.points((0..<count).map { Layer.Point(id: "row\(row.index)#\($0)", x: at(Double($0) + 0.5), y: category(name), radius: most <= 12 ? 9 : most <= 30 ? 5 : 2.5, symbol: symbol, paint: Paint(.area)) }))
-                b.item(row, x: at(max(0.5, Double(count) - 0.5)), y: category(name))
-            }
-            b.diagnose(.invisible, zip(names, counts).filter { $1 == 0 }.map(\.0), "zero has no symbol")
-            return b.done()
-        },
         "keyed-measures/dot/category-change-arrow": { input in
             try input.unique("category")
             let earlier = try input.text("earlier"), later = try input.text("later")
@@ -107,8 +86,8 @@ extension Planner {
             }
             return b.done()
         },
-        "keyed-measures/polar-area/directional-frequency-rose": { input in
-            let encoding = try input.text("encoding"), unit = try input.text("unit")
+        "sample-populations/directional/directional-frequency-rose": { input in
+            let encoding = input.context["encoding"]?.stringValue ?? input.choice("encoding"), unit = try input.text("unit")
             guard ["radius", "area"].contains(encoding) else { throw input.declaration("encoding", "encoding is radius or area") }
             let bins = try input.rows.map { row -> Bin in
                 let a = try row.number("startDeg"), c = try row.number("endDeg"), w = try row.number("weight")
@@ -153,7 +132,7 @@ extension Planner {
             if let bad = try input.rows.first(where: { try $0.number("density") < 0 }) { throw bad.issue(.range, "a density is never negative", "density") }
             let largest = try input.rows.map { try $0.number("density") }.max() ?? 0
             guard largest > 0 else { throw ChartIssue(.sum, "every density is zero", path: "/data") }
-            b.panel(x: b.lanes("", groups.map(\.name), vertical: false), y: try b.values("value", try input.rows.map { try $0.number("x") }))
+            b.panel(x: b.lanes("", groups.map(\.name), vertical: false), y: try b.values(input.isCurrent ? try input.text("unit") : "value", try input.rows.map { try $0.number("x") }))
             for (lane, group) in groups.enumerated() {
                 try input.increasing(group.rows, "x")
                 try needsTwo(group.rows, "a density")
@@ -162,24 +141,6 @@ extension Planner {
                 b.add(.shapes([Layer.Shape(id: group.name, steps: Geometry.polyline(right + left, closed: true), fill: Paint(.area, opacity: 0.4), line: Paint(.area))]))
                 for (row, p) in zip(group.rows, data) { b.item(row, x: at(c), y: at(p.x)) }
             }
-            return b.done()
-        },
-        "sample-populations/directional/directional-frequency-rose": { input in
-            try input.unique("bearing")
-            let width = try input.declaredNumber("sectorWidthDeg")
-            guard width > 0, width <= 360, near(360 / width, (360 / width).rounded(), scale: 360) else { throw input.declaration("sectorWidthDeg", "sectors must divide a full circle") }
-            let origin = try input.rows[0].number("bearing")
-            let bins = try input.rows.map { row -> Bin in
-                let a = try row.number("bearing"), step = (a - origin) / width
-                guard near(step, step.rounded(), scale: 360) else { throw row.issue(.geometry, "the bearing is off the \(input.format.string(width)) degree grid", "bearing") }
-                return Bin(id: "row\(row.index)", start: a - width / 2, end: a + width / 2, value: try row.number("count"), label: "\(input.format.string(a))°", row: row)
-            }
-            guard bins.contains(where: { $0.value > 0 }) else { throw ChartIssue(.sum, "the distribution has no positive count", path: "/data") }
-            var b = Builder(input, .polar)
-            b.note("Sectors of \(b.text(width)) degrees, centred on their bearing")
-            let absent = Int((360 / width).rounded()) - bins.count
-            if absent > 0 { b.diagnose(.missing, "\(absent) sector\(absent == 1 ? "" : "s") not supplied; that is not a zero count") }
-            rose(&b, input, bins, area: true, unit: try input.text("weightUnit"), spokes: compass)
             return b.done()
         },
         "multivariate-observations/parallel-coordinates/parallel-coordinate-profile": { input in

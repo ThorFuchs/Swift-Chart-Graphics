@@ -35,7 +35,7 @@ extension Planner {
     static func nodePaint(_ node: Node) -> Paint { Paint(node.children.isEmpty ? .area : .missing) }
 
     static let cg10: [String: Recipe] = [
-        "trees/hierarchy-layout/prepared-icicle": { input in
+        "trees/hierarchy-layout/icicle": { input in
             let nodes = try tree(input)
             let spans = try nodes.map { node -> (Double, Double) in
                 let span = (try node.row.number("x0"), try node.row.number("x1"))
@@ -61,7 +61,7 @@ extension Planner {
             treeItems(&b, nodes) { i in PlanPoint((spans[i].0 + spans[i].1) / 2, -0.5 - Double(nodes[i].depth)) }
             return b.done()
         },
-        "trees/hierarchy-layout/prepared-treemap": { input in
+        "trees/hierarchy-layout/treemap": { input in
             let nodes = try tree(input)
             struct Box { let x0, x1, y0, y1: Double; var area: Double { (x1 - x0) * (y1 - y0) } }
             let boxes = try nodes.map { node -> Box in
@@ -93,15 +93,23 @@ extension Planner {
             if !exactArea { b.diagnose(.comparability, "with padding, leaf areas are only approximately proportional to the weights") }
             // Prepared rows run downward.
             b.panel(x: b.frame(0, 1), y: b.frame(-1, 0))
+            // The names of the groups have no room of their own, so colour tells them apart as far as the palette goes.
+            var group = [Int?](repeating: nil, count: nodes.count)
+            if input.isCurrent, let root = nodes.first(where: { $0.parent == nil }), (2...3).contains(root.children.count) {
+                _ = b.series(root.children.map { nodes[$0].name }, as: .fill)
+                func mark(_ i: Int, _ slot: Int) { group[i] = slot; nodes[i].children.forEach { mark($0, slot) } }
+                for (slot, i) in root.children.enumerated() { mark(i, slot) }
+            }
+            func paint(_ i: Int) -> Paint { nodes[i].children.isEmpty ? Paint(group[i].map { .categorical($0) } ?? .area) : nodePaint(nodes[i]) }
             let ordered = nodes.indices.sorted { (nodes[$0].depth, $0) < (nodes[$1].depth, $1) }
-            b.add(.blocks(ordered.map { Layer.Block(id: "row\($0)", x1: boxes[$0].x0, x2: boxes[$0].x1, y1: -boxes[$0].y1, y2: -boxes[$0].y0, paint: nodePaint(nodes[$0])) }))
+            b.add(.blocks(ordered.map { Layer.Block(id: "row\($0)", x1: boxes[$0].x0, x2: boxes[$0].x1, y1: -boxes[$0].y1, y2: -boxes[$0].y0, paint: paint($0), key: group[$0].map(Builder.key)) }))
             b.add(.shapes(ordered.filter { nodes[$0].depth == 1 }.map { i in
                 let q = boxes[i]
                 return Layer.Shape(id: "branch\(i)", steps: Geometry.polyline([PlanPoint(q.x0, -q.y0), PlanPoint(q.x1, -q.y0), PlanPoint(q.x1, -q.y1), PlanPoint(q.x0, -q.y1)], closed: true), line: Paint(.background), stroke: Stroke(width: 3))
             }))
             b.add(.labels(leaves.map { i in
                 Layer.Label(text: "\(nodes[i].name) \(b.text(nodes[i].weight))", x: at((boxes[i].x0 + boxes[i].x1) / 2), y: at(-(boxes[i].y0 + boxes[i].y1) / 2), role: .nodeLabel,
-                            paint: Paint(.contrast(on: .area)), fit: PlanPoint(boxes[i].x1 - boxes[i].x0, boxes[i].y1 - boxes[i].y0))
+                            paint: Paint(.contrast(on: paint(i).role)), fit: PlanPoint(boxes[i].x1 - boxes[i].x0, boxes[i].y1 - boxes[i].y0))
             }))
             treeItems(&b, nodes) { i in PlanPoint((boxes[i].x0 + boxes[i].x1) / 2, -(boxes[i].y0 + boxes[i].y1) / 2) }
             return b.done()
@@ -126,8 +134,7 @@ extension Planner {
             for (row, w) in zip(input.rows, weights) { b.item("\(try row.text("source")) to \(try row.text("target"))", w == 0 ? "no edge" : "weight \(b.text(w))", x: category(try row.text("target")), y: category(try row.text("source"))) }
             return b.done()
         },
-        "geography/choropleth/grid-choropleth": { input in try tiles(input, note: "Layout: \(try input.text("layout")); tiles do not show geographic distance", legend: true, labels: input.flag("showLabels")) },
-        "fields/tile-map/tile-grid-map": { input in try tiles(input, note: "The supplied arrangement is schematic; tiles do not show geographic distance", legend: true, labels: true) },
+        "fields/tile-map/tile-grid-map": { input in try tiles(input, note: "The supplied arrangement is schematic; tiles do not show geographic distance", labels: input.parameters["showLabels"]?.boolValue ?? true) },
         "fields/field-raster/categorical-field-raster": { input in
             try input.unique("x", "y")
             let classes = try input.names("class"), data = try points(input.rows, "x", "y")
@@ -143,7 +150,7 @@ extension Planner {
             for (row, p) in zip(input.rows, data) { b.item(row, x: at(p.x), y: at(p.y)) }
             return b.done()
         },
-        "fields/planar-path/planar-route-paths": { input in try routes(input, stations: false) },
+        "fields/planar-path/planar-route-paths": { input in try routes(input, stations: input.flag("showStops")) },
     ]
 
     static func treeItems(_ b: inout Builder, _ nodes: [Node], _ place: (Int) -> PlanPoint) {
@@ -153,7 +160,7 @@ extension Planner {
         }
     }
 
-    static func tiles(_ input: Input, note: String, legend: Bool, labels: Bool) throws -> ChartPlan {
+    static func tiles(_ input: Input, note: String, labels: Bool) throws -> ChartPlan {
         try input.unique("region")
         try input.unique("row", "column")
         // Without the list nobody can see that a region was left out.
@@ -169,7 +176,7 @@ extension Planner {
         }
         var b = Builder(input, .grid)
         b.note(note)
-        let scale = try b.scale(.sequential, try input.text("unit"), try input.rows.map { try $0.number("value") }, legend: legend)
+        let scale = try b.scale(.sequential, try input.text("unit"), try input.rows.map { try $0.number("value") })
         try unitGrid(&b, rows: try input.rows.map { try $0.integer("row") }, columns: try input.rows.map { try $0.integer("column") })
         var texts: [Layer.Label] = []
         for row in input.rows {

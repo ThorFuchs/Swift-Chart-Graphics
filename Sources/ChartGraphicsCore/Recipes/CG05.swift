@@ -114,7 +114,7 @@ extension Planner {
             for (row, p) in zip(input.rows, actual) { b.item(row, x: at(p.x), y: at(p.y)) }
             return b.done()
         },
-        "indexed-series/tensor-heatmap/diverging-value-stripes": { input in
+        "indexed-grids/heatmap-records/diverging-value-stripes": { input in
             try input.unique("period")
             var b = Builder(input, .grid)
             let unit = try input.text("unit")
@@ -130,7 +130,7 @@ extension Planner {
             for row in input.rows { b.item(row, x: at(Double(row.index) + 0.5), y: at(0.5)) }
             return b.done()
         },
-        "indexed-series/timeline/temporal-period-column": { input in
+        "indexed-series/bar/temporal-period-column": { input in
             let time = try CivilTime(calendar: try input.text("calendar"), timeZone: try input.text("timeZone"))
             let spans = try dates(input, time)
             for (i, pair) in zip(spans, spans.dropFirst()).enumerated() where pair.1.start < pair.0.end {
@@ -179,7 +179,7 @@ extension Planner {
             for box in boxes { b.item(box.row, x: at((box.x1 + box.x2) / 2), y: at((box.y1 + box.y2) / 2)) }
             return b.done()
         },
-        "indexed-grids/scatter/ordinal-bubble-matrix": { input in
+        "indexed-grids/heatmap-records/ordinal-bubble-matrix": { input in
             try input.unique("row", "column")
             let rows = try input.names("row"), columns = try input.names("column"), limit = try input.points("maxRadius")
             let sizes = try input.rows.map { try $0.number("magnitude") }, largest = sizes.max() ?? 0
@@ -215,7 +215,7 @@ extension Planner {
         },
     ]
 
-    enum StackMode { case absolute, share, centered }
+    enum StackMode { case absolute, share, centered, wiggle }
 
     static func stackedArea(_ input: Input, _ mode: StackMode) throws -> ChartPlan {
         try input.unique("series", "x")
@@ -232,19 +232,20 @@ extension Planner {
         let slots = b.series(groups.map(\.name), legend: input.flag("showLegend"), as: .fill)
         var bands = groups.map { _ in [Layer.Area.Sample]() }
         var anchors: [(row: Row, x: Double, y: Double, extra: String)] = []
+        let bases = mode == .wiggle ? wiggle(try groups.map { try $0.rows.map { try $0.number("value") } }) : []
         for (i, x) in grid.enumerated() {
             let parts = try stack(input, groups.map { $0.rows[i] }, order: slots, by: "series", normalized: mode == .share)
-            let total = parts.last?.end ?? 0, shift = mode == .centered ? -total / 2 : 0
+            let total = parts.last?.end ?? 0, shift = mode == .centered ? -total / 2 : mode == .wiggle ? bases[i] : 0
             for part in parts {
                 bands[part.index].append(.init(x: x, low: part.start + shift, high: part.end + shift))
                 anchors.append((part.row, x, (part.start + part.end) / 2 + shift, mode == .share ? share(b, part) : "total \(b.text(total))"))
             }
         }
-        let xAxis = b.values("", grid[0], grid[grid.count - 1], grid: false)
+        let xAxis = b.values(input.title("xUnit"), grid[0], grid[grid.count - 1], grid: false)
         switch mode {
         case .absolute: b.panel(x: xAxis, y: try b.values(unit, bands.flatMap { $0.map(\.high) }, zero: true))
         case .share: b.panel(x: xAxis, y: percentAxis("share of \(unit)", grid: true, format: input.format))
-        case .centered:
+        case .centered, .wiggle:
             var y = try b.values(unit, bands.flatMap { $0.flatMap { [$0.low, $0.high] } })
             y.hidden = true
             b.panel(x: xAxis, y: y)
@@ -253,8 +254,25 @@ extension Planner {
             b.add(.areas([Layer.Area(id: group.name, samples: bands[i], paint: Paint(.categorical(i), opacity: 0.85), key: Builder.key(i))]))
         }
         for a in anchors { b.item(a.row, x: at(a.x), y: at(a.y), extra: a.extra) }
-        if mode != .centered { b.add(zeroRule()) } else { b.note("Thickness shows \(unit); the vertical position has no meaning") }
+        if mode == .absolute || mode == .share { b.add(zeroRule()) } else { b.note("Thickness shows \(unit); the vertical position has no meaning") }
         return b.done()
+    }
+
+    /// The lower edge of a stream whose layers change their slope as little as possible (Byron and Wattenberg, 2008).
+    static func wiggle(_ layers: [[Double]]) -> [Double] {
+        guard let count = layers.first?.count, count > 0 else { return [] }
+        var out = [0.0]
+        for j in 1..<max(count, 1) {
+            var below = 0.0, moved = 0.0, total = 0.0
+            for layer in layers {
+                let step = layer[j] - layer[j - 1]
+                moved += (below + step / 2) * layer[j]
+                total += layer[j]
+                below += step
+            }
+            out.append(out[j - 1] - (total > 0 ? moved / total : 0))
+        }
+        return out
     }
 
     static func addBand(_ b: inout Builder, _ rows: [Row], opacity: Double, low: String = "lower", high: String = "upper") throws {

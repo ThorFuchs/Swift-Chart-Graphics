@@ -92,7 +92,7 @@ private func numbers(_ values: [PlanValue]) -> [Double] { values.compactMap { if
     #expect(change.labels.map(\.text) == ["+3", "\u{2212}1"])
     let residual = try Marks("indexed-series/line/residual-over-time")
     #expect(close(numbers(residual.points.map(\.y)), [1, -1, 1, 0]))
-    let stream = try Marks("indexed-series/area/centered-streamgraph")
+    let stream = try Marks("indexed-series/area/streamgraph")
     let first = stream.areas.flatMap { $0.samples.filter { $0.x == 0 }.flatMap { [$0.low, $0.high] } }
     #expect(abs((first.min() ?? 9) + 2.5) < 1e-9 && abs((first.max() ?? 9) - 2.5) < 1e-9)
     let strip = try Marks("sample-populations/dot/grouped-strip-with-summary")
@@ -161,7 +161,7 @@ private func set(_ part: inout JSONValue, _ field: String, _ value: JSONValue) {
 
 /// The clocks of Berlin change on 29 March and 25 October 2026. Those days have 23 and 25 hours.
 @Test(arguments: [("Europe/Berlin", 23.0, 25.0), ("UTC", 24.0, 24.0)]) func periodsAreElapsedTime(_ zone: String, _ spring: Double, _ autumn: Double) throws {
-    let marks = try Marks("indexed-series/timeline/temporal-period-column") { request in
+    let marks = try Marks("indexed-series/bar/temporal-period-column") { request in
         set(&request.context, "timeZone", .string(zone))
         for (row, day, next) in [(0, "2026-03-29", "2026-03-30"), (1, "2026-10-25", "2026-10-26")] {
             set(&request, row: row, "start", .string(day))
@@ -229,8 +229,8 @@ private func set(_ part: inout JSONValue, _ field: String, _ value: JSONValue) {
 }
 
 /// A map cannot show that a region is missing, unless the caller names all of them.
-@Test(arguments: ["geography/choropleth/grid-choropleth", "fields/tile-map/tile-grid-map"]) func missingRegionsAreRefused(_ selector: String) throws {
-    let example = try ChartRequest.example(selector)
+@Test func missingRegionsAreRefused() throws {
+    let example = try ChartRequest.example("fields/tile-map/tile-grid-map")
     let names = try #require(example.data.arrayValue).compactMap { $0["region"]?.stringValue }
     func plan(_ regions: [String]) throws -> ChartPlan {
         var request = example

@@ -53,7 +53,7 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
 private let roundedPictures = [
     "keyed-measures/bar/grouped-column", "keyed-measures/bar/stacked-absolute-column", "keyed-measures/bar/diverging-stacked-bar",
     "indexed-grids/heatmap-records/categorical-heatmap", "sample-populations/histogram/sample-frequency-histogram",
-    "trees/hierarchy-layout/prepared-treemap", "trees/hierarchy-layout/radial-hierarchy", "keyed-measures/composition/radial-part-to-whole",
+    "trees/hierarchy-layout/treemap", "trees/hierarchy-layout/radial-hierarchy", "keyed-measures/composition/radial-part-to-whole",
     "multivariate-observations/scatter/grouped-scatter",
 ]
 @MainActor @Test(arguments: selectors()) func roundedPicture(_ selector: String) throws {

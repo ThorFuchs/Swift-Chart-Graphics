@@ -4,6 +4,14 @@
 
 - `ChartTheme.styled(_:)` draws every chart in colours and a font of the host. `ChartStyle` holds background, text, lines, accent, palette and family. Scales for quantities, missing values and help lines are mixed from them. Without it every drawing is the same as before.
 
+Four profiles have a second form, chosen by a parameter of Swift-Diagram-Catalog 1.3.0. Without it they draw as before.
+
+- `grouped-column` with `orientation: horizontal` draws horizontal bars, the first category on top.
+- `numeric-line` with `orientation: vertical` lets x run down.
+- `overlapping-frequency-histogram` with `mark: lines` draws a line through the middles of the bins for each group.
+- `temporal-period-column` with `mirrored: true` draws every column as far below zero as above it. It refuses values below zero.
+- `chart-gallery examples` draws these forms too.
+
 ## 0.5.0
 
 - The package needs Swift-Diagram-Catalog 1.0.0. Seven profiles were merged into others, so 130 are left, and 12 have a new key. Earlier keys still work: they lead to the profile of today, and `ChartContract.forward(from:)` names it. The rows of a merged profile have to follow the contract of the profile that it became; the error says what has changed.

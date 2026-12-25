@@ -15,8 +15,16 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
 /// the same place. Each mark is drawn alone, found by its pixels and compared with the transform, to one point.
 /// The gaps of a style may move an end by half of their width, nothing else may.
 @MainActor @Test(arguments: selectors(), DiagramProfile.allCases) func marksMeetTheTransform(_ selector: String, _ profile: DiagramProfile) throws {
+    try expectMarksAtTheTransform(ChartPlan(.example(selector)), profile)
+}
+
+/// The same for the forms that a parameter chooses.
+@MainActor @Test(arguments: GallerySamples.forms.indices, DiagramProfile.allCases) func formsMeetTheTransform(_ form: Int, _ profile: DiagramProfile) throws {
+    try expectMarksAtTheTransform(ChartPlan(GallerySamples.form(form)), profile)
+}
+
+@MainActor private func expectMarksAtTheTransform(_ plan: ChartPlan, _ profile: DiagramProfile) throws {
     let allowed = try 1 + GalleryStyles.appearance(.standard, profile: profile).theme.shape.markGap * 72 / 96 / 2
-    let plan = try ChartPlan(.example(selector))
     for panel in plan.panels.indices {
         let probes = plan.panels[panel].layers.indices.flatMap { layer in
             MarkProbe.all(plan.panels[panel].layers[layer]).map { (layer, $0) }

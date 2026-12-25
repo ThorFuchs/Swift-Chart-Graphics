@@ -48,6 +48,8 @@ enum ExampleRun {
                     let scene = try GallerySamples.contractScene(profile.id, appearance: appearance)
                     let image = try ChartExport.image(scene, size: CGSize(width: 640, height: 400), scale: 2)
                     try ChartExport.png(image).write(to: folder.appending(path: "\(name).png"))
+                    // Another code draws patterns in a PDF.
+                    if name.hasPrefix("filled") { try ChartExport.pdf(scene, size: CGSize(width: 640, height: 400)).write(to: folder.appending(path: "\(name).pdf")) }
                     guard name == "standard" else { continue }
                     let omitted = scene.log.panels.values.flatMap(\.omittedLabels).sorted(), shortened = scene.log.panels.values.flatMap(\.shortenedNames).sorted()
                     if !omitted.isEmpty { lines.append("\(profile.id): left out \(omitted.joined(separator: ", "))") }

@@ -124,10 +124,10 @@ public struct ChartScene {
     }
     /// The swatch of a legend shows a gradient or a pattern of the host, otherwise the colour alone.
     func swatch(_ paint: Paint) -> AnyShapeStyle { fills[paint.role] == nil ? AnyShapeStyle(color(paint)) : fill(paint) }
-    /// The plate under a text on a pattern, in the colour of the category.
+    /// The plate under a text on a pattern, in the background colour of the pattern.
     func plate(_ paint: Paint) -> SwiftUI.Color? {
-        guard case .contrast(let fill) = paint.role, case .tile? = fills[fill] else { return nil }
-        return color(fill)
+        guard case .contrast(let fill) = paint.role, case .tile(let tile)? = fills[fill] else { return nil }
+        return SwiftUI.Color(chartRGB: tile.background)
     }
     /// Corners and gaps in points, or `nil` for a plain style.
     var marks: MarkShape? { MarkShape(appearance.theme.shape) }

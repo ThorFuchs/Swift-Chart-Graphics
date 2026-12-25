@@ -41,6 +41,12 @@ private func theme(_ change: (inout ChartStyle) -> Void) throws -> ChartTheme {
     #expect(try plain.color(.contrast(on: .categorical(0))) == plain.background)
 }
 
+/// A dark category gives a pale pattern, and the plate of a text has the colour of its ground.
+@Test func textOnAPatternIsReadOnItsGround() throws {
+    let plain = try theme { $0.palette = [night] }, made = try theme { $0.palette = [night]; $0.fills = [.pattern("dots.fine")] }
+    #expect(try plain.color(.contrast(on: .area)) == plain.background && made.color(.contrast(on: .area)) == made.label && made.white(on: .area) == made.label)
+}
+
 /// The accent goes first. The fills stay with the colours that they were given for.
 @Test func fillsKeepTheirColours() throws {
     let made = try theme { $0.accent = color(0xC2185B); $0.palette = [night, sky]; $0.fills = [.plain, .pattern("stripes.diagonal")] }

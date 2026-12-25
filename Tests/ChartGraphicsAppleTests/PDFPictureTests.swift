@@ -137,6 +137,27 @@ extension Pixels {
         stride(from: 0, to: bytes.count, by: 4).count { bytes[$0] == bytes[0] && bytes[$0 + 1] == bytes[1] && bytes[$0 + 2] == bytes[2] }
     }
 
+    /// The largest difference between the mean colours of squares at the same place, or `nil` for pictures of different sizes.
+    func farthestSquare(_ other: Pixels, side: Int) -> Int? {
+        guard width == other.width, height == other.height else { return nil }
+        var far = 0
+        for top in stride(from: 0, through: height - side, by: side) {
+            for left in stride(from: 0, through: width - side, by: side) {
+                for channel in 0..<3 {
+                    var sum = 0
+                    for y in top..<top + side {
+                        for x in left..<left + side {
+                            let i = (y * width + x) * 4 + channel
+                            sum += Int(bytes[i]) - Int(other.bytes[i])
+                        }
+                    }
+                    far = max(far, abs(sum) / (side * side))
+                }
+            }
+        }
+        return far
+    }
+
     /// The number of pixels, in either picture, whose colour lies outside the range of colours that the other picture has
     /// within one pixel of the same place. Edges and letters that are only smoothed in another way pass, moved or missing ones do not.
     /// The range is widened by two fifths of itself, because one renderer draws thin lines heavier than the other, and by 6 of 255

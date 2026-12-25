@@ -87,14 +87,18 @@ extension ChartTheme {
         }
     }
 
-    /// Whether text on this fill needs a plate in the colour of the category, because it would be lost in a pattern.
+    /// Whether text on this fill needs a plate in the background colour of the pattern, because it would be lost between the shapes.
     public func isPatterned(_ role: ColorRole) -> Bool {
         if case .tile? = try? fill(role) { true } else { false }
     }
 
     /// The colours that lie under a text on this fill.
     func ground(_ role: ColorRole) throws -> [ChartRGB] {
-        if case .gradient(let stops, _, _)? = try fill(role) { stops.map(\.color) } else { [try color(role)] }
+        switch try fill(role) {
+        case .gradient(let stops, _, _)?: stops.map(\.color)
+        case .tile(let tile)?: [tile.background]
+        case nil: [try color(role)]
+        }
     }
 
     /// The fills of `style` at the places where its colours went, and its shape of marks.

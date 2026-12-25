@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-The refined finish says more numbers at the marks, so the value axis can go, and refines series over time, distributions and scatter plots.
+The refined finish says more numbers at the marks, so the value axis can go, and refines series over time, distributions, scatter plots, grids, networks and hierarchies.
 
 - Values stand at grouped, mirrored and stacked bars, at dots and lollipops, and at the columns of periods.
 - Shares stand in the pieces of a bar only when all of them fit. Otherwise the axis stays.
@@ -14,6 +14,7 @@ The refined finish says more numbers at the marks, so the value axis can go, and
 - Density curves have their names at their peaks, if there is room. Models, references and frames are grey.
 - Dots of a stack touch each other. Estimates stand on a pale band instead of a thin line. Dots in scatter and strip plots adapt to their number unless a size is given.
 - Outlines of radar charts, overlapping histograms and cumulative curves are solid. They keep their dashes with redundancy keys.
+- Edges of networks and trees are pale, packed circles have no outlines, a bubble matrix has a guide line for every row, and aisles of a seat grid have no number.
 
 ## 0.6.0
 

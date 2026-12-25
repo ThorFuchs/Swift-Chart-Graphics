@@ -99,7 +99,7 @@ extension ChartPlan {
     }
 
     /// The plan with the changes that need no size.
-    private var refinedPlan: ChartPlan { refinedSeries.refinedSamples }
+    private var refinedPlan: ChartPlan { refinedSeries.refinedSamples.refinedGrids }
 
     private func nameRoom(_ measure: Measure) -> Double {
         (legend.map { measure($0.label, .legendLabel).width }.max() ?? 0) + Self.endGap + 4

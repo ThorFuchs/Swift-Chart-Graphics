@@ -312,3 +312,25 @@ private func dots(_ panel: Panel) -> [Layer.Point] { layers(panel) { if case .po
     let large = try ChartPlan(ChartRequest(selector: selector, data: example.data, context: example.context, parameters: .object(parameters)))
     #expect(dots(finished(large).panel).allSatisfy { $0.radius == 6 })
 }
+
+@Test func connectionsStepBackBehindNodes() throws {
+    let network = finished(try plan("graphs/network/positioned-network"))
+    #expect(layers(network.panel) { if case .shapes(let s) = $0 { s } else { nil } }.allSatisfy { $0.line == Paint(.muted, opacity: 0.5) })
+    let circles = finished(try plan("trees/hierarchy-layout/weighted-packed-containment"))
+    #expect(layers(circles.panel) { if case .shapes(let s) = $0 { s } else { nil } }.allSatisfy { $0.line == nil && $0.fill != nil })
+}
+
+@Test func aislesHaveNoNumber() throws {
+    let plan = try plan("indexed-grids/seat-grid/seat-grid")
+    #expect(plan.panels[0].x.ticks.contains { $0.value == 4 })
+    #expect(finished(plan).panel.x.ticks.map(\.value) == [1, 2, 3, 5, 6, 7, 8, 10, 11, 12])
+}
+
+@Test func routesAreSolidUnlessColourIsNotEnough() throws {
+    let plan = try plan("fields/planar-path/planar-route-paths")
+    func dashed(_ keeps: Bool) -> Bool {
+        let out = plan.finished(0, .refined, width: 600, height: 350, keepsDashes: keeps, measure: wide)
+        return layers(out.panel) { if case .shapes(let s) = $0 { s } else { nil } }.contains { !$0.stroke.dash.isEmpty }
+    }
+    #expect(!dashed(false) && dashed(true))
+}

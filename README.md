@@ -9,7 +9,7 @@ The package draws 130 chart profiles. Each one has an input contract, checks its
 ## Installation
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.5.0")
+.package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.6.0")
 ```
 
 It accepts Swift-Styles from 0.7.0 up to 1.0.0; the pictures were reviewed with 0.7.0. Changes are listed in the [changelog](CHANGELOG.md).

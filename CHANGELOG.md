@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0
 
 - `ChartTheme.styled(_:)` draws every chart in colours and a font of the host. `ChartStyle` holds background, text, lines, accent, palette and family. Scales for quantities, missing values and help lines are mixed from them. Without it every drawing is the same as before.
 - `ChartStyle` also takes gradients and patterns for categories, corners, gaps, a light gradient and the width of lines. Marks whose colour stands for a number stay plain.
@@ -13,6 +13,8 @@ Four profiles have a second form, chosen by a parameter of Swift-Diagram-Catalog
 - `temporal-period-column` with `mirrored: true` draws every column as far below zero as above it. It refuses values below zero.
 - `chart-gallery examples` draws these forms too.
 - The package needs Swift-Diagram-Catalog 1.3.0.
+
+The text of a narrow funnel stage stands beside it. It was hard to read on the stage.
 
 Charts have a second look, off by default.
 

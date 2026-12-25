@@ -361,7 +361,7 @@ struct PanelView: View {
         let x = max(0, Double(available.width - size.width)), y = max(0, Double(available.height - size.height))
         let whole = PlanRect(x: -x / 2, y: -y / 2, width: Double(size.width) + x, height: Double(size.height) + y)
         let bounds = !viewport.isWhole ? t.frame : panel.x.hidden && panel.y.hidden ? whole : t.frame.grown(2)
-        let result = LabelLayout.place(labels, in: t, bounds: bounds) { appearance.face($0.role).size($0.text) }
+        let result = LabelLayout.place(labels, in: t, bounds: bounds, lines: labels.isEmpty ? [] : LabelLayout.lines(of: panel, in: t)) { appearance.face($0.role).size($0.text) }
         if !labels.isEmpty {
             scene.log.panels[index]?.omittedLabels = result.omitted.map(\.text)
         }

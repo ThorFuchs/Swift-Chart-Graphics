@@ -130,7 +130,9 @@ extension Planner {
             var b = Builder(input, .series)
             b.note("Ranks: \(policy); the distance between ranks is not a difference in magnitude")
             let slots = b.series(entities, legend: false, as: .line)
-            b.panel(x: Axis("stage", .number(lower: Double(stages[0]) - 0.3, upper: Double(stages[stages.count - 1]) + 0.3), ticks: Ticks.integers(stages[0], stages[stages.count - 1], format: input.format)),
+            // The names stand to the right of the last stage, and long ones need more room there.
+            let longest = Double(entities.map(\.count).max() ?? 0), room = Double(stages[stages.count - 1] - stages[0]) * min(0.35, longest * 0.016)
+            b.panel(x: Axis("stage", .number(lower: Double(stages[0]) - 0.3, upper: Double(stages[stages.count - 1]) + max(0.3, room)), ticks: Ticks.integers(stages[0], stages[stages.count - 1], format: input.format)),
                     y: Axis("rank", .number(lower: -Double(last) - 0.4, upper: -0.6), ticks: Ticks.integers(1, last, format: input.format).map { Tick(-$0.value, $0.label) }, grid: true))
             for (name, rows) in try input.groups("entity") {
                 let slot = slots[name] ?? 0

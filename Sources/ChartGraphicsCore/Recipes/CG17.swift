@@ -65,7 +65,8 @@ extension Planner {
                 i == root ? PlanPoint(0, 0) : Geometry.polar((spans[i].from + spans[i].to) / 2, (radii(i).inner + radii(i).outer) / 2)
             }
             // High enough for one line of 12 pt text from a radius of 90 pt on.
-            let line = 0.2
+            // With more levels the rings are too narrow for names in such a small chart anyway, so the line is one for a radius of 125 pt.
+            let line = levels > 3 ? 0.125 : 0.2
             b.add(.labels(nodes.indices.map { i in
                 let room = Geometry.room(from: spans[i].from, to: spans[i].to, inner: radii(i).inner, outer: radii(i).outer, at: places[i], height: line)
                 return Layer.Label(text: nodes[i].name, x: at(places[i].x), y: at(places[i].y), role: .nodeLabel, paint: Paint(.contrast(on: paint(i).role)), fit: PlanPoint(room, line))

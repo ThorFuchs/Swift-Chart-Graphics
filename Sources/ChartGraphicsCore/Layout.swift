@@ -92,13 +92,86 @@ public struct PlotTransform: Hashable, Sendable {
 }
 
 /// Places direct labels without overlap. A label without room is reported, never squeezed or hidden silently.
+/// Of the sides that are free, a label takes the one where the fewest lines run through its text.
 public enum LabelLayout {
     public struct Placed: Hashable, Sendable {
         public let label: Layer.Label
         public let frame: PlanRect
     }
 
-    public static func place(_ labels: [Layer.Label], in transform: PlotTransform, bounds: PlanRect,
+    /// A straight piece of a line in the plot, in points.
+    public struct Segment: Hashable, Sendable {
+        public let a: PlanPoint, b: PlanPoint
+        public init(_ a: PlanPoint, _ b: PlanPoint) { (self.a, self.b) = (a, b) }
+
+        /// How much of the piece lies in a rectangle.
+        func length(in r: PlanRect) -> Double {
+            let (dx, dy) = (b.x - a.x, b.y - a.y)
+            var (from, to) = (0.0, 1.0)
+            for (start, step, low, high) in [(a.x, dx, r.x, r.maxX), (a.y, dy, r.y, r.maxY)] {
+                if step == 0 {
+                    if start <= low || start >= high { return 0 }
+                } else {
+                    let ends = [(low - start) / step, (high - start) / step].sorted()
+                    (from, to) = (max(from, ends[0]), min(to, ends[1]))
+                }
+            }
+            return max(0, to - from) * (dx * dx + dy * dy).squareRoot()
+        }
+    }
+
+    /// The lines of a panel that would make a text on them hard to read. The outlines of filled shapes are no lines, and the grid is faint enough.
+    public static func lines(of panel: Panel, in transform: PlotTransform) -> [Segment] {
+        var out: [Segment] = []
+        func join(_ points: [PlanPoint?]) {
+            for (a, b) in zip(points, points.dropFirst()) { if let a, let b { out.append(Segment(a, b)) } }
+        }
+        for layer in panel.layers {
+            switch layer {
+            case .lines(let lines): for line in lines { join(line.points.map(transform.point)) }
+            case .arrows(let arrows): for arrow in arrows { join([transform.point(arrow.fromX, arrow.fromY), transform.point(arrow.toX, arrow.toY)]) }
+            case .rules(let rules):
+                let frame = transform.frame
+                for rule in rules {
+                    switch rule.direction {
+                    case .horizontal:
+                        guard case .number(let low, let high) = transform.x, let p = transform.point(.number(rule.from ?? low), rule.at), let q = transform.point(.number(rule.to ?? high), rule.at) else { continue }
+                        join([PlanPoint(rule.from == nil ? frame.x : p.x, p.y), PlanPoint(rule.to == nil ? frame.maxX : q.x, q.y)])
+                    case .vertical:
+                        guard case .number(let low, let high) = transform.y, let p = transform.point(rule.at, .number(rule.from ?? low)), let q = transform.point(rule.at, .number(rule.to ?? high)) else { continue }
+                        join([p, q])
+                    }
+                }
+            case .shapes(let shapes):
+                for shape in shapes where shape.fill == nil && shape.line != nil && shape.line?.role != .stroke {
+                    var path: [PlanPoint] = []
+                    func flush() { join(path.map(transform.point)); path = [] }
+                    for step in shape.steps {
+                        switch step {
+                        case .move(let p): flush(); path = [p]
+                        case .line(let p): path.append(p)
+                        case .curve(let p, let c, let d):
+                            guard let a = path.last else { continue }
+                            // Eight straight pieces stay within a point of any arc that is drawn here.
+                            for i in 1...8 {
+                                let t = Double(i) / 8, u = 1 - t
+                                func mix(_ v: KeyPath<PlanPoint, Double>) -> Double {
+                                    u * u * u * a[keyPath: v] + 3 * u * u * t * c[keyPath: v] + 3 * u * t * t * d[keyPath: v] + t * t * t * p[keyPath: v]
+                                }
+                                path.append(PlanPoint(mix(\.x), mix(\.y)))
+                            }
+                        case .close: if let first = path.first { path.append(first) }
+                        }
+                    }
+                    flush()
+                }
+            default: continue
+            }
+        }
+        return out
+    }
+
+    public static func place(_ labels: [Layer.Label], in transform: PlotTransform, bounds: PlanRect, lines: [Segment] = [],
                              measure: (Layer.Label) -> (width: Double, height: Double)) -> (placed: [Placed], omitted: [Layer.Label]) {
         var placed: [Placed] = [], omitted: [Layer.Label] = []
         let unit = transform.unit
@@ -108,8 +181,13 @@ public enum LabelLayout {
             if let fit = label.fit, size.width > fit.x * unit.x || size.height > fit.y * unit.y { omitted.append(label); continue }
             let choices = (label.movable ? alternatives(label.anchor) : [label.anchor]).map { box(p, size, $0, label.distance) }.map { label.anchor == .center ? clamped($0, bounds) : $0 }
             // Half a line of leading may touch; the glyphs themselves may not.
-            let free = choices.first { choice in
+            let free = choices.filter { choice in
                 bounds.contains(choice) && !placed.contains { $0.frame.grown(-1).intersects(choice.grown(-1)) }
+            }.min { crossed($0) < crossed($1) }
+            // `min` keeps the first of equals, so the declared side wins unless another one is clearer.
+            func crossed(_ choice: PlanRect) -> Double {
+                let length = lines.reduce(0) { $0 + $1.length(in: choice.grown(-2)) }
+                return length < 1 ? 0 : length
             }
             if let free { placed.append(Placed(label: label, frame: free)) } else { omitted.append(label) }
         }

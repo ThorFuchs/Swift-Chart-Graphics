@@ -164,3 +164,49 @@ private func code(_ body: () throws -> Void) -> ChartIssue.Code? {
         for other in result.placed.dropFirst(i + 1) { #expect(!one.frame.grown(-1).intersects(other.frame.grown(-1))) }
     }
 }
+
+/// The label of a layout stands on the side where no line runs through it, or on its own side if there is no such side.
+@Test func labelsAvoidLines() throws {
+    let scale = Axis.Scale.number(lower: 0, upper: 100)
+    func side(_ lines: [LabelLayout.Segment], movable: Bool = true) throws -> PlanRect {
+        var panel = try ChartPlan(.example("multivariate-observations/scatter/xy-scatter")).panels[0]
+        (panel.x.scale, panel.y.scale) = (scale, scale)
+        let t = PlotTransform(panel: panel, frame: PlanRect(x: 0, y: 0, width: 100, height: 100))
+        let label = Layer.Label(text: "Market", x: .number(50), y: .number(50), anchor: .above, distance: 5, movable: movable)
+        return try #require(LabelLayout.place([label], in: t, bounds: t.frame, lines: lines) { _ in (30, 12) }.placed.first).frame
+    }
+    let up = LabelLayout.Segment(PlanPoint(50, 50), PlanPoint(50, 0)), down = LabelLayout.Segment(PlanPoint(50, 50), PlanPoint(50, 100))
+    #expect(try side([]).maxY == 45)
+    #expect(try side([up]).y == 55)
+    #expect(try side([up, down]).x == 55)
+    #expect(try side([up], movable: false).maxY == 45)
+}
+
+/// The second event of a year stands above the first one, so its line would cross the name of the first.
+@Test func examplesKeepLinesOffTheirNames() throws {
+    let selectors = ["indexed-series/timeline/ordered-event-timeline", "indexed-series/rank-change/rank-bump-series", "indexed-series/rank-change/slope-comparison"]
+    for selector in selectors {
+        let example = try ChartContract.contract(for: selector).example
+        let panel = try ChartPlan(ChartRequest(selector: selector, data: example.data, context: example.context, parameters: example.parameters)).panels[0]
+        let t = PlotTransform(panel: panel, frame: PlanRect(x: 0, y: 0, width: 590, height: 310)), lines = LabelLayout.lines(of: panel, in: t)
+        let labels = panel.layers.flatMap { layer -> [Layer.Label] in if case .labels(let labels) = layer { labels } else { [] } }
+        let result = LabelLayout.place(labels, in: t, bounds: t.frame.grown(2), lines: lines) { (Double($0.text.count) * 6.6, 15) }
+        #expect(!lines.isEmpty && result.omitted.isEmpty, "\(selector)")
+        for one in result.placed { #expect(lines.allSatisfy { $0.length(in: one.frame.grown(-2)) < 1 }, "\(selector) \(one.label.text)") }
+    }
+}
+
+/// The rings of four levels are narrow, but short names still fit into them.
+@Test func deepSunburstNamesItsParts() throws {
+    let data: JSONValue = .array([
+        ["node": "Stories"], ["node": "Crime", "parent": "Stories", "value": 34], ["node": "Love", "parent": "Stories", "value": 28], ["node": "Poems", "parent": "Stories", "value": 16],
+        ["node": "Facts"], ["node": "History", "parent": "Facts", "value": 22],
+        ["node": "Nature", "parent": "Facts"], ["node": "Birds", "parent": "Nature", "value": 8], ["node": "Trees", "parent": "Nature", "value": 11],
+        ["node": "Kids"], ["node": "Tales", "parent": "Kids", "value": 26], ["node": "Comics", "parent": "Kids", "value": 17],
+    ])
+    let panel = try ChartPlan(ChartRequest(selector: "trees/hierarchy-layout/radial-hierarchy", data: data, context: ["unit": "books"])).panels[0]
+    let t = PlotTransform(panel: panel, frame: PlanRect(x: 0, y: 0, width: 346, height: 346))
+    let labels = panel.layers.flatMap { layer -> [Layer.Label] in if case .labels(let labels) = layer { labels } else { [] } }
+    let omitted = LabelLayout.place(labels, in: t, bounds: t.frame) { (Double($0.text.count) * 6.2, 15) }.omitted.map(\.text)
+    #expect(omitted == [])
+}

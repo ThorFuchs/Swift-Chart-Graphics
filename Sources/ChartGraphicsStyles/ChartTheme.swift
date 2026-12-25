@@ -119,7 +119,12 @@ public struct ChartTheme: Sendable {
 
     /// The text colour of `ChartFinish.FillText.white` on a fill. The style decides it with `component.markLabel`:
     /// white from a contrast of 3 on in the rounded profile, otherwise the stronger of label and background colour.
-    public func white(on fill: ColorRole) throws -> ChartRGB { try bindings.markLabelColor(on: color(fill), in: theme) }
+    /// A theme from `styled(_:)` follows the same rule with its own two colours.
+    public func white(on fill: ColorRole) throws -> ChartRGB {
+        guard own != nil else { return try bindings.markLabelColor(on: color(fill), in: theme) }
+        let white = ChartRGB(red: 1, green: 1, blue: 1)
+        return try Self.contrast(white, color(fill)) >= 3 ? white : color(.contrast(on: fill))
+    }
 
     /// The colour moved towards the label colour until it can be read as text on the background.
     public func readable(_ color: ChartRGB) -> ChartRGB {

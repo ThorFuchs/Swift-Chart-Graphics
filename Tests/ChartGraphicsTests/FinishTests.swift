@@ -146,3 +146,13 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
         }
     }
 }
+
+@Test func textOnFillsFollowsAStyleOfTheHost() throws {
+    func rgb(_ r: Double, _ g: Double, _ b: Double) -> ChartRGB { ChartRGB(red: r, green: g, blue: b) }
+    let label = rgb(0.23, 0.04, 0.27), pale = rgb(1, 0.95, 0.6), deep = rgb(0.76, 0.09, 0.36)
+    let style = ChartStyle(background: rgb(1, 0.96, 0.84), label: label, accent: deep, palette: [deep, pale])
+    let theme = try ChartTheme(profile: .rounded, context: .standard, scales: .rounded).styled(style)
+    #expect(try theme.categorical(count: 2) == [deep, pale])
+    #expect(try theme.white(on: .categorical(0)) == rgb(1, 1, 1))
+    #expect(try theme.white(on: .categorical(1)) == label)
+}

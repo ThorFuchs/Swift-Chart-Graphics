@@ -254,6 +254,11 @@ public enum AxisLabelLayout: Hashable, Sendable {
 }
 
 extension Axis {
+    /// The ticks are dates. Before 1970 their values are negative, but their labels are not.
+    public var isTime: Bool {
+        guard case .number = scale else { return false }
+        return role == .dayLabel
+    }
     /// False for categories and for numbered lanes that carry names.
     public var isQuantitative: Bool {
         guard case .number = scale else { return false }

@@ -77,6 +77,13 @@ extension ChartPlan {
     /// The names that stand at the ends of lines or areas instead of in the legend, or an empty list.
     /// That works for one panel with up to eight series that all reach its last tenth, and with names that leave most of the width to the lines.
     public func namesAtEnds(_ finish: ChartFinish, width: Double, measure: Measure) -> [String] {
+        finish.refinesMarks ? refinedSeries.endNames(finish, width: width, measure: measure) : endNames(finish, width: width, measure: measure)
+    }
+
+    private func endNames(_ finish: ChartFinish, width: Double, measure: Measure) -> [String] {
+        // Lines and the areas between them end at the same places, so their names would only pile up there.
+        let fills = legend.filter { $0.swatch == .fill }.count
+        guard fills == 0 || fills == legend.count else { return [] }
         guard finish.seriesNames == .whenReadable, panels.count == 1, (2...8).contains(legend.count) else { return [] }
         let ends = seriesEnds(panels[0])
         let last = ends.values.map(\.x).max() ?? 0, first = panels[0].firstCoordinate ?? last
@@ -112,13 +119,17 @@ extension ChartPlan {
 
     /// One panel in a frame of `width` by `height` points.
     public func finished(_ index: Int, _ finish: ChartFinish, width: Double, height: Double, keepsDashes: Bool = false, measure: Measure) -> FinishedPanel {
+        (finish.refinesMarks ? refinedSeries : self).drawn(index, finish, width: width, height: height, keepsDashes: keepsDashes, measure: measure)
+    }
+
+    private func drawn(_ index: Int, _ finish: ChartFinish, width: Double, height: Double, keepsDashes: Bool, measure: Measure) -> FinishedPanel {
         var out = FinishedPanel(panels[index])
         guard finish != .plain else { return out }
-        let names = namesAtEnds(finish, width: width, measure: measure)
+        let names = endNames(finish, width: width, measure: measure)
         if finish.refinesMarks {
             // Panels with one scale keep one scale.
             out.panel.trimAxis(numberFormat, among: panels.filter { $0.x.scale == panels[index].x.scale })
-            out.panel.refineMarks(plainLines: !names.isEmpty && !keepsDashes)
+            out.panel.refineMarks(plainLines: !names.isEmpty && !keepsDashes, keepsDots: keepsDots, endsAll: selector == "indexed-series/line/seasonal-cycle-plot")
             out.panel.showLinesOnEdges()
             out.panel.refineFrontBars()
             if ["indexed-series/funnel/", "indexed-series/waterfall/", "indexed-series/bar/"].contains(where: selector.hasPrefix) { out.panel.groupLabels(numberFormat) }
@@ -137,6 +148,8 @@ extension ChartPlan {
                 out.panel.endRules(low, high)
             }
         }
+        if finish.seriesNames == .whenReadable, !keepsDashes { moveRankNames(&out, width: width, beside: beside, measure: measure) }
+        if finish.valueLabels == .whenReadable { labelSlopes(&out, width: width, height: height, measure: measure) }
         if finish.refinesMarks, !out.panel.x.hidden, case .category(let categories) = out.panel.x.scale {
             let role = out.panel.x.role, band = (width - beside) / Double(max(1, categories.count)) - 8
             if band >= 56, categories.contains(where: { measure($0, role).width > band + 2 }) {
@@ -338,6 +351,7 @@ extension ChartPlan {
     /// Of marks that cover each other, the narrow ones in front are solid. The legend shows them as they are drawn.
     public func finishedLegend(_ finish: ChartFinish) -> [LegendEntry] {
         guard finish.refinesMarks else { return legend }
+        let legend = refinedSeries.legend
         let solid = Set(panels.flatMap(\.frontBars))
         return legend.map { entry in
             var entry = entry
@@ -528,7 +542,7 @@ extension Panel {
         }
     }
 
-    private var coordinates: [Double] {
+    var coordinates: [Double] {
         layers.flatMap { layer -> [Double] in
             switch layer {
             case .lines(let lines): lines.flatMap { $0.points.map(\.x) }
@@ -543,7 +557,7 @@ extension Panel {
         let coordinates = peers.flatMap(\.coordinates)
         let own = layers.allSatisfy { layer in
             switch layer {
-            case .lines, .areas, .points, .rules, .labels: true
+            case .lines, .areas, .points, .rules, .labels, .shapes: true
             default: false
             }
         }
@@ -591,13 +605,16 @@ extension Panel {
     }
 
     /// Lines get stronger and lose the dots on their points; the last one stays. Dots without a line stay too.
-    fileprivate mutating func refineMarks(plainLines: Bool) {
+    fileprivate mutating func refineMarks(plainLines: Bool, keepsDots: Bool, endsAll: Bool) {
         func isData(_ role: ColorRole) -> Bool { if case .categorical = role { true } else { role == .area } }
         var drawn: [ColorRole: Set<PlanPoint>] = [:], last: [ColorRole: PlanPoint] = [:], gaps: [ColorRole: Set<PlanPoint>] = [:]
+        // Lines that stand beside each other have an end each.
+        var ownEnds: Set<PlanPoint> = []
         for case .lines(let lines) in layers {
             for line in lines where isData(line.paint.role) {
                 drawn[line.paint.role, default: []].formUnion(line.points)
                 gaps[line.paint.role, default: []].formUnion(line.points.besideGaps)
+                if endsAll, let end = line.points.last { ownEnds.insert(end) }
                 if let end = line.points.last, end.x >= last[line.paint.role]?.x ?? -.infinity { last[line.paint.role] = end }
             }
         }
@@ -618,7 +635,7 @@ extension Panel {
             case .points(let points) where !drawn.isEmpty:
                 let kept = points.compactMap { point -> Layer.Point? in
                     guard case .number(let x) = point.x, case .number(let y) = point.y, drawn[point.paint.role]?.contains(PlanPoint(x, y)) == true else { return point }
-                    let place = PlanPoint(x, y), ends = last[point.paint.role] == place
+                    let place = PlanPoint(x, y), ends = keepsDots || ownEnds.contains(place) || last[point.paint.role] == place
                     // A line runs straight over missing values. Dots on both sides show where it does.
                     guard ends || gaps[point.paint.role]?.contains(place) == true else { return nil }
                     var point = point

@@ -223,3 +223,52 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
     let labels = finished(try ChartPlan(request)).panel.layers.flatMap { if case .labels(let labels) = $0 { labels } else { [Layer.Label]() } }
     #expect(labels.map(\.anchor) == [.center, .above, .center] && labels[1].y == .number(100) && labels[1].paint.role == .label)
 }
+
+private func layers<T>(_ panel: Panel, _ pick: (Layer) -> [T]?) -> [T] { panel.layers.flatMap { pick($0) ?? [] } }
+private func dots(_ panel: Panel) -> [Layer.Point] { layers(panel) { if case .points(let p) = $0 { p } else { nil } } }
+
+@Test func referencesStepBack() throws {
+    let plan = try plan("indexed-series/line/series-with-reference"), out = finished(plan)
+    #expect(out.names.map(\.role) == [.categorical(0), .muted])
+    let lines = layers(out.panel) { if case .lines(let l) = $0 { l } else { nil } }
+    #expect(lines.first { $0.id == "reference" }.map { $0.paint.role == .muted && !$0.stroke.dash.isEmpty } == true)
+    // Lines and the areas between them keep one legend.
+    let difference = try ChartGraphicsTests.plan("indexed-series/difference/difference-area")
+    #expect(difference.namesAtEnds(.refined, width: 600, measure: wide).isEmpty)
+    #expect(difference.finishedLegend(.refined).last?.paint.role == .muted && difference.finishedLegend(.plain) == difference.legend)
+}
+
+@Test func ranksHaveTheirNamesBesideThePlot() throws {
+    let plan = try plan("indexed-series/rank-change/rank-bump-series"), out = finished(plan)
+    #expect(Set(out.names.map(\.text)) == ["Harbour crew", "Swim team", "Rowing club"] && Set(out.names.map(\.role)).count == 3)
+    #expect(layers(out.panel) { if case .labels(let l) = $0 { l } else { nil } }.isEmpty)
+    #expect(dots(out.panel).count == 15 && out.gridEnd == 4)
+    guard case .number(_, let high) = out.panel.x.scale else { Issue.record("no numbers"); return }
+    // The longest name fits between the last stage and the edge.
+    #expect((high - 4) / high * 600 >= 12 * 6.5)
+}
+
+@Test func slopesCarryTheirValues() throws {
+    let selector = "indexed-series/rank-change/slope-comparison", out = finished(try plan(selector))
+    #expect(out.values.contains { $0.text == "Reading  61" && $0.side == .leading } && out.values.contains { $0.text == "74  Reading" && $0.side == .trailing })
+    #expect(out.panel.y.hidden && out.caption == "test score in points" && dots(out.panel).count == 6)
+    let close: JSONValue = [["entity": "A", "stage": "a", "value": 10], ["entity": "A", "stage": "b", "value": 90], ["entity": "B", "stage": "a", "value": 10.5], ["entity": "B", "stage": "b", "value": 20]]
+    let near = finished(try ChartPlan(ChartRequest(selector: selector, data: close, context: ["stageOrder": ["a", "b"], "unit": "points"])))
+    let left = near.values.filter { $0.side == .leading }.compactMap { if case .number(let y) = $0.y { y } else { nil } }.sorted()
+    guard left.count == 2, case .number(let low, let high) = near.panel.y.scale else { Issue.record("no names"); return }
+    #expect((left[1] - left[0]) / (high - low) * 305 >= 14.9)
+    // Without room for the names the axis stays.
+    let narrow = finished(try plan(selector), width: 200)
+    #expect(narrow.values.isEmpty && !narrow.panel.y.hidden)
+}
+
+@Test func everySeasonEndsWithADot() throws {
+    #expect(dots(finished(try plan("indexed-series/line/seasonal-cycle-plot")).panel).count == 4)
+}
+
+@Test func aRangeShowsItsBounds() throws {
+    let plan = try plan("indexed-series/difference/interval-range-series"), out = finished(plan)
+    let edges = layers(out.panel) { if case .shapes(let s) = $0 { s } else { nil } }
+    #expect(edges.count == 2 && edges.allSatisfy { $0.steps.count == 12 })
+    #expect(out.panel.x.scale == .number(lower: 1, upper: 12))
+}

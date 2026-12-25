@@ -6,8 +6,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: pilot
-  cancel-in-progress: true
+  # A run that already waits for a Mac keeps its place.
+  group: pilot-${{ github.sha }}
 jobs:
   draw:
     runs-on: xcode-27

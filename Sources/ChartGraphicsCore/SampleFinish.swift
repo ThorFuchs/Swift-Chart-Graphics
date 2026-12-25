@@ -45,6 +45,8 @@ extension ChartPlan {
                             (point.radius, point.paint.opacity) = (panel.crowd <= 12 ? 4.5 : panel.crowd <= 40 ? 3.5 : 2.5, 0.5)
                         case "forest-effect-interval", "point-interval-estimate": (point.radius, point.outlined) = (5, true)
                         case "radar-profile": (point.radius, point.outlined) = (3.5, true)
+                        // Rims of the background colour would cover the neighbours of dots that lie this close.
+                        case let name where name.contains("quantile") && points.count > 30: (point.radius, point.outlined, point.paint.opacity) = (3, false, 0.6)
                         case "ternary-composition": (point.radius, point.outlined) = (4.5, true)
                         default: break
                         }
@@ -136,6 +138,20 @@ extension ChartPlan {
 }
 
 extension Panel {
+    /// A panel of a few lines of text in height has smaller dots, and fewer numbers beside it.
+    mutating func fitSmall(height: Double, line: Double) {
+        // Title, numbers and units take about four lines.
+        let plot = height - 4 * line
+        guard case .number(let low, let high) = y.scale, high > low, !y.hidden, y.isQuantitative, y.ticks.count > 2, plot < 90 else { return }
+        let step = zip(y.ticks, y.ticks.dropFirst()).map { $1.value - $0.value }.min() ?? 0
+        let every = Int((line / max(1, step * max(line, plot) / (high - low))).rounded(.up))
+        if every > 1 { y.ticks = y.ticks.enumerated().filter { $0.offset % every == 0 }.map(\.element) }
+        layers = layers.map { layer in
+            guard case .points(let points) = layer, points.count > 1 else { return layer }
+            return .points(points.map { var point = $0; point.radius = min(point.radius, max(1.75, plot / 25)); return point })
+        }
+    }
+
     /// The most dots over one category.
     fileprivate var crowd: Int {
         let points = layers.flatMap { if case .points(let points) = $0 { points } else { [Layer.Point]() } }

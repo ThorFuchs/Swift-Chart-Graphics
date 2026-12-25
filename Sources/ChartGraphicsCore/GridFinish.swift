@@ -49,10 +49,42 @@ extension ChartPlan {
                         }
                         return shape
                     })
+                case .labels(let labels) where kind == "weighted-packed-containment":
+                    // The names of groups stand where their circle is narrow, but their glyphs are lower than their line.
+                    return .labels(labels.map { label in
+                        guard label.paint.role == .contrast(on: .missing), let fit = label.fit else { return label }
+                        var label = label
+                        label.fit = PlanPoint(fit.x, fit.y * 1.25)
+                        return label
+                    })
                 default: return layer
                 }
             }
             return panel
         }, legend: legend)
+    }
+
+    /// Names under the nodes of arcs stand in up to three rows when one row does not hold them.
+    func stepNames(_ out: inout FinishedPanel, width: Double, height: Double, measure: Measure) {
+        guard selector == "graphs/network/arc-network" else { return }
+        let widest = out.panel.layers.flatMap { if case .labels(let labels) = $0 { labels } else { [Layer.Label]() } }.map { measure($0.text, $0.role).width }.max() ?? 0
+        // The outer names reach beyond their nodes.
+        if case .number(let low, let high) = out.panel.x.scale, high > low, width > 2 * widest {
+            let aside = widest / 2 * (high - low) / (width - widest) + 0.05
+            if aside > 0.5 { out.panel.x.scale = .number(lower: low + 0.5 - aside, upper: high - 0.5 + aside) }
+        }
+        let unit = PlotTransform(panel: out.panel, frame: PlanRect(x: 0, y: 0, width: width, height: height)).unit
+        out.panel.layers = out.panel.layers.map { layer in
+            guard case .labels(let labels) = layer else { return layer }
+            let sizes = labels.map { measure($0.text, $0.role) }
+            let rows = Int(min(3, (((sizes.map(\.width).max() ?? 0) + 6) / max(1, unit.x)).rounded(.up)))
+            guard rows > 1 else { return layer }
+            return .labels(labels.enumerated().map { i, label in
+                var label = label
+                label.distance += Double(i % rows) * sizes[i].height
+                label.movable = false
+                return label
+            })
+        }
     }
 }

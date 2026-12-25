@@ -166,7 +166,11 @@ extension ChartPlan {
             }
         }
         if finish.seriesNames == .whenReadable, !keepsDashes { moveRankNames(&out, width: width, beside: beside, measure: measure) }
-        if finish.refinesMarks { fillStacks(&out, width: width - beside, height: height, measure: measure) }
+        if finish.refinesMarks {
+            fillStacks(&out, width: width - beside, height: height, measure: measure)
+            stepNames(&out, width: width, height: height, measure: measure)
+            out.panel.fitSmall(height: height, line: measure("0", .axisLabel).height)
+        }
         if finish.valueLabels == .whenReadable { labelSlopes(&out, width: width, height: height, measure: measure) }
         if finish.refinesMarks, !out.panel.x.hidden, case .category(let categories) = out.panel.x.scale {
             let role = out.panel.x.role, band = (width - beside) / Double(max(1, categories.count)) - 8

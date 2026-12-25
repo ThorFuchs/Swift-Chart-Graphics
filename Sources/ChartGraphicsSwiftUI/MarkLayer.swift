@@ -181,6 +181,9 @@ struct MarkLayer: ChartContent {
             // As for bars, the offsets go left to right and top to bottom.
             mark.offset(xStart: sides.x1 ? x : 0, xEnd: sides.x2 ? -x : 0, yStart: sides.y2 ? y : 0, yEnd: sides.y1 ? -y : 0)
                 .foregroundStyle(scene.fill(block.paint)).corners(marks.corner(width, height, tiled: true))
+        } else if scene.options.finish.refinesMarks, block.paint.opacity == 1 {
+            // A surface has one flat colour for one value. Half a point under the next block closes the seam between them.
+            mark.offset(xStart: 0, xEnd: sides.x2 ? 0.5 : 0, yStart: 0, yEnd: sides.y1 ? 0.5 : 0).foregroundStyle(scene.swatch(block.paint))
         } else {
             mark.foregroundStyle(scene.fill(block.paint))
         }

@@ -334,3 +334,19 @@ private func dots(_ panel: Panel) -> [Layer.Point] { layers(panel) { if case .po
     }
     #expect(!dashed(false) && dashed(true))
 }
+
+@Test func namesUnderArcsStandInRows() throws {
+    let nodes = (0..<18).map { "Chapter \($0)" }
+    let links: [JSONValue] = (1..<18).map { ["source": .string(nodes[$0 - 1]), "target": .string(nodes[$0])] }
+    let selector = "graphs/network/arc-network"
+    let names = layers(finished(try ChartPlan(ChartRequest(selector: selector, data: .array(links), context: ["nodeOrder": .array(nodes.map { .string($0) })], parameters: ["strokeOpacity": 0.8]))).panel) { if case .labels(let l) = $0 { l } else { nil } }
+    #expect(names.count == 18 && Set(names.map(\.distance)).count > 1 && names.allSatisfy { !$0.movable })
+    let few = layers(finished(try plan(selector)).panel) { if case .labels(let l) = $0 { l } else { nil } }
+    #expect(Set(few.map(\.distance)).count == 1)
+}
+
+@Test func lowPanelsHaveFewerNumbers() throws {
+    let plan = try plan("multivariate-observations/scatter/xy-scatter")
+    func ticks(_ height: Double) -> Int { plan.finished(0, .refined, width: 200, height: height, measure: wide).panel.y.ticks.count }
+    #expect(ticks(90) < ticks(350) && ticks(90) >= 2)
+}

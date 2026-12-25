@@ -88,7 +88,7 @@ public struct ChartScene {
             for role in Array(palette.keys) { if case .categorical = role { palette[.contrast(on: role)] = try appearance.theme.color(.contrast(on: role)) } }
         }
         if options.finish.fillText == .white {
-            for case .contrast(let fill) in Array(palette.keys) where !fill.isQuantitative { palette[.contrast(on: fill)] = try appearance.theme.white(on: fill) }
+            for case .contrast(let fill) in Array(palette.keys) { palette[.contrast(on: fill)] = try appearance.theme.white(on: fill) }
         }
         self.names = options.finish.seriesNames == .never ? [:] : palette.mapValues { SwiftUI.Color(chartRGB: appearance.theme.readable($0)) }
         self.colors = palette.mapValues { SwiftUI.Color(chartRGB: $0) }

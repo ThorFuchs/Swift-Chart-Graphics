@@ -15,6 +15,8 @@ The refined finish says more numbers at the marks, so the value axis can go, and
 - Dots of a stack touch each other. Estimates stand on a pale band instead of a thin line. Dots in scatter and strip plots adapt to their number unless a size is given.
 - Outlines of radar charts, overlapping histograms and cumulative curves are solid. They keep their dashes with redundancy keys.
 - Edges of networks and trees are pale, packed circles have no outlines, a bubble matrix has a guide line for every row, and aisles of a seat grid have no number.
+- Text on the strongest colours of a scale is white, as on every other blue. Continuous fields have no seams and one flat colour for one value.
+- Names under many arcs stand in up to three rows. Low panels have fewer numbers and smaller dots.
 
 ## 0.6.0
 

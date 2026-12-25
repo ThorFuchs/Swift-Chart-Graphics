@@ -20,16 +20,21 @@ extension Planner {
             let (categories, segments) = try grid(input)
             var b = Builder(input, .categorical)
             let slots = b.series(segments, legend: input.flag("showLegend"), as: .fill)
-            b.panel(x: b.categories("", categories),
-                    y: try b.values(try input.text("unit"), try input.rows.map { try $0.number("value") }, zero: true, grid: input.flag("grid")))
+            let horizontal = input.choice("orientation") == "horizontal"
+            let bands = b.categories("", categories)
+            let amounts = try b.values(try input.text("unit"), try input.rows.map { try $0.number("value") }, zero: true, grid: input.flag("grid"))
+            b.panel(x: horizontal ? amounts : bands, y: horizontal ? bands : amounts)
             // Swift Charts places subgroups in the order in which they occur.
             let rows = try input.rows.map { (row: $0, slot: slots[try $0.text("segment")] ?? 0) }.sorted { ($0.slot, $0.row.index) < ($1.slot, $1.row.index) }
             b.add(.bars(try rows.map { row, slot in
                 Layer.Bar(id: "row\(row.index)", category: try row.text("category"), start: 0, end: try row.number("value"),
                           paint: Paint(.categorical(slot)), dodge: try row.text("segment"), width: .ratio(0.9), key: Builder.key(slot))
-            }, horizontal: false))
-            b.add(zeroRule())
-            for row in input.rows { b.item(row, x: category(try row.text("category")), y: at(try row.number("value"))) }
+            }, horizontal: horizontal))
+            b.add(zeroRule(horizontal ? .vertical : .horizontal))
+            for row in input.rows {
+                let name = category(try row.text("category")), value = at(try row.number("value"))
+                b.item(row, x: horizontal ? value : name, y: horizontal ? name : value)
+            }
             return b.done()
         },
         "keyed-measures/bar/stacked-absolute-column": { input in
@@ -175,6 +180,7 @@ extension Planner {
         if data.count <= 60 { b.add(.points(markers(data, id: "line"))) }
         if filled { b.add(zeroRule()) }
         for (row, point) in zip(input.rows, data) { b.item(row, x: at(point.x), y: at(point.y)) }
+        if input.choice("orientation") == "vertical" { b.turnDown() }
         return b.done()
     }
 

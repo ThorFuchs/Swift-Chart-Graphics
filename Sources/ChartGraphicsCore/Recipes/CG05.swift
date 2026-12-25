@@ -136,14 +136,25 @@ extension Planner {
             for (i, pair) in zip(spans, spans.dropFirst()).enumerated() where pair.1.start < pair.0.end {
                 throw input.rows[i + 1].issue(.order, "periods must be sorted and must not overlap", "start")
             }
+            let mirrored = input.flag("mirrored")
+            if mirrored, let row = try input.rows.first(where: { try $0.number("value") < 0 }) {
+                throw row.issue(.range, "a mirrored column cannot show a value below zero", "value")
+            }
             var b = Builder(input, .series)
             b.note("Width is elapsed time in \(try input.text("timeZone"))")
             guard let low = spans.map(\.from).min(), let high = spans.map(\.to).max() else { throw ChartIssue(.incomplete, "no period", path: "/data") }
+            if mirrored { b.note("Each column shows its value above and below the middle") }
+            var amounts = try b.values(try input.text("unit"), try input.rows.map { try $0.number("value") }, zero: true, count: mirrored ? 3 : 5)
+            if mirrored, case .number(_, let upper) = amounts.scale {
+                // The lower half carries the original positive numbers.
+                amounts.scale = .number(lower: -upper, upper: upper)
+                amounts.ticks = amounts.ticks.reversed().filter { $0.value > 0 }.map { Tick(-$0.value, $0.label) } + amounts.ticks
+            }
             b.panel(x: Axis("", .number(lower: spans[0].start, upper: spans[spans.count - 1].end), ticks: try time.ticks(low, high), role: .dayLabel),
-                    y: try b.values(try input.text("unit"), try input.rows.map { try $0.number("value") }, zero: true))
+                    y: amounts)
             b.add(.blocks(try zip(input.rows, spans).map {
                 let v = try $0.number("value")
-                return Layer.Block(id: "row\($0.index)", x1: $1.start, x2: $1.end, y1: min(0, v), y2: max(0, v), paint: Paint(.area))
+                return Layer.Block(id: "row\($0.index)", x1: $1.start, x2: $1.end, y1: mirrored ? -v : min(0, v), y2: max(0, v), paint: Paint(.area))
             }))
             if input.flag("showZeroRule") { b.add(zeroRule()) }
             for (row, span) in zip(input.rows, spans) {

@@ -15,6 +15,22 @@ public enum GallerySamples {
         return try ChartScene(plan: ChartPlan(request), appearance: appearance, options: options, assets: ChartPictures.images(in: request))
     }
 
+    /// Forms of a chart that a parameter chooses and that look different from its example.
+    public nonisolated static let forms: [(selector: String, parameter: String, value: JSONValue)] = [
+        ("keyed-measures/bar/grouped-column", "orientation", "horizontal"),
+        ("indexed-series/line/numeric-line", "orientation", "vertical"),
+        ("sample-populations/histogram/overlapping-frequency-histogram", "mark", "lines"),
+        ("indexed-series/bar/temporal-period-column", "mirrored", true),
+    ]
+
+    /// The example of the contract in one of ``forms``.
+    public nonisolated static func form(_ index: Int) throws -> ChartRequest {
+        let form = forms[index], example = try ChartContract.contract(for: form.selector).example
+        var parameters = example.parameters.objectValue ?? [:]
+        parameters[form.parameter] = form.value
+        return ChartRequest(selector: form.selector, data: example.data, context: example.context, parameters: .object(parameters))
+    }
+
     /// The small request behind the reviewed pictures and the evidence of this package, ready to draw.
     public static func scene(_ selector: String, appearance: ChartAppearance, options: ChartOptions = .init()) throws -> ChartScene {
         let plan = try ChartPlan(ChartRequest.example(selector))

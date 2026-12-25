@@ -282,13 +282,19 @@ extension Planner {
 
     static func layeredHistogram(_ input: Input, _ field: String, _ title: String, check: (inout Builder) -> Void) throws -> ChartPlan {
         let groups = try input.groups("group"), edges = try commonBins(input, groups), opacity = try input.setting("opacity")
+        let lines = input.choice("mark") == "lines"
         var b = Builder(input, .statistical)
-        let slots = b.series(groups.map(\.name), as: .fill, opacity: opacity)
-        b.note("The bars overlap; they do not add up")
+        let slots = lines ? b.series(groups.map(\.name), as: .line) : b.series(groups.map(\.name), as: .fill, opacity: opacity)
+        b.note(lines ? "Each line joins the middles of the bins" : "The bars overlap; they do not add up")
         check(&b)
         b.panel(x: histogramAxis(b, try input.text("unit"), edges), y: try b.values(title, try input.rows.map { try $0.number(field) }, zero: true))
         for (name, rows) in groups {
             let slot = slots[name] ?? 0
+            if lines {
+                addSeries(&b, name, try zip(rows, edges).map { PlanPoint(($1.0 + $1.1) / 2, try $0.number(field)) }, slot: slot)
+                for (row, bin) in zip(rows, edges) { b.item(row, x: at((bin.0 + bin.1) / 2), y: at(try row.number(field))) }
+                continue
+            }
             b.add(.blocks(try zip(rows, edges).map { block("row\($0.index)", $1, 0, try $0.number(field), Paint(.categorical(slot), opacity: opacity), key: Builder.key(slot)) }))
             // Outlines keep hidden steps readable.
             let top = try zip(rows, edges).flatMap { [PlanPoint($1.0, try $0.number(field)), PlanPoint($1.1, try $0.number(field))] }

@@ -83,6 +83,10 @@ public struct ChartScene {
         self.assets = assets.filter { plan.assets.contains($0.key) }
         var palette = try appearance.theme.palette(for: plan)
         if options.finish.refinesMarks { palette[.muted] = try appearance.theme.color(.muted) }
+        if options.finish.valueLabels != .never {
+            // Shares stand inside their pieces.
+            for role in Array(palette.keys) { if case .categorical = role { palette[.contrast(on: role)] = try appearance.theme.color(.contrast(on: role)) } }
+        }
         if options.finish.fillText == .white {
             for case .contrast(let fill) in Array(palette.keys) where !fill.isQuantitative { palette[.contrast(on: fill)] = try appearance.theme.white(on: fill) }
         }

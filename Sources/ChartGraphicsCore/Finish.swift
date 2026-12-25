@@ -36,13 +36,19 @@ public struct ChartFinish: Hashable, Sendable, Codable {
 public struct FinishedPanel: Hashable, Sendable {
     /// Text beside the end of a mark, in the room that the finish made for it inside the plot.
     public struct End: Hashable, Sendable {
-        public enum Side: String, Hashable, Sendable { case leading, trailing, above, below }
+        public enum Side: String, Hashable, Sendable { case leading, trailing, above, below, center }
         public var text: String
         public var x: PlanValue
         public var y: PlanValue
         public var side: Side
+        /// From the middle of a category, in parts of its band. Subgroups stand beside each other.
+        public var shift = 0.0
         /// The colour of the mark that the text names, or the label colour.
         public var role: ColorRole
+
+        init(text: String, x: PlanValue, y: PlanValue, side: Side, shift: Double = 0, role: ColorRole = .label) {
+            (self.text, self.x, self.y, self.side, self.shift, self.role) = (text, x, y, side, shift, role)
+        }
     }
     public var panel: Panel
     /// Written above the plot, because the axis that said it is gone.
@@ -56,6 +62,9 @@ public struct FinishedPanel: Hashable, Sendable {
     public var cutNames: [String] = []
     /// Where horizontal lines of the grid stop, in units of the x axis. `nil` is the end of the plot.
     public var gridEnd: Double?
+
+    /// How far the marks reach beyond the places of `values`, in points.
+    public var markRadius = 0.0
 
     init(_ panel: Panel) { self.panel = panel }
 }
@@ -111,9 +120,13 @@ extension ChartPlan {
             out.panel.trimAxis(numberFormat, among: panels.filter { $0.x.scale == panels[index].x.scale })
             out.panel.refineMarks(plainLines: !names.isEmpty && !keepsDashes)
             out.panel.showLinesOnEdges()
+            out.panel.refineFrontBars()
+            if ["indexed-series/funnel/", "indexed-series/waterfall/", "indexed-series/bar/"].contains(where: selector.hasPrefix) { out.panel.groupLabels(numberFormat) }
+            if selector.hasPrefix("keyed-measures/dot/") { out.panel.refineDots() }
             out.panel.x.groupDigits(numberFormat)
             out.panel.y.groupDigits(numberFormat)
         }
+        if finish.refinesMarks, selector.hasPrefix("indexed-series/waterfall/") { out.panel.liftLabels(height: height, measure: measure) }
         let beside = namesBeside(out.panel, width: width, measure: measure)
         if !names.isEmpty {
             let ends = seriesEnds(panels[index]), room = nameRoom(measure)
@@ -134,90 +147,203 @@ extension ChartPlan {
                 }
             }
         }
-        if finish.valueLabels == .whenReadable { labelBars(&out, index: index, width: width, height: height, beside: beside, measure: measure) }
+        if finish.valueLabels == .whenReadable { labelMarks(&out, index: index, width: width, height: height, beside: beside, measure: measure) }
         return out
     }
 
-    /// The bars of a panel whose values can stand at their ends.
-    private struct LabelledBars {
+    /// The marks of a panel whose values can stand at their ends.
+    private struct LabelledMarks {
+        enum Kind: Hashable {
+            /// Bars from zero, alone, as subgroups, or to both sides.
+            case bars
+            /// The total stands at the end. The axis stays, because it measures the pieces.
+            case stacks
+            /// Dots need no zero.
+            case dots
+        }
+        struct Value {
+            var place: PlanValue
+            var value: Double
+            var text: String
+            var shift = 0.0
+            var size: (width: Double, height: Double)
+            /// Part of the length across the values that belongs to this mark.
+            var share: Double
+            /// On the side of the smaller values.
+            var before: Bool
+        }
+        var kind: Kind
         var horizontal: Bool
-        var single: Bool
         var axis: Axis
-        var labels: [(category: String, value: Double, text: String)]
-        var sizes: [(width: Double, height: Double)]
-        var categories: Int
-        var line: Double { sizes.map(\.height).max() ?? 0 }
-        func room(_ below: Bool) -> Double {
-            let own = zip(labels, sizes).filter { ($0.0.value < 0) == below }.map { horizontal ? $0.1.width : $0.1.height }
-            return own.max().map { $0 + ChartPlan.endGap } ?? 0
+        var values: [Value]
+        var line: Double { values.map(\.size.height).max() ?? 0 }
+        func room(_ before: Bool) -> Double {
+            let own = values.filter { $0.before == before }.map { horizontal ? $0.size.width : $0.size.height }
+            return own.max().map { $0 + ChartPlan.endGap + (kind == .dots ? ChartPlan.dotRadius : 0) } ?? 0
         }
         func fits(width: Double, height: Double, beside: Double) -> Bool {
-            let band = (horizontal ? height - 2 * line : width - beside) / Double(max(1, categories))
-            return horizontal ? line <= band * 1.05 : (sizes.map(\.width).max() ?? 0) + 4 <= band
+            let across = horizontal ? height - 2 * line : width - beside
+            return values.allSatisfy { horizontal ? $0.size.height <= $0.share * across * 1.05 : $0.size.width + 4 <= $0.share * across }
         }
     }
+    /// The radius of dots that stand for one category.
+    static let dotRadius = 5.0
+    /// Swift Charts gives the subgroups of a category this part of its band.
+    static let groupSpan = 0.7
 
-    private func labelledBars(_ panel: Panel, measure: Measure) -> LabelledBars? {
-        // Other marks beside the bars, such as targets, need the axis.
-        var found: (bars: [Layer.Bar], horizontal: Bool)?
-        for layer in panel.layers {
-            switch layer {
-            case .bars(let bars, let horizontal) where found == nil: found = (bars, horizontal)
-            case .rules: continue
-            default: return nil
+    private func labelledMarks(_ panel: Panel, measure: Measure) -> LabelledMarks? {
+        if selector.hasPrefix("keyed-measures/dot/") { return labelledDots(panel, measure: measure) }
+        if selector == "indexed-series/bar/temporal-period-column" { return labelledPeriods(panel, measure: measure) }
+        guard let (bars, horizontal) = panel.barsAlone else { return nil }
+        let axis = horizontal ? panel.x : panel.y
+        guard case .category(let categories) = (horizontal ? panel.y : panel.x).scale, case .number = axis.scale, !axis.measuresShares else { return nil }
+        guard bars.allSatisfy({ $0.width == bars[0].width }) else { return nil }
+        let share = 1 / Double(max(1, categories.count)), fromZero = bars.allSatisfy { $0.start == 0 }
+        // An axis to both sides may write its numbers without a sign.
+        let signs = axis.ticks.allSatisfy { $0.value >= 0 || $0.label.first.map { !$0.isNumber } ?? true }
+        func value(_ bar: Layer.Bar, _ number: Double, sum: Bool = false, shift: Double = 0, share: Double) -> LabelledMarks.Value {
+            // A sum has no more digits than its parts need; `string` rounds the rest away.
+            let shown = signs ? number : abs(number), text = numberFormat.grouped(sum ? numberFormat.string(shown) : numberFormat.exact(shown))
+            return .init(place: .category(bar.category), value: number, text: text, shift: shift, size: measure(text, .axisLabel), share: share, before: number < 0)
+        }
+        func marks(_ kind: LabelledMarks.Kind, _ values: [LabelledMarks.Value]) -> LabelledMarks { .init(kind: kind, horizontal: horizontal, axis: axis, values: values) }
+
+        let groups = bars.reduce(into: [String]()) { if let name = $1.dodge, !$0.contains(name) { $0.append(name) } }
+        if !groups.isEmpty {
+            guard fromZero, bars.allSatisfy({ $0.dodge != nil }), Set(bars.map { [$0.category, $0.dodge ?? ""] }).count == bars.count else { return nil }
+            let slot = Self.groupSpan / Double(groups.count)
+            return marks(.bars, bars.map { bar in
+                value(bar, bar.end, shift: (Double(groups.firstIndex(of: bar.dodge ?? "") ?? 0) + 0.5) * slot - Self.groupSpan / 2, share: slot * share)
+            })
+        }
+        // One bar for every category, or one to each side.
+        if fromZero, Set(bars.map { "\($0.end < 0) \($0.category)" }).count == bars.count { return marks(.bars, bars.map { value($0, $0.end, share: share) }) }
+        guard bars.allSatisfy({ $0.start >= 0 && $0.end >= $0.start }), bars.contains(where: { $0.start == 0 }) else { return nil }
+        var ends: [Layer.Bar] = []
+        for bar in bars {
+            if let i = ends.firstIndex(where: { $0.category == bar.category }) { if bar.end > ends[i].end { ends[i] = bar } } else { ends.append(bar) }
+        }
+        return marks(.stacks, ends.map { value($0, $0.end, sum: true, share: share) })
+    }
+
+    /// One dot or two for every category.
+    private func labelledDots(_ panel: Panel, measure: Measure) -> LabelledMarks? {
+        guard let points = panel.dotsAlone else { return nil }
+        let horizontal = if case .category = panel.y.scale { true } else { false }, axis = horizontal ? panel.x : panel.y
+        guard case .number = axis.scale, case .category(let categories) = (horizontal ? panel.y : panel.x).scale else { return nil }
+        var values: [LabelledMarks.Value] = []
+        for name in categories {
+            let own = points.compactMap { point -> Double? in
+                guard case .number(let v) = horizontal ? point.x : point.y, case .category(name) = horizontal ? point.y : point.x else { return nil }
+                return v
+            }.sorted()
+            for (i, v) in Set(own).sorted().enumerated() {
+                let text = numberFormat.grouped(numberFormat.exact(v))
+                values.append(.init(place: .category(name), value: v, text: text, size: measure(text, .axisLabel), share: 1 / Double(categories.count), before: i == 0 && Set(own).count == 2))
             }
         }
-        guard let (bars, horizontal) = found, !bars.isEmpty, bars.allSatisfy({ $0.dodge == nil }) else { return nil }
-        let axis = horizontal ? panel.x : panel.y, names = horizontal ? panel.y : panel.x
-        guard case .category(let categories) = names.scale, case .number = axis.scale, !axis.ticks.contains(where: { $0.label.contains("%") }) else { return nil }
-        let single = Set(bars.map(\.category)).count == bars.count && bars.allSatisfy { $0.start == 0 }
-        let stacked = !single && bars.allSatisfy { $0.start >= 0 && $0.end >= $0.start } && bars.contains { $0.start == 0 }
-        guard single || stacked, bars.allSatisfy({ $0.width == bars[0].width }) else { return nil }
-        var ends: [(category: String, value: Double)] = []
-        for bar in bars {
-            if let i = ends.firstIndex(where: { $0.category == bar.category }) { ends[i].value = max(ends[i].value, bar.end) } else { ends.append((bar.category, bar.end)) }
-        }
-        let labels = ends.map { end in
-            // A sum has no more digits than its parts need; `string` rounds the rest away.
-            (category: end.category, value: end.value, text: numberFormat.grouped(single ? numberFormat.exact(end.value) : numberFormat.string(end.value)))
-        }
-        return LabelledBars(horizontal: horizontal, single: single, axis: axis, labels: labels, sizes: labels.map { measure($0.text, .axisLabel) }, categories: categories.count)
+        return .init(kind: .dots, horizontal: horizontal, axis: axis, values: values)
     }
 
-    private func labelBars(_ out: inout FinishedPanel, index: Int, width: Double, height: Double, beside own: Double, measure: Measure) {
-        guard let mine = labelledBars(out.panel, measure: measure) else { return }
+    /// Columns as wide as their time.
+    private func labelledPeriods(_ panel: Panel, measure: Measure) -> LabelledMarks? {
+        guard case .number(let a, let b) = panel.x.scale, case .number = panel.y.scale else { return nil }
+        let blocks = panel.layers.flatMap { if case .blocks(let blocks) = $0 { blocks } else { [Layer.Block]() } }
+        guard !blocks.isEmpty, blocks.allSatisfy({ $0.y1 == 0 }) else { return nil }
+        return .init(kind: .bars, horizontal: false, axis: panel.y, values: blocks.map { block in
+            let text = numberFormat.grouped(numberFormat.exact(block.y2))
+            return .init(place: .number((block.x1 + block.x2) / 2), value: block.y2, text: text, size: measure(text, .axisLabel), share: abs(block.x2 - block.x1) / (b - a), before: block.y2 < 0)
+        })
+    }
+
+    private func labelMarks(_ out: inout FinishedPanel, index: Int, width: Double, height: Double, beside own: Double, measure: Measure) {
+        if labelShares(&out, index: index, width: width, height: height, beside: own, measure: measure) { return }
+        guard let mine = labelledMarks(out.panel, measure: measure) else { return }
         let horizontal = mine.horizontal
         // Panels with one scale keep one scale, or the same length would stand for different values. All of them lose the axis, or none.
         var family = [mine], beside = own
         for (i, panel) in panels.enumerated() where i != index {
             guard (horizontal ? panel.x : panel.y).scale == (horizontal ? panels[index].x : panels[index].y).scale else { continue }
-            guard let other = labelledBars(panel, measure: measure), other.horizontal == horizontal, other.single == mine.single else { return }
+            guard let other = labelledMarks(panel, measure: measure), other.horizontal == horizontal, other.kind == mine.kind else { return }
             family.append(other)
             beside = max(beside, namesBeside(panel, width: width, measure: measure))
         }
-        guard family.allSatisfy({ $0.fits(width: width, height: height, beside: beside) }) else { return }
+        guard family.allSatisfy({ $0.fits(width: width, height: height, beside: beside) }), case .number(let first, let last) = mine.axis.scale else { return }
 
-        let axis = mine.axis, all = family.flatMap { $0.labels.map(\.value) }, line = family.map(\.line).max() ?? 0
-        let low = min(0, all.min() ?? 0), high = max(0, all.max() ?? 0)
+        let axis = mine.axis, all = family.flatMap { $0.values.map(\.value) }, line = family.map(\.line).max() ?? 0
+        var low = min(0, all.min() ?? 0), high = max(0, all.max() ?? 0)
+        if mine.kind == .dots { (low, high) = (min(first, all.min() ?? first), all.max() ?? last) }
         guard high > low else { return }
-        let before = family.map { $0.room(true) }.max() ?? 0, after = family.map { $0.room(false) }.max() ?? 0
+        // Names of categories stand at the side of the smaller values.
+        var before = family.map { $0.room(true) }.max() ?? 0
+        let after = family.map { $0.room(false) }.max() ?? 0
+        if horizontal, before > 0 { before += 8 }
         let length = max(1, (horizontal ? width - beside : height - 2 * line) - before - after)
         let unit = (high - low) / length
-        out.values = mine.labels.map { label in
-            let side: FinishedPanel.End.Side = horizontal ? (label.value < 0 ? .leading : .trailing) : (label.value < 0 ? .below : .above)
-            let value = PlanValue.number(label.value), name = PlanValue.category(label.category)
-            return .init(text: label.text, x: horizontal ? value : name, y: horizontal ? name : value, side: side, role: .label)
+        out.values = mine.values.map { item in
+            let side: FinishedPanel.End.Side = horizontal ? (item.before ? .leading : .trailing) : (item.before ? .below : .above), value = PlanValue.number(item.value)
+            return .init(text: item.text, x: horizontal ? value : item.place, y: horizontal ? item.place : value, side: side, shift: item.shift)
         }
-        // The axis of a stack stays, because it measures the pieces.
-        guard mine.single else {
-            if case .number(let a, let b) = axis.scale, !horizontal { out.panel.y.scale = .number(lower: a, upper: max(b, high + after * (high - a) / max(1, height - 2 * line - after))) }
-            return
-        }
+        if mine.kind == .dots { out.markRadius = Self.dotRadius }
         var plain = axis
-        plain.scale = .number(lower: low - before * unit, upper: high + after * unit)
-        (plain.hidden, plain.grid) = (true, false)
+        switch mine.kind {
+        case .stacks:
+            let across = horizontal ? width - beside : height - 2 * line
+            plain.scale = .number(lower: first, upper: max(last, high + after * (high - first) / max(1, across - after)))
+        case .bars, .dots:
+            // Dots keep the lower end of their axis when the values beside them fit there.
+            let lower = mine.kind == .dots ? min(low, (all.min() ?? low) - before * unit) : low - before * unit
+            plain.scale = .number(lower: lower, upper: high + after * unit)
+            (plain.hidden, plain.grid) = (true, false)
+            out.caption = axis.title.isEmpty ? nil : axis.title
+        }
         if horizontal { out.panel.x = plain } else { out.panel.y = plain }
-        out.caption = axis.title.isEmpty ? nil : axis.title
+        if mine.kind == .dots, horizontal, case .category(let names) = out.panel.y.scale {
+            // Without the grid a faint line leads from the name to its dot.
+            out.panel.layers.insert(.rules(names.map { Layer.Rule(direction: .horizontal, at: .category($0), paint: Paint(.stroke), stroke: .hairline) }), at: 0)
+        }
+    }
+
+    /// Shares stand inside their pieces when every piece has room for its number.
+    private func labelShares(_ out: inout FinishedPanel, index: Int, width: Double, height: Double, beside own: Double, measure: Measure) -> Bool {
+        func pieces(_ panel: Panel, _ beside: Double) -> [FinishedPanel.End]? {
+            guard let (bars, horizontal) = panel.barsAlone, (horizontal ? panel.x : panel.y).measuresShares, bars.allSatisfy({ $0.dodge == nil && $0.end >= $0.start }),
+                  case .number(let a, let b) = (horizontal ? panel.x : panel.y).scale, case .category(let names) = (horizontal ? panel.y : panel.x).scale else { return nil }
+            // The scale of an axis goes from 0 to 1, that of a percentage from 0 to 100.
+            let hundred = b <= 1.5 ? 100.0 : 1, line = measure("0 %", .axisLabel).height
+            let along = (horizontal ? width - beside : height - 2 * line) / (b - a), across = (horizontal ? height - 2 * line : width - beside) / Double(max(1, names.count))
+            var out: [FinishedPanel.End] = []
+            for bar in bars where bar.end > bar.start {
+                let text = numberFormat.exact(((bar.end - bar.start) * hundred).rounded()) + " %", size = measure(text, .axisLabel)
+                let thick = if case .ratio(let r) = bar.width { across * r } else { across }
+                let room = horizontal ? ((bar.end - bar.start) * along, thick) : (thick, (bar.end - bar.start) * along)
+                guard size.width + 6 <= room.0, size.height <= room.1 else { return nil }
+                let middle = PlanValue.number((bar.start + bar.end) / 2), name = PlanValue.category(bar.category)
+                out.append(.init(text: text, x: horizontal ? middle : name, y: horizontal ? name : middle, side: .center, role: .contrast(on: bar.paint.role)))
+            }
+            return out
+        }
+        guard let mine = pieces(out.panel, own), panels.allSatisfy({ pieces($0, namesBeside($0, width: width, measure: measure)) != nil }) else { return false }
+        out.values = mine
+        if out.panel.x.measuresShares {
+            out.caption = out.panel.x.title.isEmpty ? nil : out.panel.x.title
+            (out.panel.x.hidden, out.panel.x.grid) = (true, false)
+        } else {
+            out.caption = out.panel.y.title.isEmpty ? nil : out.panel.y.title
+            (out.panel.y.hidden, out.panel.y.grid) = (true, false)
+        }
+        return true
+    }
+
+    /// Of marks that cover each other, the narrow ones in front are solid. The legend shows them as they are drawn.
+    public func finishedLegend(_ finish: ChartFinish) -> [LegendEntry] {
+        guard finish.refinesMarks else { return legend }
+        let solid = Set(panels.flatMap(\.frontBars))
+        return legend.map { entry in
+            var entry = entry
+            if solid.contains(entry.paint.role) { entry.paint.opacity = 1 }
+            return entry
+        }
     }
 
     /// What the names on the y axis take of the width.
@@ -229,6 +355,8 @@ extension ChartPlan {
 }
 
 extension Axis {
+    fileprivate var measuresShares: Bool { ticks.contains { $0.label.contains("%") } }
+
     fileprivate mutating func groupDigits(_ format: ChartNumberFormat) {
         guard isQuantitative else { return }
         ticks = ticks.map { Tick($0.value, format.grouped($0.label)) }
@@ -308,6 +436,97 @@ extension Panel {
     private static let contractHole = 0.35
 
     fileprivate var firstCoordinate: Double? { coordinates.min() }
+
+    /// All bars, when nothing but rules stands beside them. Other marks, such as targets, need the axis.
+    fileprivate var barsAlone: (bars: [Layer.Bar], horizontal: Bool)? {
+        var all: [Layer.Bar] = [], directions: Set<Bool> = []
+        for layer in layers {
+            switch layer {
+            case .bars(let bars, let horizontal): all += bars; directions.insert(horizontal)
+            case .rules: continue
+            default: return nil
+            }
+        }
+        guard directions.count == 1, let horizontal = directions.first, !all.isEmpty else { return nil }
+        return (all, horizontal)
+    }
+
+    /// All dots, when only rules stand beside them.
+    fileprivate var dotsAlone: [Layer.Point]? {
+        var all: [Layer.Point] = []
+        for layer in layers {
+            switch layer {
+            case .points(let points): all += points
+            case .rules: continue
+            default: return nil
+            }
+        }
+        let places = all.map { point -> PlanValue in if case .category = point.x { point.x } else { point.y } }
+        return !all.isEmpty && Dictionary(grouping: places, by: { $0 }).values.allSatisfy { $0.count <= 2 } ? all : nil
+    }
+
+    /// The colours of pale bars that stand in front of wider ones.
+    fileprivate var frontBars: [ColorRole] {
+        guard let (bars, _) = barsAlone, bars.allSatisfy({ $0.paint.opacity < 1 && $0.dodge == nil }) else { return [] }
+        let ratios = bars.compactMap { if case .ratio(let r) = $0.width { r } else { nil } }
+        guard ratios.count == bars.count, let widest = ratios.max(), let narrowest = ratios.min(), narrowest < widest else { return [] }
+        return Array(Set(bars.filter { $0.width == .ratio(narrowest) }.map(\.paint.role)))
+    }
+
+    fileprivate mutating func refineDots() {
+        guard dotsAlone != nil else { return }
+        layers = layers.map { layer in
+            switch layer {
+            case .points(let points): .points(points.map { var p = $0; (p.radius, p.outlined) = (ChartPlan.dotRadius, true); return p })
+            // Stems and the lines between two dots, not the baseline.
+            case .rules(let rules): .rules(rules.map { rule in
+                guard rule.from != nil, rule.to != nil, case .category = rule.at, rule.stroke.width == nil else { return rule }
+                var rule = rule
+                rule.stroke.width = 2
+                return rule
+            })
+            default: layer
+            }
+        }
+    }
+
+    /// A number that is higher than its floating column stands above it. `height` still includes the names below the plot.
+    fileprivate mutating func liftLabels(height: Double, measure: ChartPlan.Measure) {
+        guard case .number(let low, let high) = y.scale, high > low else { return }
+        let bars = layers.flatMap { if case .bars(let bars, false) = $0 { bars } else { [Layer.Bar]() } }
+        layers = layers.map { layer in
+            guard case .labels(let labels) = layer else { return layer }
+            return .labels(labels.map { label in
+                let line = measure(label.text, label.role).height
+                guard label.anchor == .center, case .category(let name) = label.x, let bar = bars.first(where: { $0.category == name }),
+                      abs(bar.end - bar.start) / (high - low) * (height - 3 * line) < line else { return label }
+                var label = label
+                (label.y, label.anchor, label.distance, label.paint) = (.number(max(bar.start, bar.end)), .above, 3, Paint(.label))
+                return label
+            })
+        }
+    }
+
+    /// Numbers on marks have the same separators as numbers on axes. "18400 of 20000" has two of them.
+    fileprivate mutating func groupLabels(_ format: ChartNumberFormat) {
+        layers = layers.map { layer in
+            guard case .labels(let labels) = layer else { return layer }
+            return .labels(labels.map { label in
+                var label = label
+                label.text = label.text.split(separator: " ", omittingEmptySubsequences: false).map { format.grouped(String($0)) }.joined(separator: " ")
+                return label
+            })
+        }
+    }
+
+    fileprivate mutating func refineFrontBars() {
+        let front = Set(frontBars)
+        guard !front.isEmpty else { return }
+        layers = layers.map { layer in
+            guard case .bars(let bars, let horizontal) = layer else { return layer }
+            return .bars(bars.map { var bar = $0; if front.contains(bar.paint.role) { bar.paint.opacity = 1 }; return bar }, horizontal: horizontal)
+        }
+    }
 
     private var coordinates: [Double] {
         layers.flatMap { layer -> [Double] in

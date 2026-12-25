@@ -78,7 +78,7 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
         let plan = try plan(profile.id)
         for index in plan.panels.indices {
             let out = plan.finished(index, .refined, width: 600, height: 350) { text, _ in (Double(text.count) * 6.5, 15) }.panel
-            func bars(_ panel: Panel) -> [Layer.Bar] { panel.layers.flatMap { layer -> [Layer.Bar] in if case .bars(let b, _) = layer { b } else { [] } } }
+            func bars(_ panel: Panel) -> [Layer.Bar] { panel.layers.flatMap { layer -> [Layer.Bar] in if case .bars(let b, _) = layer { b.map { var bar = $0; bar.paint.opacity = 1; return bar } } else { [] } } }
             func lines(_ panel: Panel) -> [[PlanPoint]] { panel.layers.flatMap { layer -> [[PlanPoint]] in if case .lines(let l) = layer { l.map(\.points) } else { [] } } }
             #expect(bars(out) == bars(plan.panels[index]) && lines(out) == lines(plan.panels[index]), "\(profile.id)")
             // Nothing that was inside the plot is outside now.
@@ -173,4 +173,53 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
     }
     let facets = try plan("keyed-measures/bar/faceted-category-column")
     #expect(facets.finished(0, .refined, width: 180, height: 260, measure: wide).values.count == 3)
+}
+
+@Test func groupsAndBothSidesGetTheirValues() throws {
+    let groups = finished(try plan("keyed-measures/bar/grouped-column"))
+    #expect(groups.values.count == 8 && groups.panel.y.hidden)
+    #expect(groups.values[0].shift < 0 && abs(groups.values.reduce(0) { $0 + $1.shift }) < 1e-9)
+    // A pyramid writes both sides without a sign, as its axis does.
+    let pyramid = finished(try plan("keyed-measures/bar/population-pyramid"))
+    #expect(pyramid.values.count == 18 && pyramid.values.allSatisfy { !$0.text.hasPrefix("−") } && pyramid.panel.x.hidden)
+    #expect(Set(pyramid.values.map(\.side)) == [.leading, .trailing])
+    let sides = finished(try plan("keyed-measures/bar/diverging-stacked-bar"))
+    #expect(sides.values.contains { $0.text == "−14" })
+}
+
+@Test func sharesStandInTheirPieces() throws {
+    let plan = try plan("keyed-measures/bar/horizontal-stacked-proportion"), out = finished(plan)
+    #expect(out.values.count == 9 && out.values.allSatisfy { $0.side == .center && $0.text.hasSuffix(" %") } && out.panel.x.hidden)
+    // One piece without room, and the axis stays for all.
+    let narrow = finished(plan, width: 250)
+    #expect(narrow.values.isEmpty && !narrow.panel.x.hidden)
+}
+
+@Test func dotsGetValuesAndAGuide() throws {
+    let dots = finished(try plan("keyed-measures/dot/category-dot"))
+    #expect(dots.values.count == 10 && dots.panel.x.hidden && dots.markRadius == 5)
+    guard case .rules(let guides)? = dots.panel.layers.first else { Issue.record("no guides"); return }
+    #expect(guides.count == 10)
+    let ranges = finished(try plan("keyed-measures/dot/category-range-comparison"))
+    #expect(ranges.values.filter { $0.side == .leading }.map(\.text) == ["12", "18", "8", "5"])
+}
+
+@Test func barsInFrontAreSolid() throws {
+    let plan = try plan("keyed-measures/bar/overlapping-category-bars")
+    #expect(plan.finishedLegend(.refined).map(\.paint.opacity) == [0.4, 1] && plan.finishedLegend(.plain) == plan.legend)
+}
+
+@Test func numbersOnMarksAreGrouped() throws {
+    let request = ChartRequest(selector: "indexed-series/funnel/ordered-stage-funnel", data: [["stage": "Seen", "value": 250000], ["stage": "Paid", "value": 640]],
+                               context: ["order": ["Seen", "Paid"], "unit": "people"], parameters: [:])
+    let texts = finished(try ChartPlan(request)).panel.layers.flatMap { if case .labels(let labels) = $0 { labels.map(\.text) } else { [String]() } }
+    #expect(texts.contains("250,000") && texts.contains("640"))
+}
+
+@Test func numbersStandAboveThinColumns() throws {
+    let request = ChartRequest(selector: "indexed-series/waterfall/waterfall-contributions",
+                               data: [["step": "Start", "value": 100, "kind": "total"], ["step": "Fee", "value": -1, "kind": "change"], ["step": "End", "kind": "total"]],
+                               context: ["unit": "EUR"], parameters: ["showZeroRule": true])
+    let labels = finished(try ChartPlan(request)).panel.layers.flatMap { if case .labels(let labels) = $0 { labels } else { [Layer.Label]() } }
+    #expect(labels.map(\.anchor) == [.center, .above, .center] && labels[1].y == .number(100) && labels[1].paint.role == .label)
 }

@@ -37,8 +37,8 @@ require(set(earlier) <= set(examples), "earlier inputs of unknown profiles")
 theme = (root / "Sources/ChartGraphicsStyles/ChartTheme.swift").read_text(encoding="utf-8")
 manifest = (root / "Package.swift").read_text(encoding="utf-8")
 revision = theme.split('styleRevision = "')[1].split('"')[0]
-style = re.search(r'/Swift-Styles\.git",\s*"([0-9.]+)"\.\.<"1\.0\.0"', manifest)
-require(style, "Package.swift needs Swift-Styles from the reviewed version up to 1.0.0")
+style = re.search(r'/Swift-Styles\.git",\s*"([0-9.]+)"\.\.<"2\.0\.0"', manifest)
+require(style, "Package.swift needs Swift-Styles from the reviewed version up to 2.0.0")
 if "--style-version" in sys.argv:
     print(style[1])
     sys.exit()

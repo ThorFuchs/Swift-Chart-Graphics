@@ -68,7 +68,8 @@ struct MarkLayer: ChartContent {
             } else if horizontal {
                 if let dodge = bar.dodge {
                     BarMark(xStart: .value("Start", bar.start), xEnd: .value("End", bar.end), y: .value("Category", bar.category), height: width)
-                        .position(by: .value("Group", dodge)).foregroundStyle(scene.fill(bar.paint)).corners(corners[index])
+                        // Left to itself, Swift Charts draws the subgroups of horizontal bars over each other.
+                        .position(by: .value("Group", dodge), axis: .vertical).foregroundStyle(scene.fill(bar.paint)).corners(corners[index])
                 } else {
                     BarMark(xStart: .value("Start", bar.start), xEnd: .value("End", bar.end), y: .value("Category", bar.category), height: width)
                         .foregroundStyle(scene.fill(bar.paint)).corners(corners[index])

@@ -43,6 +43,27 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
     }
 }
 
+/// Subgroups stand beside each other in their band, in the order of the legend, whichever way the bars run.
+@MainActor @Test(arguments: ["vertical", "horizontal"], DiagramProfile.allCases) func subgroupsStandBesideEachOther(_ orientation: String, _ profile: DiagramProfile) throws {
+    let example = try ChartContract.contract(for: "keyed-measures/bar/grouped-column").example
+    var parameters = example.parameters.objectValue ?? [:]
+    parameters["orientation"] = .string(orientation)
+    let plan = try ChartPlan(ChartRequest(selector: "keyed-measures/bar/grouped-column", data: example.data, context: example.context, parameters: .object(parameters)))
+    let layer = try #require(plan.panels[0].layers.firstIndex { if case .bars = $0 { true } else { false } })
+    guard case .bars(let bars, let horizontal) = plan.panels[0].layers[layer] else { return }
+    #expect(horizontal == (orientation == "horizontal"))
+    let category = try #require(bars.first).category
+    let empty = try MarkProbe.draw(plan, panel: 0, layer: nil, content: nil, profile: profile)
+    var end = -Double.infinity
+    for index in bars.indices where bars[index].category == category {
+        let drawn = try MarkProbe.draw(plan, panel: 0, layer: layer, content: MarkProbe.only(index, of: bars, horizontal: horizontal), profile: profile)
+        let found = try #require(empty.pixels.changed(drawn.pixels), "\(bars[index].id) is not drawn")
+        let (from, to) = horizontal ? (found.y, found.maxY) : (found.x, found.maxX)
+        #expect(from >= end, "\(bars[index].id) starts at \(from), the bar before it ends at \(end)")
+        end = to
+    }
+}
+
 /// One unit has the same length on both axes, in the picture as well as in the transform.
 @MainActor @Test(arguments: selectors()) func equalUnitsAreEqual(_ selector: String) throws {
     let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard))
@@ -183,6 +204,13 @@ private struct MarkProbe {
             item[keyPath: paint] = clear
             return item
         }
+    }
+
+    /// The layer with one visible bar, the others keep their places.
+    static func only(_ index: Int, of bars: [Layer.Bar], horizontal: Bool) -> Layer {
+        var all = invisible(bars, \.paint)
+        all[index].paint = ink
+        return .bars(all, horizontal: horizontal)
     }
 
     /// The plan with every mark in place but invisible, except for one layer. So the layout is that of the real chart.

@@ -26,6 +26,18 @@ enum PilotRun {
             }
             draw(request, name, root, &lines)
         }
+        // Two choices that stay open: marks that differ without colour, and a drawing that says its title and notes itself.
+        for context in [ChartTheme.Context.standard, .midnight] {
+            for (selector, name, options) in [
+                ("indexed-series/line/numeric-multiseries-line", "variant-line-dashed", ChartOptions(redundancyKeys: true, showsNotes: false, finish: .refined)),
+                ("sample-populations/box/grouped-sample-boxplot", "variant-title-and-notes", ChartOptions(title: "Delivery times by service", finish: .refined)),
+            ] {
+                let example = try ChartContract.contract(for: selector).example
+                let request = ChartRequest(selector: selector, data: example.data, context: example.context, parameters: example.parameters)
+                let scene = try ChartScene(plan: ChartPlan(request), appearance: GalleryStyles.appearance(context, profile: .rounded), options: options)
+                try ChartExport.png(ChartExport.image(scene, size: CGSize(width: 640, height: 400), scale: 2)).write(to: root.appending(path: "\(name).\(context.rawValue).png"))
+            }
+        }
         try ChartExport.png(probe()).write(to: root.appending(path: "swift-charts.png"))
         try Data((lines.joined(separator: "\n") + "\n").utf8).write(to: root.appending(path: "report.txt"))
         print("\(files.count) requests")

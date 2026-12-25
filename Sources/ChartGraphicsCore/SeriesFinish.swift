@@ -79,8 +79,13 @@ extension ChartPlan {
             entry.swatch = .line(stroke)
             return entry
         }
-        return ChartPlan(selector: selector, family: family, sourceFrame: sourceFrame, panels: panels, panelColumns: panelColumns, legend: legend,
-                         colorScale: colorScale, notes: notes, diagnostics: diagnostics, items: items, table: table, summary: summary, numberFormat: numberFormat)
+        return with(panels: panels, legend: legend)
+    }
+
+    /// The same plan with other marks.
+    func with(panels: [Panel], legend: [LegendEntry]) -> ChartPlan {
+        ChartPlan(selector: selector, family: family, sourceFrame: sourceFrame, panels: panels, panelColumns: panelColumns, legend: legend,
+                  colorScale: colorScale, notes: notes, diagnostics: diagnostics, items: items, table: table, summary: summary, numberFormat: numberFormat)
     }
 
     /// A pale area between every lane and its line. A line that goes below its lane gets none, because the area would cross it.

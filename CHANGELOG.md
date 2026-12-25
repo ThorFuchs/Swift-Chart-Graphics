@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-The refined finish says more numbers at the marks, so the value axis can go, and refines series over time.
+The refined finish says more numbers at the marks, so the value axis can go, and refines series over time, distributions and scatter plots.
 
 - Values stand at grouped, mirrored and stacked bars, at dots and lollipops, and at the columns of periods.
 - Shares stand in the pieces of a bar only when all of them fit. Otherwise the axis stays.
@@ -11,6 +11,9 @@ The refined finish says more numbers at the marks, so the value axis can go, and
 - Rank charts have the names in the colour of their line beside the plot. Slope charts have the values beside the names instead of an axis, and names of close values move apart.
 - A range between two bounds shows its bounds as lines. Lanes of a signal ridgeline have a pale area.
 - Lines and the areas between them keep their legend. Before, all names stood at one end.
+- Density curves have their names at their peaks, if there is room. Models, references and frames are grey.
+- Dots of a stack touch each other. Estimates stand on a pale band instead of a thin line. Dots in scatter and strip plots adapt to their number unless a size is given.
+- Outlines of radar charts, overlapping histograms and cumulative curves are solid. They keep their dashes with redundancy keys.
 
 ## 0.6.0
 

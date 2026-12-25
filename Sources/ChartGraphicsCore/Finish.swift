@@ -77,20 +77,29 @@ extension ChartPlan {
     /// The names that stand at the ends of lines or areas instead of in the legend, or an empty list.
     /// That works for one panel with up to eight series that all reach its last tenth, and with names that leave most of the width to the lines.
     public func namesAtEnds(_ finish: ChartFinish, width: Double, measure: Measure) -> [String] {
-        finish.refinesMarks ? refinedSeries.endNames(finish, width: width, measure: measure) : endNames(finish, width: width, measure: measure)
+        finish.refinesMarks ? refinedPlan.endNames(finish, width: width, measure: measure) : endNames(finish, width: width, measure: measure)
     }
 
     private func endNames(_ finish: ChartFinish, width: Double, measure: Measure) -> [String] {
         // Lines and the areas between them end at the same places, so their names would only pile up there.
+        guard selector != "sample-populations/model-diagnostic/empirical-theoretical-density" else { return [] }
         let fills = legend.filter { $0.swatch == .fill }.count
         guard fills == 0 || fills == legend.count else { return [] }
         guard finish.seriesNames == .whenReadable, panels.count == 1, (2...8).contains(legend.count) else { return [] }
+        if hasPeaks {
+            var panel = panels[0]
+            if finish.refinesMarks { panel.trimAxis(numberFormat, among: panels) }
+            return peakNames(panel, width: width - namesBeside(panel, width: width, measure: measure), measure: measure).map(\.text)
+        }
         let ends = seriesEnds(panels[0])
         let last = ends.values.map(\.x).max() ?? 0, first = panels[0].firstCoordinate ?? last
         guard ends.count == legend.count, ends.values.allSatisfy({ last - $0.x <= (last - first) * 0.1 }) else { return [] }
         guard nameRoom(measure) < width * 0.4 else { return [] }
         return legend.map(\.label)
     }
+
+    /// The plan with the changes that need no size.
+    private var refinedPlan: ChartPlan { refinedSeries.refinedSamples }
 
     private func nameRoom(_ measure: Measure) -> Double {
         (legend.map { measure($0.label, .legendLabel).width }.max() ?? 0) + Self.endGap + 4
@@ -119,7 +128,7 @@ extension ChartPlan {
 
     /// One panel in a frame of `width` by `height` points.
     public func finished(_ index: Int, _ finish: ChartFinish, width: Double, height: Double, keepsDashes: Bool = false, measure: Measure) -> FinishedPanel {
-        (finish.refinesMarks ? refinedSeries : self).drawn(index, finish, width: width, height: height, keepsDashes: keepsDashes, measure: measure)
+        (finish.refinesMarks ? refinedPlan : self).drawn(index, finish, width: width, height: height, keepsDashes: keepsDashes, measure: measure)
     }
 
     private func drawn(_ index: Int, _ finish: ChartFinish, width: Double, height: Double, keepsDashes: Bool, measure: Measure) -> FinishedPanel {
@@ -129,7 +138,7 @@ extension ChartPlan {
         if finish.refinesMarks {
             // Panels with one scale keep one scale.
             out.panel.trimAxis(numberFormat, among: panels.filter { $0.x.scale == panels[index].x.scale })
-            out.panel.refineMarks(plainLines: !names.isEmpty && !keepsDashes, keepsDots: keepsDots, endsAll: selector == "indexed-series/line/seasonal-cycle-plot")
+            out.panel.refineMarks(plainLines: (!names.isEmpty || drawsSolid) && !keepsDashes, keepsDots: keepsDots, endsAll: selector == "indexed-series/line/seasonal-cycle-plot")
             out.panel.showLinesOnEdges()
             out.panel.refineFrontBars()
             if ["indexed-series/funnel/", "indexed-series/waterfall/", "indexed-series/bar/"].contains(where: selector.hasPrefix) { out.panel.groupLabels(numberFormat) }
@@ -139,7 +148,15 @@ extension ChartPlan {
         }
         if finish.refinesMarks, selector.hasPrefix("indexed-series/waterfall/") { out.panel.liftLabels(height: height, measure: measure) }
         let beside = namesBeside(out.panel, width: width, measure: measure)
-        if !names.isEmpty {
+        if hasPeaks {
+            if !names.isEmpty, case .number(let low, let high) = out.panel.y.scale {
+                out.values = peakNames(out.panel, width: width - beside, measure: measure)
+                // Room over the highest curve for a line of text.
+                let tops = out.values.compactMap { if case .number(let top) = $0.y { top } else { nil } }, line = measure("0", .axisLabel).height
+                let plot = max(1, height - 3 * line)
+                out.panel.y.scale = .number(lower: low, upper: max(high, low + ((tops.max() ?? high) - low) * plot / max(1, plot - line - Self.endGap)))
+            }
+        } else if !names.isEmpty {
             let ends = seriesEnds(panels[index]), room = nameRoom(measure)
             out.names = legend.compactMap { entry in ends[entry.label].map { .init(text: entry.label, x: .number($0.x), y: .number($0.y), side: .trailing, role: entry.paint.role) } }
             if case .number(let low, let high) = out.panel.x.scale {
@@ -149,6 +166,7 @@ extension ChartPlan {
             }
         }
         if finish.seriesNames == .whenReadable, !keepsDashes { moveRankNames(&out, width: width, beside: beside, measure: measure) }
+        if finish.refinesMarks { fillStacks(&out, width: width - beside, height: height, measure: measure) }
         if finish.valueLabels == .whenReadable { labelSlopes(&out, width: width, height: height, measure: measure) }
         if finish.refinesMarks, !out.panel.x.hidden, case .category(let categories) = out.panel.x.scale {
             let role = out.panel.x.role, band = (width - beside) / Double(max(1, categories.count)) - 8
@@ -349,13 +367,18 @@ extension ChartPlan {
     }
 
     /// Of marks that cover each other, the narrow ones in front are solid. The legend shows them as they are drawn.
-    public func finishedLegend(_ finish: ChartFinish) -> [LegendEntry] {
+    /// With `keepsDashes` series differ in more than their colour.
+    public func finishedLegend(_ finish: ChartFinish, keepsDashes: Bool = false) -> [LegendEntry] {
         guard finish.refinesMarks else { return legend }
-        let legend = refinedSeries.legend
+        let legend = refinedPlan.legend
         let solid = Set(panels.flatMap(\.frontBars))
         return legend.map { entry in
             var entry = entry
             if solid.contains(entry.paint.role) { entry.paint.opacity = 1 }
+            if drawsSolid, !keepsDashes, case .line(var stroke) = entry.swatch {
+                stroke.dash = []
+                entry.swatch = .line(stroke)
+            }
             return entry
         }
     }
@@ -626,11 +649,18 @@ extension Panel {
             switch layer {
             case .lines(let lines):
                 return .lines(lines.map { line in
-                    guard isData(line.paint.role), line.stroke.width == nil else { return line }
+                    guard isData(line.paint.role) else { return line }
                     var line = line
-                    line.stroke.width = 2.25
+                    if line.stroke.width == nil { line.stroke.width = 2.25 }
                     if plainLines { line.stroke.dash = [] }
                     return line
+                })
+            case .shapes(let shapes) where plainLines:
+                return .shapes(shapes.map { shape in
+                    guard let line = shape.line, isData(line.role) else { return shape }
+                    var shape = shape
+                    shape.stroke.dash = []
+                    return shape
                 })
             case .points(let points) where !drawn.isEmpty:
                 let kept = points.compactMap { point -> Layer.Point? in

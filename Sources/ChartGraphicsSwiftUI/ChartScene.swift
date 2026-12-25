@@ -108,6 +108,8 @@ public struct ChartScene {
         let base = color(paint.role)
         return paint.opacity == 1 ? base : base.opacity(paint.opacity)
     }
+    /// Values have their own colours, names of curves among them that of their curve.
+    func endColor(_ role: ColorRole) -> SwiftUI.Color { if case .categorical = role { nameColor(role) } else { color(role) } }
     func nameColor(_ role: ColorRole) -> SwiftUI.Color { names[role] ?? color(.label) }
     func measure(_ text: String, _ role: TextRole) -> (width: Double, height: Double) {
         let face = appearance.face(role), lines = text.split(separator: "\n", omittingEmptySubsequences: false).map { face.size(String($0)) }

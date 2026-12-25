@@ -403,7 +403,7 @@ struct PanelView: View {
             if let p = t.point(end.x, end.y), viewport.isWhole || shows(p, t) {
                 let size = scene.measure(end.text, .axisLabel), w = size.width / 2 + gap, h = size.height / 2 + gap / 2
                 let horizontal = end.side == .leading || end.side == .trailing, shift = end.shift * (horizontal ? t.unit.y : t.unit.x)
-                appearance.text(end.text, .axisLabel, scene.color(end.role)).fixedSize()
+                appearance.text(end.text, .axisLabel, scene.endColor(end.role)).fixedSize()
                     .background(scene.plate(Paint(end.role)) ?? .clear)
                     .position(x: p.x + (end.side == .trailing ? w + radius : end.side == .leading ? -w - radius : shift),
                               y: p.y + (end.side == .below ? h + radius : end.side == .above ? -h - radius : horizontal ? shift : 0))

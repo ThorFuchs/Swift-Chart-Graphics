@@ -191,7 +191,7 @@ struct LegendView: View {
 
     var body: some View {
         FlowLayout(spacing: 14, lineSpacing: 4) {
-            ForEach(Array(scene.plan.finishedLegend(scene.options.finish).enumerated()), id: \.offset) { _, entry in
+            ForEach(Array(scene.plan.finishedLegend(scene.options.finish, keepsDashes: keys).enumerated()), id: \.offset) { _, entry in
                 HStack(spacing: 6) {
                     swatch(entry)
                     scene.appearance.text(entry.label, .legendLabel, scene.color(.label))

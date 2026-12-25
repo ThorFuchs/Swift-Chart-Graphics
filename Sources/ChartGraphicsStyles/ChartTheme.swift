@@ -80,7 +80,8 @@ public struct ChartTheme: Sendable {
         self.scales = try binding?.scales(for: profile, context: context.modifiers)
         self.strokeWidthPoints = px * 72 / 96
         self.shape = try map.shape(in: tokens)
-        self.colors = resolved
+        // The scales made for the rounded profile carry more categories than its palette, in the same order.
+        self.colors = scales?.binding.id == ChartScaleProfile.rounded.rawValue ? scales?.categories ?? resolved : resolved
     }
 
     public func categorical(count: Int) throws -> [ChartRGB] {
@@ -111,12 +112,9 @@ public struct ChartTheme: Sendable {
         }
     }
 
-    /// The text colour of `ChartFinish.FillText.white` on a fill. 3 is the least contrast that WCAG accepts for large text and
-    /// for parts of a drawing; Apple's blue has 3.5.
-    public func white(on fill: ColorRole) throws -> ChartRGB {
-        let white = ChartRGB(red: 1, green: 1, blue: 1), under = try color(fill)
-        return Self.contrast(white, under) >= 3 ? white : try color(.contrast(on: fill))
-    }
+    /// The text colour of `ChartFinish.FillText.white` on a fill. The style decides it with `component.markLabel`:
+    /// white from a contrast of 3 on in the rounded profile, otherwise the stronger of label and background colour.
+    public func white(on fill: ColorRole) throws -> ChartRGB { try bindings.markLabelColor(on: color(fill), in: theme) }
 
     /// The colour moved towards the label colour until it can be read as text on the background.
     public func readable(_ color: ChartRGB) -> ChartRGB {

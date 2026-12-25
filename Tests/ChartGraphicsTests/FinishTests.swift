@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import ChartGraphicsCore
+import ChartGraphicsStyles
 import Testing
 
 private func plan(_ selector: String) throws -> ChartPlan {
@@ -108,4 +109,13 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
     #expect(ChartNumberFormat.posix.grouped("\u{2212}1234567") == "\u{2212}1,234,567")
     #expect(ChartNumberFormat.posix.grouped("2025") == "2025")
     #expect(ChartNumberFormat.german.grouped("48.200") == "48.200")
+}
+
+@Test func theRoundedScalesBringEightCategories() throws {
+    let theme = try ChartTheme(profile: .rounded, context: .standard, scales: .rounded)
+    let first = try ChartTheme(profile: .rounded, context: .standard).categorical(count: 3)
+    let colors = try theme.categorical(count: 8)
+    #expect(Array(colors.prefix(3)) == first)
+    #expect(throws: ChartThemeError.self) { try theme.categorical(count: 9) }
+    #expect(try theme.white(on: .categorical(0)) == ChartRGB(red: 1, green: 1, blue: 1))
 }

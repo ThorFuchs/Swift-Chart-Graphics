@@ -131,10 +131,10 @@ struct GalleryDetail: View {
 @MainActor
 public enum GalleryStyles {
     private static var cache: [String: ChartAppearance] = [:]
-    public static func appearance(_ context: ChartTheme.Context, profile: DiagramProfile = .v1) throws -> ChartAppearance {
-        let key = "\(profile.rawValue) \(context.rawValue)"
+    public static func appearance(_ context: ChartTheme.Context, profile: DiagramProfile = .v1, scales: ChartScaleProfile = .v1) throws -> ChartAppearance {
+        let key = "\(profile.rawValue) \(context.rawValue) \(scales.rawValue)"
         if let known = cache[key] { return known }
-        let fresh = try ChartAppearance(theme: ChartTheme(profile: profile, context: context))
+        let fresh = try ChartAppearance(theme: ChartTheme(profile: profile, context: context, scales: scales))
         cache[key] = fresh
         return fresh
     }

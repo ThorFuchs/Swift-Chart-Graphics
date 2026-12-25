@@ -34,7 +34,7 @@ enum PilotRun {
             ] {
                 let example = try ChartContract.contract(for: selector).example
                 let request = ChartRequest(selector: selector, data: example.data, context: example.context, parameters: example.parameters)
-                let scene = try ChartScene(plan: ChartPlan(request), appearance: GalleryStyles.appearance(context, profile: .rounded), options: options)
+                let scene = try ChartScene(plan: ChartPlan(request), appearance: GalleryStyles.appearance(context, profile: .rounded, scales: .rounded), options: options)
                 try ChartExport.png(ChartExport.image(scene, size: CGSize(width: 640, height: 400), scale: 2)).write(to: root.appending(path: "\(name).\(context.rawValue).png"))
             }
         }
@@ -47,7 +47,7 @@ enum PilotRun {
         for context in [ChartTheme.Context.standard, .midnight] {
             for (kind, options) in [("today", ChartOptions()), ("new", ChartOptions(showsNotes: false, finish: .refined))] {
                 do {
-                    let scene = try ChartScene(plan: ChartPlan(request), appearance: GalleryStyles.appearance(context, profile: .rounded), options: options)
+                    let scene = try ChartScene(plan: ChartPlan(request), appearance: GalleryStyles.appearance(context, profile: .rounded, scales: kind == "new" ? .rounded : .v1), options: options)
                     let image = try ChartExport.image(scene, size: CGSize(width: 640, height: 400), scale: 2)
                     try ChartExport.png(image).write(to: root.appending(path: "\(name).\(kind).\(context.rawValue).png"))
                     let omitted = scene.log.panels.values.flatMap(\.omittedLabels).sorted(), worst = scene.log.panels.values.map(\.deviation).max() ?? 0

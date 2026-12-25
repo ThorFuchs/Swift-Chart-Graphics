@@ -35,15 +35,20 @@ public struct ChartTheme: Sendable {
     public internal(set) var areaFill: ChartRGB
     /// Swift-Styles' colours for quantities, missing values and help lines, or `nil`.
     public let scales: ChartScales?
-    public let strokeWidthPoints: Double
+    public internal(set) var strokeWidthPoints: Double
     /// Corners, gaps and gradient of filled marks in CSS pixels. `diagram-v1` is plain.
-    public let shape: DiagramShape
+    public internal(set) var shape: DiagramShape
     /// The categories in their order. `styled(_:)` puts the colours of the host first.
     var colors: [ChartRGB]
     /// The scales of `styled(_:)`, or `nil` for those of Swift-Styles.
     var own: OwnScales?
     /// The family that `styled(_:)` asks for, or `nil` for the fonts of the profile.
     public internal(set) var fontFamily: String?
+
+    /// Gradients and patterns of `styled(_:)` by the place of their category.
+    var fills: [Int: ChartFill] = [:]
+    /// Whether `strokeWidthPoints` is that of the host.
+    var ownsLineWidth = false
 
     /// The Swift-Styles revision the evidence was drawn with, the lower bound in `Package.swift`.
     /// A host may resolve a newer version. The render key also holds the resolved colours and faces, so it
@@ -113,7 +118,7 @@ public struct ChartTheme: Sendable {
         case .sequential(let t): try own.map { try Self.sample($0.sequential, at: t) } ?? chosen().sequential(at: t)
         case .diverging(let t): try own.map { try Self.sample($0.diverging, at: (t + 1) / 2) } ?? chosen().diverging(at: t)
         case .contrast(let fill):
-            try Self.contrast(label, color(fill)) >= Self.contrast(background, color(fill)) ? label : background
+            try weakest(label, on: fill) >= weakest(background, on: fill) ? label : background
         }
     }
 
@@ -121,9 +126,14 @@ public struct ChartTheme: Sendable {
     /// white from a contrast of 3 on in the rounded profile, otherwise the stronger of label and background colour.
     /// A theme from `styled(_:)` follows the same rule with its own two colours.
     public func white(on fill: ColorRole) throws -> ChartRGB {
-        guard own != nil else { return try bindings.markLabelColor(on: color(fill), in: theme) }
+        guard own != nil || !fills.isEmpty else { return try bindings.markLabelColor(on: color(fill), in: theme) }
         let white = ChartRGB(red: 1, green: 1, blue: 1)
-        return try Self.contrast(white, color(fill)) >= 3 ? white : color(.contrast(on: fill))
+        return try weakest(white, on: fill) >= 3 ? white : color(.contrast(on: fill))
+    }
+
+    /// The contrast of a text colour where a fill is closest to it.
+    private func weakest(_ text: ChartRGB, on fill: ColorRole) throws -> Double {
+        try ground(fill).map { Self.contrast(text, $0) }.min() ?? 1
     }
 
     /// The colour moved towards the label colour until it can be read as text on the background.
@@ -139,7 +149,7 @@ public struct ChartTheme: Sendable {
     /// because another shade would be another value.
     public func gradientStart(_ role: ColorRole) throws -> ChartRGB? {
         switch role {
-        case .area, .categorical: shape.gradientStart(for: try color(role))
+        case .area, .categorical: try fill(role) != nil ? nil : shape.gradientStart(for: try color(role))
         default: nil
         }
     }
@@ -163,6 +173,11 @@ public struct ChartTheme: Sendable {
     /// Everything that decides the colours for quantities, as text for a render key.
     public var scaleIdentity: String {
         own.map { "\($0)" } ?? scales?.identity ?? "no chart scales"
+    }
+
+    /// The gradients and patterns, and a line width of the host, as text for a render key. Empty without any.
+    public var fillIdentity: [String] {
+        fills.sorted { $0.key < $1.key }.map { "\($0.key)=\($0.value)" } + (ownsLineWidth ? ["line=\(strokeWidthPoints)"] : [])
     }
 
     /// The theme path of a text role.

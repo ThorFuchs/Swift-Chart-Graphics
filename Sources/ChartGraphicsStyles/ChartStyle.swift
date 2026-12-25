@@ -18,6 +18,16 @@ public struct ChartStyle: Hashable, Sendable {
     /// The name or the ID of a family in Swift-Fonts, such as `Lora`. The host links the pack that holds it.
     /// A family that is not there leaves the font of the profile.
     public var fontFamily: String?
+    /// Gradients and patterns of the categories, in the order of ``palette``, or of the profile's categories without one.
+    public var fills: [ChartFill] = []
+    /// The corners of bars, cells and sectors in points.
+    public var radius: Double?
+    /// The gap between marks that touch in points.
+    public var gap: Double?
+    /// How far the upper end of a plain mark moves towards white, from 0 to 1.
+    public var lift: Double?
+    /// The width of data lines in points.
+    public var lineWidth: Double?
 
     public init(background: ChartRGB? = nil, label: ChartRGB? = nil, stroke: ChartRGB? = nil, accent: ChartRGB? = nil,
                 palette: [ChartRGB] = [], fontFamily: String? = nil) {
@@ -52,11 +62,15 @@ extension ChartTheme {
     ///   are still an error; nothing repeats.
     /// - Quantities run from a quiet tone of the background to a strong tone of the accent. Values below and above a centre
     ///   take the accent and the category colour that differs most from it.
-    /// - Corners, gaps and gradients stay with the profile, and text sizes too, because the layout is measured with them.
+    /// - Corners, gaps, the light gradient and the width of lines stay with the profile where the style names none.
+    ///   Text sizes always do, because the layout is measured with them.
     public func styled(_ style: ChartStyle) -> ChartTheme {
         var made = self
         made.fontFamily = style.fontFamily
-        guard !style.hasNoColors else { return made }
+        guard !style.hasNoColors else {
+            made.take(style)
+            return made
+        }
         let paper = style.background ?? background
         let ink = style.label ?? Self.ink(on: paper, preferred: label)
         made.background = paper
@@ -82,6 +96,7 @@ extension ChartTheme {
             missing: Self.mix(ink, into: paper, 0.16),
             guide: Self.strong(Self.mix(ink, into: paper, 0.65), 4.5, on: paper, towards: ink)
         )
+        made.take(style)
         return made
     }
 
@@ -92,7 +107,7 @@ extension ChartTheme {
         return contrast(black, paper) >= contrast(white, paper) ? black : white
     }
 
-    private static func mix(_ color: ChartRGB, into other: ChartRGB, _ amount: Double) -> ChartRGB {
+    static func mix(_ color: ChartRGB, into other: ChartRGB, _ amount: Double) -> ChartRGB {
         ChartRGB(red: other.red + (color.red - other.red) * amount, green: other.green + (color.green - other.green) * amount,
                  blue: other.blue + (color.blue - other.blue) * amount)
     }

@@ -388,7 +388,7 @@ struct PanelView: View {
             appearance.text(item.label.text, item.label.role, scene.color(item.label.paint))
                 .multilineTextAlignment(refines ? .center : .leading)
                 .fixedSize()
-                .background(item.label.backed ? scene.color(.background) : .clear)
+                .background(item.label.backed ? scene.color(.background) : scene.plate(item.label.paint) ?? .clear)
                 .position(x: item.frame.x + item.frame.width / 2, y: item.frame.y + item.frame.height / 2)
         }
     }

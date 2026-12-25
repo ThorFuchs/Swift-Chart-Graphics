@@ -107,18 +107,14 @@ extension ChartPlan {
         guard finish != .plain else { return out }
         let names = namesAtEnds(finish, width: width, measure: measure)
         if finish.refinesMarks {
-            out.panel.trimAxis(numberFormat)
+            // Panels with one scale keep one scale.
+            out.panel.trimAxis(numberFormat, among: panels.filter { $0.x.scale == panels[index].x.scale })
             out.panel.refineMarks(plainLines: !names.isEmpty && !keepsDashes)
             out.panel.showLinesOnEdges()
             out.panel.x.groupDigits(numberFormat)
             out.panel.y.groupDigits(numberFormat)
         }
-        // What the names on the y axis leave of the width.
-        let beside: Double = {
-            guard !out.panel.y.hidden else { return 0 }
-            let texts: [String] = if case .category(let names) = out.panel.y.scale { names } else { out.panel.y.ticks.map(\.label) }
-            return min(width * 0.35, (texts.map { measure($0, out.panel.y.role).width }.max() ?? 0) + 1) + 6
-        }()
+        let beside = namesBeside(out.panel, width: width, measure: measure)
         if !names.isEmpty {
             let ends = seriesEnds(panels[index]), room = nameRoom(measure)
             out.names = legend.compactMap { entry in ends[entry.label].map { .init(text: entry.label, x: .number($0.x), y: .number($0.y), side: .trailing, role: entry.paint.role) } }
@@ -138,27 +134,45 @@ extension ChartPlan {
                 }
             }
         }
-        if finish.valueLabels == .whenReadable { labelBars(&out, width: width, height: height, beside: beside, measure: measure) }
+        if finish.valueLabels == .whenReadable { labelBars(&out, index: index, width: width, height: height, beside: beside, measure: measure) }
         return out
     }
 
-    private func labelBars(_ out: inout FinishedPanel, width: Double, height: Double, beside: Double, measure: Measure) {
+    /// The bars of a panel whose values can stand at their ends.
+    private struct LabelledBars {
+        var horizontal: Bool
+        var single: Bool
+        var axis: Axis
+        var labels: [(category: String, value: Double, text: String)]
+        var sizes: [(width: Double, height: Double)]
+        var categories: Int
+        var line: Double { sizes.map(\.height).max() ?? 0 }
+        func room(_ below: Bool) -> Double {
+            let own = zip(labels, sizes).filter { ($0.0.value < 0) == below }.map { horizontal ? $0.1.width : $0.1.height }
+            return own.max().map { $0 + ChartPlan.endGap } ?? 0
+        }
+        func fits(width: Double, height: Double, beside: Double) -> Bool {
+            let band = (horizontal ? height - 2 * line : width - beside) / Double(max(1, categories))
+            return horizontal ? line <= band * 1.05 : (sizes.map(\.width).max() ?? 0) + 4 <= band
+        }
+    }
+
+    private func labelledBars(_ panel: Panel, measure: Measure) -> LabelledBars? {
         // Other marks beside the bars, such as targets, need the axis.
         var found: (bars: [Layer.Bar], horizontal: Bool)?
-        for layer in out.panel.layers {
+        for layer in panel.layers {
             switch layer {
             case .bars(let bars, let horizontal) where found == nil: found = (bars, horizontal)
             case .rules: continue
-            default: return
+            default: return nil
             }
         }
-        guard let (bars, horizontal) = found, bars.allSatisfy({ $0.dodge == nil }) else { return }
-        let axis = horizontal ? out.panel.x : out.panel.y, names = horizontal ? out.panel.y : out.panel.x
-        guard case .category(let categories) = names.scale, case .number = axis.scale, !axis.ticks.contains(where: { $0.label.contains("%") }) else { return }
+        guard let (bars, horizontal) = found, !bars.isEmpty, bars.allSatisfy({ $0.dodge == nil }) else { return nil }
+        let axis = horizontal ? panel.x : panel.y, names = horizontal ? panel.y : panel.x
+        guard case .category(let categories) = names.scale, case .number = axis.scale, !axis.ticks.contains(where: { $0.label.contains("%") }) else { return nil }
         let single = Set(bars.map(\.category)).count == bars.count && bars.allSatisfy { $0.start == 0 }
         let stacked = !single && bars.allSatisfy { $0.start >= 0 && $0.end >= $0.start } && bars.contains { $0.start == 0 }
-        guard single || stacked, bars.allSatisfy({ $0.width == bars[0].width }) else { return }
-
+        guard single || stacked, bars.allSatisfy({ $0.width == bars[0].width }) else { return nil }
         var ends: [(category: String, value: Double)] = []
         for bar in bars {
             if let i = ends.firstIndex(where: { $0.category == bar.category }) { ends[i].value = max(ends[i].value, bar.end) } else { ends.append((bar.category, bar.end)) }
@@ -167,27 +181,35 @@ extension ChartPlan {
             // A sum has no more digits than its parts need; `string` rounds the rest away.
             (category: end.category, value: end.value, text: numberFormat.grouped(single ? numberFormat.exact(end.value) : numberFormat.string(end.value)))
         }
-        let sizes = labels.map { measure($0.text, .axisLabel) }
-        let line = sizes.map(\.height).max() ?? 0, widest = sizes.map(\.width).max() ?? 0
-        let band = (horizontal ? height - 2 * line : width - beside) / Double(max(1, categories.count))
-        guard horizontal ? line <= band * 1.05 : widest + 4 <= band else { return }
+        return LabelledBars(horizontal: horizontal, single: single, axis: axis, labels: labels, sizes: labels.map { measure($0.text, .axisLabel) }, categories: categories.count)
+    }
 
-        let low = min(0, ends.map(\.value).min() ?? 0), high = max(0, ends.map(\.value).max() ?? 0)
-        guard high > low else { return }
-        func room(_ below: Bool) -> Double {
-            let own = zip(labels, sizes).filter { ($0.0.value < 0) == below }.map { horizontal ? $0.1.width : $0.1.height }
-            return own.max().map { $0 + Self.endGap } ?? 0
+    private func labelBars(_ out: inout FinishedPanel, index: Int, width: Double, height: Double, beside own: Double, measure: Measure) {
+        guard let mine = labelledBars(out.panel, measure: measure) else { return }
+        let horizontal = mine.horizontal
+        // Panels with one scale keep one scale, or the same length would stand for different values. All of them lose the axis, or none.
+        var family = [mine], beside = own
+        for (i, panel) in panels.enumerated() where i != index {
+            guard (horizontal ? panel.x : panel.y).scale == (horizontal ? panels[index].x : panels[index].y).scale else { continue }
+            guard let other = labelledBars(panel, measure: measure), other.horizontal == horizontal, other.single == mine.single else { return }
+            family.append(other)
+            beside = max(beside, namesBeside(panel, width: width, measure: measure))
         }
-        let (before, after) = (room(true), room(false))
+        guard family.allSatisfy({ $0.fits(width: width, height: height, beside: beside) }) else { return }
+
+        let axis = mine.axis, all = family.flatMap { $0.labels.map(\.value) }, line = family.map(\.line).max() ?? 0
+        let low = min(0, all.min() ?? 0), high = max(0, all.max() ?? 0)
+        guard high > low else { return }
+        let before = family.map { $0.room(true) }.max() ?? 0, after = family.map { $0.room(false) }.max() ?? 0
         let length = max(1, (horizontal ? width - beside : height - 2 * line) - before - after)
         let unit = (high - low) / length
-        out.values = labels.map { label in
+        out.values = mine.labels.map { label in
             let side: FinishedPanel.End.Side = horizontal ? (label.value < 0 ? .leading : .trailing) : (label.value < 0 ? .below : .above)
             let value = PlanValue.number(label.value), name = PlanValue.category(label.category)
             return .init(text: label.text, x: horizontal ? value : name, y: horizontal ? name : value, side: side, role: .label)
         }
         // The axis of a stack stays, because it measures the pieces.
-        guard single else {
+        guard mine.single else {
             if case .number(let a, let b) = axis.scale, !horizontal { out.panel.y.scale = .number(lower: a, upper: max(b, high + after * (high - a) / max(1, height - 2 * line - after))) }
             return
         }
@@ -196,6 +218,13 @@ extension ChartPlan {
         (plain.hidden, plain.grid) = (true, false)
         if horizontal { out.panel.x = plain } else { out.panel.y = plain }
         out.caption = axis.title.isEmpty ? nil : axis.title
+    }
+
+    /// What the names on the y axis take of the width.
+    private func namesBeside(_ panel: Panel, width: Double, measure: Measure) -> Double {
+        guard !panel.y.hidden else { return 0 }
+        let texts: [String] = if case .category(let names) = panel.y.scale { names } else { panel.y.ticks.map(\.label) }
+        return min(width * 0.35, (texts.map { measure($0, panel.y.role).width }.max() ?? 0) + 1) + 6
     }
 }
 
@@ -291,7 +320,8 @@ extension Panel {
     }
 
     /// An axis under lines or areas ends with the data. Whole numbers up to a dozen, such as months, all get a tick.
-    fileprivate mutating func trimAxis(_ format: ChartNumberFormat) {
+    fileprivate mutating func trimAxis(_ format: ChartNumberFormat, among peers: [Panel]) {
+        let coordinates = peers.flatMap(\.coordinates)
         let own = layers.allSatisfy { layer in
             switch layer {
             case .lines, .areas, .points, .rules, .labels: true
@@ -301,7 +331,7 @@ extension Panel {
         guard own, !equalUnits, x.isQuantitative, case .number(let a, let b) = x.scale, let low = coordinates.min(), let high = coordinates.max(),
               low < high, low >= a, high <= b, x.ticks.allSatisfy({ format.exact($0.value) == $0.label }) else { return }
         // Points without a line may lie further out.
-        for case .points(let points) in layers {
+        for case .points(let points) in peers.flatMap(\.layers) {
             guard points.allSatisfy({ if case .number(let v) = $0.x { v >= low && v <= high } else { false } }) else { return }
         }
         x.scale = .number(lower: low, upper: high)

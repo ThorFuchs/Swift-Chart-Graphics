@@ -156,3 +156,21 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
     #expect(try theme.white(on: .categorical(0)) == rgb(1, 1, 1))
     #expect(try theme.white(on: .categorical(1)) == label)
 }
+
+/// Panels that share a scale in the plan share it in every finish. The same length must not stand for two values.
+@Test func panelsKeepTheirCommonScale() throws {
+    for profile in try ChartProfile.catalog() {
+        let plan = try plan(profile.id)
+        guard plan.panels.count > 1 else { continue }
+        for (width, height) in [(180.0, 260.0), (90, 260), (600, 60)] {
+            let out = plan.panels.indices.map { plan.finished($0, .refined, width: width, height: height, measure: wide) }
+            for i in out.indices { for k in out.indices where k > i {
+                if plan.panels[i].x.scale == plan.panels[k].x.scale { #expect(out[i].panel.x.scale == out[k].panel.x.scale, "\(profile.id), x") }
+                if plan.panels[i].y.scale == plan.panels[k].y.scale { #expect(out[i].panel.y.scale == out[k].panel.y.scale, "\(profile.id), y") }
+                if plan.panels[i].y.scale == plan.panels[k].y.scale { #expect(out[i].panel.y.hidden == out[k].panel.y.hidden, "\(profile.id), axis") }
+            } }
+        }
+    }
+    let facets = try plan("keyed-measures/bar/faceted-category-column")
+    #expect(facets.finished(0, .refined, width: 180, height: 260, measure: wide).values.count == 3)
+}

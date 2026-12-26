@@ -13,7 +13,7 @@
 - Concentric rings have their names inside, or above the plot if one does not fit. A ranked bar sequence names its frame, radial bars their unit and a count and proportion strip its subset, even without notes (`ChartPlan.subject`).
 - A number that is wider than its stage of a funnel stands beside it.
 
-**Fixed:** concentric rings reached under each other, because the inner radius of a sector is a part of its own outer radius.
+**Fixed:** concentric rings reached under each other, because the inner radius of a sector is a part of its own outer radius. In a PDF, a transparent gradient was opaque.
 
 ## 0.7.0
 

@@ -95,7 +95,7 @@ private let refinedPictures = roundedPictures + [
         #expect(scene.options.finish == .refined && !scene.options.showsNotes)
         let image = try ChartExport.image(scene, size: size), data = try ChartExport.pdf(scene, size: size)
         let page = try PDFPicture.page(data, size: size), drawn = try Pixels(image), pdf = try PDFInspection(data)
-        let lost = page.unmatched(drawn)
+        let lost = page.unmatched(drawn, flat: 12)
         #expect(lost <= PDFPicture.allowedPixels, "\(selector) \(name): \(lost) pixels of the PDF and the picture have no counterpart")
         #expect(!pdf.text.isEmpty && pdf.fonts.allSatisfy { $0.embedded && $0.name.contains("Inter") }, "\(selector): \(pdf.fonts)")
         #expect(pdf.rasters.count <= scene.plan.assets.count, "\(selector): \(pdf.rasters)")

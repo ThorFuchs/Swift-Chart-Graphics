@@ -455,6 +455,7 @@ enum Planner {
             throw ChartIssue(.unsupported, "'\(request.selector)' has a contract but no renderer yet")
         }
         try Statements.check(input)
-        return try recipe(input)
+        let plan = try recipe(input)
+        return try plan.adding(annotations: request.annotations, valueBreak: request.valueBreak, input)
     }
 }

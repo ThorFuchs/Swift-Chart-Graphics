@@ -136,26 +136,34 @@ public struct ChartRequest: Hashable, Sendable, Codable {
     public var data: JSONValue
     public var context: JSONValue
     public var parameters: JSONValue
+    /// Arrows between two marks, as a list of `{"kind": "change", "from", "to", "show", "form", "position"}`.
+    /// `from` and `to` name a data point by its own fields, such as `{"category": "2021"}`.
+    public var annotations: JSONValue?
+    /// A stretch of the value axis to leave out: `{"from": 1000, "to": 47800}`, or `"auto"` for the widest gap between the marks.
+    /// Without it the axis is never cut.
+    public var valueBreak: JSONValue?
 
-    public init(selector: String, data: JSONValue, context: JSONValue, parameters: JSONValue = [:]) {
+    public init(selector: String, data: JSONValue, context: JSONValue, parameters: JSONValue = [:], annotations: JSONValue? = nil, valueBreak: JSONValue? = nil) {
         self.selector = selector
         self.data = data
         self.context = context
         self.parameters = parameters
+        self.annotations = annotations
+        self.valueBreak = valueBreak
     }
 
-    /// Bounded decoding of `{"selector", "data", "context", "parameters"}`.
+    /// Bounded decoding of `{"selector", "data", "context", "parameters", "annotations", "valueBreak"}`.
     public init(json: Data, limits: JSONValue.Limits = .init()) throws {
         let value = try JSONValue(parsing: json, limits: limits)
         guard let members = value.objectValue else { throw ChartIssue(.malformed, "a request is a JSON object") }
-        let allowed: Set<String> = ["selector", "data", "context", "parameters"]
+        let allowed: Set<String> = ["selector", "data", "context", "parameters", "annotations", "valueBreak"]
         if let extra = members.keys.sorted().first(where: { !allowed.contains($0) }) {
             throw ChartIssue(.malformed, "unknown field '\(extra)'", path: "/\(extra)")
         }
         guard let selector = members["selector"]?.stringValue, let data = members["data"], let context = members["context"] else {
             throw ChartIssue(.malformed, "selector, data and context are required")
         }
-        self.init(selector: selector, data: data, context: context, parameters: members["parameters"] ?? [:])
+        self.init(selector: selector, data: data, context: context, parameters: members["parameters"] ?? [:], annotations: members["annotations"], valueBreak: members["valueBreak"])
     }
 
     private static let examples = Result { () throws -> [String: ChartContract.Example] in

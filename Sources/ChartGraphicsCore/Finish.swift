@@ -56,8 +56,10 @@ public struct FinishedPanel: Hashable, Sendable {
     public var values: [End] = []
     /// Names of series. They may move along the edge of the plot so that none covers another.
     public var names: [End] = []
-    /// Long names under the plot, broken into lines. Without an entry a name stands as it is.
+    /// Long names under the plot, broken into lines or replaced by the number of a footnote. Without an entry a name stands as it is.
     public var lines: [String: String] = [:]
+    /// Written below the plot: the numbered names that had no room under their marks.
+    public var footnote: String?
     /// Names that even four lines cannot hold. They end with an ellipsis.
     public var cutNames: [String] = []
     /// Where horizontal lines of the grid stop, in units of the x axis. `nil` is the end of the plot.
@@ -128,7 +130,15 @@ extension ChartPlan {
 
     /// One panel in a frame of `width` by `height` points.
     public func finished(_ index: Int, _ finish: ChartFinish, width: Double, height: Double, keepsDashes: Bool = false, measure: Measure) -> FinishedPanel {
-        (finish.refinesMarks ? refinedPlan : self).drawn(index, finish, width: width, height: height, keepsDashes: keepsDashes, measure: measure)
+        var out = (finish.refinesMarks ? refinedPlan : self).drawn(index, finish, width: width, height: height, keepsDashes: keepsDashes, measure: measure)
+        out.writeBrokenValues(numberFormat, width: width, height: height, measure: measure)
+        if out.panel.valueLines != nil {
+            out.makeRoomForValueLines(width: width, height: height, beside: namesBeside(out.panel, width: width, measure: measure), measure: measure)
+        }
+        if out.panel.changes != nil {
+            out.makeRoomForChanges(width: width, height: height, beside: namesBeside(out.panel, width: width, measure: measure), measure: measure)
+        }
+        return out
     }
 
     private func drawn(_ index: Int, _ finish: ChartFinish, width: Double, height: Double, keepsDashes: Bool, measure: Measure) -> FinishedPanel {
@@ -169,6 +179,7 @@ extension ChartPlan {
         if finish.refinesMarks {
             fillStacks(&out, width: width - beside, height: height, measure: measure)
             stepNames(&out, width: width, height: height, measure: measure)
+            fitMeasures(&out, width: width, height: height, beside: beside, measure: measure)
             out.panel.fitSmall(height: height, line: measure("0", .axisLabel).height)
         }
         if finish.valueLabels == .whenReadable { labelSlopes(&out, width: width, height: height, measure: measure) }
@@ -183,6 +194,9 @@ extension ChartPlan {
             }
         }
         if finish.valueLabels == .whenReadable { labelMarks(&out, index: index, width: width, height: height, beside: beside, measure: measure) }
+        if finish.refinesMarks, let subject, !nameRings(&out, width: width, height: height, measure: measure) {
+            out.caption = [out.caption, subject].compactMap { $0 }.joined(separator: " · ")
+        }
         return out
     }
 
@@ -238,7 +252,7 @@ extension ChartPlan {
         let signs = axis.ticks.allSatisfy { $0.value >= 0 || $0.label.first.map { !$0.isNumber } ?? true }
         func value(_ bar: Layer.Bar, _ number: Double, sum: Bool = false, shift: Double = 0, share: Double) -> LabelledMarks.Value {
             // A sum has no more digits than its parts need; `string` rounds the rest away.
-            let shown = signs ? number : abs(number), text = numberFormat.grouped(sum ? numberFormat.string(shown) : numberFormat.exact(shown))
+            let real = panel.valueBreak?.value(number) ?? number, shown = signs ? real : abs(real), text = numberFormat.grouped(sum ? numberFormat.string(shown) : numberFormat.exact(shown))
             return .init(place: .category(bar.category), value: number, text: text, shift: shift, size: measure(text, .axisLabel), share: share, before: number < 0)
         }
         func marks(_ kind: LabelledMarks.Kind, _ values: [LabelledMarks.Value]) -> LabelledMarks { .init(kind: kind, horizontal: horizontal, axis: axis, values: values) }
@@ -286,7 +300,7 @@ extension ChartPlan {
         let blocks = panel.layers.flatMap { if case .blocks(let blocks) = $0 { blocks } else { [Layer.Block]() } }
         guard !blocks.isEmpty, blocks.allSatisfy({ $0.y1 == 0 }) else { return nil }
         return .init(kind: .bars, horizontal: false, axis: panel.y, values: blocks.map { block in
-            let text = numberFormat.grouped(numberFormat.exact(block.y2))
+            let text = numberFormat.grouped(numberFormat.exact(panel.valueBreak?.value(block.y2) ?? block.y2))
             return .init(place: .number((block.x1 + block.x2) / 2), value: block.y2, text: text, size: measure(text, .axisLabel), share: abs(block.x2 - block.x1) / (b - a), before: block.y2 < 0)
         })
     }
@@ -374,7 +388,7 @@ extension ChartPlan {
     /// With `keepsDashes` series differ in more than their colour.
     public func finishedLegend(_ finish: ChartFinish, keepsDashes: Bool = false) -> [LegendEntry] {
         guard finish.refinesMarks else { return legend }
-        let legend = refinedPlan.legend
+        let legend = countSeats(refinedPlan.legend)
         let solid = Set(panels.flatMap(\.frontBars))
         return legend.map { entry in
             var entry = entry
@@ -539,7 +553,7 @@ extension Panel {
             guard case .labels(let labels) = layer else { return layer }
             return .labels(labels.map { label in
                 let line = measure(label.text, label.role).height
-                guard label.anchor == .center, case .category(let name) = label.x, let bar = bars.first(where: { $0.category == name }),
+                guard label.anchor == .center, label.fit == nil, case .category(let name) = label.x, let bar = bars.first(where: { $0.category == name }),
                       abs(bar.end - bar.start) / (high - low) * (height - 3 * line) < line else { return label }
                 var label = label
                 (label.y, label.anchor, label.distance, label.paint) = (.number(max(bar.start, bar.end)), .above, 3, Paint(.label))

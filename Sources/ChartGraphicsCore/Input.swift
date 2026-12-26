@@ -220,6 +220,7 @@ struct Builder {
     var legend: [LegendEntry] = []
     var colorScale: ColorScale?
     var notes: [String] = []
+    var subject: String?
     var diagnostics: [ChartDiagnostic] = []
     var items: [ChartItem] = []
 
@@ -424,7 +425,7 @@ struct Builder {
         parts += notes.map { $0.hasSuffix(".") ? $0 : $0 + "." }
         parts += diagnostics.filter { $0.kind != .convention }.map { $0.message.prefix(1).uppercased() + $0.message.dropFirst() + "." }
         return ChartPlan(selector: input.selector, family: family, sourceFrame: frame, panels: panels, panelColumns: panelColumns,
-                         legend: legend, colorScale: colorScale, notes: notes, diagnostics: diagnostics, items: items,
+                         legend: legend, colorScale: colorScale, notes: notes, subject: subject, diagnostics: diagnostics, items: items,
                          table: ChartTable(columns: fields, rows: rows), summary: parts.joined(separator: " "), numberFormat: input.format)
     }
 }
@@ -454,6 +455,7 @@ enum Planner {
             throw ChartIssue(.unsupported, "'\(request.selector)' has a contract but no renderer yet")
         }
         try Statements.check(input)
-        return try recipe(input)
+        let plan = try recipe(input)
+        return try plan.adding(annotations: request.annotations, valueBreak: request.valueBreak, input)
     }
 }

@@ -161,13 +161,14 @@ extension Pixels {
     /// The number of pixels, in either picture, whose colour lies outside the range of colours that the other picture has
     /// within one pixel of the same place. Edges and letters that are only smoothed in another way pass, moved or missing ones do not.
     /// The range is widened by two fifths of itself, because one renderer draws thin lines heavier than the other, and by 6 of 255
-    /// where everything around is flat. So even a pale grid line has to be there.
-    func unmatched(_ other: Pixels) -> Int {
+    /// where everything around is flat. So even a pale grid line has to be there. `flat` widens that for gradients, whose steps
+    /// lie at other places in a PDF.
+    func unmatched(_ other: Pixels, flat: Int = 6) -> Int {
         guard width == other.width, height == other.height else { return width * height }
-        return lost(in: other) + other.lost(in: self)
+        return lost(in: other, flat) + other.lost(in: self, flat)
     }
 
-    private func lost(in other: Pixels) -> Int {
+    private func lost(in other: Pixels, _ flat: Int) -> Int {
         var count = 0
         bytes.withUnsafeBufferPointer { a in
             other.bytes.withUnsafeBufferPointer { b in
@@ -185,7 +186,7 @@ extension Pixels {
                                     (low, high) = (min(low, value), max(high, value))
                                 }
                             }
-                            let tolerance = 6 + (high - low) * 2 / 5
+                            let tolerance = flat + (high - low) * 2 / 5
                             outside = Int(a[i + c]) < low - tolerance || Int(a[i + c]) > high + tolerance
                         }
                         if outside { count += 1 }

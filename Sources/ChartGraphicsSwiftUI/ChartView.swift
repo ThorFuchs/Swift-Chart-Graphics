@@ -73,8 +73,8 @@ public struct ChartView: View {
             if let title = scene.options.title, !title.isEmpty {
                 scene.appearance.text(title, .chartTitle, scene.color(.label)).fixedSize(horizontal: false, vertical: true)
             }
-            if legend, finish.refinesMarks, !shares.isEmpty {
-                // A ring leaves half of the width free, and its shares are read together with the names.
+            if legend, finish.refinesMarks, case let shares = plan.legendShares, !shares.isEmpty {
+                // A ring or a waffle leaves half of the width free, and its shares are read together with the names.
                 HStack(spacing: 28) {
                     panels.aspectRatio(1, contentMode: .fit)
                     ShareList(scene: scene, shares: shares, keys: keys)
@@ -90,12 +90,6 @@ public struct ChartView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-    }
-
-    /// The parts of a single ring with their share of the whole, one for every entry of the legend.
-    private var shares: [Double] {
-        guard plan.panels.count == 1, plan.panels[0].layers.count == 1, case .sectors(let sectors) = plan.panels[0].layers[0] else { return [] }
-        return plan.legend.map { entry in sectors.filter { $0.paint.role == entry.paint.role }.reduce(0) { $0 + $1.end - $1.start } }
     }
 
     @ViewBuilder private var panels: some View {
@@ -117,7 +111,8 @@ public struct ChartView: View {
     }
 
     @ViewBuilder private func panel(_ index: Int) -> some View {
-        if finish == .plain {
+        // Arrows, lines at a value and the values of cut marks need a size, because the plot makes room for them.
+        if finish == .plain, plan.panels[index].changes == nil, plan.panels[index].valueLines == nil, plan.panels[index].valueBreak == nil {
             panel(index, plan.finished(index, .plain, width: 0, height: 0) { _, _ in (0, 0) })
         } else {
             GeometryReader { geometry in
@@ -225,7 +220,7 @@ struct LegendSwatch: View {
     }
 }
 
-/// The legend of a ring: every part with its share, one under the other.
+/// The legend of a ring or a waffle: every part with its share, one under the other.
 struct ShareList: View {
     let scene: ChartScene
     let shares: [Double]

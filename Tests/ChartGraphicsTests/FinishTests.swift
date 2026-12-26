@@ -350,3 +350,92 @@ private func dots(_ panel: Panel) -> [Layer.Point] { layers(panel) { if case .po
     func ticks(_ height: Double) -> Int { plan.finished(0, .refined, width: 200, height: height, measure: wide).panel.y.ticks.count }
     #expect(ticks(90) < ticks(350) && ticks(90) >= 2)
 }
+
+private func texts(_ panel: Panel) -> [Layer.Label] { layers(panel) { if case .labels(let l) = $0 { l } else { nil } } }
+
+@Test func aGaugeShowsOneLargeNumber() throws {
+    let plan = try plan("keyed-measures/gauge/bounded-value-gauge")
+    #expect(texts(finished(plan, .plain).panel).allSatisfy { $0.scale == nil })
+    for (width, height) in [(600.0, 350.0), (300, 200), (160, 120)] {
+        let panel = finished(plan, width: width, height: height).panel, labels = texts(panel)
+        let number = try #require(labels.first { $0.role == .chartTitle })
+        #expect((number.scale ?? 0) >= (width > 500 ? 2.5 : 1) && labels.contains { $0.text == "bar" && $0.paint.role == .muted })
+        // With equal units on both axes, as it is drawn.
+        guard case .number(let a, let b) = panel.x.scale, case .number(let c, let d) = panel.y.scale else { Issue.record("no scale"); return }
+        let unit = min(width / (b - a), height / (d - c)), frame = PlanRect(x: 0, y: 0, width: unit * (b - a), height: unit * (d - c))
+        let left = LabelLayout.place(labels, in: PlotTransform(panel: panel, frame: frame), bounds: frame.grown(20)) { label in
+            let lines = label.text.split(separator: "\n").map { wide(String($0), label.role) }, scale = label.scale ?? 1
+            return ((lines.map(\.width).max() ?? 0) * scale, lines.reduce(0) { $0 + $1.height } * scale)
+        }.omitted
+        #expect(width < 200 || left.isEmpty, "\(width): \(left.map(\.text))")
+    }
+}
+
+@Test func symbolsStandTogetherWithTheirAmount() throws {
+    let plan = try plan("keyed-measures/unit/isotype-unit"), out = finished(plan)
+    #expect(out.panel.x.hidden && out.values.count == plan.table.rows.count && Set(dots(out.panel).map(\.radius)).count == 1)
+    for value in out.values {
+        #expect(value.x == .number(Double(dots(out.panel).filter { $0.y == value.y }.count)))
+    }
+    // Symbols never touch, and the places of the plain plan stay.
+    let unit = PlotTransform(panel: out.panel, frame: PlanRect(x: 0, y: 0, width: 500, height: 300)).unit
+    #expect(dots(out.panel)[0].radius * 2 < unit.x && dots(out.panel).map(\.x) == dots(plan.panels[0]).map(\.x))
+}
+
+@Test func partsOfAWholeCarryTheirNumbers() throws {
+    let waffle = try plan("keyed-measures/unit/waffle-composition").legendShares
+    #expect(waffle.count > 1 && abs(waffle.reduce(0, +) - 1) < 1e-9)
+    #expect(try plan("keyed-measures/bar/grouped-column").legendShares.isEmpty)
+    let seats = try plan("keyed-measures/seat-layout/semicircular-seat-map")
+    #expect(seats.finishedLegend(.plain) == seats.legend && seats.finishedLegend(.refined).allSatisfy { $0.label.last?.isNumber == true })
+    let fields = try finished(plan("keyed-measures/marimekko/marimekko"))
+    #expect(fields.panel.y.hidden && !fields.values.isEmpty && fields.values.allSatisfy { $0.text.hasSuffix(" %") })
+}
+
+private func marimekko(_ groups: [(String, Double)]) throws -> ChartPlan {
+    let rows = groups.flatMap { name, total in [("Wind", 0.75), ("Sun", 0.25)].map { part, share in
+        JSONValue.object(["group": .string(name), "component": .string(part), "value": .number(total * share)])
+    } }
+    return try ChartPlan(ChartRequest(selector: "keyed-measures/marimekko/marimekko", data: .array(rows), context: .object(["unit": .string("TWh")])))
+}
+
+/// Names of columns never turn: a share moves below its name, and a narrow column gets a number with a footnote.
+@Test func columnNamesStayUpright() throws {
+    let few = finished(try marimekko([("Europe", 50), ("Asia", 50)]))
+    #expect(few.lines.isEmpty && few.footnote == nil)
+    let plan = try marimekko([("Europe", 215), ("Asia", 426), ("North America", 228), ("South America", 73), ("Africa", 46), ("Oceania", 12)])
+    let six = finished(plan)
+    #expect(six.panel.x.ticks.map { six.lines[$0.label] ?? "" } == ["Europe\n21.5 %", "Asia\n42.6 %", "North America\n22.8 %", "1)", "2)", "3)"])
+    #expect(six.footnote?.replacing("\u{a0}", with: " ").contains("1) South America 7.3 %") == true && six.footnote?.contains("Oceania") == true)
+    // Ten columns of one point each cannot have a number each.
+    let many = finished(try marimekko([("Rest", 990)] + (1...10).map { ("Island \($0)", 1) }))
+    #expect(many.panel.x.ticks.count == 2 && many.lines.values.contains("1\u{2013}10)") && many.footnote?.contains("10)\u{a0}Island\u{a0}10") == true)
+    // Texts next to each other keep their distance.
+    for width in stride(from: 240.0, through: 900, by: 60) {
+        let panel = finished(plan, width: width), room = width - 40
+        guard !panel.lines.isEmpty else { continue }
+        let spans = panel.panel.x.ticks.map { tick in
+            let half = (panel.lines[tick.label] ?? tick.label).split(separator: "\n").map { Double($0.count) * 6.5 }.max()! / 2
+            return (tick.value * room - half, tick.value * room + half)
+        }
+        #expect(zip(spans, spans.dropFirst()).allSatisfy { $0.1 < $1.0 }, "\(width)")
+    }
+    #expect(finished(plan, width: 200, height: 60).lines.isEmpty && finished(plan, .plain).lines.isEmpty)
+}
+
+@Test func whatNotesSaidStaysReadable() throws {
+    let rings = try plan("keyed-measures/composition/concentric-ring-composition"), order = try #require(rings.table.columns.firstIndex(of: "ring"))
+    let large = finished(rings, width: 600, height: 340)
+    #expect(large.caption == nil && Set(texts(large.panel).map(\.text)) == Set(rings.table.rows.map { $0[order] }))
+    #expect(finished(rings, width: 110, height: 90).caption == rings.subject && finished(rings, .plain).caption == nil)
+    let frames = try finished(plan("indexed-series/rank-frames/ranked-bar-sequence"))
+    #expect(frames.caption?.contains("Frame ") == true)
+    #expect(try finished(plan("indexed-series/bar/radial-seasonal-bars")).caption != nil)
+}
+
+@Test func aNumberWiderThanItsStageStandsBesideIt() throws {
+    let plan = try plan("indexed-series/funnel/stage-funnel-comparison")
+    let wide = texts(finished(plan, width: 900).panel), narrow = texts(finished(plan, width: 130).panel)
+    #expect(narrow.filter { $0.anchor == .center }.count < wide.filter { $0.anchor == .center }.count)
+    for label in narrow where label.anchor == .trailing { #expect(label.paint.role == .label) }
+}

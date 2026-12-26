@@ -1,0 +1,1 @@
+{"selector": "keyed-measures/gauge/bounded-value-gauge", "data": [{"label": "Outside", "value": -7.5}], "context": {"minimum": -20, "maximum": 40, "unit": "\u00b0C"}, "parameters": {}}

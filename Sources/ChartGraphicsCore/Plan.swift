@@ -190,6 +190,8 @@ public enum Layer: Hashable, Sendable, Codable {
         public var fit: PlanPoint?
         /// Stands on a patch of the background colour, for text that crosses rings, spokes or fills.
         public var backed = false
+        /// The size of the text in parts of its role's size. `nil` is 1.
+        public var scale: Double?
         /// False when another side would put the text on its own mark. It is then left out and reported.
         public var movable = true
 
@@ -276,6 +278,12 @@ public struct Panel: Hashable, Sendable, Codable {
     /// One unit has the same length on both axes.
     public var equalUnits: Bool
     public var layers: [Layer]
+    /// Arrows between two marks, drawn over everything else.
+    public var changes: [Change]?
+    /// Lines at a mean or a target across the whole plot.
+    public var valueLines: [ValueLine]?
+    /// A stretch that the value axis leaves out. All places on it, ticks included, are on the shortened axis.
+    public var valueBreak: ValueBreak?
 }
 
 public struct LegendEntry: Hashable, Sendable, Codable {
@@ -346,6 +354,8 @@ public struct ChartPlan: Hashable, Sendable, Codable {
     public let colorScale: ColorScale?
     /// Units, methods and definitions the reader needs next to the drawing.
     public let notes: [String]
+    /// What the drawing shows, where neither an axis nor the legend says it. A finish without notes writes it above the plot.
+    public let subject: String?
     public let diagnostics: [ChartDiagnostic]
     public let items: [ChartItem]
     public let table: ChartTable
@@ -360,7 +370,7 @@ public struct ChartPlan: Hashable, Sendable, Codable {
     }
 
     init(selector: String, family: PlanFamily, sourceFrame: PixelFrame, panels: [Panel], panelColumns: Int,
-         legend: [LegendEntry], colorScale: ColorScale?, notes: [String], diagnostics: [ChartDiagnostic],
+         legend: [LegendEntry], colorScale: ColorScale?, notes: [String], subject: String? = nil, diagnostics: [ChartDiagnostic],
          items: [ChartItem], table: ChartTable, summary: String, numberFormat: ChartNumberFormat) {
         self.selector = selector
         self.family = family
@@ -370,6 +380,7 @@ public struct ChartPlan: Hashable, Sendable, Codable {
         self.legend = legend
         self.colorScale = colorScale
         self.notes = notes
+        self.subject = subject
         self.diagnostics = diagnostics
         self.items = items
         self.table = table
@@ -393,6 +404,11 @@ public struct ChartPlan: Hashable, Sendable, Codable {
             if case .contrast(let fill) = role { roles.insert(fill) }
         }
         for entry in legend { add(entry.paint) }
+        if panels.contains(where: { $0.changes != nil || $0.valueLines != nil || $0.valueBreak != nil }) { roles.formUnion([.label, .background]) }
+        // A cut piece of a stack has its number inside, in every finish.
+        for panel in panels where panel.valueBreak != nil {
+            for case .bars(let bars, _) in panel.layers { bars.forEach { roles.insert(.contrast(on: $0.paint.role)) } }
+        }
         for layer in panels.flatMap(\.layers) {
             switch layer {
             case .bars(let items, _): items.forEach { add($0.paint) }

@@ -120,14 +120,18 @@ public struct ChartScene {
     func fill(_ paint: Paint) -> AnyShapeStyle {
         switch fills[paint.role] {
         case .gradient(let stops, let start, let end)?:
-            let colors = stops.map { Gradient.Stop(color: SwiftUI.Color(chartRGB: $0.color).opacity(paint.opacity), location: $0.offset) }
-            return AnyShapeStyle(LinearGradient(stops: colors, startPoint: UnitPoint(x: start.x, y: start.y), endPoint: UnitPoint(x: end.x, y: end.y)))
+            let colors = stops.map { Gradient.Stop(color: SwiftUI.Color(chartRGB: $0.color), location: $0.offset) }
+            return blend(LinearGradient(stops: colors, startPoint: UnitPoint(x: start.x, y: start.y), endPoint: UnitPoint(x: end.x, y: end.y)), paint.opacity)
         case .tile(let tile)?:
             return AnyShapeStyle(ImagePaint(image: tile.image(opacity: paint.opacity)))
         case nil: break
         }
         guard let top = lifted[paint.role] else { return AnyShapeStyle(color(paint)) }
-        return AnyShapeStyle(LinearGradient(colors: [top.opacity(paint.opacity), color(paint)], startPoint: .top, endPoint: .bottom))
+        return blend(LinearGradient(colors: [top, color(paint.role)], startPoint: .top, endPoint: .bottom), paint.opacity)
+    }
+    /// The opacity belongs to the whole gradient. A PDF drops the opacity of its colours.
+    private func blend(_ gradient: LinearGradient, _ opacity: Double) -> AnyShapeStyle {
+        opacity == 1 ? AnyShapeStyle(gradient) : AnyShapeStyle(gradient.opacity(opacity))
     }
     /// The swatch of a legend shows a gradient or a pattern of the host, otherwise the colour alone.
     func swatch(_ paint: Paint) -> AnyShapeStyle { fills[paint.role] == nil ? AnyShapeStyle(color(paint)) : fill(paint) }

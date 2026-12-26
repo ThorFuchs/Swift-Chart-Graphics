@@ -1,0 +1,1 @@
+{"selector": "keyed-measures/gauge/bounded-value-gauge", "data": [{"label": "Storage capacity in use", "value": 12480}], "context": {"minimum": 0, "maximum": 16000, "unit": "terabytes"}, "parameters": {}}

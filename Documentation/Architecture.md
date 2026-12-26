@@ -44,7 +44,7 @@ Test the actual SwiftUI view, not only the data model. Inspect PDF geometry, cli
 
 ## How a chart is drawn
 
-1. `ChartRequest` holds selector, data, context and parameters. `JSONValue` bounds size, depth and value count.
+1. `ChartRequest` holds selector, data, context, parameters and, where wanted, `annotations` and a `valueBreak`. `JSONValue` bounds size, depth and value count.
 2. `SchemaValidator` checks the three payloads against the contract from Swift-Diagram-Catalog, or against the earlier format of this package where the two differ. An unknown schema keyword is an error, so a contract cannot carry a rule that nobody checks.
 3. The planner checks the semantics and builds the plan. It owns stacking, steps, bins, domains, ticks and number text. Swift Charts never sees an automatic scale, a stack or an interpolation.
 4. `ChartScene` resolves every colour, face and image once. After that, drawing cannot fail.

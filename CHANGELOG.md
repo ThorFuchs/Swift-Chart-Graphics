@@ -1,10 +1,32 @@
 # Changelog
 
-## 0.7.0
+## Unreleased
+
+**New:** a request takes `annotations`, arrows between two marks with the change from one to the other. The number always comes from the data: `percent`, `absolute`, `both` or `annualGrowth`. An arrow is `angled` or `straight`, and runs `above` the marks or from `middle` to middle. Columns, bars, stacks, groups, periods, waterfalls and lines take them, every other profile refuses them.
+
+Between pieces of stacks an arrow runs through their middle, because over the stacks it would seem to compare the totals.
+
+**New:** `annotations` also take lines across the plot, `{"kind": "valueLine", "at": "mean"}`. `at` is `mean`, `median` or a number, `label` a name such as "Target", and `of` picks one segment or series. The value axis reaches the line, its name keeps clear of numbers, and a line stops where it would strike a number through. A mean of the steps of a waterfall is refused.
+
+**New:** the steps of a waterfall can have parts. Rows with the same `step` and a `part` each are stacked in the colour of the part, with the sum of the step above them. This needs the contract of Swift-Diagram-Catalog after 1.3.
+
+**New:** `valueBreak` leaves out a stretch of the value axis for an outlier, given with `from` and `to` or as `"auto"`. Every mark that goes through it carries the sign and its value, and both sides keep one scale. A break that hides the end of a mark, or zero, is refused. Without `valueBreak` an axis is never cut.
 
 **Changed look:** `ChartOptions` draws the refined finish without technical notes unless told otherwise. `ChartOptions(finish: .plain)` draws as before, with its notes, and `showsNotes: true` brings them back in the refined finish. `ChartScene.rendererVersion` is 5.
 
 `ChartTheme(profile: .rounded, context:)` takes the scales made for that profile, with eight categories. `scales: .v1` gives the earlier ones.
+
+- A gauge shows one large number with its unit below. The name stands in the gap of the arc.
+- Symbols of an isotype row stand close together and have their amount behind them instead of an axis.
+- A waffle has its shares beside the names, seats have their number there, and the fields of a Marimekko chart carry their shares when all of them fit.
+- Names under a Marimekko chart stay upright. The share moves below a long name, and a narrow column has a number that a line below the plot explains (`FinishedPanel.footnote`).
+- Dots in a count and proportion strip are as large as their cells allow. `Layer.Label.scale` is the size of a text relative to its role.
+- Concentric rings have their names inside, or above the plot if one does not fit. A ranked bar sequence names its frame, radial bars their unit and a count and proportion strip its subset, even without notes (`ChartPlan.subject`).
+- A number that is wider than its stage of a funnel stands beside it.
+
+**Fixed:** concentric rings reached under each other, because the inner radius of a sector is a part of its own outer radius. In a PDF, a transparent gradient was opaque.
+
+## 0.7.0
 
 The refined finish says more numbers at the marks, so the value axis can go, and refines series over time, distributions, scatter plots, grids, networks and hierarchies.
 

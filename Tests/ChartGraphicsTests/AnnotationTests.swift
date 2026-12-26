@@ -67,10 +67,10 @@ private func drawn(_ request: ChartRequest, _ finish: ChartFinish = .refined, wi
 
 @Test func anEndIsExactlyOneMark() throws {
     let values = [[40.0, 20], [50, 30], [70, 40]]
-    func ends(_ selector: String, _ from: JSONValue, _ to: JSONValue) -> ChartRequest { parts(selector, values, annotations: [arrow(from, to)]) }
+    func ends(_ selector: String, _ from: JSONValue, _ to: JSONValue, _ position: String = "above") -> ChartRequest { parts(selector, values, annotations: [arrow(from, to, "percent", "angled", position)]) }
     // A stack counts as a whole, or by one of its segments.
     #expect(try text(ends(stacked, named("2023"), named("2025"))) == ["+83\u{A0}%"])
-    #expect(try text(ends(stacked, ["category": "2023", "segment": "B"], ["category": "2025", "segment": "B"])) == ["+100\u{A0}%"])
+    #expect(try text(ends(stacked, ["category": "2023", "segment": "B"], ["category": "2025", "segment": "B"], "middle")) == ["+100\u{A0}%"])
     #expect(issue(ends(grouped, named("2023"), named("2025"))) == "reference /annotations/0/from")
     #expect(issue(ends(stacked, named("2023"), named("2026"))) == "reference /annotations/0/to")
     #expect(issue(ends(stacked, named("2023"), named("2023"))) == "reference /annotations/0/to")
@@ -332,4 +332,19 @@ private let gains: [(step: String, kind: String, part: String?, value: Double?)]
     #expect(issue(steps([("a", "total", "X", 5), ("b", "change", "X", 5), ("a", "total", "Y", 5)])) == "order /data/2/step")
     #expect(issue(steps([("a", "total", "X", 5), ("b", "change", "X", -9), ("c", "total", "X", nil)])) == "range /data/2/part")
     #expect(issue(steps([("a", "total", "X", 5), ("a", "total", "X", 5)])) == "duplicate /data/1/part")
+}
+
+@Test func anArrowBetweenPiecesOfStacksStaysInThem() throws {
+    let values = [[40.0, 20], [50, 30], [70, 40]], from: JSONValue = ["category": "2023", "segment": "B"], to: JSONValue = ["category": "2025", "segment": "B"]
+    #expect(try ChartPlan(parts(stacked, values, annotations: [["kind": "change", "from": from, "to": to]])).panels[0].changes?.map(\.position) == [.middle])
+    #expect(issue(parts(stacked, values, annotations: [arrow(from, to)])) == "unsupported /annotations/0/position")
+    #expect(issue(parts(grouped, values, annotations: [arrow(from, to)])) == "accepted")
+}
+
+/// A scene resolves its colours before it draws, so the plan has to name those of the numbers in cut pieces.
+@Test func aCutStackNamesTheColoursOfItsNumbers() throws {
+    let request = parts(stacked, [[40, 20], [2400, 30], [70, 40]], valueBreak: "auto"), plan = try ChartPlan(request)
+    for finish in [ChartFinish.plain, .refined] {
+        for value in plan.finished(0, finish, width: 460, height: 300, measure: measure).values where value.side == .center { #expect(plan.colorRoles.contains(value.role)) }
+    }
 }

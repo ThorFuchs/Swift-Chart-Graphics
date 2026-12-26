@@ -166,8 +166,11 @@ enum Annotations {
         }
         _ = try choice("kind", ["change"])
         let show = try choice("show", ["percent", "absolute", "both", "annualGrowth"], "percent")
-        let form = try choice("form", Change.Form.allCases.map(\.rawValue), "angled"), position = try choice("position", Change.Position.allCases.map(\.rawValue), "above")
+        let form = try choice("form", Change.Form.allCases.map(\.rawValue), "angled"), isPiece = source.stacks && ["from", "to"].contains { end in source.part.map { members[end]?[$0] != nil } ?? false }
+        let position = try choice("position", Change.Position.allCases.map(\.rawValue), isPiece ? "middle" : "above")
         let from = try end(members["from"], "\(path)/from", source, input, panel), to = try end(members["to"], "\(path)/to", source, input, panel)
+        // Over a stack the arrow would seem to compare the totals.
+        guard !isPiece || position == "middle" else { throw ChartIssue(.unsupported, "an arrow between pieces of stacks runs through their middle", path: "\(path)/position") }
         guard from.rows != to.rows else { throw ChartIssue(.reference, "both ends are the same mark", path: "\(path)/to") }
         let text = try text(show, from, to, input, path)
         return Change(from: from.end, to: to.end, text: text, form: Change.Form(rawValue: form) ?? .angled, position: Change.Position(rawValue: position) ?? .above, horizontal: from.horizontal)

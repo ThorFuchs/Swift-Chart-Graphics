@@ -405,6 +405,10 @@ public struct ChartPlan: Hashable, Sendable, Codable {
         }
         for entry in legend { add(entry.paint) }
         if panels.contains(where: { $0.changes != nil || $0.valueLines != nil || $0.valueBreak != nil }) { roles.formUnion([.label, .background]) }
+        // A cut piece of a stack has its number inside, in every finish.
+        for panel in panels where panel.valueBreak != nil {
+            for case .bars(let bars, _) in panel.layers { bars.forEach { roles.insert(.contrast(on: $0.paint.role)) } }
+        }
         for layer in panels.flatMap(\.layers) {
             switch layer {
             case .bars(let items, _): items.forEach { add($0.paint) }

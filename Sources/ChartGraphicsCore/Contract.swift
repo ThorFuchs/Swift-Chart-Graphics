@@ -142,28 +142,32 @@ public struct ChartRequest: Hashable, Sendable, Codable {
     /// A stretch of the value axis to leave out: `{"from": 1000, "to": 47800}`, or `"auto"` for the widest gap between the marks.
     /// Without it the axis is never cut.
     public var valueBreak: JSONValue?
+    /// The numbers as a table at the marks: `true`, or `{"total": true, "columns": [{"name", "values"}]}`. A further column has one
+    /// value for every row of `data`. Columns and points have the table below, horizontal bars beside them.
+    public var dataTable: JSONValue?
 
-    public init(selector: String, data: JSONValue, context: JSONValue, parameters: JSONValue = [:], annotations: JSONValue? = nil, valueBreak: JSONValue? = nil) {
+    public init(selector: String, data: JSONValue, context: JSONValue, parameters: JSONValue = [:], annotations: JSONValue? = nil, valueBreak: JSONValue? = nil, dataTable: JSONValue? = nil) {
         self.selector = selector
         self.data = data
         self.context = context
         self.parameters = parameters
         self.annotations = annotations
         self.valueBreak = valueBreak
+        self.dataTable = dataTable
     }
 
-    /// Bounded decoding of `{"selector", "data", "context", "parameters", "annotations", "valueBreak"}`.
+    /// Bounded decoding of `{"selector", "data", "context", "parameters", "annotations", "valueBreak", "dataTable"}`.
     public init(json: Data, limits: JSONValue.Limits = .init()) throws {
         let value = try JSONValue(parsing: json, limits: limits)
         guard let members = value.objectValue else { throw ChartIssue(.malformed, "a request is a JSON object") }
-        let allowed: Set<String> = ["selector", "data", "context", "parameters", "annotations", "valueBreak"]
+        let allowed: Set<String> = ["selector", "data", "context", "parameters", "annotations", "valueBreak", "dataTable"]
         if let extra = members.keys.sorted().first(where: { !allowed.contains($0) }) {
             throw ChartIssue(.malformed, "unknown field '\(extra)'", path: "/\(extra)")
         }
         guard let selector = members["selector"]?.stringValue, let data = members["data"], let context = members["context"] else {
             throw ChartIssue(.malformed, "selector, data and context are required")
         }
-        self.init(selector: selector, data: data, context: context, parameters: members["parameters"] ?? [:], annotations: members["annotations"], valueBreak: members["valueBreak"])
+        self.init(selector: selector, data: data, context: context, parameters: members["parameters"] ?? [:], annotations: members["annotations"], valueBreak: members["valueBreak"], dataTable: members["dataTable"])
     }
 
     private static let examples = Result { () throws -> [String: ChartContract.Example] in

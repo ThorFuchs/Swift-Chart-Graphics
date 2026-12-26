@@ -49,7 +49,9 @@ public enum ValueLineLayout {
                         ? PlanRect(x: far ? v + gap + 2 : v - gap - 2 - size.width, y: frame.y + max(0, free) * share, width: size.width, height: size.height)
                         : PlanRect(x: frame.maxX - size.width - max(0, free) * share, y: far ? v - gap - size.height : v + gap, width: size.width, height: size.height)
                     var cost = share * 0.1 + (far ? 0 : 0.02)
-                    cost += overlap(box, taken + others) * 20 + overlap(box, marks)
+                    // The ground under a name would cut a notch into a mark right beside it.
+                    let ground = PlanRect(x: box.x - 4, y: box.y, width: box.width + 8, height: box.height)
+                    cost += overlap(box, taken + others) * 20 + overlap(ground, marks)
                     cost += (1 - overlap(box, [frame.grown(2)])) * 40
                     if cost < best?.cost ?? .infinity { best = (cost, box) }
                 }
@@ -76,7 +78,7 @@ public enum ValueLineLayout {
     }
 
     /// The part of a box that others cover, counted once for each.
-    private static func overlap(_ box: PlanRect, _ others: [PlanRect]) -> Double {
+    static func overlap(_ box: PlanRect, _ others: [PlanRect]) -> Double {
         let area = max(1, box.width * box.height)
         return others.reduce(0) { sum, other in
             let w = min(box.maxX, other.maxX) - max(box.x, other.x), h = min(box.maxY, other.maxY) - max(box.y, other.y)
@@ -93,7 +95,7 @@ public enum ValueLineLayout {
         }
     }
 
-    private static func marks(_ panel: Panel, _ t: PlotTransform, horizontal: Bool) -> [PlanRect] {
+    static func marks(_ panel: Panel, _ t: PlotTransform, horizontal: Bool) -> [PlanRect] {
         func box(_ a: PlanPoint, _ b: PlanPoint) -> PlanRect { PlanRect(x: min(a.x, b.x), y: min(a.y, b.y), width: abs(a.x - b.x), height: abs(a.y - b.y)) }
         return panel.layers.flatMap { layer -> [PlanRect] in
             switch layer {
@@ -119,7 +121,7 @@ public enum ValueLineLayout {
     }
 
     /// The numbers and names that are already in the plot.
-    private static func numbers(_ finished: FinishedPanel, _ t: PlotTransform, measure: ChartPlan.Measure) -> [PlanRect] {
+    static func numbers(_ finished: FinishedPanel, _ t: PlotTransform, measure: ChartPlan.Measure) -> [PlanRect] {
         func box(_ p: PlanPoint, _ size: (width: Double, height: Double), dx: Double, dy: Double) -> PlanRect {
             PlanRect(x: p.x + dx - size.width / 2, y: p.y + dy - size.height / 2, width: size.width, height: size.height)
         }
@@ -127,7 +129,10 @@ public enum ValueLineLayout {
         for case .labels(let labels) in finished.panel.layers {
             for label in labels {
                 guard let p = t.point(label.x, label.y) else { continue }
-                let size = measure(label.text, label.role), x = label.distance + size.width / 2, y = label.distance + size.height / 2
+                let size = measure(label.text, label.role)
+                // Too large for its mark, so it is not drawn.
+                if let fit = label.fit, size.width > fit.x * t.unit.x || size.height > fit.y * t.unit.y { continue }
+                let x = label.distance + size.width / 2, y = label.distance + size.height / 2
                 switch label.anchor {
                 case .center: out.append(box(p, size, dx: 0, dy: 0))
                 case .above: out.append(box(p, size, dx: 0, dy: -y))

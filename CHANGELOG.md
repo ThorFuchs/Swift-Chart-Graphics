@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+**New:** a request takes `annotations`, arrows between two marks with the change from one to the other. The number always comes from the data: `percent`, `absolute`, `both` or `annualGrowth`. An arrow is `angled` or `straight`, and runs `above` the marks or from `middle` to middle. Columns, bars, stacks, groups, periods, waterfalls and lines take them, every other profile refuses them.
+
+**New:** `valueBreak` leaves out a stretch of the value axis for an outlier, given with `from` and `to` or as `"auto"`. Every mark that goes through it carries the sign and its value, and both sides keep one scale. A break that hides the end of a mark, or zero, is refused. Without `valueBreak` an axis is never cut.
+
 **Changed look:** `ChartOptions` draws the refined finish without technical notes unless told otherwise. `ChartOptions(finish: .plain)` draws as before, with its notes, and `showsNotes: true` brings them back in the refined finish. `ChartScene.rendererVersion` is 5.
 
 `ChartTheme(profile: .rounded, context:)` takes the scales made for that profile, with eight categories. `scales: .v1` gives the earlier ones.

@@ -128,7 +128,12 @@ extension ChartPlan {
 
     /// One panel in a frame of `width` by `height` points.
     public func finished(_ index: Int, _ finish: ChartFinish, width: Double, height: Double, keepsDashes: Bool = false, measure: Measure) -> FinishedPanel {
-        (finish.refinesMarks ? refinedPlan : self).drawn(index, finish, width: width, height: height, keepsDashes: keepsDashes, measure: measure)
+        var out = (finish.refinesMarks ? refinedPlan : self).drawn(index, finish, width: width, height: height, keepsDashes: keepsDashes, measure: measure)
+        out.writeBrokenValues(numberFormat, width: width, height: height, measure: measure)
+        if out.panel.changes != nil {
+            out.makeRoomForChanges(width: width, height: height, beside: namesBeside(out.panel, width: width, measure: measure), measure: measure)
+        }
+        return out
     }
 
     private func drawn(_ index: Int, _ finish: ChartFinish, width: Double, height: Double, keepsDashes: Bool, measure: Measure) -> FinishedPanel {
@@ -242,7 +247,7 @@ extension ChartPlan {
         let signs = axis.ticks.allSatisfy { $0.value >= 0 || $0.label.first.map { !$0.isNumber } ?? true }
         func value(_ bar: Layer.Bar, _ number: Double, sum: Bool = false, shift: Double = 0, share: Double) -> LabelledMarks.Value {
             // A sum has no more digits than its parts need; `string` rounds the rest away.
-            let shown = signs ? number : abs(number), text = numberFormat.grouped(sum ? numberFormat.string(shown) : numberFormat.exact(shown))
+            let real = panel.valueBreak?.value(number) ?? number, shown = signs ? real : abs(real), text = numberFormat.grouped(sum ? numberFormat.string(shown) : numberFormat.exact(shown))
             return .init(place: .category(bar.category), value: number, text: text, shift: shift, size: measure(text, .axisLabel), share: share, before: number < 0)
         }
         func marks(_ kind: LabelledMarks.Kind, _ values: [LabelledMarks.Value]) -> LabelledMarks { .init(kind: kind, horizontal: horizontal, axis: axis, values: values) }
@@ -290,7 +295,7 @@ extension ChartPlan {
         let blocks = panel.layers.flatMap { if case .blocks(let blocks) = $0 { blocks } else { [Layer.Block]() } }
         guard !blocks.isEmpty, blocks.allSatisfy({ $0.y1 == 0 }) else { return nil }
         return .init(kind: .bars, horizontal: false, axis: panel.y, values: blocks.map { block in
-            let text = numberFormat.grouped(numberFormat.exact(block.y2))
+            let text = numberFormat.grouped(numberFormat.exact(panel.valueBreak?.value(block.y2) ?? block.y2))
             return .init(place: .number((block.x1 + block.x2) / 2), value: block.y2, text: text, size: measure(text, .axisLabel), share: abs(block.x2 - block.x1) / (b - a), before: block.y2 < 0)
         })
     }

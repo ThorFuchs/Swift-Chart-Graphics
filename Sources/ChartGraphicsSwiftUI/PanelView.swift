@@ -353,10 +353,12 @@ struct PanelView: View {
             ZStack(alignment: .topLeading) {
                 ForEach(Array(layers.enumerated()), id: \.offset) { _, layer in OverlayLayer(scene: scene, layer: layer, transform: t) }
                 if front {
+                    if panel.valueBreak != nil { BreakView(scene: scene, signs: BreakLayout.signs(panel, in: t)) }
                     let labels = directLabels(t, size, available ?? size)
                     if keys { KeyLetters(scene: scene, panel: panel, transform: t, taken: labels.map(\.frame)) }
                     texts(labels)
                     ends(t)
+                    if finished.panel.changes != nil { ChangeView(scene: scene, drawings: changes(t)) }
                     if interactive { selectionRing(t) }
                 }
             }
@@ -397,6 +399,12 @@ struct PanelView: View {
                 .background(item.label.backed ? scene.color(.background) : scene.plate(item.label.paint) ?? .clear)
                 .position(x: item.frame.x + item.frame.width / 2, y: item.frame.y + item.frame.height / 2)
         }
+    }
+
+    private func changes(_ t: PlotTransform) -> [ChangeLayout.Drawing] {
+        var visible = finished
+        visible.panel = panel
+        return ChangeLayout.drawings(visible, in: t, measure: scene.measure)
     }
 
     /// Values at bars stand still, names of series share the edge of the plot.

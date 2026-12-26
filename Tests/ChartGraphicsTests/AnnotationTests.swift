@@ -345,6 +345,10 @@ private let gains: [(step: String, kind: String, part: String?, value: Double?)]
 /// The highest step had its sum left out, because the axis ended just above it.
 @Test(.enabled(if: knowsParts), arguments: [ChartFinish.refined, .plain]) func theSumOfTheHighestStepHasRoom(finish: ChartFinish) throws {
     let plan = try ChartPlan(steps(gains + [("2025", "total", "A", nil), ("2025", "total", "B", nil)]))
+    let single = try ChartPlan(ChartRequest.example(waterfall))
+    #expect(plan.makesRoom(0) && !single.makesRoom(0))
+    // Without a size nothing can be measured, and the axis stays.
+    #expect(plan.finished(0, finish, width: 0, height: 0) { _, _ in (0, 0) }.panel.y.scale == plan.panels[0].y.scale)
     for height in [180.0, 240, 300] {
         let out = plan.finished(0, finish, width: 480, height: height, measure: measure)
         let frame = PlanRect(x: 30, y: 20, width: 450, height: height - 4 * measure("0", .axisLabel).height)

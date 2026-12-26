@@ -26,7 +26,7 @@ The tests compare pictures automatically. `Tests/Baselines/review.json` says who
 
 macOS 27.0 draws some layouts in a test process to other half points. A profile that this concerns has two pictures: `NAME.png` for every other system and `NAME.macOS-27.0.png`. The same holds for `Tests/RefinedBaselines` and `Tests/RoundedBaselines`. `chart-gallery render` gives the `NAME.png` of `Tests/Baselines` on both, so the artifact of a run on 27.0 contains both: `render/` has the first and `differences/` the second. Never put a picture from `differences/` of a run on 27.0 in the place of a `NAME.png` that has a second picture. The refined and the rounded look are drawn by tests only, so their `NAME.png` comes from a Mac with 27.3.
 
-A Mac under heavy load can draw the fine noise of a gradient differently from one run to the next. In one of three runs a refined picture had 44 pixels without a counterpart, with no channel more than 8 steps apart, in another 45. The limit of 12 stays. Repeat such a failure alone on an idle Mac before you look for a cause in the code.
+On a MacBook with macOS 27.3 the fine noise of a gradient can differ from one run to the next, for a reason not yet known. In three of five runs one refined picture had 44 or 45 pixels without a counterpart. The limit of 12 stays. Repeat such a failure before you look for a cause in the code.
 
 ## New evidence
 

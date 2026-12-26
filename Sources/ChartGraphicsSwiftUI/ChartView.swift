@@ -136,8 +136,7 @@ public struct ChartView: View {
     }
 
     @ViewBuilder private func panel(_ index: Int, table: Bool) -> some View {
-        // Arrows, lines at a value and the values of cut marks need a size, because the plot makes room for them.
-        if finish == .plain, !table, plan.panels[index].changes == nil, plan.panels[index].valueLines == nil, plan.panels[index].valueBreak == nil {
+        if finish == .plain, !table, !plan.makesRoom(index) {
             panel(index, plan.finished(index, .plain, width: 0, height: 0, showsTable: false) { _, _ in (0, 0) })
         } else {
             GeometryReader { geometry in

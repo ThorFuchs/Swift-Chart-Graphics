@@ -176,7 +176,7 @@ extension Panel {
 extension FinishedPanel {
     /// The number above the highest column of a waterfall needs a line of text below the end of the axis, or it would be left out.
     mutating func makeRoomAboveColumns(height: Double, measure: ChartPlan.Measure) {
-        guard case .number(let low, let high) = panel.y.scale, high > low else { return }
+        guard height > 0, case .number(let low, let high) = panel.y.scale, high > low else { return }
         let line = measure("0", .axisLabel).height, rows = (panel.y.hidden || panel.y.title.isEmpty ? 0 : line) + (panel.x.hidden || panel.x.title.isEmpty ? 0 : line) + (caption == nil ? 0 : line + 4)
         let length = max(1, height - rows - 3 * line)
         var upper = high

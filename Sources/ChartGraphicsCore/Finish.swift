@@ -153,6 +153,15 @@ extension ChartPlan {
         return (fit, out)
     }
 
+    /// Arrows, lines at a value, the values of cut marks and numbers above the columns of a waterfall need the size of the panel, also in the
+    /// plain finish, because the plot makes room for them. Everything else in the plain finish is the same in every size.
+    public func makesRoom(_ index: Int) -> Bool {
+        let panel = panels[index]
+        return panel.changes != nil || panel.valueLines != nil || panel.valueBreak != nil || selector.hasPrefix("indexed-series/waterfall/") && panel.layers.contains { layer in
+            if case .labels(let labels) = layer { labels.contains { $0.anchor == .above } } else { false }
+        }
+    }
+
     /// One panel in a frame of `width` by `height` points. The data table is left out where it does not fit.
     /// A drawing that has asked ``tableFit(_:width:height:measure:)`` for the whole picture says the answer with `showsTable`.
     public func finished(_ index: Int, _ finish: ChartFinish, width: Double, height: Double, keepsDashes: Bool = false, showsTable: Bool? = nil, measure: Measure) -> FinishedPanel {

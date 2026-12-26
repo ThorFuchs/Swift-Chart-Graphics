@@ -76,6 +76,7 @@ private func requests() -> KeyValuePairs<String, ChartRequest> {
                 }
                 if name.hasPrefix("mean-target") { #expect(text.contains("123.4") && text.contains("Target"), "\(name) \(look): \(text)") }
                 if name.hasPrefix("waterfall-parts") { #expect(["Shops", "Online", "120"].allSatisfy(text.contains), "\(name) \(look): \(text)") }
+                if name == "waterfall-parts" { #expect(["25", "15", "40"].allSatisfy(text.contains) && scene.log.panels.values.allSatisfy(\.omittedLabels.isEmpty), "\(name) \(look): \(scene.log.panels)") }
                 if plan.panels[0].valueBreak != nil, name.hasPrefix("break") { #expect(text.contains("48,000"), "\(name) \(look): \(text)") }
                 #expect(scene.log.panels.values.allSatisfy { $0.deviation < 0.5 }, "\(name)")
                 guard let target = ProcessInfo.processInfo.environment["CHART_DIFFS"] else { continue }

@@ -36,7 +36,7 @@ private func bare(_ plan: ChartPlan) -> ChartPlan {
 /// Zoomed marks end at the edge of the plot, at two sizes and two places. Outside the plots the picture equals a chart without data.
 @MainActor @Test(arguments: selectors()) func zoomedMarksStayInThePlot(_ selector: String) throws {
     let appearance = try GalleryStyles.appearance(.standard), plan = try ChartPlan(.example(selector))
-    let options = ChartOptions(redundancyKeys: true)
+    let options = ChartOptions(redundancyKeys: true, finish: .plain)
     let full = try ChartScene(plan: plan, appearance: appearance, options: options, assets: GallerySamples.assets(for: plan))
     let empty = try ChartScene(plan: bare(plan), appearance: appearance, options: options)
     for size in [CGSize(width: 480, height: 270), CGSize(width: 800, height: 600)] {
@@ -70,7 +70,9 @@ private func bare(_ plan: ChartPlan) -> ChartPlan {
     "keyed-measures/composition/radial-part-to-whole", "keyed-measures/bar/vertical-category-column",
 ]) func zoomCutsMarks(_ selector: String) throws {
     let appearance = try GalleryStyles.appearance(.standard), plan = try ChartPlan(.example(selector)), size = CGSize(width: 480, height: 270)
-    let full = try ChartScene(plan: plan, appearance: appearance), empty = try ChartScene(plan: bare(plan), appearance: appearance)
+    // The refined finish chooses its axes and legend by the marks, so a chart without them has others.
+    let options = ChartOptions(finish: .plain)
+    let full = try ChartScene(plan: plan, appearance: appearance, options: options), empty = try ChartScene(plan: bare(plan), appearance: appearance, options: options)
     let view = ChartViewport.whole.zoomed(by: 3)
     let drawn = try picture(ChartView(full, viewport: view), size), plain = try picture(ChartView(empty, viewport: view), size)
     let f = try #require(full.log.panels[0]).pageFrame

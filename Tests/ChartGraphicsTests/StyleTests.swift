@@ -66,6 +66,10 @@ import Testing
 /// The second profile has everything that the charts need, and its gradient never touches a colour that stands for a number.
 @Test(arguments: ChartTheme.Context.allCases) func theRoundedProfileDrawsEveryChart(_ context: ChartTheme.Context) throws {
     let style = try ChartTheme(profile: .rounded, context: context), classic = try ChartTheme(profile: .v1, context: context)
+    // Without a choice it has its own scales, with eight categories. With the first ones a quantity has the colour of the first profile.
+    #expect(try style.scaleIdentity == ChartTheme(profile: .rounded, context: context, scales: .rounded).scaleIdentity)
+    #expect(try style.categorical(count: 8).count == 8)
+    let earlier = try ChartTheme(profile: .rounded, context: context, scales: .v1)
     #expect(style.shape.markRadius > 0 && style.shape.markGap > 0 && style.shape.markGradient > 0)
     #expect(try style.categorical(count: 3) != classic.categorical(count: 3))
     #expect(ChartTheme.contrast(style.label, style.background) >= 4.5)
@@ -76,7 +80,7 @@ import Testing
             case .area, .categorical: #expect(top != nil)
             default: #expect(top == nil, "\(role)")
             }
-            if role.isQuantitative { #expect(try style.color(role) == classic.color(role)) }
+            if role.isQuantitative { #expect(try earlier.color(role) == classic.color(role)) }
         }
     }
     // Letters on a fill are readable at both of its ends.

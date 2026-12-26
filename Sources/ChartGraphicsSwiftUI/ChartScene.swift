@@ -11,15 +11,16 @@ import enum Paint.TilePrimitive
 public struct ChartOptions: Hashable, Sendable, Codable {
     /// Letters or signs inside filled marks. `nil` follows "Differentiate Without Color".
     public var redundancyKeys: Bool?
-    /// Units, methods and definitions under the drawing. A document that says them itself turns them off;
-    /// they stay in ``ChartPlan/notes``.
+    /// Units, methods and definitions under the drawing. Off unless asked for, except with ``ChartFinish/plain``.
+    /// They are always in ``ChartPlan/notes`` for the document around the drawing.
     public var showsNotes: Bool
     /// Written over the drawing. `nil` leaves the title to the document around it.
     public var title: String?
+    /// ``ChartFinish/plain`` draws the plan as it is, with every axis, legend and note.
     public var finish: ChartFinish
-    public init(redundancyKeys: Bool? = nil, showsNotes: Bool = true, title: String? = nil, finish: ChartFinish = .plain) {
+    public init(redundancyKeys: Bool? = nil, showsNotes: Bool? = nil, title: String? = nil, finish: ChartFinish = .refined) {
         self.redundancyKeys = redundancyKeys
-        self.showsNotes = showsNotes
+        self.showsNotes = showsNotes ?? (finish == .plain)
         self.title = title
         self.finish = finish
     }
@@ -167,7 +168,7 @@ public struct ChartScene {
     }
 
     /// Increase with every intended change of the drawing.
-    public static let rendererVersion = "4"
+    public static let rendererVersion = "5"
 
     private static func hex(_ data: Data) -> String {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()

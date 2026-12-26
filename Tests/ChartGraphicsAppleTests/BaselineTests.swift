@@ -24,7 +24,7 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
     let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "Baselines/\(selector)")
     var scenes = try ChartTheme.Context.allCases.map { ($0.rawValue, try GallerySamples.scene(selector, appearance: GalleryStyles.appearance($0))) }
     if scenes[0].1.plan.legend.contains(where: { $0.key != nil }) {
-        scenes.append(("keys", try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard), options: ChartOptions(redundancyKeys: true))))
+        scenes.append(("keys", try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard), options: ChartOptions(redundancyKeys: true, finish: .plain))))
     }
     let system = ProcessInfo.processInfo.operatingSystemVersion
     for (name, scene) in scenes {
@@ -60,7 +60,7 @@ private let roundedPictures = [
     let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "RoundedBaselines/\(selector)")
     for context in [ChartTheme.Context.standard, .midnight] {
         let name = "rounded-\(context.rawValue)"
-        let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(context, profile: .rounded))
+        let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(context, profile: .rounded, scales: .v1))
         let frame = scene.plan.sourceFrame.pointSize
         let image = try ChartExport.image(scene, size: CGSize(width: frame.width, height: frame.height))
         guard roundedPictures.contains(selector) else {
@@ -79,6 +79,38 @@ private let roundedPictures = [
     }
 }
 
+/// The accepted look, which is the default: the refined finish in the rounded profile, on the example of every contract.
+/// The PDF shows the same, with its text as text and nothing but the pictures of the host as pixels.
+/// One profile of every kind has a reviewed picture, 640 × 400 pt.
+private let refinedPictures = roundedPictures + [
+    "indexed-series/line/numeric-multiseries-line", "indexed-series/waterfall/waterfall-contributions", "keyed-measures/bar/horizontal-ranked-bar",
+    "sample-populations/box/grouped-sample-boxplot", "sample-populations/density/violin-density", "multivariate-observations/radar/radar-profile",
+]
+@MainActor @Test(arguments: selectors()) func refinedPicture(_ selector: String) throws {
+    let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "RefinedBaselines/\(selector)")
+    let size = CGSize(width: 640, height: 400)
+    for context in [ChartTheme.Context.standard, .midnight] {
+        let name = "refined-\(context.rawValue)"
+        let scene = try GallerySamples.contractScene(selector, appearance: GalleryStyles.appearance(context, profile: .rounded))
+        #expect(scene.options.finish == .refined && !scene.options.showsNotes)
+        let image = try ChartExport.image(scene, size: size), data = try ChartExport.pdf(scene, size: size)
+        let page = try PDFPicture.page(data, size: size), drawn = try Pixels(image), pdf = try PDFInspection(data)
+        let lost = page.unmatched(drawn)
+        #expect(lost <= PDFPicture.allowedPixels, "\(selector) \(name): \(lost) pixels of the PDF and the picture have no counterpart")
+        #expect(!pdf.text.isEmpty && pdf.fonts.allSatisfy { $0.embedded && $0.name.contains("Inter") }, "\(selector): \(pdf.fonts)")
+        #expect(pdf.rasters.count <= scene.plan.assets.count, "\(selector): \(pdf.rasters)")
+        try keep(image, selector, name)
+        guard refinedPictures.contains(selector) else { continue }
+        let source = CGImageSourceCreateWithURL(folder.appending(path: "\(name).png") as CFURL, nil)
+        guard let expected = source.flatMap({ CGImageSourceCreateImageAtIndex($0, 0, nil) }) else {
+            Issue.record("no baseline for \(selector) \(name)")
+            continue
+        }
+        let before = try Pixels(expected), share = before.difference(drawn), gone = before.unmatched(drawn)
+        #expect(share <= Pixels.allowedShare && gone <= PDFPicture.allowedPixels, "\(selector) \(name): \(share * 100) %, \(gone) pixels, \(surroundings(scene))")
+    }
+}
+
 /// Long numbers on both axes stay readable in the picture and the PDF. The picture is kept for a look at it, there is no baseline.
 @MainActor @Test(arguments: ["multivariate-observations/scatter/xy-scatter", "keyed-measures/bar/vertical-category-column"]) func longNumbersFitTheAxis(_ selector: String) throws {
     var request = try ChartRequest.example(selector)
@@ -86,7 +118,7 @@ private let roundedPictures = [
     request.data = .array(rows.map { row in
         .object((row.objectValue ?? [:]).mapValues { value in value.numberValue.map { .number(1_000_000.25 + $0 / 100) } ?? value })
     })
-    let scene = try ChartScene(plan: ChartPlan(request), appearance: GalleryStyles.appearance(.standard))
+    let scene = try ChartScene(plan: ChartPlan(request), appearance: GalleryStyles.appearance(.standard), options: ChartOptions(finish: .plain))
     let size = CGSize(width: 480, height: 270)
     let image = try ChartExport.image(scene, size: size)
     try keep(image, "long-numbers/" + selector, "standard")

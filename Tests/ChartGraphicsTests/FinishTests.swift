@@ -114,7 +114,7 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
 
 @Test func theRoundedScalesBringEightCategories() throws {
     let theme = try ChartTheme(profile: .rounded, context: .standard, scales: .rounded)
-    let first = try ChartTheme(profile: .rounded, context: .standard).categorical(count: 3)
+    let first = try ChartTheme(profile: .rounded, context: .standard, scales: .v1).categorical(count: 3)
     let colors = try theme.categorical(count: 8)
     #expect(Array(colors.prefix(3)) == first)
     #expect(throws: ChartThemeError.self) { try theme.categorical(count: 9) }

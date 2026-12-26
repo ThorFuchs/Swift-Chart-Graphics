@@ -65,6 +65,13 @@ style.radius = 3
 
 The patterns are the tiles of Swift-Color. A mark whose colour stands for a number is always plain.
 
+A chart is drawn in the refined finish: values and names stand at the marks where they fit, and replace the axis or the legend. `ChartOptions` chooses the rest:
+
+```swift
+ChartOptions(finish: .plain)                          // every axis, legend and note of the plan
+ChartOptions(showsNotes: true, title: "Delivery times") // title and technical notes in the picture
+```
+
 `plan.diagnostics` tells what the reader should know about accepted data, for example missing or hidden values.
 
 ## Products
@@ -82,7 +89,7 @@ The patterns are the tiles of Swift-Color. A mark whose colour stands for a numb
 ```sh
 swift run chart-gallery                 # the gallery on macOS
 swift run chart-gallery render DIR      # every profile as PNG and PDF, with a report
-swift run chart-gallery examples DIR    # the example of every contract in the rounded look
+swift run chart-gallery examples DIR    # the example of every contract, rounded and refined
 swift test                              # portable tests on Linux, all tests on macOS
 python3 Scripts/check-catalog.py        # registry and contracts
 python3 Scripts/build-evidence.py verify # is the evidence still about these files?

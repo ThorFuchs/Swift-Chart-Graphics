@@ -32,7 +32,8 @@ public enum GallerySamples {
     }
 
     /// The small request behind the reviewed pictures and the evidence of this package, ready to draw.
-    public static func scene(_ selector: String, appearance: ChartAppearance, options: ChartOptions = .init()) throws -> ChartScene {
+    /// They show the plain finish, because it draws everything that the plan says.
+    public static func scene(_ selector: String, appearance: ChartAppearance, options: ChartOptions = .init(finish: .plain)) throws -> ChartScene {
         let plan = try ChartPlan(ChartRequest.example(selector))
         return try ChartScene(plan: plan, appearance: appearance, options: options, assets: assets(for: plan))
     }

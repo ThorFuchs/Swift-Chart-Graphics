@@ -111,7 +111,7 @@ enum EvidenceRun {
         try image.write(to: folder.appending(path: "\(context.rawValue).png"))
         if context == .standard {
             try Data(scene.plan.debugJSON().utf8).write(to: folder.appending(path: "plan.json"))
-            let keyed = try GallerySamples.scene(selector, appearance: appearance, options: ChartOptions(redundancyKeys: true))
+            let keyed = try GallerySamples.scene(selector, appearance: appearance, options: ChartOptions(redundancyKeys: true, finish: .plain))
             try ChartExport.png(ChartExport.image(keyed, size: size)).write(to: folder.appending(path: "keys.png"))
         }
         return Drawing(

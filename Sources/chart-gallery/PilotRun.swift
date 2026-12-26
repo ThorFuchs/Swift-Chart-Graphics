@@ -38,8 +38,8 @@ enum PilotRun {
         // Two choices that stay open: marks that differ without colour, and a drawing that says its title and notes itself.
         for context in [ChartTheme.Context.standard, .midnight] {
             for (selector, name, options) in [
-                ("indexed-series/line/numeric-multiseries-line", "variant-line-dashed", ChartOptions(redundancyKeys: true, showsNotes: false, finish: .refined)),
-                ("sample-populations/box/grouped-sample-boxplot", "variant-title-and-notes", ChartOptions(title: "Delivery times by service", finish: .refined)),
+                ("indexed-series/line/numeric-multiseries-line", "variant-line-dashed", ChartOptions(redundancyKeys: true)),
+                ("sample-populations/box/grouped-sample-boxplot", "variant-title-and-notes", ChartOptions(showsNotes: true, title: "Delivery times by service")),
             ] {
                 let example = try ChartContract.contract(for: selector).example
                 let request = ChartRequest(selector: selector, data: example.data, context: example.context, parameters: example.parameters)
@@ -54,7 +54,7 @@ enum PilotRun {
 
     private static func draw(_ request: ChartRequest, _ name: String, _ root: URL, _ lines: inout [String]) {
         for context in [ChartTheme.Context.standard, .midnight] {
-            for (kind, options) in [("today", ChartOptions()), ("new", ChartOptions(showsNotes: false, finish: .refined))] {
+            for (kind, options) in [("today", ChartOptions(finish: .plain)), ("new", ChartOptions())] {
                 do {
                     let scene = try ChartScene(plan: ChartPlan(request), appearance: GalleryStyles.appearance(context, profile: .rounded, scales: kind == "new" ? .rounded : .v1), options: options, assets: ChartPictures.images(in: request))
                     let image = try ChartExport.image(scene, size: CGSize(width: 640, height: 400), scale: 2)

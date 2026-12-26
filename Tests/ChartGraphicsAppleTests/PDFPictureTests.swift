@@ -27,7 +27,7 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
     let name = "keyed-measures/bar/vertical-category-column"
     let appearance = try GalleryStyles.appearance(.standard)
     var request = try ChartRequest.example(name)
-    let original = try PDFPicture.both(ChartScene(plan: ChartPlan(request), appearance: appearance))
+    let original = try PDFPicture.both(ChartScene(plan: ChartPlan(request), appearance: appearance, options: ChartOptions(finish: .plain)))
     #expect(original.page.unmatched(original.picture) <= PDFPicture.allowedPixels)
 
     var rows = try #require(request.data.arrayValue)
@@ -35,14 +35,14 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
     first["value"] = .number((first["value"]?.numberValue ?? 0) * 0.97)
     rows[0] = .object(first)
     request.data = .array(rows)
-    let moved = try PDFPicture.both(ChartScene(plan: ChartPlan(request), appearance: appearance))
+    let moved = try PDFPicture.both(ChartScene(plan: ChartPlan(request), appearance: appearance, options: ChartOptions(finish: .plain)))
     let bar = moved.page.unmatched(original.picture)
     #expect(bar > PDFPicture.allowedPixels, "a moved bar: \(bar)")
 
     // Every label of these plans in turn. The PDF lacks it, the picture shows it.
     for selector in ["indexed-series/waterfall/waterfall-contributions", "trees/tree/cluster-dendrogram"] {
         let plan = try ChartPlan(.example(selector))
-        let picture = try PDFPicture.both(ChartScene(plan: plan, appearance: appearance)).picture
+        let picture = try PDFPicture.both(ChartScene(plan: plan, appearance: appearance, options: ChartOptions(finish: .plain))).picture
         var tried = 0
         for (l, layer) in plan.panels[0].layers.enumerated() {
             guard case .labels(let labels) = layer else { continue }
@@ -53,7 +53,7 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
                 let one = ChartPlan(selector: plan.selector, family: plan.family, sourceFrame: plan.sourceFrame, panels: panels, panelColumns: plan.panelColumns,
                                     legend: plan.legend, colorScale: plan.colorScale, notes: plan.notes, diagnostics: plan.diagnostics,
                                     items: plan.items, table: plan.table, summary: plan.summary, numberFormat: plan.numberFormat)
-                let lost = try PDFPicture.both(ChartScene(plan: one, appearance: appearance)).page.unmatched(picture)
+                let lost = try PDFPicture.both(ChartScene(plan: one, appearance: appearance, options: ChartOptions(finish: .plain))).page.unmatched(picture)
                 #expect(lost > PDFPicture.allowedPixels, "\(selector) without \(labels[i].text): \(lost)")
                 tried += 1
             }
@@ -62,7 +62,7 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
     }
 
     // The digits of the value axis stand left of the plot, the note and the axis names at the lower edge.
-    let scene = try ChartScene(plan: ChartPlan(.example(name)), appearance: appearance)
+    let scene = try ChartScene(plan: ChartPlan(.example(name)), appearance: appearance, options: ChartOptions(finish: .plain))
     let size = CGSize(width: 480, height: 270), data = try ChartExport.pdf(scene, size: size)
     let plot = try #require(scene.log.panels[0]?.pageFrame)
     let digit = CGRect(x: 0, y: plot.maxY - 8, width: plot.x - 2, height: 16)
@@ -93,7 +93,7 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
         let plain = ChartPlan(selector: plan.selector, family: plan.family, sourceFrame: plan.sourceFrame, panels: panels, panelColumns: plan.panelColumns,
                               legend: plan.legend, colorScale: plan.colorScale, notes: plan.notes, diagnostics: plan.diagnostics,
                               items: plan.items, table: plan.table, summary: plan.summary, numberFormat: plan.numberFormat)
-        let closed = try PDFPicture.both(ChartScene(plan: plan, appearance: appearance)), open = try PDFPicture.both(ChartScene(plan: plain, appearance: appearance))
+        let closed = try PDFPicture.both(ChartScene(plan: plan, appearance: appearance, options: ChartOptions(finish: .plain))), open = try PDFPicture.both(ChartScene(plan: plain, appearance: appearance, options: ChartOptions(finish: .plain)))
         for (a, b) in [(closed.page, open.page), (closed.picture, open.picture)] {
             #expect(a.largestStep(b) > 0, "\(plan.selector): no seam was closed")
             let change = a.paper - b.paper

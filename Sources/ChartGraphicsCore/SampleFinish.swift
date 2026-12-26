@@ -84,7 +84,7 @@ extension ChartPlan {
     /// Series that a legend names while their outlines or steps stand on each other. Dashes would hide where they turn.
     var drawsSolid: Bool {
         ["radar-profile", "empirical-cdf", "overlapping-density-curves", "overlapping-frequency-histogram", "relative-frequency-histogram",
-         "group-convex-hull", "planar-route-paths"].contains { selector.hasSuffix("/" + $0) }
+         "group-convex-hull", "planar-route-paths", "combined-period-series"].contains { selector.hasSuffix("/" + $0) }
     }
 
     /// Whether curves have their names at their peaks. They all end near zero, where names would only pile up.

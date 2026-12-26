@@ -367,6 +367,12 @@ public enum KeyPlacement {
                     let room = min(r * (s.outer - s.inner), r * (s.inner + s.outer) / 2 * (s.end - s.start) * 2 * .pi) / 2
                     add(s.key, PlanPoint(c.x - room, c.y - room), PlanPoint(c.x + room, c.y + room))
                 }
+            case .points(let points):
+                for point in points {
+                    // The square inside the circle.
+                    guard let p = t.point(point.x, point.y), case let half = point.radius * 0.7 else { continue }
+                    add(point.key, PlanPoint(p.x - half, p.y - half), PlanPoint(p.x + half, p.y + half))
+                }
             case .shapes(let shapes):
                 for shape in shapes where shape.key != nil {
                     let ps = shape.steps.compactMap { step -> PlanPoint? in

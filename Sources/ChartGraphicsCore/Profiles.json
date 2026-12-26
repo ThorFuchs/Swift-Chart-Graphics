@@ -128,5 +128,10 @@
   {"id":"fields/vector-field/vector-field","grade":"B","overlay":true,"batch":"CG12","spec":"catalog/specimens/fields/vector-field/vector-field.yaml","state":"qualified"},
   {"id":"trees/hierarchy-layout/radial-hierarchy","grade":"B","overlay":true,"batch":"CG17","spec":"-","state":"qualified"},
   {"id":"keyed-measures/gauge/bounded-value-gauge","grade":"B","overlay":true,"batch":"CG17","spec":"-","state":"qualified"},
-  {"id":"keyed-measures/gauge/concentric-progress-rings","grade":"B","overlay":true,"batch":"CG17","spec":"-","state":"qualified"}
+  {"id":"keyed-measures/gauge/concentric-progress-rings","grade":"B","overlay":true,"batch":"CG17","spec":"-","state":"qualified"},
+  {"id":"indexed-series/bar/combined-period-series","grade":"B","overlay":false,"batch":"CG18","spec":"-","state":"preview"},
+  {"id":"keyed-measures/bar/pareto-column","grade":"B","overlay":false,"batch":"CG18","spec":"-","state":"preview"},
+  {"id":"multivariate-observations/scatter/grouped-area-bubble","grade":"B","overlay":false,"batch":"CG18","spec":"-","state":"preview"},
+  {"id":"indexed-series/financial/high-low-close","grade":"B","overlay":true,"batch":"CG18","spec":"-","state":"preview"},
+  {"id":"indexed-series/financial/price-with-volume","grade":"B","overlay":false,"batch":"CG18","spec":"-","state":"preview"}
 ]

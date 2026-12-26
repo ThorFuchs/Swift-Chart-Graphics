@@ -47,9 +47,10 @@ struct ChartAccessibility: ViewModifier {
 public struct AudioGraph: AXChartDescriptorRepresentable {
     let plan: ChartPlan
 
-    /// `nil` for maps, matrices, polar and prepared geometry, where sound would suggest a measured axis, and for an axis with a break.
+    /// `nil` for maps, matrices, polar and prepared geometry, where sound would suggest a measured axis, for an axis with a break,
+    /// and for two scales, because the graph has only one.
     public init?(_ plan: ChartPlan) {
-        guard let panel = plan.panels.first, panel.valueBreak == nil, panel.y.isQuantitative, !panel.x.hidden, !plan.items.isEmpty else { return nil }
+        guard let panel = plan.panels.first, panel.valueBreak == nil, panel.trailing == nil, panel.y.isQuantitative, !panel.x.hidden, !plan.items.isEmpty else { return nil }
         self.plan = plan
     }
 

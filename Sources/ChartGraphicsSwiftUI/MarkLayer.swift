@@ -38,11 +38,14 @@ struct MarkLayer: ChartContent {
     let layer: Layer
     /// Points per axis unit, or per category.
     let unit: PlanPoint
+    /// The names on the x axis. Lines, areas and their points count them from zero.
+    let categories: [String]
 
-    nonisolated init(scene: ChartScene, layer: Layer, unit: PlanPoint = PlanPoint(1, 1)) {
+    nonisolated init(scene: ChartScene, layer: Layer, unit: PlanPoint = PlanPoint(1, 1), categories: [String] = []) {
         self.scene = scene
         self.layer = layer
         self.unit = unit
+        self.categories = categories
     }
 
     @ChartContentBuilder var body: some ChartContent {
@@ -106,7 +109,7 @@ struct MarkLayer: ChartContent {
         // A bar is square on its baseline and where another piece of the stack goes on. Only its free end is round.
         return zip(zip(bars, radii), MarkGaps.touching(bars)).map { pair, touches in
             let (bar, radius) = pair, upwards = bar.end >= bar.start
-            let start = bar.start == 0 || touches.start ? 0 : radius, end = touches.end ? 0 : radius
+            let start = bar.start == 0 || bar.standsOnStart == true || touches.start ? 0 : radius, end = touches.end ? 0 : radius
             let (low, high) = upwards ? (start, end) : (end, start)
             return .some(horizontal ? RectangleCornerRadii(topLeading: low, bottomLeading: low, bottomTrailing: high, topTrailing: high)
                 : RectangleCornerRadii(topLeading: high, bottomLeading: low, bottomTrailing: low, topTrailing: high))
@@ -204,10 +207,19 @@ struct MarkLayer: ChartContent {
         return style
     }
 
+    private func name(_ place: Double) -> String? {
+        categories.isEmpty ? nil : categories[min(categories.count - 1, max(0, Int(place.rounded())))]
+    }
+    private func onAxis(_ x: PlanValue) -> PlanValue { if case .number(let place) = x, let name = name(place) { .category(name) } else { x } }
+
     @ChartContentBuilder private func lines(_ lines: [Layer.Line]) -> some ChartContent {
         ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
             ForEach(Array(line.points.enumerated()), id: \.offset) { _, p in
-                LineMark(x: .value("x", p.x), y: .value("y", p.y), series: .value("Series", line.id))
+                if let name = name(p.x) {
+                    LineMark(x: .value("x", name), y: .value("y", p.y), series: .value("Series", line.id))
+                } else {
+                    LineMark(x: .value("x", p.x), y: .value("y", p.y), series: .value("Series", line.id))
+                }
             }
             .interpolationMethod(.linear)
             .lineStyle(style(line.stroke))
@@ -218,7 +230,11 @@ struct MarkLayer: ChartContent {
     @ChartContentBuilder private func areas(_ areas: [Layer.Area]) -> some ChartContent {
         ForEach(Array(areas.enumerated()), id: \.offset) { _, area in
             ForEach(Array(area.samples.enumerated()), id: \.offset) { _, s in
-                AreaMark(x: .value("x", s.x), yStart: .value("Low", s.low), yEnd: .value("High", s.high), series: .value("Series", area.id))
+                if let name = name(s.x) {
+                    AreaMark(x: .value("x", name), yStart: .value("Low", s.low), yEnd: .value("High", s.high), series: .value("Series", area.id))
+                } else {
+                    AreaMark(x: .value("x", s.x), yStart: .value("Low", s.low), yEnd: .value("High", s.high), series: .value("Series", area.id))
+                }
             }
             .interpolationMethod(.linear)
             .foregroundStyle(scene.fill(area.paint))
@@ -230,13 +246,14 @@ struct MarkLayer: ChartContent {
             if point.outlined { mark(point, grow: point.paint.role.isQuantitative ? 2 : 1, scene.color(.background)) }
             // The middle of a diverging scale is almost the colour of a light page, its ends that of a dark one.
             if point.paint.role.isQuantitative { mark(point, grow: 1, scene.color(.muted)) }
-            mark(point, grow: 0, scene.color(point.paint))
+            // A circle that the legend shows as a filled swatch takes the pattern of its series too.
+            if point.key != nil { mark(point, grow: 0, scene.swatch(point.paint)) } else { mark(point, grow: 0, scene.color(point.paint)) }
         }
     }
 
-    @ChartContentBuilder private func mark(_ point: Layer.Point, grow: Double, _ color: SwiftUI.Color) -> some ChartContent {
+    @ChartContentBuilder private func mark(_ point: Layer.Point, grow: Double, _ color: some ShapeStyle) -> some ChartContent {
         let side = 2 * (point.radius + grow), shape = SymbolShape(symbol: point.symbol), size = CGSize(width: side, height: side)
-        switch (point.x, point.y) {
+        switch (onAxis(point.x), point.y) {
         case (.category(let x), .category(let y)): PointMark(x: .value("x", x), y: .value("y", y)).symbol(shape).symbolSize(size).foregroundStyle(color)
         case (.category(let x), .number(let y)): PointMark(x: .value("x", x), y: .value("y", y)).symbol(shape).symbolSize(size).foregroundStyle(color)
         case (.number(let x), .category(let y)): PointMark(x: .value("x", x), y: .value("y", y)).symbol(shape).symbolSize(size).foregroundStyle(color)

@@ -56,8 +56,10 @@ public struct FinishedPanel: Hashable, Sendable {
     public var values: [End] = []
     /// Names of series. They may move along the edge of the plot so that none covers another.
     public var names: [End] = []
-    /// Long names under the plot, broken into lines. Without an entry a name stands as it is.
+    /// Long names under the plot, broken into lines or replaced by the number of a footnote. Without an entry a name stands as it is.
     public var lines: [String: String] = [:]
+    /// Written below the plot: the numbered names that had no room under their marks.
+    public var footnote: String?
     /// Names that even four lines cannot hold. They end with an ellipsis.
     public var cutNames: [String] = []
     /// Where horizontal lines of the grid stop, in units of the x axis. `nil` is the end of the plot.

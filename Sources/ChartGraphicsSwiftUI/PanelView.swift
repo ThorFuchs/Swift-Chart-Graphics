@@ -37,6 +37,9 @@ struct PanelView: View {
                     chart(geometry.size)
                         .frame(width: geometry.size.width, height: geometry.size.height)
                 }
+                if let footnote = finished.footnote {
+                    appearance.text(footnote, .axisLabel, scene.color(.muted)).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
+                }
             } else {
                 ZStack {
                     ForEach(Array(rings.enumerated()), id: \.offset) { _, ring in ringChart(ring) }
@@ -177,6 +180,7 @@ struct PanelView: View {
         let face = appearance.face(panel.x.role)
         let texts: [String] = if case .category(let names) = panel.x.scale { names } else { panel.x.ticks.map(\.label) }
         let widths = texts.map { face.size($0).width }, plotWidth = max(1, width - yLabelWidth(width) - Self.labelGap)
+        if case .number = panel.x.scale, !finished.lines.isEmpty { return .horizontal }
         if refines, let thinned = AxisLabelLayout.thinned(panel.x, widths: widths, plotWidth: plotWidth) { return thinned }
         if !finished.lines.isEmpty { return .horizontal }
         return .choose(panel.x, widths: widths, plotWidth: plotWidth)
@@ -216,7 +220,7 @@ struct PanelView: View {
             AxisMarks(preset: .aligned, position: .bottom, values: panel.x.ticks.map(\.value)) { mark in
                 if let i = tick(mark, panel.x), shows(i, layout) {
                     AxisValueLabel(centered: false, anchor: vertical ? nil : .top, collisionResolution: .disabled, offsetsMarks: false, orientation: vertical ? .vertical : .horizontal, verticalSpacing: refines ? Self.tickGap : nil) {
-                        label(panel.x.ticks[i].label, panel.x)
+                        label(finished.lines[panel.x.ticks[i].label] ?? panel.x.ticks[i].label, panel.x)
                     }
                 }
             }
@@ -288,8 +292,8 @@ struct PanelView: View {
             if panel.y.title.isEmpty { out.top = line }
         }
         if case .number(let a, let b) = panel.x.scale, !panel.x.hidden, let first = panel.x.ticks.first, let last = panel.x.ticks.last {
-            let face = appearance.face(panel.x.role), beside = panel.y.hidden ? 0 : yLabelWidth(width) + Self.labelGap
-            func half(_ tick: Tick) -> Double { face.size(tick.label).width / 2 }
+            let beside = panel.y.hidden ? 0 : yLabelWidth(width) + Self.labelGap
+            func half(_ tick: Tick) -> Double { scene.measure(finished.lines[tick.label] ?? tick.label, panel.x.role).width / 2 }
             out.leading = max(0, half(first) - (first.value - a) / (b - a) * (width - beside) - beside)
             out.trailing = max(0, half(last) - (b - last.value) / (b - a) * (width - beside))
         }

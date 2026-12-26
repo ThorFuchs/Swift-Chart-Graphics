@@ -19,6 +19,7 @@ Between pieces of stacks an arrow runs through their middle, because over the st
 - A gauge shows one large number with its unit below. The name stands in the gap of the arc.
 - Symbols of an isotype row stand close together and have their amount behind them instead of an axis.
 - A waffle has its shares beside the names, seats have their number there, and the fields of a Marimekko chart carry their shares when all of them fit.
+- Names under a Marimekko chart stay upright. The share moves below a long name, and a narrow column has a number that a line below the plot explains (`FinishedPanel.footnote`).
 - Dots in a count and proportion strip are as large as their cells allow. `Layer.Label.scale` is the size of a text relative to its role.
 - Concentric rings have their names inside, or above the plot if one does not fit. A ranked bar sequence names its frame, radial bars their unit and a count and proportion strip its subset, even without notes (`ChartPlan.subject`).
 - A number that is wider than its stage of a funnel stands beside it.

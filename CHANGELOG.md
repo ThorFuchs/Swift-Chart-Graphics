@@ -17,6 +17,7 @@ The refined finish says more numbers at the marks, so the value axis can go, and
 - Edges of networks and trees are pale, packed circles have no outlines, a bubble matrix has a guide line for every row, and aisles of a seat grid have no number.
 - Text on the strongest colours of a scale is white, as on every other blue. Continuous fields have no seams and one flat colour for one value.
 - Names under many arcs stand in up to three rows. Low panels have fewer numbers and smaller dots.
+- Swift-Styles is accepted up to 2.0.0, so an app can move to Swift-Styles 1.0 with this package.
 
 ## 0.6.0
 

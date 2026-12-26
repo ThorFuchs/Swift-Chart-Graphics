@@ -26,7 +26,7 @@ Between pieces of stacks an arrow runs through their middle, because over the st
 - Concentric rings have their names inside, or above the plot if one does not fit. A ranked bar sequence names its frame, radial bars their unit and a count and proportion strip its subset, even without notes (`ChartPlan.subject`).
 - A number that is wider than its stage of a funnel stands beside it.
 
-**Fixed:** concentric rings reached under each other, because the inner radius of a sector is a part of its own outer radius. In a PDF, a transparent gradient was opaque.
+**Fixed:** concentric rings reached under each other, because the inner radius of a sector is a part of its own outer radius. In a PDF, a transparent gradient was opaque. In the rounded profile a PDF lost the signs beside numbers as text, so −8 was copied and searched as 8. Inter's raised forms of these signs are no longer used, and the signs stand slightly lower.
 
 ## 0.7.0
 

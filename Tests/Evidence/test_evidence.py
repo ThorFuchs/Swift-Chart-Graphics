@@ -102,7 +102,7 @@ class Fixture:
         self.review, self.lines = review, lines
         self.report = {"styleRevision": style, "rendererVersion": renderer, "faces": {c: list(faces) for c in evidence.CONTEXTS},
                        "peakMemoryBytes": 1, "entries": entries}
-        self.source = {"commit": "abc", "sources": evidence.source_digest(self.root)}
+        self.source = {"commit": "abc", "passed": True, "sources": evidence.source_digest(self.root)}
 
     def drawing(self, selector=COLUMN, context="standard"):
         return next(e["drawing"] for e in self.report["entries"] if (e["selector"], e["context"]) == (selector, context))
@@ -228,6 +228,18 @@ class Qualification(unittest.TestCase):
         line.update(passed=False, file=None, sha256=None)
         self.only("refined/standard")
 
+    def test_refined_picture_of_the_older_system(self):
+        folder, own = self.fixture.root / "Tests/RefinedBaselines" / COLUMN, "refined-midnight.macOS-27.0.png"
+        (folder / own).write_bytes(b"own")
+        line = next(l for l in self.fixture.lines["macOS"] if (l["check"], l.get("context")) == ("refined-picture", "midnight"))
+        line.update(file=own, sha256=evidence.file_digest(folder / own))
+        self.only("refined/midnight")
+        self.fixture.review["profiles"][COLUMN]["refined"][own] = evidence.file_digest(folder / own)
+        self.assertEqual(self.fixture.build()[COLUMN]["state"], "qualified")
+        self.assertEqual(evidence.stale(self.fixture.root), [])
+        (folder / "refined-midnight.png").write_bytes(b"new")
+        self.assertIn("a picture of the default look has changed", " ".join(evidence.stale(self.fixture.root)))
+
     def test_default_look_missing_in_the_simulator(self):
         self.fixture.lines["iOS simulator"] = [l for l in self.fixture.lines["iOS simulator"] if (l["check"], l["selector"]) != ("contract-draws", COLUMN)]
         self.only("refinedIOS")
@@ -255,6 +267,11 @@ class Qualification(unittest.TestCase):
     def test_other_sources(self):
         (self.fixture.root / "Sources/ChartGraphicsCore/Plan.swift").write_text("changed", encoding="utf-8")
         self.everything("other sources")
+
+    def test_failed_step(self):
+        """Some tests write no line of their own, so a run that failed anywhere gives no evidence."""
+        self.fixture.source.pop("passed")
+        self.everything("not every test of the run has passed")
 
     def test_other_renderer(self):
         self.fixture.lines["iOS simulator"][0]["rendererVersion"] = "0"

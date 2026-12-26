@@ -4,7 +4,7 @@ A profile is `qualified` only if every check below passes. A check without evide
 
 | Check | What is compared | Source |
 | --- | --- | --- |
-| `run` | The run drew exactly these sources, with this style revision and renderer version | `source.json`, every result |
+| `run` | The run drew exactly these sources, with this style revision and renderer version, and every one of its steps passed | `source.json`, every result |
 | `contract` | At least five wrong inputs are refused | `Tests/ChartGraphicsTests/Fixtures/Rejections.json` |
 | `semantics` | Every mark, unit and order against positions worked out again from the input | `Scripts/semantics.py`, `plan.json` |
 | `accessibility` | Summary, units, items and table against the input; the accessibility tree of the real view on macOS; selection of every item on both targets | `Scripts/semantics.py`, tests |
@@ -24,7 +24,7 @@ The tests compare pictures automatically. `Tests/Baselines/review.json` says who
 
 `Tests/Baselines` and the files of the run show the plain finish, because only it draws every word and mark of the plan. The refined finish, which is the default, has the checks `refined` and `refinedIOS`. Its reviewed pictures are in the field `refined` of `review.json`, with their digests. No person has approved those yet.
 
-macOS 27.0 draws some layouts in a test process to other half points. A profile that this concerns has two pictures: `NAME.png` for every other system and `NAME.macOS-27.0.png`. `chart-gallery render` gives `NAME.png` on both, so the artifact of a run on 27.0 contains both: `render/` has the first and `differences/` the second. Never put the picture from `differences/` in the place of `NAME.png`.
+macOS 27.0 draws some layouts in a test process to other half points. A profile that this concerns has two pictures: `NAME.png` for every other system and `NAME.macOS-27.0.png`. The same holds for `Tests/RefinedBaselines` and `Tests/RoundedBaselines`. `chart-gallery render` gives the `NAME.png` of `Tests/Baselines` on both, so the artifact of a run on 27.0 contains both: `render/` has the first and `differences/` the second. Never put a picture from `differences/` of a run on 27.0 in the place of a `NAME.png` that has a second picture. The refined and the rounded look are drawn by tests only, so their `NAME.png` comes from a Mac with 27.3.
 
 ## New evidence
 

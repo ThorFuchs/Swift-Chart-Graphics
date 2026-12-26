@@ -2,10 +2,11 @@
 """Turn the results of one run into Evidence/ and the states in Profiles.json.
 
 usage: build-evidence.py stamp DIR --commit SHA     before the run: say which sources it draws
+       build-evidence.py pass DIR                   when every test and build of the run has passed
        build-evidence.py build DIR --run URL        after the run: check everything and write Evidence/
        build-evidence.py verify                     is Evidence/ still about the files in this checkout?
 
-DIR holds source.json (from `stamp`), render/ (from `chart-gallery render`), and the files macos.jsonl and ios.jsonl
+DIR holds source.json (from `stamp` and `pass`), render/ (from `chart-gallery render`), and the files macos.jsonl and ios.jsonl
 that the tests write to `CHART_EVIDENCE`. Every check fails when its evidence is absent, given twice, about other
 sources or contradictory. A profile is qualified only if every check passes in every theme. Nothing is fetched."""
 import argparse
@@ -75,6 +76,8 @@ class Run:
         self.source = self.read("source.json") or {}
         if self.source.get("sources") != source_digest(root):
             self.problems.append("the run drew other sources than this checkout")
+        if self.source.get("passed") is not True:
+            self.problems.append("not every test of the run has passed")
         self.report = self.read("render/report.json") or {"entries": [], "faces": {}}
         self.versions("render/report.json", self.report)
         self.drawings, self.double = {}, set()
@@ -227,14 +230,17 @@ def picture_problems(run, root, review, selector, name):
 def refined_problems(run, root, review, selector, context):
     """The default look: the PDF shows the picture, and where a reviewed picture exists, it is still that one."""
     problems, name = run.tested("macOS", "refined", selector, context), f"refined-{context}.png"
-    path = root / "Tests/RefinedBaselines" / selector / name
-    if not path.is_file() and name not in review.get("refined", {}) and ("macOS", "refined-picture", selector, context) not in run.lines:
+    folder = root / "Tests/RefinedBaselines" / selector
+    if not (folder / name).is_file() and name not in review.get("refined", {}) and ("macOS", "refined-picture", selector, context) not in run.lines:
         return problems, None
     compared = run.tested("macOS", "refined-picture", selector, context)
     if compared:
         return problems + compared, None
-    current = file_digest(path)
-    if current is None or current != run.lines[("macOS", "refined-picture", selector, context)].get("sha256"):
+    line = run.lines[("macOS", "refined-picture", selector, context)]
+    # macOS 27.0 may have a picture of its own, as in Tests/Baselines.
+    name = line.get("file") or name
+    current = file_digest(folder / name)
+    if current is None or current != line.get("sha256"):
         return problems + [f"the compared picture {name} is not the one in the repository"], None
     if review.get("refined", {}).get(name) != current:
         return problems + [f"nobody has reviewed the present picture {name}"], None
@@ -420,7 +426,9 @@ def stale(root):
         reviewed = review.get(key, {}).get("refined", {})
         shown = {p["file"]: p["sha256"] for p in (evidence["contexts"].get(c, {}).get("refined") for c in REFINED) if p}
         folder = root / "Tests/RefinedBaselines" / key
-        if not shown == reviewed == {p.name: file_digest(p) for p in folder.glob("*.png")}:
+        present = {p.name: file_digest(p) for p in folder.glob("*.png")}
+        compared = {name.split(".")[0] for name in shown}
+        if present != reviewed or not shown.items() <= present.items() or compared != {name.split(".")[0] for name in present}:
             problems.append(f"{key}: a picture of the default look has changed since its review or since the run")
         if evidence["input"] != input_digest(examples[key]):
             problems.append(f"{key}: the example has changed since the run")
@@ -437,7 +445,7 @@ def stale(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("action", choices=["stamp", "build", "verify"])
+    parser.add_argument("action", choices=["stamp", "pass", "build", "verify"])
     parser.add_argument("folder", nargs="?", type=Path)
     parser.add_argument("--commit")
     parser.add_argument("--run")
@@ -455,6 +463,9 @@ def main():
         parser.error("stamp needs DIR and --commit, build needs DIR and --run")
     if options.action == "stamp":
         write(options.folder / "source.json", {"commit": options.commit, "sources": source_digest(ROOT)})
+        return
+    if options.action == "pass":
+        write(options.folder / "source.json", dict(load(options.folder / "source.json"), passed=True))
         return
     summary, reasons = build(ROOT, options.folder, options.run)
     print(dict(Counter(p["state"] for p in summary)))

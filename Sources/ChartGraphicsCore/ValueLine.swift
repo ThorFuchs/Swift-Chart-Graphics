@@ -51,7 +51,7 @@ public enum ValueLineLayout {
                     var cost = share * 0.1 + (far ? 0 : 0.02)
                     // The ground under a name would cut a notch into a mark right beside it.
                     let ground = PlanRect(x: box.x - 4, y: box.y, width: box.width + 8, height: box.height)
-                    cost += overlap(box, taken + others) * 20 + overlap(ground, marks)
+                    cost += overlap(box, taken + others) * 20 + overlap(ground, marks) * 10
                     cost += (1 - overlap(box, [frame.grown(2)])) * 40
                     if cost < best?.cost ?? .infinity { best = (cost, box) }
                 }
@@ -174,6 +174,22 @@ extension Panel {
 }
 
 extension FinishedPanel {
+    /// The number above the highest column of a waterfall needs a line of text below the end of the axis, or it would be left out.
+    mutating func makeRoomAboveColumns(height: Double, measure: ChartPlan.Measure) {
+        guard height > 0, case .number(let low, let high) = panel.y.scale, high > low else { return }
+        let line = measure("0", .axisLabel).height, rows = (panel.y.hidden || panel.y.title.isEmpty ? 0 : line) + (panel.x.hidden || panel.x.title.isEmpty ? 0 : line) + (caption == nil ? 0 : line + 4)
+        let length = max(1, height - rows - 3 * line)
+        var upper = high
+        for case .labels(let labels) in panel.layers {
+            for label in labels where label.anchor == .above {
+                guard case .number(let value) = label.y else { continue }
+                let room = measure(label.text, label.role).height + label.distance + 1
+                upper = max(upper, low + (value - low) * length / max(length / 3, length - room))
+            }
+        }
+        if upper > high { panel.y.scale = .number(lower: low, upper: upper) }
+    }
+
     /// A finish may shorten the axis to the marks. Every line and its name still need a place.
     mutating func makeRoomForValueLines(width: Double, height: Double, beside: Double, measure: ChartPlan.Measure) {
         guard let lines = panel.valueLines, let horizontal = lines.first?.horizontal, case .number(let low, let high) = (horizontal ? panel.x : panel.y).scale, high > low else { return }

@@ -69,6 +69,14 @@ class Fixture:
                 images[path.name] = evidence.file_digest(path)
                 line("macOS", "baseline", selector, picture=picture, file=path.name, sha256=images[path.name])
             review["profiles"][selector] = {"limits": [], "images": images}
+            if selector == COLUMN:
+                review["profiles"][selector]["refined"] = {}
+                for context in evidence.REFINED:
+                    path = self.root / "Tests/RefinedBaselines" / selector / f"refined-{context}.png"
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(f"{selector} refined {context}".encode())
+                    review["profiles"][selector]["refined"][path.name] = evidence.file_digest(path)
+                    line("macOS", "refined-picture", selector, context=context, file=path.name, sha256=evidence.file_digest(path))
             layout = [{"deviation": 0, "omittedLabels": [], "shortenedNames": [], "labelStep": 1, "axisLabels": "horizontal"} for _ in plan["panels"]]
             text = " ".join(word for word, count in evidence.expected_words(plan, layout).items() for _ in range(count))
             for context in evidence.CONTEXTS:
@@ -84,6 +92,9 @@ class Fixture:
                 for target in lines:
                     line(target, "draws", selector, context=context)
                     line(target, "pdf-picture", selector, context=context)
+            for context in evidence.REFINED:
+                line("macOS", "refined", selector, context=context)
+                line("iOS simulator", "contract-draws", selector, context=context)
             line("macOS", "accessibility-tree", selector)
             for target in lines:
                 line(target, "selection", selector)
@@ -91,7 +102,7 @@ class Fixture:
         self.review, self.lines = review, lines
         self.report = {"styleRevision": style, "rendererVersion": renderer, "faces": {c: list(faces) for c in evidence.CONTEXTS},
                        "peakMemoryBytes": 1, "entries": entries}
-        self.source = {"commit": "abc", "sources": evidence.source_digest(self.root)}
+        self.source = {"commit": "abc", "passed": True, "sources": evidence.source_digest(self.root)}
 
     def drawing(self, selector=COLUMN, context="standard"):
         return next(e["drawing"] for e in self.report["entries"] if (e["selector"], e["context"]) == (selector, context))
@@ -201,10 +212,43 @@ class Qualification(unittest.TestCase):
         self.fixture.review["profiles"][COLUMN]["images"].pop("editorial.png")
         self.only("rendering/editorial")
 
+    # The default look
+    def test_refined_picture_changed_after_review(self):
+        path = self.fixture.root / "Tests/RefinedBaselines" / COLUMN / "refined-midnight.png"
+        path.write_bytes(b"new")
+        self.only("refined/midnight")
+        next(l for l in self.fixture.lines["macOS"] if (l["check"], l.get("context")) == ("refined-picture", "midnight"))["sha256"] = evidence.file_digest(path)
+        self.only("refined/midnight")
+
+    def test_refined_picture_without_reference(self):
+        """As in the run of 26 December: the references were missing, the test failed, and the evidence did not say so."""
+        (self.fixture.root / "Tests/RefinedBaselines" / COLUMN / "refined-standard.png").unlink()
+        self.fixture.review["profiles"][COLUMN]["refined"].pop("refined-standard.png")
+        line = next(l for l in self.fixture.lines["macOS"] if (l["check"], l.get("context")) == ("refined-picture", "standard"))
+        line.update(passed=False, file=None, sha256=None)
+        self.only("refined/standard")
+
+    def test_refined_picture_of_the_older_system(self):
+        folder, own = self.fixture.root / "Tests/RefinedBaselines" / COLUMN, "refined-midnight.macOS-27.0.png"
+        (folder / own).write_bytes(b"own")
+        line = next(l for l in self.fixture.lines["macOS"] if (l["check"], l.get("context")) == ("refined-picture", "midnight"))
+        line.update(file=own, sha256=evidence.file_digest(folder / own))
+        self.only("refined/midnight")
+        self.fixture.review["profiles"][COLUMN]["refined"][own] = evidence.file_digest(folder / own)
+        self.assertEqual(self.fixture.build()[COLUMN]["state"], "qualified")
+        self.assertEqual(evidence.stale(self.fixture.root), [])
+        (folder / "refined-midnight.png").write_bytes(b"new")
+        self.assertIn("a picture of the default look has changed", " ".join(evidence.stale(self.fixture.root)))
+
+    def test_default_look_missing_in_the_simulator(self):
+        self.fixture.lines["iOS simulator"] = [l for l in self.fixture.lines["iOS simulator"] if (l["check"], l["selector"]) != ("contract-draws", COLUMN)]
+        self.only("refinedIOS")
+
     # Tests on both targets
     def test_failed_and_missing_results(self):
         for target, check, name in (("macOS", "accessibility-tree", "accessibility"), ("iOS simulator", "selection", "accessibility"),
-                                    ("iOS simulator", "draws", "renderingIOS/standard"), ("macOS", "pdf-picture", "export/standard")):
+                                    ("iOS simulator", "draws", "renderingIOS/standard"), ("macOS", "pdf-picture", "export/standard"),
+                                    ("macOS", "refined", "refined/standard"), ("macOS", "refined-picture", "refined/standard")):
             for change in ("fail", "drop", "double"):
                 with self.subTest(target=target, check=check, change=change):
                     lines = self.fixture.lines[target]
@@ -223,6 +267,11 @@ class Qualification(unittest.TestCase):
     def test_other_sources(self):
         (self.fixture.root / "Sources/ChartGraphicsCore/Plan.swift").write_text("changed", encoding="utf-8")
         self.everything("other sources")
+
+    def test_failed_step(self):
+        """Some tests write no line of their own, so a run that failed anywhere gives no evidence."""
+        self.fixture.source.pop("passed")
+        self.everything("not every test of the run has passed")
 
     def test_other_renderer(self):
         self.fixture.lines["iOS simulator"][0]["rendererVersion"] = "0"
@@ -284,6 +333,12 @@ class Qualification(unittest.TestCase):
         picture.write_bytes(b"new")
         self.assertIn("standard.png has changed", " ".join(evidence.stale(root)))
         picture.write_bytes(before)
+        refined = root / "Tests/RefinedBaselines" / COLUMN / "refined-standard.png"
+        before = refined.read_bytes()
+        refined.write_bytes(b"new")
+        self.assertIn("a picture of the default look has changed", " ".join(evidence.stale(root)))
+        refined.write_bytes(before)
+        self.assertEqual(evidence.stale(root), [])
         path = root / "Sources/ChartGraphicsCore/Examples.json"
         examples = evidence.load(path)
         examples[COLUMN]["data"][0]["value"] = 99

@@ -36,7 +36,7 @@ private func pictures() throws -> [(name: String, picture: Picture)] {
         ("stack-arrow", Picture(request: parts("stacked-absolute-column", years, segments, sales, annotations: arrow("2021", "2025")))),
         ("stack-break", Picture(request: parts("stacked-absolute-column", ["2023", "2024", "2025"], segments, [[40, 30, 20], [2400, 28, 31], [70, 33, 40]], valueBreak: "auto"))),
         ("groups-break", Picture(request: parts("grouped-column", ["2023", "2024", "2025"], segments, [[40, 30, 20], [2400, 28, 31], [70, 33, 40]], table: true, valueBreak: "auto"))),
-        ("long-names", Picture(request: parts("stacked-absolute-column", states, ["Öffentliche Verkehrsmittel und Fahrrad", "Motorisierter Individualverkehr", "Zu Fuß"], [[12345.5, 41200, 8], [2300, 3300, 7], [18900.25, 28000, 6], [99, 1200, 5]]))),
+        ("long-names", Picture(request: parts("stacked-absolute-column", states, ["Öffentliche Verkehrsmittel und Fahrrad", "Motorisierter Individualverkehr", "Zu Fuß"], [[12345.5, 41200, 8], [2300, 3300, 7], [18900.25, 28000, 6], [99, 1200, 5]]), size: CGSize(width: 480, height: 300))),
         ("columns-further", Picture(request: columns(cities, table: ["columns": further, "total": true]))),
         ("bars-further", Picture(request: columns(cities, ranked, table: ["columns": further, "total": true]))),
         ("bars-arrow", Picture(request: columns(cities, ranked, table: ["columns": further], annotations: arrow("Hamburg", "Köln")))),
@@ -48,7 +48,9 @@ private func pictures() throws -> [(name: String, picture: Picture)] {
     for selector in DataTables.selectors.sorted() {
         let example = try ChartContract.contract(for: selector).example
         let request = ChartRequest(selector: selector, data: example.data, context: example.context, parameters: example.parameters, dataTable: true)
-        out.append(("all/" + selector.replacing("/", with: "--"), Picture(request: request, size: CGSize(width: 540, height: 304), format: .posix)))
+        // Its columns are as wide as their periods, and next to a quarter the months stand closer than their names on 540 pt.
+        let width = selector == "indexed-series/bar/temporal-period-column" ? 680.0 : 540
+        out.append(("all/" + selector.replacing("/", with: "--"), Picture(request: request, size: CGSize(width: width, height: 304), format: .posix)))
     }
     return out
 }

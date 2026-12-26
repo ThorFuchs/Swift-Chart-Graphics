@@ -6,7 +6,7 @@
   "VoiceOver was not listened to; the accessibility tree was read on macOS only.",
   "No real iPhone or iPad. The iOS tests ran in the simulator, without picture comparison and accessibility tree.",
   "macOS 15 and iOS 18 are checked by the compiler only.",
-  "The test process on macOS 27.0.1 draws 18 profiles up to half a point away from macOS 27.3. They have a second reviewed baseline; the cause is not known.",
+  "The test process on macOS 27.0.1 draws 17 profiles up to half a point away from macOS 27.3. They have a second reviewed baseline; the cause is not known.",
   "No colour vision review of the palettes.",
   "The contexts standard and editorial of diagram-v1 have the same values, so their pictures are equal. Only midnight looks different.",
   "No person has approved the pictures yet."
@@ -36,6 +36,10 @@
    "human": {
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
+   },
+   "refined": {
+    "refined-midnight.png": "77da7ea7b252a6f84274d2b4ac82144dae7567f42651d6128ed0e77bd35b164e",
+    "refined-standard.png": "cd8d428de135e4c849ce1636ad4ae1658e9bcb28de28f8cf129933dfbfc0faae"
    }
   },
   "keyed-measures/bar/faceted-category-column": {
@@ -61,6 +65,10 @@
    "human": {
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
+   },
+   "refined": {
+    "refined-midnight.png": "4ab401d223a775546831e3186079f69bc045bb0abe2d0551348d3add12f4eb95",
+    "refined-standard.png": "cd92a267d373698a429498337809199d890ced580a701306318ce0042969c3b8"
    }
   },
   "keyed-measures/bar/horizontal-ranked-bar": {
@@ -76,6 +84,10 @@
    "human": {
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
+   },
+   "refined": {
+    "refined-midnight.png": "262baf81feeaae08cc4eb1284f5e7cd59174bb06aae7268b80001da2e9850bce",
+    "refined-standard.png": "2ba34d7a542632215a4db9a38a65464c3796012fb6b3d609f847d2a9458b767b"
    }
   },
   "keyed-measures/bar/horizontal-stacked-composition": {
@@ -141,6 +153,10 @@
    "human": {
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
+   },
+   "refined": {
+    "refined-midnight.png": "d9c5a3819d0436dd5596a2a0e3991c74dc2d916a681b004d1430367b169e0ccb",
+    "refined-standard.png": "8d63580c495b4e85fab98aca8573d0270d4af2ee90d06b50fc166c94a1be3c57"
    }
   },
   "keyed-measures/bar/stacked-proportion-column": {
@@ -187,11 +203,16 @@
   "keyed-measures/composition/concentric-ring-composition": {
    "limits": [],
    "images": {
-    "editorial.png": "848eaf762f705b04f8c322971fd389c08a8f5b5ce1b3dc046bd67ea0c3793bc4",
-    "keys.png": "db224c3f2fe4a698752f764b00e2b0bced73d84642198be9aadc8d380362f305",
-    "midnight.png": "dc2d54ae9bc3385d295224037b12c0e11e9562ee59861c95ba78a28ad18ffb3d",
-    "standard.png": "848eaf762f705b04f8c322971fd389c08a8f5b5ce1b3dc046bd67ea0c3793bc4"
-   }
+    "editorial.macOS-27.0.png": "848eaf762f705b04f8c322971fd389c08a8f5b5ce1b3dc046bd67ea0c3793bc4",
+    "editorial.png": "c99b348e7e044bb51e6b255aaf42786216b6fbdb112d514f59b5a2260bc067e8",
+    "keys.macOS-27.0.png": "db224c3f2fe4a698752f764b00e2b0bced73d84642198be9aadc8d380362f305",
+    "keys.png": "c8309f62c941e7e4b958810b7267309a76af339db40d443252bda33d707c3d03",
+    "midnight.macOS-27.0.png": "dc2d54ae9bc3385d295224037b12c0e11e9562ee59861c95ba78a28ad18ffb3d",
+    "midnight.png": "72d77abe560773693cdf0aae310e1f9b20f2c4b1eff2d72f4dc125baf9111621",
+    "standard.macOS-27.0.png": "848eaf762f705b04f8c322971fd389c08a8f5b5ce1b3dc046bd67ea0c3793bc4",
+    "standard.png": "c99b348e7e044bb51e6b255aaf42786216b6fbdb112d514f59b5a2260bc067e8"
+   },
+   "date": "2026-12-26"
   },
   "keyed-measures/composition/radial-part-to-whole": {
    "limits": [],
@@ -208,6 +229,10 @@
    "human": {
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
+   },
+   "refined": {
+    "refined-midnight.png": "0368966cd94b286e67bf83612abce88ad01603e3a07fce1d3b2029371f0fbffc",
+    "refined-standard.png": "ca7191b68f4b1f8d5f612112f56934e5d92172374f2b01ac45b1c7e9d4fd3339"
    }
   },
   "keyed-measures/dot/category-change-arrow": {
@@ -365,6 +390,10 @@
    "human": {
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
+   },
+   "refined": {
+    "refined-midnight.png": "8b6a083f20697e530baf5b40938b648ff0c3db5fb544db835bcb7096121d1e5f",
+    "refined-standard.png": "6fcf7d502ff77f8655e0027e97781aa2703cf50629d1d1bcd130c60e89baf575"
    }
   },
   "sample-populations/box/prepared-boxplot": {
@@ -413,6 +442,10 @@
    "human": {
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
+   },
+   "refined": {
+    "refined-midnight.png": "939ddd1213224789b600725bbedb228f7ae643de194ef225410e835b009d09ce",
+    "refined-standard.png": "1c024a754d92d141918563f7816b74ef58b728a39dd01fac975c0ea6720e437a"
    }
   },
   "sample-populations/dot/grouped-strip-with-summary": {
@@ -577,6 +610,10 @@
    "human": {
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
+   },
+   "refined": {
+    "refined-midnight.png": "31173330dbf1962b29f187c42da36416fb4f876e8f8c89c1fb3483780bdadad8",
+    "refined-standard.png": "83f871e8cc42df69c4cf577e8a9b52017f9d6404341b4d355ba5c9ea33c5420e"
    }
   },
   "sample-populations/histogram/stacked-frequency-histogram": {
@@ -674,6 +711,10 @@
    "human": {
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
+   },
+   "refined": {
+    "refined-midnight.png": "e634255a962a064663ddd3b8cd0434e282eeb4c3fa79611161ead1c65e880aeb",
+    "refined-standard.png": "0b87ac58c647607e6353c853086d8dd3a2f385667d88bd64bfb9fd0bd9327398"
    }
   },
   "multivariate-observations/scatter/bounded-observation-zones": {
@@ -722,6 +763,10 @@
    "human": {
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
+   },
+   "refined": {
+    "refined-midnight.png": "fcd76032bfcf765074a7018f0681717458c2a14680f72123a6d6d1fea2019956",
+    "refined-standard.png": "c0dc6d5d2e8f7bc25b654d4cef1b75beca454adce77fbfecaa76c05298fd64e5"
    }
   },
   "multivariate-observations/scatter/image-scatter": {
@@ -1129,6 +1174,10 @@
    "human": {
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
+   },
+   "refined": {
+    "refined-midnight.png": "48e9281a68fb3565a24bfc63129d57a31e5800b61c349036d348cb4c117ae84a",
+    "refined-standard.png": "bb934769f46b8b8882a96b3a65296f54a5fca265356d521940278f10a7d521ab"
    }
   },
   "indexed-series/line/residual-over-time": {
@@ -1328,6 +1377,10 @@
     "keys.png": "42d55de93698b9275ad6c994eabea8033b915ac1b73264c345b52f9e31c16c68",
     "midnight.png": "76ac4041ef5bd8bd66288c6326953109896db2c089cabbf0b6d0864271eb3ff0",
     "standard.png": "d4ca091fcb20b0eb02decdee090a90cb32ed62eead4d31d4faf3cfcec7cbc447"
+   },
+   "refined": {
+    "refined-midnight.png": "06f2c034675011acb04d92ddce3973e2ae023edf42eaaa0797cd844d10458faa",
+    "refined-standard.png": "0f3d03a9990e770603f5b37db7948632e85535da6f0032dc9aac6e66d0055f73"
    }
   },
   "indexed-grids/heatmap-records/categorical-heatmap": {
@@ -1343,6 +1396,10 @@
    "human": {
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
+   },
+   "refined": {
+    "refined-standard.macOS-27.0.png": "3a86469baa1d1e29ebd4462cec01580b9523b10a0d9771d8eb35a4a89fb78f9a",
+    "refined-midnight.macOS-27.0.png": "44bc00391a9912bc2ad7d44de1a91c8da700e13333bf0c283dc7137ef3af9e25"
    }
   },
   "indexed-grids/heatmap-records/temporal-heatmap": {
@@ -1458,6 +1515,10 @@
    "human": {
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
+   },
+   "refined": {
+    "refined-midnight.png": "70e6cf7654abfce42ad2cac96945c0e2bd6070b7eb8547f512c90d2b6cba7e06",
+    "refined-standard.png": "64d942069216118101de30e3180618711ee9d3fd53065971abf11176b39ed6b2"
    }
   },
   "trees/tree/cluster-dendrogram": {
@@ -1619,6 +1680,10 @@
    "human": {
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
+   },
+   "refined": {
+    "refined-midnight.png": "1775f338710ca914317cd2dc733bae3cd248f0ccadfec33efd49ba5846d1feea",
+    "refined-standard.png": "60e6cc0a88564deb556abf8e2ba4ca98270653120ce2434cc4489b75866b7f11"
    }
   },
   "keyed-measures/gauge/bounded-value-gauge": {

@@ -13,12 +13,18 @@ import Testing
 #if os(macOS)
 import AppKit
 
+/// macOS 27.0 rounds some layouts of a test process to other half points than 27.3. Those profiles have their own reviewed
+/// picture `NAME.macOS-27.0.png`, compared just as strictly. Every other system uses `NAME.png`.
+private func reference(_ folder: URL, _ name: String) -> URL {
+    let system = ProcessInfo.processInfo.operatingSystemVersion
+    let own = folder.appending(path: "\(name).macOS-\(system.majorVersion).\(system.minorVersion).png")
+    return FileManager.default.fileExists(atPath: own.path) ? own : folder.appending(path: "\(name).png")
+}
+
 private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map(\.id) }
 
 /// Compares every profile with its reviewed pictures, 480 × 270 pt at one pixel per point: every theme,
 /// and the redundancy keys where the legend has any.
-/// macOS 27.0 rounds some layouts of a test process to other half points than 27.3. Those profiles have their own reviewed
-/// picture `NAME.macOS-27.0.png`, compared just as strictly. Every other system uses `NAME.png`.
 /// Set `CHART_DIFFS` to a folder to receive the picture and the difference of every failure.
 @MainActor @Test(arguments: selectors()) func baseline(_ selector: String) throws {
     let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appending(path: "Baselines/\(selector)")
@@ -26,10 +32,8 @@ private func selectors() -> [String] { ((try? ChartProfile.catalog()) ?? []).map
     if scenes[0].1.plan.legend.contains(where: { $0.key != nil }) {
         scenes.append(("keys", try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard), options: ChartOptions(redundancyKeys: true, finish: .plain))))
     }
-    let system = ProcessInfo.processInfo.operatingSystemVersion
     for (name, scene) in scenes {
-        let own = folder.appending(path: "\(name).macOS-\(system.majorVersion).\(system.minorVersion).png")
-        let reference = FileManager.default.fileExists(atPath: own.path) ? own : folder.appending(path: "\(name).png")
+        let reference = reference(folder, name)
         let frame = scene.plan.sourceFrame.pointSize
         let image = try ChartExport.image(scene, size: CGSize(width: frame.width, height: frame.height))
         let source = CGImageSourceCreateWithURL(reference as CFURL, nil)
@@ -67,7 +71,7 @@ private let roundedPictures = [
             try keep(image, selector, name)
             continue
         }
-        let source = CGImageSourceCreateWithURL(folder.appending(path: "\(name).png") as CFURL, nil)
+        let source = CGImageSourceCreateWithURL(reference(folder, name) as CFURL, nil)
         guard let expected = source.flatMap({ CGImageSourceCreateImageAtIndex($0, 0, nil) }) else {
             Issue.record("no baseline for \(selector) \(name)")
             try keep(image, selector, name)
@@ -92,22 +96,28 @@ private let refinedPictures = roundedPictures + [
     for context in [ChartTheme.Context.standard, .midnight] {
         let name = "refined-\(context.rawValue)"
         let scene = try GallerySamples.contractScene(selector, appearance: GalleryStyles.appearance(context, profile: .rounded))
-        #expect(scene.options.finish == .refined && !scene.options.showsNotes)
+        let isDefault = scene.options.finish == .refined && !scene.options.showsNotes
+        #expect(isDefault)
         let image = try ChartExport.image(scene, size: size), data = try ChartExport.pdf(scene, size: size)
         let page = try PDFPicture.page(data, size: size), drawn = try Pixels(image), pdf = try PDFInspection(data)
         let lost = page.unmatched(drawn, flat: 12)
         #expect(lost <= PDFPicture.allowedPixels, "\(selector) \(name): \(lost) pixels of the PDF and the picture have no counterpart")
-        #expect(!pdf.text.isEmpty && pdf.fonts.allSatisfy { $0.embedded && $0.name.contains("Inter") }, "\(selector): \(pdf.fonts)")
+        let readable = !pdf.text.isEmpty && !pdf.fonts.isEmpty && pdf.fonts.allSatisfy { $0.embedded && $0.name.contains("Inter") }
+        #expect(readable, "\(selector): \(pdf.fonts)")
         #expect(pdf.rasters.count <= scene.plan.assets.count, "\(selector): \(pdf.rasters)")
+        EvidenceLog.record("refined", selector, context, passed: isDefault && lost <= PDFPicture.allowedPixels && readable && pdf.rasters.count <= scene.plan.assets.count)
         try keep(image, selector, name)
         guard refinedPictures.contains(selector) else { continue }
-        let source = CGImageSourceCreateWithURL(folder.appending(path: "\(name).png") as CFURL, nil)
+        let reference = reference(folder, name), source = CGImageSourceCreateWithURL(reference as CFURL, nil)
         guard let expected = source.flatMap({ CGImageSourceCreateImageAtIndex($0, 0, nil) }) else {
             Issue.record("no baseline for \(selector) \(name)")
+            EvidenceLog.record("refined-picture", selector, context, passed: false)
             continue
         }
         let before = try Pixels(expected), share = before.difference(drawn), gone = before.unmatched(drawn)
-        #expect(share <= Pixels.allowedShare && gone <= PDFPicture.allowedPixels, "\(selector) \(name): \(share * 100) %, \(gone) pixels, \(surroundings(scene))")
+        let passed = share <= Pixels.allowedShare && gone <= PDFPicture.allowedPixels
+        EvidenceLog.record("refined-picture", selector, context, passed: passed, file: reference)
+        #expect(passed, "\(selector) \(name): \(share * 100) %, \(gone) pixels, \(surroundings(scene))")
     }
 }
 
@@ -174,6 +184,22 @@ private struct ScaleProbe: View {
     }
 }
 #endif
+
+/// Signs beside digits and capitals stay text in the default look, in the numbers of the chart and in names of the host.
+@MainActor @Test func signsStayTextInThePDF() throws {
+    let names = ["1694-11-21", "12:30", "3–5", "(A)", "C+D"]
+    let request = ChartRequest(selector: "keyed-measures/bar/vertical-category-column",
+                               data: .array(zip(names, [12.5, -8, 4, -20.25, 3]).map { ["category": .string($0), "value": .number($1)] }),
+                               context: ["unit": "count", "categoryOrder": .array(names.map { .string($0) })])
+    for context in [ChartTheme.Context.standard, .midnight] {
+        let appearance = try GalleryStyles.appearance(context, profile: .rounded), size = CGSize(width: 640, height: 400)
+        let own = try PDFInspection(ChartExport.pdf(ChartScene(plan: ChartPlan(request), appearance: appearance), size: size)).text
+        for word in names + ["\u{2212}8", "\u{2212}20.25"] { #expect(own.contains(word), "\(word) in \(own)") }
+        let steps = try GallerySamples.contractScene("indexed-series/waterfall/waterfall-contributions", appearance: appearance)
+        let text = try PDFInspection(ChartExport.pdf(steps, size: size)).text
+        for word in ["+85", "+40", "\u{2212}110", "\u{2212}35"] { #expect(text.contains(word), "\(word) in \(text)") }
+    }
+}
 
 /// An image that the system leaves empty is drawn again on another way, which gives the same chart.
 @MainActor @Test func anEmptyImageIsNoticed() throws {

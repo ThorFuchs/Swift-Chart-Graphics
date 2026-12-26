@@ -6,6 +6,8 @@
 
 **New:** `valueBreak` leaves out a stretch of the value axis for an outlier, given with `from` and `to` or as `"auto"`. Every mark that goes through it carries the sign and its value, and both sides keep one scale. A break that hides the end of a mark, or zero, is refused. Without `valueBreak` an axis is never cut.
 
+**New:** `dataTable` shows the numbers as a table that shares the places of the marks: below columns, lines and areas, beside horizontal bars, dots, intervals and funnels. `true` takes the numbers of the chart. `{"total": true}` adds the sum, and `"columns": [{"name", "values"}]` adds further columns with one value for every row of `data`. The table takes the place of the legend, of the names on that axis and of the numbers at the marks. 38 profiles take it, every other one refuses it. A table that does not fit is left out, and `ChartLayoutLog.sizeForTable` has the size that it needs.
+
 **Changed look:** `ChartOptions` draws the refined finish without technical notes unless told otherwise. `ChartOptions(finish: .plain)` draws as before, with its notes, and `showsNotes: true` brings them back in the refined finish. `ChartScene.rendererVersion` is 5.
 
 `ChartTheme(profile: .rounded, context:)` takes the scales made for that profile, with eight categories. `scales: .v1` gives the earlier ones.

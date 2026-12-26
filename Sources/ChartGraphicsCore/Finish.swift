@@ -63,6 +63,10 @@ public struct FinishedPanel: Hashable, Sendable {
     /// Where horizontal lines of the grid stop, in units of the x axis. `nil` is the end of the plot.
     public var gridEnd: Double?
 
+    /// The numbers below or beside the plot, and the room that they take. Without room there is no table.
+    public var table: DataTable?
+    public var tableRoom: TableRoom?
+
     /// How far the marks reach beyond the places of `values`, in points.
     public var markRadius = 0.0
 
@@ -126,8 +130,41 @@ extension ChartPlan {
         return out
     }
 
-    /// One panel in a frame of `width` by `height` points.
-    public func finished(_ index: Int, _ finish: ChartFinish, width: Double, height: Double, keepsDashes: Bool = false, measure: Measure) -> FinishedPanel {
+    /// Whether the data table fits a panel of this size, or `nil` for a plan without one.
+    public func tableFit(_ finish: ChartFinish, width: Double, height: Double, measure: Measure) -> TableFit? {
+        dataTable.map { fit($0, finish, width: width, height: height, keepsDashes: false, measure: measure).fit }
+    }
+
+    /// The entries of the legend that the data table does not show.
+    public func legendBesideTable(_ legend: [LegendEntry]) -> [LegendEntry] {
+        let shown = Set(dataTable?.lines.compactMap(\.legend) ?? [])
+        return legend.enumerated().filter { !shown.contains($0.offset) }.map(\.element)
+    }
+
+    private func fit(_ table: DataTable, _ finish: ChartFinish, width: Double, height: Double, keepsDashes: Bool, measure: Measure) -> (fit: TableFit, panel: FinishedPanel) {
+        var out = (finish.refinesMarks ? refinedPlan : self).drawn(0, finish.withTable(table), width: width, height: height, keepsDashes: keepsDashes, measure: measure)
+        out.giveWay(to: table) { labelledMarks($0, measure: measure) }
+        let line = measure("0", .axisLabel).height, panel = out.panel
+        // Titles and the names of an axis that stays.
+        let rows = (out.caption == nil ? 0 : line + 4) + (panel.y.hidden || panel.y.title.isEmpty ? 0 : line + 4) + (panel.x.hidden ? 0 : line + 7 + (panel.x.title.isEmpty ? 0 : line + 4))
+        let fit = TableLayout.fit(table, panel, legend: finishedLegend(finish), width: width, height: height, axis: { namesBeside(panel, width: $0, measure: measure) }, rows: rows, measure: measure)
+        return (fit, out)
+    }
+
+    /// One panel in a frame of `width` by `height` points. The data table is left out where it does not fit.
+    /// A drawing that has asked ``tableFit(_:width:height:measure:)`` for the whole picture says the answer with `showsTable`.
+    public func finished(_ index: Int, _ finish: ChartFinish, width: Double, height: Double, keepsDashes: Bool = false, showsTable: Bool? = nil, measure: Measure) -> FinishedPanel {
+        if showsTable != false, let dataTable, case let (fit, first) = fit(dataTable, finish, width: width, height: height, keepsDashes: keepsDashes, measure: measure), let room = showsTable == true ? fit.roomInWidth : fit.room {
+            // The marks get the rest of the size.
+            let beside = namesBeside(first.panel, width: width, measure: measure)
+            let inner = (width: width - (room.leading - beside) - room.trailing, height: height - room.top - room.bottom)
+            var out = (finish.refinesMarks ? refinedPlan : self).drawn(index, finish.withTable(dataTable), width: inner.width, height: inner.height, keepsDashes: keepsDashes, measure: measure)
+            out.giveWay(to: dataTable) { labelledMarks($0, measure: measure) }
+            (out.table, out.tableRoom) = (dataTable, room)
+            out.writeBrokenValues(numberFormat, width: inner.width, height: inner.height, measure: measure)
+            if out.panel.changes != nil { out.makeRoomForChanges(width: inner.width, height: inner.height, beside: beside, measure: measure) }
+            return out
+        }
         var out = (finish.refinesMarks ? refinedPlan : self).drawn(index, finish, width: width, height: height, keepsDashes: keepsDashes, measure: measure)
         out.writeBrokenValues(numberFormat, width: width, height: height, measure: measure)
         if out.panel.changes != nil {
@@ -196,7 +233,7 @@ extension ChartPlan {
     }
 
     /// The marks of a panel whose values can stand at their ends.
-    private struct LabelledMarks {
+    fileprivate struct LabelledMarks {
         enum Kind: Hashable {
             /// Bars from zero, alone, as subgroups, or to both sides.
             case bars
@@ -401,6 +438,44 @@ extension ChartPlan {
         guard !panel.y.hidden else { return 0 }
         let texts: [String] = if case .category(let names) = panel.y.scale { names } else { panel.y.ticks.map(\.label) }
         return min(width * 0.35, (texts.map { measure($0, panel.y.role).width }.max() ?? 0) + 1) + 6
+    }
+}
+
+extension ChartFinish {
+    /// The table has the names of the series and, apart from shares, the numbers.
+    fileprivate func withTable(_ table: DataTable) -> ChartFinish {
+        var out = self
+        out.seriesNames = .never
+        if table.repeatsLabels { out.valueLabels = .never }
+        return out
+    }
+}
+
+extension FinishedPanel {
+    /// Leaves out what the table says: the names below the plot, the numbers at the marks and the axis that they replace.
+    fileprivate mutating func giveWay(to table: DataTable, marks: (Panel) -> ChartPlan.LabelledMarks?) {
+        if !table.isBeside { (panel.x.hidden, lines, cutNames) = (true, [:], []) }
+        guard table.repeatsLabels else { return }
+        values = []
+        panel.layers = panel.layers.compactMap { layer in
+            guard case .labels(let labels) = layer else { return layer }
+            // The length of a mark with a cut is no measure, so its number stays.
+            let kept = labels.filter { label in
+                guard let axis = panel.valueBreak, case .category(let name) = label.x else { return false }
+                return panel.layers.contains { if case .bars(let bars, false) = $0 { bars.contains { $0.category == name && axis.crosses($0.start, $0.end) } } else { false } }
+            }
+            return kept.isEmpty ? nil : .labels(kept)
+        }
+        let marks = marks(panel)
+        var axis = table.isBeside ? panel.x : panel.y
+        guard case .number(let first, let last) = axis.scale, marks != nil || axis.hidden || table.lines.contains(where: { $0.sum != nil }) else { return }
+        if let marks, marks.kind != .dots {
+            let all = marks.values.map(\.value), low = min(0, all.min() ?? 0), high = max(0, all.max() ?? 0)
+            if high > low { axis.scale = .number(lower: max(first, low), upper: min(last, high)) }
+        }
+        caption = table.namesAxis || axis.title.isEmpty ? nil : axis.title
+        (axis.hidden, axis.grid) = (true, false)
+        if table.isBeside { panel.x = axis } else { panel.y = axis }
     }
 }
 

@@ -46,11 +46,12 @@ public struct ChartView: View {
     public var body: some View {
         // A finish depends on the size. The plain drawing does without the reader, whose rounding could move it.
         Group {
-            if finish == .plain {
+            if finish == .plain, plan.dataTable == nil {
                 content(legend: !plan.legend.isEmpty)
             } else {
                 GeometryReader { geometry in
-                    content(legend: !plan.legend.isEmpty && plan.namesAtEnds(finish, width: Double(geometry.size.width), measure: scene.measure).isEmpty)
+                    let showsTable = tableFits(geometry.size)
+                    content(legend: showsTable || (!plan.legend.isEmpty && plan.namesAtEnds(finish, width: Double(geometry.size.width), measure: scene.measure).isEmpty), table: showsTable)
                         .frame(width: geometry.size.width, height: geometry.size.height)
                 }
             }
@@ -68,7 +69,31 @@ public struct ChartView: View {
         }
     }
 
-    private func content(legend: Bool) -> some View {
+    /// The entries that the legend shows. A data table has the others.
+    private func entries(table: Bool) -> [LegendEntry] {
+        let all = plan.finishedLegend(finish, keepsDashes: keys)
+        return table ? plan.legendBesideTable(all) : all
+    }
+
+    /// One answer for the legend and the plot. Without room the report names the size that has it.
+    private func tableFits(_ size: CGSize) -> Bool {
+        guard plan.dataTable != nil else { return false }
+        var above = 0.0
+        if let title = scene.options.title, !title.isEmpty {
+            let own = scene.measure(title, .chartTitle)
+            above += own.height * max(1, (own.width / Double(size.width) * 1.1).rounded(.up)) + 8
+        }
+        if !entries(table: true).isEmpty { above += max(14, scene.measure("0", .legendLabel).height) + 8 }
+        if scene.options.showsNotes, !plan.notes.isEmpty {
+            let own = scene.measure(plan.notes.joined(separator: " · "), .swatchCaption)
+            above += own.height * max(1, (own.width / Double(size.width) * 1.1).rounded(.up)) + 8
+        }
+        guard let fit = plan.tableFit(finish, width: Double(size.width), height: Double(size.height) - above, measure: scene.measure) else { return false }
+        scene.log.sizeForTable = fit.room == nil ? CGSize(width: fit.neededWidth + 24, height: fit.neededHeight + above + 24) : nil
+        return fit.room != nil
+    }
+
+    private func content(legend: Bool, table: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             if let title = scene.options.title, !title.isEmpty {
                 scene.appearance.text(title, .chartTitle, scene.color(.label)).fixedSize(horizontal: false, vertical: true)
@@ -76,13 +101,13 @@ public struct ChartView: View {
             if legend, finish.refinesMarks, case let shares = plan.legendShares, !shares.isEmpty {
                 // A ring or a waffle leaves half of the width free, and its shares are read together with the names.
                 HStack(spacing: 28) {
-                    panels.aspectRatio(1, contentMode: .fit)
+                    panels(table: false).aspectRatio(1, contentMode: .fit)
                     ShareList(scene: scene, shares: shares, keys: keys)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                if legend { LegendView(scene: scene, keys: keys) }
-                panels.frame(maxWidth: .infinity, maxHeight: .infinity)
+                if legend, case let entries = entries(table: table), !entries.isEmpty { LegendView(scene: scene, entries: entries, keys: keys) }
+                panels(table: table).frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             if let scale = plan.colorScale { ColorScaleView(scene: scene, scale: scale) }
             if scene.options.showsNotes, !plan.notes.isEmpty {
@@ -92,9 +117,9 @@ public struct ChartView: View {
         }
     }
 
-    @ViewBuilder private var panels: some View {
+    @ViewBuilder private func panels(table: Bool) -> some View {
         if plan.panels.count == 1 {
-            panel(0)
+            panel(0, table: table)
         } else {
             let columns = max(1, plan.panelColumns)
             VStack(spacing: 8) {
@@ -102,7 +127,7 @@ public struct ChartView: View {
                     HStack(spacing: 12) {
                         ForEach(0..<columns, id: \.self) { column in
                             let index = row * columns + column
-                            if index < plan.panels.count { panel(index) } else { Color.clear }
+                            if index < plan.panels.count { panel(index, table: false) } else { Color.clear }
                         }
                     }
                 }
@@ -110,13 +135,13 @@ public struct ChartView: View {
         }
     }
 
-    @ViewBuilder private func panel(_ index: Int) -> some View {
+    @ViewBuilder private func panel(_ index: Int, table: Bool) -> some View {
         // Arrows and the values of cut marks need a size, because the plot makes room for them.
-        if finish == .plain, plan.panels[index].changes == nil, plan.panels[index].valueBreak == nil {
-            panel(index, plan.finished(index, .plain, width: 0, height: 0) { _, _ in (0, 0) })
+        if finish == .plain, !table, plan.panels[index].changes == nil, plan.panels[index].valueBreak == nil {
+            panel(index, plan.finished(index, .plain, width: 0, height: 0, showsTable: false) { _, _ in (0, 0) })
         } else {
             GeometryReader { geometry in
-                panel(index, plan.finished(index, finish, width: Double(geometry.size.width), height: Double(geometry.size.height), keepsDashes: keys, measure: scene.measure))
+                panel(index, plan.finished(index, finish, width: Double(geometry.size.width), height: Double(geometry.size.height), keepsDashes: keys, showsTable: table, measure: scene.measure))
                     .frame(width: geometry.size.width, height: geometry.size.height)
             }
         }
@@ -182,11 +207,12 @@ enum ChartSelection {
 /// Swatches wrap onto further lines; a name is never cut.
 struct LegendView: View {
     let scene: ChartScene
+    let entries: [LegendEntry]
     let keys: Bool
 
     var body: some View {
         FlowLayout(spacing: 14, lineSpacing: 4) {
-            ForEach(Array(scene.plan.finishedLegend(scene.options.finish, keepsDashes: keys).enumerated()), id: \.offset) { _, entry in
+            ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
                 HStack(spacing: 6) {
                     swatch(entry)
                     scene.appearance.text(entry.label, .legendLabel, scene.color(.label))

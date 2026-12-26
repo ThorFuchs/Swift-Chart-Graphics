@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
 
 The refined finish says more numbers at the marks, so the value axis can go, and refines series over time, distributions, scatter plots, grids, networks and hierarchies.
 

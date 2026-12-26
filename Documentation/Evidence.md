@@ -12,6 +12,8 @@ A profile is `qualified` only if every check below passes. A check without evide
 | `rendering/keys` | The picture with letters beside colour, where the legend has them | Tests, `review.json` |
 | `renderingIOS/<theme>` | Drawing and PDF in the iOS simulator | Tests |
 | `export/<theme>` | Every expected word can be read from the PDF, the only face is Source Sans 3 and embedded, pictures only from the host, page equals picture | Report, tests |
+| `refined/<theme>` | The default look, light and dark: every PDF shows its picture, its only face is Inter and embedded. For one profile of every kind, the reviewed picture in `Tests/RefinedBaselines` | Tests, `review.json` |
+| `refinedIOS` | The simulator draws the example of the contract in the default look, with every mark on its axis. No picture comparison | Tests |
 | `style/<theme>` | Eight typography roles with the digest of their font file | Report |
 
 `semantics.py` does not use the Swift planner. Its rules are written per profile. `Tests/Evidence` takes away or moves every data mark once and expects a failure, and it feeds empty fonts, missing themes, changed pictures and other wrong evidence to the script.
@@ -20,7 +22,9 @@ A profile is `qualified` only if every check below passes. A check without evide
 
 The tests compare pictures automatically. `Tests/Baselines/review.json` says who has looked at them, bound to the digest of each file. A changed picture has to be looked at again. The field `kind` is `model` for a review by Claude. A review by a person goes into the field `human` of a profile, with what it covered. It exists for the light and dark pictures of all profiles except the waterfall, whose connecting lines came later, and the concentric rings, whose gap and hole came with 0.8. `qualified` does not depend on it.
 
-The evidence and `Tests/Baselines` show the plain finish, because only it draws every word and mark of the plan. The refined finish, which is the default, is tested in `refinedPicture`: every profile, in light and dark, with its PDF against its picture, and reviewed pictures in `Tests/RefinedBaselines` for one profile of every kind.
+`Tests/Baselines` and the files of the run show the plain finish, because only it draws every word and mark of the plan. The refined finish, which is the default, has the checks `refined` and `refinedIOS`. Its reviewed pictures are in the field `refined` of `review.json`, with their digests. No person has approved those yet.
+
+macOS 27.0 draws some layouts in a test process to other half points. A profile that this concerns has two pictures: `NAME.png` for every other system and `NAME.macOS-27.0.png`. `chart-gallery render` gives `NAME.png` on both, so the artifact of a run on 27.0 contains both: `render/` has the first and `differences/` the second. Never put the picture from `differences/` in the place of `NAME.png`.
 
 ## New evidence
 

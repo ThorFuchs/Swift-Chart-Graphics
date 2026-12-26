@@ -7,12 +7,13 @@
 - **Colour vision.** Swift-Color marks its palettes as candidates without a colour vision review. Dashes, symbols and letters repeat the category, so colour is never the only sign.
 - **A third look.** The contexts `standard` and `editorial` of `diagram-v1` have the same values, so their pictures are equal. Only `midnight` looks different.
 - **Statistical fitness.** The package checks the form of prepared data. It cannot tell whether an estimate, density or interval was computed well.
-- **Differences between systems.** In the test process on macOS 27.0.1, 18 profiles are drawn up to half a point away from their picture on 27.3. The gallery command draws the same on both. Content and order are equal. The cause is not known, a change in SwiftUI is likely. These profiles have a second baseline, `*.macOS-27.0.png`.
+- **Differences between systems.** In the test process on macOS 27.0.1, 17 profiles are drawn up to half a point away from their picture on 27.3. The gallery command draws the same on both. Content and order are equal. The cause is not known, a change in SwiftUI is likely. These profiles have a second baseline, `*.macOS-27.0.png`.
 
 ## By design
 
 - The rounded look needs the pack `FontPackSans` in the app, about 18 MB. Without it `ChartAppearance` throws and names the pack. Its green and orange have a contrast of 2.2 and 2.3 on white, a decision documented in Swift-Styles.
-- The evidence covers `diagram-v1`. For the rounded look, tests measure the marks of every profile and compare reviewed pictures of nine.
+- The full evidence covers `diagram-v1` with the plain finish. In the default look, tests compare the PDF of every profile with its picture, and reviewed pictures of 15 profiles. The rounded look with the plain finish has reviewed pictures of nine.
+- White text on the blue of the rounded profile has a contrast of 3.5 at the lower end of the gradient and 2.7 at the upper one. The rule in Swift-Styles, white from 3 on, looks at the colour without its gradient.
 - A gap takes at most a third of a small mark, so no mark disappears.
 - Context texts about what the package itself calculates or draws accept only the wording that is true, for example `one row one observation` for a cumulative distribution. `Statements.swift` lists them. Texts about prepared data, such as an estimator, a rounding rule or an external layout, are shown as the caller wrote them. The package cannot check those.
 - At most three categories by colour. More need a central extension in Swift-Styles.

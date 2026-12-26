@@ -14,7 +14,7 @@ Between pieces of stacks an arrow runs through their middle, because over the st
 
 **New:** `dataTable` shows the numbers as a table that shares the places of the marks: below columns, lines and areas, beside horizontal bars, dots, intervals and funnels. `true` takes the numbers of the chart. `{"total": true}` adds the sum, and `"columns": [{"name", "values"}]` adds further columns with one value for every row of `data`. The table takes the place of the legend, of the names on that axis and of the numbers at the marks. 38 profiles take it, every other one refuses it. A table that does not fit is left out, and `ChartLayoutLog.sizeForTable` has the size that it needs.
 
-**Changed look:** `ChartOptions` draws the refined finish without technical notes unless told otherwise. `ChartOptions(finish: .plain)` draws as before, with its notes, and `showsNotes: true` brings them back in the refined finish. `ChartScene.rendererVersion` is 5.
+**Changed look:** `ChartOptions` draws the refined finish without technical notes unless told otherwise. `ChartOptions(finish: .plain)` draws as before, with its notes and except for the corrected concentric rings, and `showsNotes: true` brings them back in the refined finish. `ChartScene.rendererVersion` is 5.
 
 `ChartTheme(profile: .rounded, context:)` takes the scales made for that profile, with eight categories. `scales: .v1` gives the earlier ones.
 

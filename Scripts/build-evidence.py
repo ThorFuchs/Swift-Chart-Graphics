@@ -22,6 +22,8 @@ import semantics
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTEXTS = ("standard", "editorial", "midnight")
+# The default look is tested in the rounded profile, which has a light and a dark theme.
+REFINED = ("standard", "midnight")
 FACE = "SourceSans3-Regular"
 ROLES = 8
 
@@ -222,6 +224,23 @@ def picture_problems(run, root, review, selector, name):
     return [], {"file": line["file"], "sha256": current}
 
 
+def refined_problems(run, root, review, selector, context):
+    """The default look: the PDF shows the picture, and where a reviewed picture exists, it is still that one."""
+    problems, name = run.tested("macOS", "refined", selector, context), f"refined-{context}.png"
+    path = root / "Tests/RefinedBaselines" / selector / name
+    if not path.is_file() and name not in review.get("refined", {}) and ("macOS", "refined-picture", selector, context) not in run.lines:
+        return problems, None
+    compared = run.tested("macOS", "refined-picture", selector, context)
+    if compared:
+        return problems + compared, None
+    current = file_digest(path)
+    if current is None or current != run.lines[("macOS", "refined-picture", selector, context)].get("sha256"):
+        return problems + [f"the compared picture {name} is not the one in the repository"], None
+    if review.get("refined", {}).get(name) != current:
+        return problems + [f"nobody has reviewed the present picture {name}"], None
+    return problems, {"file": name, "sha256": current}
+
+
 def check_context(run, root, contract, review, selector, context, plan):
     checks = {}
     entry = run.drawings.get((selector, context))
@@ -275,6 +294,10 @@ def judge(run, root, selector, contract, rejected, review):
         contexts[context] = {"baseline": baseline}
         for name, problems in found.items():
             checks[f"{name}/{context}"] = problems
+    for context in REFINED:
+        checks[f"refined/{context}"], contexts[context]["refined"] = refined_problems(run, root, review, selector, context)
+    # The simulator draws the default look in the dark theme.
+    checks["refinedIOS"] = run.tested("iOS simulator", "contract-draws", selector, "midnight")
     keys = None
     if drawings["standard"] and drawings["standard"]["redundancyKeys"]:
         checks["rendering/keys"], keys = picture_problems(run, root, review, selector, "keys")
@@ -392,6 +415,13 @@ def stale(root):
             continue
         if not evidence["checks"] or not all(v is True for v in evidence["checks"].values()) or set(evidence["contexts"]) != set(CONTEXTS):
             problems.append(f"{key}: qualified without every check")
+        if any(f"refined/{context}" not in evidence["checks"] for context in REFINED):
+            problems.append(f"{key}: the evidence does not cover the default look")
+        reviewed = review.get(key, {}).get("refined", {})
+        shown = {p["file"]: p["sha256"] for p in (evidence["contexts"].get(c, {}).get("refined") for c in REFINED) if p}
+        folder = root / "Tests/RefinedBaselines" / key
+        if not shown == reviewed == {p.name: file_digest(p) for p in folder.glob("*.png")}:
+            problems.append(f"{key}: a picture of the default look has changed since its review or since the run")
         if evidence["input"] != input_digest(examples[key]):
             problems.append(f"{key}: the example has changed since the run")
         if (evidence["source"]["styleRevision"], evidence["source"]["rendererVersion"]) != (style, renderer):

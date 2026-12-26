@@ -20,6 +20,15 @@ private let years: KeyValuePairs = ["2021": 100.0, "2022": 112, "2023": 131, "20
 private let outlier: KeyValuePairs = ["North": 420.0, "South": 310, "West": 48000, "East": 560]
 private let ranked = "keyed-measures/bar/horizontal-ranked-bar"
 
+/// A waterfall whose steps are stacked from their parts. The level goes 100, 140, 120.
+private func waterfallOfParts(annotations: JSONValue? = nil, valueBreak: JSONValue? = nil, dataTable: JSONValue? = nil) -> ChartRequest {
+    ChartRequest(selector: "indexed-series/waterfall/waterfall-contributions",
+                 data: [["step": "2024", "kind": "total", "part": "Shops", "value": 60], ["step": "2024", "kind": "total", "part": "Online", "value": 40],
+                        ["step": "New", "kind": "change", "part": "Shops", "value": 25], ["step": "New", "kind": "change", "part": "Online", "value": 15],
+                        ["step": "Lost", "kind": "change", "part": "Online", "value": -20], ["step": "2025", "kind": "total"]],
+                 context: ["unit": "million euros"], annotations: annotations, valueBreak: valueBreak, dataTable: dataTable)
+}
+
 private func requests() -> KeyValuePairs<String, ChartRequest> {
     let several: JSONValue = [arrow(named("2021"), named("2025"), "annualGrowth"), arrow(named("2021"), named("2022"), "percent"), arrow(named("2024"), named("2025"), "both")]
     func one(_ form: String, _ position: String) -> JSONValue { [arrow(named("2021"), named("2025"), "annualGrowth", form, position)] }
@@ -44,6 +53,8 @@ private func requests() -> KeyValuePairs<String, ChartRequest> {
         "mean-target": columns(years, annotations: [["kind": "valueLine", "at": "mean"], ["kind": "valueLine", "at": 180, "label": "Target"]]),
         "mean-target-bars": columns(years, ranked, annotations: [["kind": "valueLine", "at": "mean"], ["kind": "valueLine", "at": 170, "label": "Target"]]),
         "target-arrow": columns(years, annotations: [["kind": "valueLine", "at": 180, "label": "Target"], arrow(named("2021"), named("2025"), "annualGrowth")]),
+        "waterfall-parts": waterfallOfParts(), "waterfall-parts-table": waterfallOfParts(dataTable: true),
+        "waterfall-parts-arrow": waterfallOfParts(annotations: [arrow(["step": "2024"], ["step": "2025"], "both")], valueBreak: ["from": 5, "to": 55]),
         "stack": parts("stacked-absolute-column"), "groups": parts("grouped-column"),
     ]
 }
@@ -64,6 +75,7 @@ private func requests() -> KeyValuePairs<String, ChartRequest> {
                     #expect(text.contains(number), "\(name) \(look): \(number) in \(text)")
                 }
                 if name.hasPrefix("mean-target") { #expect(text.contains("123.4") && text.contains("Target"), "\(name) \(look): \(text)") }
+                if name.hasPrefix("waterfall-parts") { #expect(["Shops", "Online", "120"].allSatisfy(text.contains), "\(name) \(look): \(text)") }
                 if plan.panels[0].valueBreak != nil, name.hasPrefix("break") { #expect(text.contains("48,000"), "\(name) \(look): \(text)") }
                 #expect(scene.log.panels.values.allSatisfy { $0.deviation < 0.5 }, "\(name)")
                 guard let target = ProcessInfo.processInfo.environment["CHART_DIFFS"] else { continue }

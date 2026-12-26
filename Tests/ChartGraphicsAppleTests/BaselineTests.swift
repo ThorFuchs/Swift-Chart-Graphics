@@ -92,22 +92,28 @@ private let refinedPictures = roundedPictures + [
     for context in [ChartTheme.Context.standard, .midnight] {
         let name = "refined-\(context.rawValue)"
         let scene = try GallerySamples.contractScene(selector, appearance: GalleryStyles.appearance(context, profile: .rounded))
-        #expect(scene.options.finish == .refined && !scene.options.showsNotes)
+        let isDefault = scene.options.finish == .refined && !scene.options.showsNotes
+        #expect(isDefault)
         let image = try ChartExport.image(scene, size: size), data = try ChartExport.pdf(scene, size: size)
         let page = try PDFPicture.page(data, size: size), drawn = try Pixels(image), pdf = try PDFInspection(data)
         let lost = page.unmatched(drawn, flat: 12)
         #expect(lost <= PDFPicture.allowedPixels, "\(selector) \(name): \(lost) pixels of the PDF and the picture have no counterpart")
-        #expect(!pdf.text.isEmpty && pdf.fonts.allSatisfy { $0.embedded && $0.name.contains("Inter") }, "\(selector): \(pdf.fonts)")
+        let readable = !pdf.text.isEmpty && !pdf.fonts.isEmpty && pdf.fonts.allSatisfy { $0.embedded && $0.name.contains("Inter") }
+        #expect(readable, "\(selector): \(pdf.fonts)")
         #expect(pdf.rasters.count <= scene.plan.assets.count, "\(selector): \(pdf.rasters)")
+        EvidenceLog.record("refined", selector, context, passed: isDefault && lost <= PDFPicture.allowedPixels && readable && pdf.rasters.count <= scene.plan.assets.count)
         try keep(image, selector, name)
         guard refinedPictures.contains(selector) else { continue }
-        let source = CGImageSourceCreateWithURL(folder.appending(path: "\(name).png") as CFURL, nil)
+        let reference = folder.appending(path: "\(name).png"), source = CGImageSourceCreateWithURL(reference as CFURL, nil)
         guard let expected = source.flatMap({ CGImageSourceCreateImageAtIndex($0, 0, nil) }) else {
             Issue.record("no baseline for \(selector) \(name)")
+            EvidenceLog.record("refined-picture", selector, context, passed: false)
             continue
         }
         let before = try Pixels(expected), share = before.difference(drawn), gone = before.unmatched(drawn)
-        #expect(share <= Pixels.allowedShare && gone <= PDFPicture.allowedPixels, "\(selector) \(name): \(share * 100) %, \(gone) pixels, \(surroundings(scene))")
+        let passed = share <= Pixels.allowedShare && gone <= PDFPicture.allowedPixels
+        EvidenceLog.record("refined-picture", selector, context, passed: passed, file: reference)
+        #expect(passed, "\(selector) \(name): \(share * 100) %, \(gone) pixels, \(surroundings(scene))")
     }
 }
 

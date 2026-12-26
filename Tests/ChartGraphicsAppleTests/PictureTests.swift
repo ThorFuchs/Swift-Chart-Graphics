@@ -2,6 +2,7 @@
 import ChartGraphicsCore
 import ChartGraphicsExport
 import ChartGraphicsGallery
+import ChartGraphicsStyles
 @testable import ChartGraphicsSwiftUI
 import CoreGraphics
 import Foundation
@@ -46,13 +47,15 @@ private func request(_ image: String) -> ChartRequest {
 
 /// The example of every contract draws in both looks, with every mark on its axis.
 @MainActor @Test func examplesOfTheContractsDraw() throws {
-    let looks = [try GalleryStyles.appearance(.standard), try GalleryStyles.appearance(.midnight, profile: .rounded)]
+    let looks: [(ChartTheme.Context, ChartAppearance)] = [(.standard, try GalleryStyles.appearance(.standard)), (.midnight, try GalleryStyles.appearance(.midnight, profile: .rounded))]
     for profile in try ChartProfile.catalog() {
-        for look in looks {
+        for (context, look) in looks {
             do {
                 let scene = try GallerySamples.contractScene(profile.id, appearance: look)
                 _ = try ChartExport.pdf(scene, size: CGSize(width: 640, height: 400))
-                #expect(scene.log.panels.count == scene.plan.panels.count && scene.log.panels.values.allSatisfy { $0.deviation < 0.5 }, "\(profile.id)")
+                let passed = scene.log.panels.count == scene.plan.panels.count && scene.log.panels.values.allSatisfy { $0.deviation < 0.5 }
+                #expect(passed, "\(profile.id)")
+                EvidenceLog.record("contract-draws", profile.id, context, passed: passed)
             } catch { Issue.record("\(profile.id): \(error)") }
         }
     }

@@ -368,3 +368,59 @@ private let gains: [(step: String, kind: String, part: String?, value: Double?)]
         for value in plan.finished(0, finish, width: 460, height: 300, measure: measure).values where value.side == .center { #expect(plan.colorRoles.contains(value.role)) }
     }
 }
+
+// MARK: Which charts take them
+
+/// Every other profile says that it takes none, so nothing that a request asks for is dropped without a word.
+@Test func everyProfileTakesOrRefusesEachAddition() throws {
+    var taken = ["annotations": 0, "valueBreak": 0, "dataTable": 0]
+    for profile in try ChartProfile.catalog() {
+        let example = try ChartContract.contract(for: profile.id).example
+        func request(_ annotations: JSONValue? = nil, _ valueBreak: JSONValue? = nil, _ dataTable: JSONValue? = nil) -> ChartRequest {
+            ChartRequest(selector: profile.id, data: example.data, context: example.context, parameters: example.parameters, annotations: annotations, valueBreak: valueBreak, dataTable: dataTable)
+        }
+        for (name, own, takes) in [("annotations", request([lineAt(1)]), Annotations.selectors.contains(profile.id)), ("valueBreak", request(nil, "auto"), ValueBreaks.selectors.contains(profile.id)),
+                                   ("dataTable", request(nil, nil, true), DataTables.selectors.contains(profile.id))] {
+            #expect(issue(own) == (takes ? "accepted" : "unsupported /\(name)"), "\(profile.id)")
+            taken[name, default: 0] += takes ? 1 : 0
+        }
+    }
+    #expect(taken == ["annotations": 10, "valueBreak": 8, "dataTable": 38])
+}
+
+/// Arrow, break and table together, on the examples of the contracts: the badge stays in the plot and covers no number.
+@Test(arguments: Annotations.selectors.sorted()) func anArrowGoesWithBreakAndTable(selector: String) throws {
+    let example = try ChartContract.contract(for: selector).example, rows = try #require(example.data.arrayValue)
+    func end(_ row: JSONValue?) -> JSONValue {
+        .object((row?.objectValue ?? [:]).filter { ["category", "segment", "component", "period", "start", "step", "x", "series"].contains($0.key) })
+    }
+    var tried = 0
+    for position in ["above", "middle"] {
+        for form in ["angled", "straight"] {
+            for cut in [Optional<JSONValue>.none, .some("auto")] where cut == nil || ValueBreaks.selectors.contains(selector) {
+                for table in [Optional<JSONValue>.none, .some(true)] where table == nil || DataTables.selectors.contains(selector) {
+                    // Pieces of a stack take only arrows through their middle.
+                    if position == "above", ["segment", "component"].contains(where: { rows[0][$0] != nil }), selector.contains("stacked") { continue }
+                    let request = ChartRequest(selector: selector, data: example.data, context: example.context, parameters: example.parameters,
+                                               annotations: [arrow(end(rows.first), end(rows.last), "absolute", form, position)], valueBreak: cut, dataTable: table)
+                    let plan = try ChartPlan(request)
+                    for finish in [ChartFinish.refined, .plain] {
+                        let out = plan.finished(0, finish, width: 600, height: 360, measure: measure)
+                        let frame = out.tableRoom.map { PlanRect(x: $0.leading, y: $0.top + 16, width: 600 - $0.leading - $0.trailing, height: 360 - $0.top - $0.bottom - 16 - (out.panel.x.hidden ? 0 : 19)) }
+                            ?? PlanRect(x: 40, y: 20, width: 560, height: 310)
+                        let t = PlotTransform(panel: out.panel, frame: frame), numbers = ValueLineLayout.numbers(out, t, measure: measure)
+                        let drawings = ChangeLayout.drawings(out, in: t, measure: measure)
+                        #expect(drawings.count == 1)
+                        for drawing in drawings {
+                            let what = "\(form) \(position) break \(cut != nil) table \(table != nil)"
+                            #expect(frame.grown(1).contains(drawing.badge), "\(what)")
+                            #expect(!numbers.contains { $0.grown(-1).intersects(drawing.badge) }, "\(what)")
+                            tried += 1
+                        }
+                    }
+                }
+            }
+        }
+    }
+    #expect(tried >= 8)
+}

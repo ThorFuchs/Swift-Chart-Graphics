@@ -286,7 +286,24 @@ enum DataTables {
                     line("Change", input, "period", signed: true) { $0.index == 0 ? nil : values[$0.index] - values[$0.index - 1] }]
     }
     @Sendable private static func levels(_ input: Input) throws -> [Draft] {
-        try [line("Change", input, "step", signed: true) { try $0.text("kind") == "total" ? nil : try $0.number("end") - $0.number("start") }, line("Level", input, "step") { try $0.number("end") }]
+        if input.rows.contains(where: { $0.values["part"] != nil }) { return try partsOfLevels(input) }
+        return try [line("Change", input, "step", signed: true) { try $0.text("kind") == "total" ? nil : try $0.number("end") - $0.number("start") }, line("Level", input, "step") { try $0.number("end") }]
+    }
+    /// A line for every part, the upper one first as in the stacks, and the level after each step.
+    private static func partsOfLevels(_ input: Input) throws -> [Draft] {
+        let parts = try input.rows.reduce(into: [String]()) { out, row in
+            if row.values["part"] != nil, case let name = try row.text("part"), !out.contains(name) { out.append(name) }
+        }
+        let level = try line("Level", input, "step") { try $0.number("end") }
+        return try parts.reversed().map { part in
+            var out = Draft(name: part, legend: part)
+            // The bounds are sums, and their difference has noise that the value of the row does not have.
+            for row in input.rows where row.values["part"]?.stringValue == part {
+                let start = try row.number("start"), end = try row.number("end")
+                out.values[try row.text("step")] = row.optional("value") ?? ((end - start) * 1e9).rounded() / 1e9
+            }
+            return out
+        } + [level]
     }
     @Sendable private static func band(_ input: Input) throws -> [Draft] {
         try [("Upper", "upper"), ("Estimate", "estimate"), ("Lower", "lower")].map { name, field in try line(name, input, "x") { try $0.number(field) } }

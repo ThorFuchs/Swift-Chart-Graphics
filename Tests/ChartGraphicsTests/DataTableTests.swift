@@ -68,6 +68,38 @@ private func drawn(_ request: ChartRequest, _ finish: ChartFinish = .refined, wi
     #expect(try line("indexed-series/timeline/interval-timeline", "Start").first == "1694-11-21")
 }
 
+/// The catalogue knows `part` from the version after 1.4 on.
+private let knowsParts = issue(ChartRequest(selector: "indexed-series/waterfall/waterfall-contributions", data: [["step": "a", "kind": "total", "part": "X", "value": 1]], context: ["unit": "items"])) == "accepted"
+
+@Test(.enabled(if: knowsParts)) func theStepsOfAWaterfallShowTheirParts() throws {
+    func row(_ step: String, _ kind: String, _ part: String?, _ value: Double?) -> JSONValue {
+        var out: [String: JSONValue] = ["step": .string(step), "kind": .string(kind)]
+        if let part { out["part"] = .string(part) }
+        if let value { out["value"] = .number(value) }
+        return .object(out)
+    }
+    var request = try example("indexed-series/waterfall/waterfall-contributions")
+    request.data = [row("Start", "total", "A", 100), row("Start", "total", "B", 50), row("New", "change", "A", 20.5), row("New", "change", "B", 10),
+                    row("Lost", "change", "B", -30), row("End", "total", nil, nil)]
+    let plan = try ChartPlan(request), table = try #require(plan.dataTable)
+    #expect(table.lines.map(\.name) == ["B", "A", "Level"])
+    #expect(table.lines.map(\.cells) == [["50.0", "10.0", "\u{2212}30.0", ""], ["100.0", "20.5", "", ""], ["150.0", "180.5", "150.5", "150.5"]])
+    #expect(table.lines[0].legend.map { plan.legend[$0].label } == "B")
+    // Only the total of all parts is no line of the table.
+    #expect(plan.legendBesideTable(plan.legend).map(\.label) == ["Total"])
+}
+
+@Test func aLineAtAValueAndALongNameLeaveTheTableAlone() throws {
+    let target: JSONValue = [["kind": "valueLine", "at": 90, "label": "Target"]]
+    let (columns, frame, transform, _) = try drawn(columns(["A": 40, "B": 60, "C": 50], annotations: target))
+    #expect(columns.table != nil && columns.panel.x.hidden)
+    let drawing = try #require(ValueLineLayout.drawings(columns, in: transform, measure: measure).first)
+    #expect(drawing.label.y >= frame.y - 1 && drawing.label.y + drawing.label.height <= frame.y + frame.height + 1)
+    // The names stand in the head of the table, so nothing explains them below.
+    let fields = try drawn(example("keyed-measures/marimekko/marimekko"), width: 380).panel
+    #expect(fields.table == nil || (fields.footnote == nil && fields.lines.isEmpty))
+}
+
 @Test func aMissingValueIsNoZero() throws {
     let data: [JSONValue] = [["series": "A", "x": 2015, "y": 4], ["series": "A", "x": 2020, "y": 5.5], ["series": "A", "x": 2025, "y": 6], ["series": "B", "x": 2015, "y": 1], ["series": "B", "x": 2025, "y": 2]]
     let own = try table(ChartRequest(selector: lines, data: .array(data), context: ["seriesOrder": ["A", "B"], "xUnit": "year", "yUnit": "visits"], dataTable: true), .german)

@@ -28,7 +28,7 @@ private func requests() -> KeyValuePairs<String, ChartRequest> {
     }
     func parts(_ kind: String) -> ChartRequest {
         ChartRequest(selector: "keyed-measures/bar/\(kind)", data: .array(segments), context: ["unit": "million euros", "categoryOrder": ["2023", "2024", "2025"], "segmentOrder": ["Direct", "Partner", "Online"]],
-                     annotations: [arrow(["category": "2023", "segment": "Partner"], ["category": "2025", "segment": "Partner"], "percent")], valueBreak: "auto")
+                     annotations: [arrow(["category": "2023", "segment": "Partner"], ["category": "2025", "segment": "Partner"], "percent", "straight", kind == "grouped-column" ? "above" : "middle")], valueBreak: "auto")
     }
     return [
         "angled-above": columns(years, annotations: one("angled", "above")), "angled-middle": columns(years, annotations: one("angled", "middle")),
@@ -41,11 +41,14 @@ private func requests() -> KeyValuePairs<String, ChartRequest> {
                              context: ["xUnit": "year", "yUnit": "million euros"], annotations: [arrow(["x": 2018], ["x": 2025], "annualGrowth", "straight")]),
         "break": columns(outlier, valueBreak: "auto"), "break-bars": columns(outlier, ranked, valueBreak: "auto"),
         "break-arrow": columns(outlier, annotations: [arrow(named("North"), named("West"), "absolute")], valueBreak: "auto"),
+        "mean-target": columns(years, annotations: [["kind": "valueLine", "at": "mean"], ["kind": "valueLine", "at": 180, "label": "Target"]]),
+        "mean-target-bars": columns(years, ranked, annotations: [["kind": "valueLine", "at": "mean"], ["kind": "valueLine", "at": 170, "label": "Target"]]),
+        "target-arrow": columns(years, annotations: [["kind": "valueLine", "at": 180, "label": "Target"], arrow(named("2021"), named("2025"), "annualGrowth")]),
         "stack": parts("stacked-absolute-column"), "groups": parts("grouped-column"),
     ]
 }
 
-/// Every arrow and every break draws in both finishes and two themes, in a picture and in a PDF with its numbers.
+/// Every arrow, every line at a value and every break draws in both finishes and two themes, in a picture and in a PDF with its numbers.
 /// Set `CHART_DIFFS` to a folder to receive the pictures.
 @MainActor @Test func arrowsAndBreaksDraw() throws {
     let size = CGSize(width: 480, height: 300)
@@ -56,9 +59,11 @@ private func requests() -> KeyValuePairs<String, ChartRequest> {
                 let scene = try ChartScene(plan: plan, appearance: appearance, options: ChartOptions(finish: finish))
                 let text = try PDFInspection(ChartExport.pdf(scene, size: size)).text
                 for change in plan.panels[0].changes ?? [] {
-                    let number = change.text.split { $0 == " " || $0 == "\u{A0}" }.first.map(String.init) ?? change.text
+                    // The text of a PDF can lose the sign, which some faces take from another font.
+                    let number = String((change.text.split { $0 == " " || $0 == "\u{A0}" }.first ?? "").drop { !$0.isNumber })
                     #expect(text.contains(number), "\(name) \(look): \(number) in \(text)")
                 }
+                if name.hasPrefix("mean-target") { #expect(text.contains("123.4") && text.contains("Target"), "\(name) \(look): \(text)") }
                 if plan.panels[0].valueBreak != nil, name.hasPrefix("break") { #expect(text.contains("48,000"), "\(name) \(look): \(text)") }
                 #expect(scene.log.panels.values.allSatisfy { $0.deviation < 0.5 }, "\(name)")
                 guard let target = ProcessInfo.processInfo.environment["CHART_DIFFS"] else { continue }

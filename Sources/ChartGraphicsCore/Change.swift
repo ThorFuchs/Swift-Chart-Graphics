@@ -61,14 +61,98 @@ enum Annotations {
     ]
     static var selectors: Set<String> { Set(sources.keys) }
 
-    static func changes(_ annotations: JSONValue, _ input: Input, _ panel: Panel) throws -> [Change] {
+    /// What the annotations add to a panel, with a sentence for each in the order of the request.
+    struct Read { var changes: [Change] = [], lines: [ValueLine] = [], sentences: [String] = [] }
+
+    static func read(_ annotations: JSONValue, _ input: Input, _ panel: Panel) throws -> Read {
         guard let list = annotations.arrayValue else { throw ChartIssue(.schema, "expected a list", path: "/annotations") }
-        guard !list.isEmpty else { return [] }
+        guard !list.isEmpty else { return Read() }
         guard list.count <= 12 else { throw ChartIssue(.limit, "\(list.count) annotations exceed the limit of 12", path: "/annotations") }
         guard let source = sources[input.selector] else {
             throw ChartIssue(.unsupported, "'\(input.selector)' takes no annotations", path: "/annotations")
         }
-        return try list.enumerated().map { try change($1, "/annotations/\($0)", source, input, panel) }
+        var out = Read()
+        for (i, annotation) in list.enumerated() {
+            let path = "/annotations/\(i)"
+            guard let members = annotation.objectValue else { throw ChartIssue(.schema, "expected an object", path: path) }
+            guard let kind = members["kind"] else { throw ChartIssue(.schema, "'kind' is missing", path: path) }
+            switch kind.stringValue {
+            case "change":
+                let change = try change(annotation, path, source, input, panel)
+                out.changes.append(change)
+                out.sentences.append("From \(name(annotation["from"], input)) to \(name(annotation["to"], input)): \(change.text).")
+            case "valueLine":
+                let line = try line(members, path, source, input, panel)
+                out.lines.append(line)
+                out.sentences.append("A line marks \(line.text).")
+            default: throw ChartIssue(.schema, "expected one of change, valueLine", path: "\(path)/kind")
+            }
+        }
+        return out
+    }
+
+    private static func name(_ end: JSONValue?, _ input: Input) -> String {
+        let members = end?.objectValue ?? [:]
+        return members.keys.sorted().compactMap { key -> String? in
+            if let number = members[key]?.numberValue { return input.format.exact(number) }
+            return members[key]?.stringValue
+        }.joined(separator: ", ")
+    }
+
+    // MARK: Lines at a value
+
+    private static func line(_ members: [String: JSONValue], _ path: String, _ source: Source, _ input: Input, _ panel: Panel) throws -> ValueLine {
+        let known = ["kind", "at", "of", "label"]
+        if let extra = members.keys.sorted().first(where: { !known.contains($0) }) { throw ChartIssue(.schema, "unknown field '\(extra)'", path: "\(path)/\(extra)") }
+        guard !source.points || input.choice("orientation") != "vertical" else { throw ChartIssue(.unsupported, "a line that runs down takes no value line", path: path) }
+        var label = ""
+        if let value = members["label"] {
+            guard let text = value.stringValue?.trimmingCharacters(in: .whitespaces), !text.isEmpty, text.count <= 60, !text.contains(where: \.isNewline) else {
+                throw ChartIssue(.schema, "expected one line of text with up to 60 characters", path: "\(path)/label")
+            }
+            label = text
+        }
+        var horizontal = false
+        for case .bars(_, let turned) in panel.layers { horizontal = turned }
+        func made(_ value: Double, _ sign: String, digits: Int? = nil) -> ValueLine {
+            let scale = pow(10, Double(digits ?? 0)), shown = digits == nil ? value : (value * scale).rounded() / scale
+            let number = input.format.grouped(input.format.string(shown)), words = label.isEmpty ? sign : label
+            return ValueLine(value: value, text: words.isEmpty ? number : "\(words) \(number)", horizontal: horizontal)
+        }
+        if let value = members["at"]?.numberValue {
+            guard value.isFinite else { throw ChartIssue(.schema, "expected a number", path: "\(path)/at") }
+            guard members["of"] == nil else { throw ChartIssue(.schema, "'of' chooses the values of a mean or median", path: "\(path)/of") }
+            return made(value, "")
+        }
+        guard let kind = members["at"]?.stringValue, ["mean", "median"].contains(kind) else { throw ChartIssue(.schema, "expected mean, median or a number", path: "\(path)/at") }
+        // The levels of a waterfall are sums on the way, and their mean says nothing.
+        guard source.value != "end" else { throw ChartIssue(.unsupported, "the steps of a waterfall have no \(kind); use a number", path: "\(path)/at") }
+        var rows = input.rows
+        if let of = members["of"] {
+            guard let part = source.part, !source.stacks else { throw ChartIssue(.unsupported, "only groups beside each other and several lines take 'of'", path: "\(path)/of") }
+            guard let wanted = of.objectValue, wanted.count == 1, let name = wanted[part] else { throw ChartIssue(.schema, "expected the \(part)", path: "\(path)/of") }
+            rows = rows.filter { $0.values[part] == name }
+            guard !rows.isEmpty else { throw ChartIssue(.reference, "no data point has this \(part)", path: "\(path)/of/\(part)") }
+        }
+        var values: [Double] = []
+        if source.stacks {
+            // A stack counts once, with its whole length.
+            var sums: [JSONValue: Double] = [:], order: [JSONValue] = []
+            for row in rows {
+                guard let place = row.values[source.place], let value = row.optional(source.value) else { continue }
+                if sums[place] == nil { order.append(place) }
+                sums[place, default: 0] += value
+            }
+            values = order.compactMap { sums[$0] }
+        } else { values = rows.compactMap { $0.optional(source.value) } }
+        guard !values.isEmpty else { throw ChartIssue(.incomplete, "there is no value for a \(kind)", path: "\(path)/at") }
+        // One decimal more than the data have. More would claim a precision that they don't.
+        let digits = 1 + ((0...6).first { digits in
+            values.allSatisfy { let scaled = $0 * pow(10, Double(digits)); return abs(scaled - scaled.rounded()) < 1e-6 * max(1, abs(scaled)) }
+        } ?? 6)
+        if kind == "mean" { return made(try input.finite(values.reduce(0, +) / Double(values.count), "the mean"), "\u{D8}", digits: digits) }
+        let sorted = values.sorted(), middle = sorted.count / 2
+        return made(sorted.count % 2 == 1 ? sorted[middle] : sorted[middle - 1] / 2 + sorted[middle] / 2, "Median", digits: digits)
     }
 
     private static func change(_ value: JSONValue, _ path: String, _ source: Source, _ input: Input, _ panel: Panel) throws -> Change {
@@ -82,8 +166,11 @@ enum Annotations {
         }
         _ = try choice("kind", ["change"])
         let show = try choice("show", ["percent", "absolute", "both", "annualGrowth"], "percent")
-        let form = try choice("form", Change.Form.allCases.map(\.rawValue), "angled"), position = try choice("position", Change.Position.allCases.map(\.rawValue), "above")
+        let form = try choice("form", Change.Form.allCases.map(\.rawValue), "angled"), isPiece = source.stacks && ["from", "to"].contains { end in source.part.map { members[end]?[$0] != nil } ?? false }
+        let position = try choice("position", Change.Position.allCases.map(\.rawValue), isPiece ? "middle" : "above")
         let from = try end(members["from"], "\(path)/from", source, input, panel), to = try end(members["to"], "\(path)/to", source, input, panel)
+        // Over a stack the arrow would seem to compare the totals.
+        guard !isPiece || position == "middle" else { throw ChartIssue(.unsupported, "an arrow between pieces of stacks runs through their middle", path: "\(path)/position") }
         guard from.rows != to.rows else { throw ChartIssue(.reference, "both ends are the same mark", path: "\(path)/to") }
         let text = try text(show, from, to, input, path)
         return Change(from: from.end, to: to.end, text: text, form: Change.Form(rawValue: form) ?? .angled, position: Change.Position(rawValue: position) ?? .above, horizontal: from.horizontal)
@@ -102,14 +189,15 @@ enum Annotations {
         guard wanted[source.place] != nil else { throw ChartIssue(.schema, "'\(source.place)' is missing", path: path) }
         let rows = input.rows.filter { row in wanted.allSatisfy { row.values[$0] == $1 } }
         guard let first = rows.first else { throw ChartIssue(.reference, "no data point has these values", path: path) }
-        guard rows.count == 1 || source.stacks else {
+        guard rows.count == 1 || source.stacks || source.value == "end" else {
             throw ChartIssue(.reference, "\(rows.count) data points have these values" + (source.part.map { wanted[$0] == nil ? "; name the \($0) too" : "" } ?? ""), path: path)
         }
         let numbers = try rows.map { row in
             guard let number = row.optional(source.value) else { throw ChartIssue(.incomplete, "the data point has no value", path: path) }
             return number
         }
-        let sum = try input.finite(numbers.reduce(0, +), "the sum")
+        // The parts of a step in a waterfall lead to one level.
+        let sum = source.value == "end" ? numbers[numbers.count - 1] : try input.finite(numbers.reduce(0, +), "the sum")
         func found(_ place: PlanValue, _ low: Double, _ high: Double, shift: Double = 0, horizontal: Bool = false) -> Found {
             Found(rows: rows.map(\.index), value: sum, place: first.values[source.place],
                   end: .init(place: place, shift: shift, low: low, high: high, isPoint: source.points), horizontal: horizontal)
@@ -216,6 +304,8 @@ public enum ChangeLayout {
         let bounds = horizontal ? (frame.y, frame.maxY) : (frame.x, frame.maxX)
         let marks = obstacles(finished, t, horizontal: horizontal, u: u, h: h, measure: measure)
 
+        let levels = (finished.panel.valueLines ?? []).map { h($0.value) }.sorted()
+
         // Several arrows at one mark start beside each other: the longer one on the outside, so that they do not cross.
         struct Leg { var change: Int, isStart: Bool, at: Double, other: Double }
         var legs: [Leg] = []
@@ -283,6 +373,8 @@ public enum ChangeLayout {
                     let onTop = right - left < along + 16
                     var level = max((between.map(\.top).max() ?? 0) + clearance, max(tops.0, tops.1) + stem)
                     level = max(level, onTop ? near : near + away / 2 + 4)
+                    // Two lines at nearly the same height would read as one.
+                    for line in levels where abs(level - line) < 8 { level = line + 8 }
                     path = [Spot(u: start, h: tops.0), Spot(u: start, h: level), Spot(u: end, h: level), Spot(u: end, h: tops.1)]
                     badge = Spot(u: middle, h: onTop ? level + away / 2 + 4 : level)
                     placed.append(Obstacle(from: left, to: right, top: level + 2))
@@ -402,8 +494,12 @@ extension FinishedPanel {
 extension ChartPlan {
     func adding(annotations: JSONValue?, valueBreak: JSONValue?, _ input: Input) throws -> ChartPlan {
         var panel = panels[0], items = items, diagnostics = diagnostics, sentences: [String] = []
-        let changes = try annotations.map { try Annotations.changes($0, input, panel) } ?? []
-        if !changes.isEmpty { panel.changes = changes }
+        let read = try annotations.map { try Annotations.read($0, input, panel) } ?? .init()
+        if !read.changes.isEmpty { panel.changes = read.changes }
+        if !read.lines.isEmpty {
+            panel.valueLines = read.lines
+            panel.includeValueLines(numberFormat)
+        }
         if let valueBreak {
             if let cut = try ValueBreaks.bounds(valueBreak, selector, panel, numberFormat) {
                 panel = ValueBreaks.applied(cut, panel, numberFormat)
@@ -419,16 +515,7 @@ extension ChartPlan {
                 diagnostics.append(ChartDiagnostic(kind: .convention, message: "no gap between the values is wide enough for a break"))
             }
         }
-        func name(_ end: JSONValue?) -> String {
-            let members = end?.objectValue ?? [:]
-            return members.keys.sorted().compactMap { key -> String? in
-                if let number = members[key]?.numberValue { return numberFormat.exact(number) }
-                return members[key]?.stringValue
-            }.joined(separator: ", ")
-        }
-        for (annotation, change) in zip(annotations?.arrayValue ?? [], changes) {
-            sentences.append("From \(name(annotation["from"])) to \(name(annotation["to"])): \(change.text).")
-        }
+        sentences += read.sentences
         guard panel != panels[0] || diagnostics != self.diagnostics else { return self }
         return ChartPlan(selector: selector, family: family, sourceFrame: sourceFrame, panels: [panel] + panels.dropFirst(), panelColumns: panelColumns, legend: legend, colorScale: colorScale,
                          notes: notes, subject: subject, diagnostics: diagnostics, items: items, table: table, summary: ([summary] + sentences).joined(separator: " "), numberFormat: numberFormat)

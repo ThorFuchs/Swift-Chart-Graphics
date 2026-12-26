@@ -42,8 +42,8 @@ enum ValueBreaks {
     /// The bounds of the cut, or `nil` when `auto` finds no gap that is worth one.
     static func bounds(_ request: JSONValue, _ selector: String, _ panel: Panel, _ format: ChartNumberFormat) throws -> (from: Double, to: Double)? {
         guard selectors.contains(selector) else { throw ChartIssue(.unsupported, "'\(selector)' takes no break in its value axis", path: path) }
-        let marks = marks(panel)
-        if request.stringValue == "auto" { return automatic(marks.flatMap { [$0.start, $0.end] }) }
+        let marks = marks(panel), lines = panel.valueLines?.map(\.value) ?? []
+        if request.stringValue == "auto" { return automatic(marks.flatMap { [$0.start, $0.end] } + lines) }
         guard let members = request.objectValue else { throw ChartIssue(.schema, "expected 'auto' or an object with from and to", path: path) }
         if let extra = members.keys.sorted().first(where: { !["from", "to"].contains($0) }) { throw ChartIssue(.schema, "unknown field '\(extra)'", path: "\(path)/\(extra)") }
         func number(_ name: String) throws -> Double {
@@ -56,6 +56,9 @@ enum ValueBreaks {
         // A mark that ended in the cut would have no length to read.
         if let inside = marks.flatMap({ [$0.start, $0.end] }).first(where: { from > 0 ? $0 > from && $0 <= to : $0 >= from && $0 < to }) {
             throw ChartIssue(.range, "a mark ends at \(format.string(inside)), inside the break", path: path)
+        }
+        if let inside = lines.first(where: { from > 0 ? $0 > from && $0 <= to : $0 >= from && $0 < to }) {
+            throw ChartIssue(.range, "a line lies at \(format.string(inside)), inside the break", path: path)
         }
         guard marks.contains(where: { min($0.start, $0.end) <= from && max($0.start, $0.end) >= to }) else {
             throw ChartIssue(.range, "no mark goes through the break", path: path)
@@ -92,7 +95,7 @@ enum ValueBreaks {
     static func applied(_ cut: (from: Double, to: Double), _ panel: Panel, _ format: ChartNumberFormat) -> Panel {
         var panel = panel, horizontal = false
         for case .bars(_, let turned) in panel.layers { horizontal = turned }
-        let ends = marks(panel).flatMap { [$0.start, $0.end] }, low = min(0, ends.min() ?? 0), high = max(0, ends.max() ?? 0)
+        let ends = marks(panel).flatMap { [$0.start, $0.end] } + (panel.valueLines?.map(\.value) ?? []), low = min(0, ends.min() ?? 0), high = max(0, ends.max() ?? 0)
         let rest = high - low - (cut.to - cut.from), axis = ValueBreak(from: cut.from, to: cut.to, gap: rest * 0.07)
         func bar(_ bar: Layer.Bar) -> Layer.Bar { var bar = bar; (bar.start, bar.end) = (axis.place(bar.start), axis.place(bar.end)); return bar }
         let bars = panel.layers.flatMap { if case .bars(let bars, _) = $0 { bars } else { [Layer.Bar]() } }
@@ -104,7 +107,7 @@ enum ValueBreaks {
                 guard case .number(let y) = label.y else { return label }
                 var label = label
                 label.y = .number(axis.place(y))
-                if label.anchor == .center, case .category(let name) = label.x, let own = bars.first(where: { $0.category == name }).map(bar) {
+                if label.anchor == .center, case .category(let name) = label.x, let own = bars.first(where: { $0.category == name && min($0.start, $0.end) <= y && y <= max($0.start, $0.end) }).map(bar) {
                     label.y = .number(axis.middle(own.start, own.end))
                 }
                 return label
@@ -129,6 +132,7 @@ enum ValueBreaks {
             (change.to.low, change.to.high) = (axis.place(change.to.low), axis.place(change.to.high))
             return change
         }
+        panel.valueLines = panel.valueLines?.map { var line = $0; line.value = axis.place(line.value); return line }
         // One step on both sides, or the same length would look like two amounts.
         let nice = Ticks.nice(0, rest, format: format).ticks, step = nice.count > 1 ? nice[1].value - nice[0].value : rest
         let first = (low / step - 1e-9).rounded(.up), last = (high / step - 1e-9).rounded(.up)
@@ -237,8 +241,9 @@ extension FinishedPanel {
         let stacked = Set(bars.map { [$0.category, $0.dodge ?? ""] }).count < bars.count
         // Numbers of a waterfall are part of its plan.
         let written = !values.isEmpty || panel.layers.contains { if case .labels = $0 { true } else { false } }
+        let labelled = panel.layers.contains { if case .labels = $0 { true } else { false } }
         for bar in bars where axis.crosses(bar.start, bar.end) {
-            if stacked {
+            if stacked, !labelled {
                 add(axis.value(bar.end) - axis.value(bar.start), .category(bar.category), axis.middle(bar.start, bar.end), .center, role: .contrast(on: bar.paint.role))
             } else if !written {
                 let slot = bar.dodge.flatMap { groups.firstIndex(of: $0) }.map { ((Double($0) + 0.5) / Double(groups.count) - 0.5) * ChartPlan.groupSpan } ?? 0

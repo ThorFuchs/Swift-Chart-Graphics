@@ -41,6 +41,8 @@ private func pictures() throws -> [(name: String, picture: Picture)] {
         ("bars-further", Picture(request: columns(cities, ranked, table: ["columns": further, "total": true]))),
         ("bars-arrow", Picture(request: columns(cities, ranked, table: ["columns": further], annotations: arrow("Hamburg", "Köln")))),
         ("negative", Picture(request: columns(["Jan": 12.5, "Feb": -8, "Mrz": 0, "Apr": -20.25, "Mai": 4], table: ["total": true]))),
+        ("stack-line", Picture(request: parts("stacked-absolute-column", years, segments, sales, annotations: [["kind": "valueLine", "at": 80, "label": "Ziel"]]))),
+        ("bars-line", Picture(request: columns(cities, ranked, annotations: [["kind": "valueLine", "at": "mean"]]))),
         ("no-room", Picture(request: ChartRequest(selector: "keyed-measures/bar/vertical-category-column", data: .array(many), context: ["unit": "Besuche", "categoryOrder": .array((0..<24).map { .string("\($0) Uhr") })], dataTable: true))),
     ]
     for selector in DataTables.selectors.sorted() {

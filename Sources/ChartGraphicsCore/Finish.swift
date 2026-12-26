@@ -56,8 +56,10 @@ public struct FinishedPanel: Hashable, Sendable {
     public var values: [End] = []
     /// Names of series. They may move along the edge of the plot so that none covers another.
     public var names: [End] = []
-    /// Long names under the plot, broken into lines. Without an entry a name stands as it is.
+    /// Long names under the plot, broken into lines or replaced by the number of a footnote. Without an entry a name stands as it is.
     public var lines: [String: String] = [:]
+    /// Written below the plot: the numbered names that had no room under their marks.
+    public var footnote: String?
     /// Names that even four lines cannot hold. They end with an ellipsis.
     public var cutNames: [String] = []
     /// Where horizontal lines of the grid stop, in units of the x axis. `nil` is the end of the plot.
@@ -162,11 +164,15 @@ extension ChartPlan {
             out.giveWay(to: dataTable) { labelledMarks($0, measure: measure) }
             (out.table, out.tableRoom) = (dataTable, room)
             out.writeBrokenValues(numberFormat, width: inner.width, height: inner.height, measure: measure)
+            if out.panel.valueLines != nil { out.makeRoomForValueLines(width: inner.width, height: inner.height, beside: beside, measure: measure) }
             if out.panel.changes != nil { out.makeRoomForChanges(width: inner.width, height: inner.height, beside: beside, measure: measure) }
             return out
         }
         var out = (finish.refinesMarks ? refinedPlan : self).drawn(index, finish, width: width, height: height, keepsDashes: keepsDashes, measure: measure)
         out.writeBrokenValues(numberFormat, width: width, height: height, measure: measure)
+        if out.panel.valueLines != nil {
+            out.makeRoomForValueLines(width: width, height: height, beside: namesBeside(out.panel, width: width, measure: measure), measure: measure)
+        }
         if out.panel.changes != nil {
             out.makeRoomForChanges(width: width, height: height, beside: namesBeside(out.panel, width: width, measure: measure), measure: measure)
         }
@@ -454,7 +460,7 @@ extension ChartFinish {
 extension FinishedPanel {
     /// Leaves out what the table says: the names below the plot, the numbers at the marks and the axis that they replace.
     fileprivate mutating func giveWay(to table: DataTable, marks: (Panel) -> ChartPlan.LabelledMarks?) {
-        if !table.isBeside { (panel.x.hidden, lines, cutNames) = (true, [:], []) }
+        if !table.isBeside { (panel.x.hidden, lines, cutNames, footnote) = (true, [:], [], nil) }
         guard table.repeatsLabels else { return }
         values = []
         panel.layers = panel.layers.compactMap { layer in
@@ -623,7 +629,7 @@ extension Panel {
             guard case .labels(let labels) = layer else { return layer }
             return .labels(labels.map { label in
                 let line = measure(label.text, label.role).height
-                guard label.anchor == .center, case .category(let name) = label.x, let bar = bars.first(where: { $0.category == name }),
+                guard label.anchor == .center, label.fit == nil, case .category(let name) = label.x, let bar = bars.first(where: { $0.category == name }),
                       abs(bar.end - bar.start) / (high - low) * (height - 3 * line) < line else { return label }
                 var label = label
                 (label.y, label.anchor, label.distance, label.paint) = (.number(max(bar.start, bar.end)), .above, 3, Paint(.label))

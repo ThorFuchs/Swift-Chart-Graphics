@@ -31,6 +31,50 @@ enum CatalogueInput {
         "trees/tree/cluster-dendrogram": ["layout": "aligned-leaf", "branchMeaning": "none"],
     ]
 
+    /// The bounds of the pieces of a waterfall whose steps have several parts. They lie one after another in the order of the rows.
+    private static func waterfallParts(_ input: inout Input) throws {
+        try input.unique("step", "part")
+        var running: Double?, sums: [String: Double] = [:], seen: Set<String> = [], from = 0
+        while from < input.rows.count {
+            let step = try input.rows[from].text("step"), kind = try input.rows[from].text("kind")
+            var to = from
+            while to < input.rows.count, try input.rows[to].text("step") == step { to += 1 }
+            guard seen.insert(step).inserted else { throw input.rows[from].issue(.order, "the parts of a step follow each other", "step") }
+            let isFirst = from == 0, whole = to - from == 1 && input.rows[from].values["part"] == nil
+            var at = kind == "total" ? 0 : running ?? 0, sign = 0.0, listed: Set<String> = []
+            for i in from..<to {
+                let row = input.rows[i], value = row.optional("value")
+                guard try row.text("kind") == kind else { throw row.issue(.reference, "one step is either a change or a total", "kind") }
+                let part = row.values["part"]?.stringValue
+                guard part != nil || (whole && kind == "total" && !isFirst) else { throw row.issue(.incomplete, "every row names its part, except a total of all parts", "part") }
+                var size = 0.0
+                if kind == "total", !isFirst {
+                    if let value { throw row.issue(.reference, "only a total in the first step has values; this one is \(input.format.string(part.map { sums[$0] ?? 0 } ?? running ?? value))", "value") }
+                    size = part.map { sums[$0] ?? 0 } ?? running ?? 0
+                    if part != nil, size < 0 { throw row.issue(.range, "the part is below zero here; write the total without parts", "part") }
+                } else {
+                    guard let value else { throw row.issue(.incomplete, kind == "total" ? "the first total needs a value for every part" : "a change needs a value", "value") }
+                    if kind == "total", value < 0 { throw row.issue(.range, "a part of a total is not below zero", "value") }
+                    // Up and down in one step would lie over each other.
+                    guard value * sign >= 0 else { throw row.issue(.range, "the parts of one step all add or all take away; make it two steps", "value") }
+                    if value != 0 { sign = value }
+                    size = value
+                    if let part { sums[part] = try input.finite((sums[part] ?? 0) + value, "the sum of a part") }
+                }
+                if let part { listed.insert(part) }
+                input.rows[i].values["start"] = .number(at)
+                at = try input.finite(at + size, "the running total")
+                input.rows[i].values["end"] = .number(at)
+            }
+            if kind == "total", !isFirst, !whole, let missing = sums.keys.sorted().first(where: { sums[$0] != 0 && !listed.contains($0) }) {
+                throw input.rows[from].issue(.sum, "the total leaves out \(missing)", "part")
+            }
+            // The noise of adding the parts in another order.
+            if kind == "total", !isFirst, let running { (at, input.rows[to - 1].values["end"]) = (running, .number(running)) }
+            (running, from) = (at, to)
+        }
+    }
+
     static let translations: [String: Translation] = [
         "keyed-measures/gauge/bounded-value-gauge": { input in
             let lower = try input.number("minimum"), upper = try input.number("maximum")
@@ -123,6 +167,7 @@ enum CatalogueInput {
             input.rows = try input.rows.sorted { try $0.number("bearing") < $1.number("bearing") }
         },
         "indexed-series/waterfall/waterfall-contributions": { input in
+            if input.rows.contains(where: { $0.values["part"] != nil }) { return try waterfallParts(&input) }
             var running: Double?
             for i in input.rows.indices {
                 let row = input.rows[i], value = row.optional("value")

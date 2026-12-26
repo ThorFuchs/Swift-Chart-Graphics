@@ -37,6 +37,9 @@ struct PanelView: View {
                     chart(geometry.size)
                         .frame(width: geometry.size.width, height: geometry.size.height)
                 }
+                if let footnote = finished.footnote {
+                    appearance.text(footnote, .axisLabel, scene.color(.muted)).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
+                }
             } else {
                 ZStack {
                     ForEach(Array(rings.enumerated()), id: \.offset) { _, ring in ringChart(ring) }
@@ -179,6 +182,7 @@ struct PanelView: View {
         let face = appearance.face(panel.x.role)
         let texts: [String] = if case .category(let names) = panel.x.scale { names } else { panel.x.ticks.map(\.label) }
         let widths = texts.map { face.size($0).width }, plotWidth = max(1, width - yLabelWidth(width) - Self.labelGap - trailingWidth)
+        if case .number = panel.x.scale, !finished.lines.isEmpty { return .horizontal }
         if refines, let thinned = AxisLabelLayout.thinned(panel.x, widths: widths, plotWidth: plotWidth) { return thinned }
         if !finished.lines.isEmpty { return .horizontal }
         return .choose(panel.x, widths: widths, plotWidth: plotWidth)
@@ -224,7 +228,7 @@ struct PanelView: View {
             AxisMarks(preset: .aligned, position: .bottom, values: panel.x.ticks.map(\.value)) { mark in
                 if let i = tick(mark, panel.x), shows(i, layout) {
                     AxisValueLabel(centered: false, anchor: vertical ? nil : .top, collisionResolution: .disabled, offsetsMarks: false, orientation: vertical ? .vertical : .horizontal, verticalSpacing: refines ? Self.tickGap : nil) {
-                        label(panel.x.ticks[i].label, panel.x)
+                        label(finished.lines[panel.x.ticks[i].label] ?? panel.x.ticks[i].label, panel.x)
                     }
                 }
             }
@@ -305,8 +309,8 @@ struct PanelView: View {
             if panel.y.title.isEmpty { out.top = line }
         }
         if case .number(let a, let b) = panel.x.scale, !panel.x.hidden, let first = panel.x.ticks.first, let last = panel.x.ticks.last {
-            let face = appearance.face(panel.x.role), beside = panel.y.hidden ? 0 : yLabelWidth(width) + Self.labelGap
-            func half(_ tick: Tick) -> Double { face.size(tick.label).width / 2 }
+            let beside = panel.y.hidden ? 0 : yLabelWidth(width) + Self.labelGap
+            func half(_ tick: Tick) -> Double { scene.measure(finished.lines[tick.label] ?? tick.label, panel.x.role).width / 2 }
             out.leading = max(0, half(first) - (first.value - a) / (b - a) * (width - beside) - beside)
             out.trailing = max(0, half(last) - (b - last.value) / (b - a) * (width - beside))
         }
@@ -370,10 +374,13 @@ struct PanelView: View {
             ZStack(alignment: .topLeading) {
                 ForEach(Array(layers.enumerated()), id: \.offset) { _, layer in OverlayLayer(scene: scene, layer: layer, transform: t) }
                 if front {
+                    if panel.valueBreak != nil { BreakView(scene: scene, signs: BreakLayout.signs(panel, in: t)) }
                     let labels = directLabels(t, size, available ?? size)
                     if keys { KeyLetters(scene: scene, panel: panel, transform: t, taken: labels.map(\.frame)) }
                     texts(labels)
                     ends(t)
+                    if finished.panel.valueLines != nil { ValueLineView(scene: scene, drawings: valueLines(t)) }
+                    if finished.panel.changes != nil { ChangeView(scene: scene, drawings: changes(t)) }
                     if interactive { selectionRing(t) }
                 }
             }
@@ -414,6 +421,15 @@ struct PanelView: View {
                 .background(item.label.backed ? scene.color(.background) : scene.plate(item.label.paint) ?? .clear)
                 .position(x: item.frame.x + item.frame.width / 2, y: item.frame.y + item.frame.height / 2)
         }
+    }
+
+    private func changes(_ t: PlotTransform) -> [ChangeLayout.Drawing] { ChangeLayout.drawings(visible, in: t, measure: scene.measure) }
+    private func valueLines(_ t: PlotTransform) -> [ValueLineLayout.Drawing] { ValueLineLayout.drawings(visible, in: t, measure: scene.measure) }
+    /// The finished panel with the part that a zoom shows.
+    private var visible: FinishedPanel {
+        var visible = finished
+        visible.panel = panel
+        return visible
     }
 
     /// Values at bars stand still, names of series share the edge of the plot.

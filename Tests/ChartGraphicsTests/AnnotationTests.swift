@@ -288,6 +288,26 @@ func aLineAndItsNameKeepClearOfNumbers(selector: String, finish: ChartFinish) th
     }
 }
 
+/// The ground under a name would cut a notch into a column that it touches.
+@Test(arguments: [ChartFinish.refined, .plain]) func theNameOfALineKeepsClearOfTheColumns(finish: ChartFinish) throws {
+    let values: KeyValuePairs = ["2021": 100.0, "2022": 112, "2023": 131, "2024": 118, "2025": 156]
+    let out = try ChartPlan(columns(values, annotations: [lineAt("mean"), lineAt(180, "Target")])).finished(0, finish, width: 480, height: 300, measure: measure)
+    let t = PlotTransform(panel: out.panel, frame: PlanRect(x: 30, y: 20, width: 450, height: 250))
+    let marks = ValueLineLayout.marks(out.panel, t, horizontal: false)
+    #expect(marks.count == 5)
+    for one in ValueLineLayout.drawings(out, in: t, measure: measure) { #expect(!marks.contains { $0.intersects(one.label.grown(2)) }, "\(one)") }
+}
+
+@Test(arguments: [ChartFinish.refined, .plain]) func theBadgeOfAnArrowThroughAStackLeavesItsNumbers(finish: ChartFinish) throws {
+    let change = arrow(["category": "2023", "segment": "B"], ["category": "2025", "segment": "B"], "percent", "straight", "middle")
+    let request = parts(stacked, [[40, 30], [2400, 28], [70, 33]], annotations: [change], valueBreak: "auto")
+    let out = try ChartPlan(request).finished(0, finish, width: 480, height: 300, measure: measure)
+    let t = PlotTransform(panel: out.panel, frame: PlanRect(x: 30, y: 50, width: 450, height: 220))
+    let numbers = ValueLineLayout.numbers(out, t, measure: measure), arrows = ChangeLayout.drawings(out, in: t, measure: measure)
+    #expect(!numbers.isEmpty && arrows.count == 1)
+    for arrow in arrows { #expect(!numbers.contains { $0.intersects(arrow.badge) }, "\(arrow.badge) \(numbers)") }
+}
+
 // MARK: Steps with several parts
 
 /// The catalogue knows `part` from the version after 1.3 on.

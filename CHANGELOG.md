@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Swift-Styles is accepted up to 2.0.0, so an app can move to Swift-Styles 1.0 with this package.
+
 ## 0.6.0
 
 - `ChartTheme.styled(_:)` draws every chart in colours and a font of the host. `ChartStyle` holds background, text, lines, accent, palette and family. Scales for quantities, missing values and help lines are mixed from them. Without it every drawing is the same as before.

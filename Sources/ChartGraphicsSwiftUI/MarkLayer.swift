@@ -246,11 +246,12 @@ struct MarkLayer: ChartContent {
             if point.outlined { mark(point, grow: point.paint.role.isQuantitative ? 2 : 1, scene.color(.background)) }
             // The middle of a diverging scale is almost the colour of a light page, its ends that of a dark one.
             if point.paint.role.isQuantitative { mark(point, grow: 1, scene.color(.muted)) }
-            mark(point, grow: 0, scene.color(point.paint))
+            // A circle that the legend shows as a filled swatch takes the pattern of its series too.
+            if point.key != nil { mark(point, grow: 0, scene.swatch(point.paint)) } else { mark(point, grow: 0, scene.color(point.paint)) }
         }
     }
 
-    @ChartContentBuilder private func mark(_ point: Layer.Point, grow: Double, _ color: SwiftUI.Color) -> some ChartContent {
+    @ChartContentBuilder private func mark(_ point: Layer.Point, grow: Double, _ color: some ShapeStyle) -> some ChartContent {
         let side = 2 * (point.radius + grow), shape = SymbolShape(symbol: point.symbol), size = CGSize(width: side, height: side)
         switch (onAxis(point.x), point.y) {
         case (.category(let x), .category(let y)): PointMark(x: .value("x", x), y: .value("y", y)).symbol(shape).symbolSize(size).foregroundStyle(color)

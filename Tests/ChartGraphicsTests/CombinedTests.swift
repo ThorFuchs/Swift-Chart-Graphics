@@ -116,6 +116,13 @@ private func causes(_ values: [(String, Double)], rest: String? = nil, parameter
     #expect(code(causes([("a", 0), ("b", 0)])) == .sum)
 }
 
+@Test func paretoReferenceStepsBack() throws {
+    let plan = try ChartPlan(causes([("a", 5), ("b", 30), ("d", 20)]))
+    let drawn = plan.finished(0, .refined, width: 600, height: 350) { text, _ in (Double(text.count) * 6.5, 15) }
+    let dashed = drawn.panel.layers.flatMap { layer -> [Layer.Rule] in if case .rules(let rules) = layer { rules } else { [] } }.filter { !$0.stroke.dash.isEmpty }
+    #expect(dashed.map(\.paint.role) == [.muted])
+}
+
 @Test func paretoEndsAtTheWhole() throws {
     let plan = try ChartPlan(causes((1...10).map { ("c\($0)", 0.1) }))
     let line = lines(plan)[0].points

@@ -4,8 +4,9 @@
 extension ChartPlan {
     /// References step back behind the data, scales of round charts behind their marks, and outlines are as strong as lines.
     var refinedSeries: ChartPlan {
-        guard selector.hasPrefix("indexed-series/") else { return self }
-        let kind = String(selector.dropFirst("indexed-series/".count))
+        let isSeries = selector.hasPrefix("indexed-series/")
+        guard isSeries || selector == "keyed-measures/bar/pareto-column" else { return self }
+        let kind = isSeries ? String(selector.dropFirst("indexed-series/".count)) : ""
         /// The second series of this chart is a plan or a target, not another measurement.
         let planned = kind == "line/series-with-reference" ? ColorRole.categorical(1) : nil
         func quiet(_ paint: Paint, dashed: Bool) -> Paint {

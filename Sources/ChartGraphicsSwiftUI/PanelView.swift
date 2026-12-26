@@ -555,7 +555,8 @@ private struct AxisTitles: ViewModifier {
 
     private func line(_ y: AnyView) -> AnyView {
         guard let trailing else { return y }
-        return AnyView(HStack(alignment: .bottom, spacing: 16) { y; Spacer(minLength: 0); trailing.multilineTextAlignment(.trailing) })
+        // Swift Charts offers a title only the width it asks for.
+        return AnyView(HStack(alignment: .bottom, spacing: 16) { y; Spacer(minLength: 0); trailing.multilineTextAlignment(.trailing) }.frame(width: max(0, available)))
     }
 
     /// Even an empty title takes room from the plot, so there is none without text.

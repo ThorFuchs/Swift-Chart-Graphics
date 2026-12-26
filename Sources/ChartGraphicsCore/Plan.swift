@@ -348,6 +348,8 @@ public struct ChartPlan: Hashable, Sendable, Codable {
     public let colorScale: ColorScale?
     /// Units, methods and definitions the reader needs next to the drawing.
     public let notes: [String]
+    /// What the drawing shows, where neither an axis nor the legend says it. A finish without notes writes it above the plot.
+    public let subject: String?
     public let diagnostics: [ChartDiagnostic]
     public let items: [ChartItem]
     public let table: ChartTable
@@ -362,7 +364,7 @@ public struct ChartPlan: Hashable, Sendable, Codable {
     }
 
     init(selector: String, family: PlanFamily, sourceFrame: PixelFrame, panels: [Panel], panelColumns: Int,
-         legend: [LegendEntry], colorScale: ColorScale?, notes: [String], diagnostics: [ChartDiagnostic],
+         legend: [LegendEntry], colorScale: ColorScale?, notes: [String], subject: String? = nil, diagnostics: [ChartDiagnostic],
          items: [ChartItem], table: ChartTable, summary: String, numberFormat: ChartNumberFormat) {
         self.selector = selector
         self.family = family
@@ -372,6 +374,7 @@ public struct ChartPlan: Hashable, Sendable, Codable {
         self.legend = legend
         self.colorScale = colorScale
         self.notes = notes
+        self.subject = subject
         self.diagnostics = diagnostics
         self.items = items
         self.table = table

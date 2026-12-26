@@ -31,6 +31,7 @@ extension ChartPlan {
         case "keyed-measures/unit/isotype-unit": gatherSymbols(&out, width: width, height: height, beside: beside, measure: measure)
         case "keyed-measures/unit-subset/count-proportion-unit-strip": growDots(&out.panel, width: width, height: height, line: measure("0", .axisLabel).height)
         case "keyed-measures/marimekko/marimekko": labelFields(&out, width: width, height: height, measure: measure)
+        case "indexed-series/funnel/stage-funnel-comparison", "indexed-series/funnel/ordered-stage-funnel": moveWideLabels(&out.panel, width: width, measure: measure)
         default: break
         }
     }
@@ -105,6 +106,43 @@ extension ChartPlan {
             let radius = max(min(points[0].radius, room * 0.45), min(8, room * 0.34))
             panel.layers[i] = .points(points.map { var point = $0; point.radius = radius; return point })
         }
+    }
+
+    /// A text that is wider than its stage stands beside it.
+    private func moveWideLabels(_ panel: inout Panel, width: Double, measure: Measure) {
+        guard case .number(let low, let high) = panel.x.scale, high > low else { return }
+        let blocks = panel.blocks, outlines = panel.layers.flatMap { if case .shapes(let shapes) = $0 { shapes } else { [Layer.Shape]() } }.filter { $0.stroke == .dashed }
+        panel.layers = panel.layers.map { layer in
+            guard case .labels(let labels) = layer else { return layer }
+            return .labels(labels.enumerated().map { i, label in
+                guard label.anchor == .center, case .number(let y) = label.y, let block = blocks.first(where: { $0.y1 < y && y < $0.y2 }),
+                      measure(label.text, label.role).width + 8 > (block.x2 - block.x1) / (high - low) * width else { return label }
+                let corners: [Double] = i < outlines.count ? outlines[i].steps.compactMap { if case .line(let p) = $0 { p.x } else { nil } } : []
+                let outline = corners.max() ?? 0
+                var label = label
+                (label.x, label.anchor, label.distance, label.paint) = (.number(max(block.x2, outline)), .trailing, 6, Paint(.label))
+                return label
+            })
+        }
+    }
+
+    /// The names of concentric rings stand in the rings, just after their beginning. `false` if one of them does not fit.
+    func nameRings(_ out: inout FinishedPanel, width: Double, height: Double, measure: Measure) -> Bool {
+        guard selector == "keyed-measures/composition/concentric-ring-composition", let column = table.columns.firstIndex(of: "ring") else { return false }
+        // A line stays free for the text above the plot.
+        let line = measure("0", .axisLabel).height, half = min(width, height - line) / 2, gap = 8.0
+        var labels: [Layer.Label] = []
+        for case .sectors(let sectors) in out.panel.layers {
+            guard let first = sectors.min(by: { $0.start < $1.start }), let row = Int(first.id.drop { !$0.isNumber }), table.rows.indices.contains(row) else { return false }
+            let text = table.rows[row][column], size = measure(text, .axisLabel), middle = (first.inner + first.outer) / 2 * half
+            let right = gap + size.width + 4, below = middle - size.height / 2, above = middle + size.height / 2
+            guard below > first.inner * half, (right * right + above * above).squareRoot() < first.outer * half,
+                  first.end >= 0.25 || { let edge = Geometry.polar(first.end * 360, 1); return right * edge.y < below * edge.x }() else { return false }
+            labels.append(.init(text: text, x: .number(0.5), y: .number(0.5 + middle / (2 * half)), paint: Paint(.contrast(on: first.paint.role)), anchor: .trailing, distance: gap, movable: false))
+        }
+        guard !labels.isEmpty else { return false }
+        out.panel.layers.append(.labels(labels))
+        return true
     }
 
     /// Shares stand inside their fields when every field has room for its number. Then the axis is not needed.

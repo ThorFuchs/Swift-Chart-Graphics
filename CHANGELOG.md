@@ -10,6 +10,10 @@
 - Symbols of an isotype row stand close together and have their amount behind them instead of an axis.
 - A waffle has its shares beside the names, seats have their number there, and the fields of a Marimekko chart carry their shares when all of them fit.
 - Dots in a count and proportion strip are as large as their cells allow. `Layer.Label.scale` is the size of a text relative to its role.
+- Concentric rings have their names inside, or above the plot if one does not fit. A ranked bar sequence names its frame, radial bars their unit and a count and proportion strip its subset, even without notes (`ChartPlan.subject`).
+- A number that is wider than its stage of a funnel stands beside it.
+
+**Fixed:** concentric rings reached under each other, because the inner radius of a sector is a part of its own outer radius.
 
 ## 0.7.0
 

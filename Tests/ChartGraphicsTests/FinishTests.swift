@@ -391,3 +391,20 @@ private func texts(_ panel: Panel) -> [Layer.Label] { layers(panel) { if case .l
     let fields = try finished(plan("keyed-measures/marimekko/marimekko"))
     #expect(fields.panel.y.hidden && !fields.values.isEmpty && fields.values.allSatisfy { $0.text.hasSuffix(" %") })
 }
+
+@Test func whatNotesSaidStaysReadable() throws {
+    let rings = try plan("keyed-measures/composition/concentric-ring-composition"), order = try #require(rings.table.columns.firstIndex(of: "ring"))
+    let large = finished(rings, width: 600, height: 340)
+    #expect(large.caption == nil && Set(texts(large.panel).map(\.text)) == Set(rings.table.rows.map { $0[order] }))
+    #expect(finished(rings, width: 110, height: 90).caption == rings.subject && finished(rings, .plain).caption == nil)
+    let frames = try finished(plan("indexed-series/rank-frames/ranked-bar-sequence"))
+    #expect(frames.caption?.contains("Frame ") == true)
+    #expect(try finished(plan("indexed-series/bar/radial-seasonal-bars")).caption != nil)
+}
+
+@Test func aNumberWiderThanItsStageStandsBesideIt() throws {
+    let plan = try plan("indexed-series/funnel/stage-funnel-comparison")
+    let wide = texts(finished(plan, width: 900).panel), narrow = texts(finished(plan, width: 130).panel)
+    #expect(narrow.filter { $0.anchor == .center }.count < wide.filter { $0.anchor == .center }.count)
+    for label in narrow where label.anchor == .trailing { #expect(label.paint.role == .label) }
+}

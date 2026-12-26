@@ -273,6 +273,7 @@ extension Planner {
             let scale = rings(b, try input.rows.map { try $0.number("value") }.max() ?? 0, unit: unit)
             let hole = 0.25, radius = { (v: Double) in hole + (1 - hole) * v / scale.limit }
             b.note("Length from the inner circle shows \(unit); phases run clockwise from the top")
+            b.subject = unit
             let present = Set(try input.rows.map { try $0.integer("phase") }), all = (0..<Int(cycle)).map { Int(first) + $0 }
             b.diagnose(.missing, all.filter { !present.contains($0) }.map(String.init), "no value for phase")
             let turn = 360 / cycle, step = (all.count + 11) / 12

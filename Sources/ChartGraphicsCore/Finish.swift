@@ -184,6 +184,9 @@ extension ChartPlan {
             }
         }
         if finish.valueLabels == .whenReadable { labelMarks(&out, index: index, width: width, height: height, beside: beside, measure: measure) }
+        if finish.refinesMarks, let subject, !nameRings(&out, width: width, height: height, measure: measure) {
+            out.caption = [out.caption, subject].compactMap { $0 }.joined(separator: " · ")
+        }
         return out
     }
 

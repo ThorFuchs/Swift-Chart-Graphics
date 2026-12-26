@@ -119,6 +119,7 @@ extension Planner {
             var b = Builder(input, .polar)
             let slots = b.series(categories, legend: input.flag("showLegend"), as: .fill)
             b.note("Rings from inside to outside: \(rings.joined(separator: ", "))")
+            b.subject = "Inside to outside: \(rings.joined(separator: ", "))"
             b.note("Angle shows the share within one ring, unit \(try input.text("unit")); the ring's area has no meaning")
             b.panel(x: Builder.blank, y: Builder.blank, equalUnits: true)
             let width = 0.7 / Double(rings.count)
@@ -248,6 +249,7 @@ extension Planner {
             var b = Builder(input, .categorical)
             b.note("Width shows all \(try input.text("unit")); each dot is one of the \(try input.text("subsetDefinition"))")
             b.note("Dot placement: \(try input.text("placement"))")
+            b.subject = try input.text("subsetDefinition")
             // About twice as many slots across as down.
             let lines = max(1, Int((Double(total) / 2).squareRoot().rounded()))
             var x = 0.0

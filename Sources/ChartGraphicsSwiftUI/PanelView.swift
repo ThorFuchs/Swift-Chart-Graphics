@@ -543,7 +543,7 @@ private struct RingChart: View {
 
     var body: some View {
         Chart(ring, id: \.id) { sector in
-            SectorMark(angle: .value("Share", sector.end - sector.start), innerRadius: .ratio(sector.inner), outerRadius: .ratio(sector.outer), angularInset: ring.count > 1 ? max(0.75, (scene.marks?.gap ?? 0) / 2) : 0)
+            SectorMark(angle: .value("Share", sector.end - sector.start), innerRadius: .ratio(sector.inner / sector.outer), outerRadius: .ratio(sector.outer), angularInset: ring.count > 1 ? max(0.75, (scene.marks?.gap ?? 0) / 2) : 0)
                 .foregroundStyle(scene.fill(sector.paint))
                 .corners(scene.marks.map { $0.radius * 2 / 3 })
         }

@@ -191,6 +191,7 @@ extension Planner {
                 .sorted { $0.value != $1.value ? $0.value > $1.value : $0.name.unicodeScalars.lexicographicallyPrecedes($1.name.unicodeScalars) }
             var b = Builder(input, .categorical)
             b.note("Frame \(frame) of \(frames.map(String.init).joined(separator: ", ")); \(try input.text("frameSemantics")); one scale for all frames")
+            b.subject = "Frame \(frame)"
             b.panel(x: try b.values(try input.text("unit"), try input.rows.map { try $0.number("value") }, zero: true), y: b.categories("", rows.map(\.name)))
             b.add(.bars(rows.map { Layer.Bar(id: "row\($0.row.index)", category: $0.name, start: 0, end: $0.value, paint: Paint(.area)) }, horizontal: true))
             b.add(zeroRule(.vertical))

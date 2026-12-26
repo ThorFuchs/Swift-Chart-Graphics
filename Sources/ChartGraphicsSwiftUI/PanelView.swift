@@ -197,7 +197,7 @@ struct PanelView: View {
     }
 
     /// Numbers that measure step back behind names.
-    private func tickColor(_ axis: ChartGraphicsCore.Axis) -> SwiftUI.Color { scene.color(refines && axis.isQuantitative ? .muted : .label) }
+    private func tickColor(_ axis: ChartGraphicsCore.Axis) -> SwiftUI.Color { scene.color(refines && (axis.isQuantitative || axis.isTime) ? .muted : .label) }
 
     private func label(_ text: String, _ axis: ChartGraphicsCore.Axis) -> some View {
         appearance.text(text, axis.role, tickColor(axis)).multilineTextAlignment(.center)
@@ -208,14 +208,14 @@ struct PanelView: View {
         switch panel.x.scale {
         case .category(let names):
             AxisMarks(preset: .aligned, position: .bottom, values: names) { mark in
-                AxisValueLabel(centered: true, anchor: vertical ? nil : .top, collisionResolution: .disabled, offsetsMarks: false, orientation: vertical ? .vertical : .horizontal) {
+                AxisValueLabel(centered: true, anchor: vertical ? nil : .top, collisionResolution: .disabled, offsetsMarks: false, orientation: vertical ? .vertical : .horizontal, verticalSpacing: refines ? Self.tickGap : nil) {
                     if let name = mark.as(String.self), shows(names.firstIndex(of: name) ?? 0, layout) { label(finished.lines[name] ?? name, panel.x) }
                 }
             }
         case .number:
             AxisMarks(preset: .aligned, position: .bottom, values: panel.x.ticks.map(\.value)) { mark in
                 if let i = tick(mark, panel.x), shows(i, layout) {
-                    AxisValueLabel(centered: false, anchor: vertical ? nil : .top, collisionResolution: .disabled, offsetsMarks: false, orientation: vertical ? .vertical : .horizontal) {
+                    AxisValueLabel(centered: false, anchor: vertical ? nil : .top, collisionResolution: .disabled, offsetsMarks: false, orientation: vertical ? .vertical : .horizontal, verticalSpacing: refines ? Self.tickGap : nil) {
                         label(panel.x.ticks[i].label, panel.x)
                     }
                 }
@@ -272,6 +272,9 @@ struct PanelView: View {
             }
         }
     }
+
+    /// Under the plot. The lowest number beside it and the first number below it would otherwise nearly touch.
+    private static let tickGap = 7.0
 
     /// Between tick labels and the plot. Symbols on the edge of the plot need it.
     private static let labelGap = 6.0
@@ -395,12 +398,15 @@ struct PanelView: View {
 
     /// Values at bars stand still, names of series share the edge of the plot.
     @ViewBuilder private func ends(_ t: PlotTransform) -> some View {
-        let gap = 6.0
+        let gap = 6.0, radius = finished.markRadius
         ForEach(Array(finished.values.enumerated()), id: \.offset) { _, end in
             if let p = t.point(end.x, end.y), viewport.isWhole || shows(p, t) {
                 let size = scene.measure(end.text, .axisLabel), w = size.width / 2 + gap, h = size.height / 2 + gap / 2
-                appearance.text(end.text, .axisLabel, scene.color(end.role)).fixedSize()
-                    .position(x: p.x + (end.side == .trailing ? w : end.side == .leading ? -w : 0), y: p.y + (end.side == .below ? h : end.side == .above ? -h : 0))
+                let horizontal = end.side == .leading || end.side == .trailing, shift = end.shift * (horizontal ? t.unit.y : t.unit.x)
+                appearance.text(end.text, .axisLabel, scene.endColor(end.role)).fixedSize()
+                    .background(scene.plate(Paint(end.role)) ?? .clear)
+                    .position(x: p.x + (end.side == .trailing ? w + radius : end.side == .leading ? -w - radius : shift),
+                              y: p.y + (end.side == .below ? h + radius : end.side == .above ? -h - radius : horizontal ? shift : 0))
             }
         }
         if viewport.isWhole, !finished.names.isEmpty {

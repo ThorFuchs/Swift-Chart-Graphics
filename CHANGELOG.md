@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+The refined finish says more numbers at the marks, so the value axis can go, and refines series over time, distributions, scatter plots, grids, networks and hierarchies.
+
+- Values stand at grouped, mirrored and stacked bars, at dots and lollipops, and at the columns of periods.
+- Shares stand in the pieces of a bar only when all of them fit. Otherwise the axis stays.
+- Of two overlapping bars the front one is solid. Dots are larger and have a guide line to their name.
+- References, targets and chance lines are grey and dashed, so the measured line stands out.
+- Rank charts have the names in the colour of their line beside the plot. Slope charts have the values beside the names instead of an axis, and names of close values move apart.
+- A range between two bounds shows its bounds as lines. Lanes of a signal ridgeline have a pale area.
+- Lines and the areas between them keep their legend. Before, all names stood at one end.
+- Density curves have their names at their peaks, if there is room. Models, references and frames are grey.
+- Dots of a stack touch each other. Estimates stand on a pale band instead of a thin line. Dots in scatter and strip plots adapt to their number unless a size is given.
+- Outlines of radar charts, overlapping histograms and cumulative curves are solid. They keep their dashes with redundancy keys.
+- Edges of networks and trees are pale, packed circles have no outlines, a bubble matrix has a guide line for every row, and aisles of a seat grid have no number.
+- Text on the strongest colours of a scale is white, as on every other blue. Continuous fields have no seams and one flat colour for one value.
+- Names under many arcs stand in up to three rows. Low panels have fewer numbers and smaller dots.
 - Swift-Styles is accepted up to 2.0.0, so an app can move to Swift-Styles 1.0 with this package.
 
 ## 0.6.0

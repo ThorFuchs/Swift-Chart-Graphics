@@ -78,7 +78,7 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
         let plan = try plan(profile.id)
         for index in plan.panels.indices {
             let out = plan.finished(index, .refined, width: 600, height: 350) { text, _ in (Double(text.count) * 6.5, 15) }.panel
-            func bars(_ panel: Panel) -> [Layer.Bar] { panel.layers.flatMap { layer -> [Layer.Bar] in if case .bars(let b, _) = layer { b } else { [] } } }
+            func bars(_ panel: Panel) -> [Layer.Bar] { panel.layers.flatMap { layer -> [Layer.Bar] in if case .bars(let b, _) = layer { b.map { var bar = $0; bar.paint.opacity = 1; return bar } } else { [] } } }
             func lines(_ panel: Panel) -> [[PlanPoint]] { panel.layers.flatMap { layer -> [[PlanPoint]] in if case .lines(let l) = layer { l.map(\.points) } else { [] } } }
             #expect(bars(out) == bars(plan.panels[index]) && lines(out) == lines(plan.panels[index]), "\(profile.id)")
             // Nothing that was inside the plot is outside now.
@@ -173,4 +173,180 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
     }
     let facets = try plan("keyed-measures/bar/faceted-category-column")
     #expect(facets.finished(0, .refined, width: 180, height: 260, measure: wide).values.count == 3)
+}
+
+@Test func groupsAndBothSidesGetTheirValues() throws {
+    let groups = finished(try plan("keyed-measures/bar/grouped-column"))
+    #expect(groups.values.count == 8 && groups.panel.y.hidden)
+    #expect(groups.values[0].shift < 0 && abs(groups.values.reduce(0) { $0 + $1.shift }) < 1e-9)
+    // A pyramid writes both sides without a sign, as its axis does.
+    let pyramid = finished(try plan("keyed-measures/bar/population-pyramid"))
+    #expect(pyramid.values.count == 18 && pyramid.values.allSatisfy { !$0.text.hasPrefix("−") } && pyramid.panel.x.hidden)
+    #expect(Set(pyramid.values.map(\.side)) == [.leading, .trailing])
+    let sides = finished(try plan("keyed-measures/bar/diverging-stacked-bar"))
+    #expect(sides.values.contains { $0.text == "−14" })
+}
+
+@Test func sharesStandInTheirPieces() throws {
+    let plan = try plan("keyed-measures/bar/horizontal-stacked-proportion"), out = finished(plan)
+    #expect(out.values.count == 9 && out.values.allSatisfy { $0.side == .center && $0.text.hasSuffix(" %") } && out.panel.x.hidden)
+    // One piece without room, and the axis stays for all.
+    let narrow = finished(plan, width: 250)
+    #expect(narrow.values.isEmpty && !narrow.panel.x.hidden)
+}
+
+@Test func dotsGetValuesAndAGuide() throws {
+    let dots = finished(try plan("keyed-measures/dot/category-dot"))
+    #expect(dots.values.count == 10 && dots.panel.x.hidden && dots.markRadius == 5)
+    guard case .rules(let guides)? = dots.panel.layers.first else { Issue.record("no guides"); return }
+    #expect(guides.count == 10)
+    let ranges = finished(try plan("keyed-measures/dot/category-range-comparison"))
+    #expect(ranges.values.filter { $0.side == .leading }.map(\.text) == ["12", "18", "8", "5"])
+}
+
+@Test func barsInFrontAreSolid() throws {
+    let plan = try plan("keyed-measures/bar/overlapping-category-bars")
+    #expect(plan.finishedLegend(.refined).map(\.paint.opacity) == [0.4, 1] && plan.finishedLegend(.plain) == plan.legend)
+}
+
+@Test func numbersOnMarksAreGrouped() throws {
+    let request = ChartRequest(selector: "indexed-series/funnel/ordered-stage-funnel", data: [["stage": "Seen", "value": 250000], ["stage": "Paid", "value": 640]],
+                               context: ["order": ["Seen", "Paid"], "unit": "people"], parameters: [:])
+    let texts = finished(try ChartPlan(request)).panel.layers.flatMap { if case .labels(let labels) = $0 { labels.map(\.text) } else { [String]() } }
+    #expect(texts.contains("250,000") && texts.contains("640"))
+}
+
+@Test func numbersStandAboveThinColumns() throws {
+    let request = ChartRequest(selector: "indexed-series/waterfall/waterfall-contributions",
+                               data: [["step": "Start", "value": 100, "kind": "total"], ["step": "Fee", "value": -1, "kind": "change"], ["step": "End", "kind": "total"]],
+                               context: ["unit": "EUR"], parameters: ["showZeroRule": true])
+    let labels = finished(try ChartPlan(request)).panel.layers.flatMap { if case .labels(let labels) = $0 { labels } else { [Layer.Label]() } }
+    #expect(labels.map(\.anchor) == [.center, .above, .center] && labels[1].y == .number(100) && labels[1].paint.role == .label)
+}
+
+private func layers<T>(_ panel: Panel, _ pick: (Layer) -> [T]?) -> [T] { panel.layers.flatMap { pick($0) ?? [] } }
+private func dots(_ panel: Panel) -> [Layer.Point] { layers(panel) { if case .points(let p) = $0 { p } else { nil } } }
+
+@Test func referencesStepBack() throws {
+    let plan = try plan("indexed-series/line/series-with-reference"), out = finished(plan)
+    #expect(out.names.map(\.role) == [.categorical(0), .muted])
+    let lines = layers(out.panel) { if case .lines(let l) = $0 { l } else { nil } }
+    #expect(lines.first { $0.id == "reference" }.map { $0.paint.role == .muted && !$0.stroke.dash.isEmpty } == true)
+    // Lines and the areas between them keep one legend.
+    let difference = try ChartGraphicsTests.plan("indexed-series/difference/difference-area")
+    #expect(difference.namesAtEnds(.refined, width: 600, measure: wide).isEmpty)
+    #expect(difference.finishedLegend(.refined).last?.paint.role == .muted && difference.finishedLegend(.plain) == difference.legend)
+}
+
+@Test func ranksHaveTheirNamesBesideThePlot() throws {
+    let plan = try plan("indexed-series/rank-change/rank-bump-series"), out = finished(plan)
+    #expect(Set(out.names.map(\.text)) == ["Harbour crew", "Swim team", "Rowing club"] && Set(out.names.map(\.role)).count == 3)
+    #expect(layers(out.panel) { if case .labels(let l) = $0 { l } else { nil } }.isEmpty)
+    #expect(dots(out.panel).count == 15 && out.gridEnd == 4)
+    guard case .number(_, let high) = out.panel.x.scale else { Issue.record("no numbers"); return }
+    // The longest name fits between the last stage and the edge.
+    #expect((high - 4) / high * 600 >= 12 * 6.5)
+}
+
+@Test func slopesCarryTheirValues() throws {
+    let selector = "indexed-series/rank-change/slope-comparison", out = finished(try plan(selector))
+    #expect(out.values.contains { $0.text == "Reading  61" && $0.side == .leading } && out.values.contains { $0.text == "74  Reading" && $0.side == .trailing })
+    #expect(out.panel.y.hidden && out.caption == "test score in points" && dots(out.panel).count == 6)
+    let close: JSONValue = [["entity": "A", "stage": "a", "value": 10], ["entity": "A", "stage": "b", "value": 90], ["entity": "B", "stage": "a", "value": 10.5], ["entity": "B", "stage": "b", "value": 20]]
+    let near = finished(try ChartPlan(ChartRequest(selector: selector, data: close, context: ["stageOrder": ["a", "b"], "unit": "points"])))
+    let left = near.values.filter { $0.side == .leading }.compactMap { if case .number(let y) = $0.y { y } else { nil } }.sorted()
+    guard left.count == 2, case .number(let low, let high) = near.panel.y.scale else { Issue.record("no names"); return }
+    #expect((left[1] - left[0]) / (high - low) * 305 >= 14.9)
+    // Without room for the names the axis stays.
+    let narrow = finished(try plan(selector), width: 200)
+    #expect(narrow.values.isEmpty && !narrow.panel.y.hidden)
+}
+
+@Test func everySeasonEndsWithADot() throws {
+    #expect(dots(finished(try plan("indexed-series/line/seasonal-cycle-plot")).panel).count == 4)
+}
+
+@Test func aRangeShowsItsBounds() throws {
+    let plan = try plan("indexed-series/difference/interval-range-series"), out = finished(plan)
+    let edges = layers(out.panel) { if case .shapes(let s) = $0 { s } else { nil } }
+    #expect(edges.count == 2 && edges.allSatisfy { $0.steps.count == 12 })
+    #expect(out.panel.x.scale == .number(lower: 1, upper: 12))
+}
+
+@Test func curvesHaveTheirNamesAtTheirPeaks() throws {
+    let selector = "sample-populations/density/overlapping-density-curves", plan = try plan(selector), out = finished(plan)
+    #expect(plan.namesAtEnds(.refined, width: 600, measure: wide) == ["Morning", "Evening"] && out.names.isEmpty)
+    #expect(out.values.map(\.text) == ["Morning", "Evening"] && out.values.allSatisfy { $0.side == .above })
+    // The highest name has a line of text free above it.
+    guard case .number(let low, let high) = out.panel.y.scale, case .number(let top)? = out.values.first?.y else { Issue.record("no numbers"); return }
+    #expect((high - top) / (high - low) * 305 >= 14)
+    // Close peaks keep the legend, without dashes unless colour is not enough.
+    let near: [JSONValue] = [("A long name", 4.0), ("Another long name", 4.5)].flatMap { name, peak in (0...9).map { ["series": .string(name), "x": .number(Double($0)), "density": .number(max(0, 0.2 - 0.04 * abs(Double($0) - peak)))] } }
+    let close = try ChartPlan(ChartRequest(selector: selector, data: .array(near), context: ["densityUnit": "d", "method": "m", "xUnit": "u"], parameters: ["showLegend": true]))
+    #expect(close.namesAtEnds(.refined, width: 600, measure: wide).isEmpty && finished(close).values.isEmpty)
+    func dashes(_ entries: [LegendEntry]) -> [Bool] { entries.map { if case .line(let stroke) = $0.swatch { !stroke.dash.isEmpty } else { false } } }
+    #expect(dashes(close.finishedLegend(.refined)) == [false, false] && dashes(close.finishedLegend(.refined, keepsDashes: true)) == [false, true])
+}
+
+@Test func modelsStepBackBehindObservations() throws {
+    let out = finished(try plan("sample-populations/model-diagnostic/empirical-theoretical-density"))
+    let lines = layers(out.panel) { if case .lines(let l) = $0 { l } else { nil } }
+    #expect(lines.map(\.paint.role) == [.categorical(0), .muted] && dots(out.panel).isEmpty && out.names.isEmpty)
+    let estimates = finished(try plan("sample-populations/estimate-interval/forest-effect-interval"))
+    let rules = layers(estimates.panel) { if case .rules(let r) = $0 { r } else { nil } }
+    #expect(rules.first?.paint.role == .muted && rules.dropFirst().allSatisfy { $0.paint == Paint(.area, opacity: 0.35) && $0.stroke.width == 5 })
+}
+
+@Test func stackedDotsTouch() throws {
+    let out = finished(try plan("sample-populations/dot/stacked-observation-dots"))
+    guard case .number(let low, let high) = out.panel.y.scale, let radius = dots(out.panel).first?.radius else { Issue.record("no dots"); return }
+    let step = (350 - 3 * 15) / (high - low)
+    #expect(radius > 5 && 2 * radius <= step && 2 * radius >= step * 0.85)
+}
+
+@Test func declaredDotSizesStay() throws {
+    let selector = "multivariate-observations/scatter/xy-scatter", example = try ChartContract.contract(for: selector).example
+    var parameters = example.parameters.objectValue ?? [:]
+    #expect(dots(finished(try plan(selector)).panel).allSatisfy { $0.radius == 4.5 && $0.outlined })
+    parameters["pointRadius"] = 8
+    let large = try ChartPlan(ChartRequest(selector: selector, data: example.data, context: example.context, parameters: .object(parameters)))
+    #expect(dots(finished(large).panel).allSatisfy { $0.radius == 6 })
+}
+
+@Test func connectionsStepBackBehindNodes() throws {
+    let network = finished(try plan("graphs/network/positioned-network"))
+    #expect(layers(network.panel) { if case .shapes(let s) = $0 { s } else { nil } }.allSatisfy { $0.line == Paint(.muted, opacity: 0.5) })
+    let circles = finished(try plan("trees/hierarchy-layout/weighted-packed-containment"))
+    #expect(layers(circles.panel) { if case .shapes(let s) = $0 { s } else { nil } }.allSatisfy { $0.line == nil && $0.fill != nil })
+}
+
+@Test func aislesHaveNoNumber() throws {
+    let plan = try plan("indexed-grids/seat-grid/seat-grid")
+    #expect(plan.panels[0].x.ticks.contains { $0.value == 4 })
+    #expect(finished(plan).panel.x.ticks.map(\.value) == [1, 2, 3, 5, 6, 7, 8, 10, 11, 12])
+}
+
+@Test func routesAreSolidUnlessColourIsNotEnough() throws {
+    let plan = try plan("fields/planar-path/planar-route-paths")
+    func dashed(_ keeps: Bool) -> Bool {
+        let out = plan.finished(0, .refined, width: 600, height: 350, keepsDashes: keeps, measure: wide)
+        return layers(out.panel) { if case .shapes(let s) = $0 { s } else { nil } }.contains { !$0.stroke.dash.isEmpty }
+    }
+    #expect(!dashed(false) && dashed(true))
+}
+
+@Test func namesUnderArcsStandInRows() throws {
+    let nodes = (0..<18).map { "Chapter \($0)" }
+    let links: [JSONValue] = (1..<18).map { ["source": .string(nodes[$0 - 1]), "target": .string(nodes[$0])] }
+    let selector = "graphs/network/arc-network"
+    let names = layers(finished(try ChartPlan(ChartRequest(selector: selector, data: .array(links), context: ["nodeOrder": .array(nodes.map { .string($0) })], parameters: ["strokeOpacity": 0.8]))).panel) { if case .labels(let l) = $0 { l } else { nil } }
+    #expect(names.count == 18 && Set(names.map(\.distance)).count > 1 && names.allSatisfy { !$0.movable })
+    let few = layers(finished(try plan(selector)).panel) { if case .labels(let l) = $0 { l } else { nil } }
+    #expect(Set(few.map(\.distance)).count == 1)
+}
+
+@Test func lowPanelsHaveFewerNumbers() throws {
+    let plan = try plan("multivariate-observations/scatter/xy-scatter")
+    func ticks(_ height: Double) -> Int { plan.finished(0, .refined, width: 200, height: height, measure: wide).panel.y.ticks.count }
+    #expect(ticks(90) < ticks(350) && ticks(90) >= 2)
 }

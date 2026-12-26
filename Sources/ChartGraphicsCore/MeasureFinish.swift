@@ -31,7 +31,7 @@ extension ChartPlan {
         case "keyed-measures/unit/isotype-unit": gatherSymbols(&out, width: width, height: height, beside: beside, measure: measure)
         case "keyed-measures/unit-subset/count-proportion-unit-strip": growDots(&out.panel, width: width, height: height, line: measure("0", .axisLabel).height)
         case "keyed-measures/marimekko/marimekko": labelFields(&out, width: width, height: height, measure: measure)
-        case "indexed-series/funnel/stage-funnel-comparison", "indexed-series/funnel/ordered-stage-funnel": moveWideLabels(&out.panel, width: width, measure: measure)
+        case "indexed-series/funnel/stage-funnel-comparison", "indexed-series/funnel/ordered-stage-funnel": moveWideLabels(&out.panel, width: width - beside, measure: measure)
         default: break
         }
     }

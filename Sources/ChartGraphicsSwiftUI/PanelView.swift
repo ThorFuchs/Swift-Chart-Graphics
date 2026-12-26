@@ -83,7 +83,7 @@ struct PanelView: View {
                                                                height: max(1, Double(size.height - insets.top - insets.bottom)))).unit
         return Chart {
             ForEach(Array(native.enumerated()), id: \.offset) { _, layer in
-                MarkLayer(scene: scene, layer: layer, unit: unit)
+                MarkLayer(scene: scene, layer: layer, unit: unit, categories: categories)
             }
             if native.isEmpty { anchor }
         }
@@ -92,7 +92,7 @@ struct PanelView: View {
         .chartYAxis { yAxis(width) }
         .chartXAxis(panel.x.hidden ? .hidden : .automatic)
         .chartYAxis(panel.y.hidden ? .hidden : .automatic)
-        .modifier(AxisTitles(x: axisTitle(panel.x), y: axisTitle(panel.y), available: size.width - insets.leading - insets.trailing))
+        .modifier(AxisTitles(x: axisTitle(panel.x), y: axisTitle(panel.y), trailing: panel.trailing.flatMap(axisTitle), available: size.width - insets.leading - insets.trailing))
         .chartLegend(.hidden)
         .chartPlotStyle { plot in
             // Swift Charts draws marks beyond the ends of the axes. That is wanted at the edge of a whole plot only.
@@ -148,6 +148,8 @@ struct PanelView: View {
         }
     }
 
+    private var categories: [String] { if case .category(let names) = panel.x.scale { names } else { [] } }
+
     private var native: [Layer] { panel.layers.filter { !$0.isOverlay } }
 
     /// Shapes go behind the marks unless they follow bars, areas or lines. Text always stays in front.
@@ -176,7 +178,7 @@ struct PanelView: View {
     private func xLabels(_ width: Double) -> AxisLabelLayout {
         let face = appearance.face(panel.x.role)
         let texts: [String] = if case .category(let names) = panel.x.scale { names } else { panel.x.ticks.map(\.label) }
-        let widths = texts.map { face.size($0).width }, plotWidth = max(1, width - yLabelWidth(width) - Self.labelGap)
+        let widths = texts.map { face.size($0).width }, plotWidth = max(1, width - yLabelWidth(width) - Self.labelGap - trailingWidth)
         if refines, let thinned = AxisLabelLayout.thinned(panel.x, widths: widths, plotWidth: plotWidth) { return thinned }
         if !finished.lines.isEmpty { return .horizontal }
         return .choose(panel.x, widths: widths, plotWidth: plotWidth)
@@ -187,6 +189,12 @@ struct PanelView: View {
         let face = appearance.face(panel.y.role)
         let texts: [String] = if case .category(let names) = panel.y.scale { names } else { panel.y.ticks.map(\.label) }
         return min(width * 0.35, (texts.map { face.size($0).width }.max() ?? 0) + 1)
+    }
+
+    private var trailingWidth: Double {
+        guard let axis = panel.trailing else { return 0 }
+        let face = appearance.face(axis.role)
+        return (axis.ticks.map { face.size($0.label).width }.max() ?? 0) + Self.labelGap
     }
 
     /// Line breaks fall between words, so two lines are only counted on for a good part of their length.
@@ -238,6 +246,15 @@ struct PanelView: View {
             AxisMarks(preset: .aligned, position: .leading, values: panel.y.ticks.map(\.value)) { mark in
                 if let i = tick(mark, panel.y) {
                     AxisValueLabel(centered: false, anchor: .trailing, collisionResolution: .disabled, offsetsMarks: false, horizontalSpacing: Self.labelGap) { wrapped(panel.y.ticks[i].label, limit) }
+                }
+            }
+            if let axis = panel.trailing {
+                AxisMarks(preset: .aligned, position: .trailing, values: axis.ticks.map(\.value)) { mark in
+                    if let i = tick(mark, axis) {
+                        AxisValueLabel(centered: false, anchor: .leading, collisionResolution: .disabled, offsetsMarks: false, horizontalSpacing: Self.labelGap) {
+                            label(axis.ticks[i].label, axis).fixedSize()
+                        }
+                    }
                 }
             }
         }
@@ -515,14 +532,21 @@ private struct PlotScales: ViewModifier {
 private struct AxisTitles: ViewModifier {
     let x: AnyView?
     let y: AnyView?
+    /// The title of a second scale, at the right end of the same line.
+    var trailing: AnyView?
     /// The width that the chart was offered.
     let available: CGFloat
+
+    private func line(_ y: AnyView) -> AnyView {
+        guard let trailing else { return y }
+        return AnyView(HStack(alignment: .bottom, spacing: 16) { y; Spacer(minLength: 0); trailing.multilineTextAlignment(.trailing) })
+    }
 
     /// Even an empty title takes room from the plot, so there is none without text.
     /// Swift Charts draws two native titles in a random order. The upper one therefore only keeps its room,
     /// and its text is drawn after the chart at the same place. So the text of a PDF always has the same order.
     func body(content: Content) -> some View {
-        switch (x, y) {
+        switch (x, y.map(line)) {
         case (let x?, let y?):
             content.chartXAxisLabel(position: .bottom, alignment: .center) { x }.chartYAxisLabel(position: .top, alignment: .leading) { y.hidden() }
                 .overlay {

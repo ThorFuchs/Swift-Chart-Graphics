@@ -41,7 +41,7 @@ extension ChartPlan {
                     return [.rules(rules.map { rule in
                         var rule = rule
                         rule.paint = quiet(rule.paint, dashed: !rule.stroke.dash.isEmpty)
-                        if kind == "financial/ohlc-candlestick" { rule.paint = Paint(.muted) }
+                        if kind.hasPrefix("financial/"), rule.paint.role == .label { rule.paint = Paint(.muted) }
                         // The band shows the range, the lines in it only where it was observed.
                         if kind == "difference/interval-range-series", rules.count > 1 { (rule.paint.opacity, rule.stroke) = (0.4, .hairline) }
                         return rule
@@ -99,7 +99,7 @@ extension ChartPlan {
 
     /// The chart keeps the dots on all of its points, because every one is a reading of its own.
     var keepsDots: Bool {
-        ["indexed-series/rank-change/", "indexed-series/line/residual-over-time"].contains(where: selector.hasPrefix)
+        ["indexed-series/rank-change/", "indexed-series/line/residual-over-time", "keyed-measures/bar/pareto-column"].contains(where: selector.hasPrefix)
     }
 
     /// Names at the right end of a rank chart: in the colour of the line and beside the plot instead of on it.

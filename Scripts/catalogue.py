@@ -1,4 +1,4 @@
-"""The contracts of the 130 profiles, from Swift-Diagram-Catalog.
+"""The contracts of the 135 profiles, from Swift-Diagram-Catalog.
 
 A checkout that SwiftPM resolved is used as it is. Without one, the lowest version that Package.swift accepts, or the branch that
 it names, is cloned once into `.build/contracts`."""

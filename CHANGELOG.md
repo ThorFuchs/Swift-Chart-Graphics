@@ -13,6 +13,15 @@
 - Concentric rings have their names inside, or above the plot if one does not fit. A ranked bar sequence names its frame, radial bars their unit and a count and proportion strip its subset, even without notes (`ChartPlan.subject`).
 - A number that is wider than its stage of a funnel stands beside it.
 
+**New:** five profiles, as preview until their evidence is recorded.
+
+- `indexed-series/bar/combined-period-series` draws columns, lines and areas together, on one scale or two. Both scales have the same grid lines, and their zeros are at the same height.
+- `multivariate-observations/scatter/grouped-area-bubble` colours bubbles by group.
+- `keyed-measures/bar/pareto-column` sorts the columns, adds up their shares and highlights the causes that make up the reference share.
+- `indexed-series/financial/price-with-volume` has the traded amounts in a strip below the prices, `high-low-close` shows prices without an opening.
+
+`Panel.trailing` is a second value axis at the right. Its ticks are placed in units of the left axis.
+
 **Fixed:** concentric rings reached under each other, because the inner radius of a sector is a part of its own outer radius. In a PDF, a transparent gradient was opaque.
 
 ## 0.7.0

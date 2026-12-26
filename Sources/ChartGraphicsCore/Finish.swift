@@ -164,12 +164,14 @@ extension ChartPlan {
             out.giveWay(to: dataTable) { labelledMarks($0, measure: measure) }
             (out.table, out.tableRoom) = (dataTable, room)
             out.writeBrokenValues(numberFormat, width: inner.width, height: inner.height, measure: measure)
+            if selector.hasPrefix("indexed-series/waterfall/") { out.makeRoomAboveColumns(height: inner.height, measure: measure) }
             if out.panel.valueLines != nil { out.makeRoomForValueLines(width: inner.width, height: inner.height, beside: beside, measure: measure) }
             if out.panel.changes != nil { out.makeRoomForChanges(width: inner.width, height: inner.height, beside: beside, measure: measure) }
             return out
         }
         var out = (finish.refinesMarks ? refinedPlan : self).drawn(index, finish, width: width, height: height, keepsDashes: keepsDashes, measure: measure)
         out.writeBrokenValues(numberFormat, width: width, height: height, measure: measure)
+        if selector.hasPrefix("indexed-series/waterfall/") { out.makeRoomAboveColumns(height: height, measure: measure) }
         if out.panel.valueLines != nil {
             out.makeRoomForValueLines(width: width, height: height, beside: namesBeside(out.panel, width: width, measure: measure), measure: measure)
         }
@@ -520,7 +522,7 @@ extension ChartNumberFormat {
 }
 
 public enum TextLines {
-    /// Breaks a text between words, and a word that is too long with a hyphen. `whole` is false when the last line had to end early.
+    /// Breaks a text between words, and a word that is too long at its own hyphen or with a new one. `whole` is false when the last line had to end early.
     public static func broken(_ text: String, width: Double, most: Int, splitsWords: Bool = true, measure: (String) -> Double) -> (text: String, whole: Bool) {
         var lines: [String] = [], line = "", whole = true
         for word in text.split(separator: " ").map(String.init) {
@@ -528,7 +530,14 @@ public enum TextLines {
             if !line.isEmpty { lines.append(line) }
             line = word
             while splitsWords, measure(line) > width, line.count > 4 {
-                var head = line.count - 2
+                let hyphens = line.indices.dropLast().filter { line[$0] == "-" }
+                if let own = hyphens.last(where: { measure(String(line[...$0])) <= width }) {
+                    lines.append(String(line[...own]))
+                    line = String(line[line.index(after: own)...])
+                    continue
+                }
+                // At least two letters stay together, also before the next hyphen.
+                var head = max(2, (hyphens.first.map { line.distance(from: line.startIndex, to: $0) } ?? line.count) - 2)
                 while head > 2, measure(line.prefix(head) + "-") > width { head -= 1 }
                 lines.append(line.prefix(head) + "-")
                 line = String(line.dropFirst(head))

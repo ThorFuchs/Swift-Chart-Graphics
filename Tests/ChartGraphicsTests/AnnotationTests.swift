@@ -291,11 +291,15 @@ func aLineAndItsNameKeepClearOfNumbers(selector: String, finish: ChartFinish) th
 /// The ground under a name would cut a notch into a column that it touches.
 @Test(arguments: [ChartFinish.refined, .plain]) func theNameOfALineKeepsClearOfTheColumns(finish: ChartFinish) throws {
     let values: KeyValuePairs = ["2021": 100.0, "2022": 112, "2023": 131, "2024": 118, "2025": 156]
-    let out = try ChartPlan(columns(values, annotations: [lineAt("mean"), lineAt(180, "Target")])).finished(0, finish, width: 480, height: 300, measure: measure)
-    let t = PlotTransform(panel: out.panel, frame: PlanRect(x: 30, y: 20, width: 450, height: 250))
-    let marks = ValueLineLayout.marks(out.panel, t, horizontal: false)
-    #expect(marks.count == 5)
-    for one in ValueLineLayout.drawings(out, in: t, measure: measure) { #expect(!marks.contains { $0.intersects(one.label.grown(2)) }, "\(one)") }
+    // Faces differ in width, and a narrow name once stood in a gap that was still too small for its ground.
+    for width in stride(from: 4.5, through: 7.5, by: 0.25) {
+        func narrow(_ text: String, _ role: TextRole) -> (width: Double, height: Double) { (Double(text.count) * width, 15) }
+        let out = try ChartPlan(columns(values, annotations: [lineAt("mean"), lineAt(180, "Target")])).finished(0, finish, width: 480, height: 300, measure: narrow)
+        let t = PlotTransform(panel: out.panel, frame: PlanRect(x: 30, y: 20, width: 450, height: 250))
+        let marks = ValueLineLayout.marks(out.panel, t, horizontal: false)
+        #expect(marks.count == 5)
+        for one in ValueLineLayout.drawings(out, in: t, measure: narrow) { #expect(!marks.contains { $0.intersects(one.label.grown(3)) }, "\(width) \(one)") }
+    }
 }
 
 @Test(arguments: [ChartFinish.refined, .plain]) func theBadgeOfAnArrowThroughAStackLeavesItsNumbers(finish: ChartFinish) throws {
@@ -336,6 +340,21 @@ private let gains: [(step: String, kind: String, part: String?, value: Double?)]
     // One total for all parts has a colour of its own.
     let whole = try ChartPlan(steps(gains + [("2025", "total", nil, nil)]))
     #expect(whole.legend.map(\.label) == ["A", "B", "Total"] && whole.legend[2].paint.role == .muted)
+}
+
+/// The highest step had its sum left out, because the axis ended just above it.
+@Test(.enabled(if: knowsParts), arguments: [ChartFinish.refined, .plain]) func theSumOfTheHighestStepHasRoom(finish: ChartFinish) throws {
+    let plan = try ChartPlan(steps(gains + [("2025", "total", "A", nil), ("2025", "total", "B", nil)]))
+    for height in [180.0, 240, 300] {
+        let out = plan.finished(0, finish, width: 480, height: height, measure: measure)
+        let frame = PlanRect(x: 30, y: 20, width: 450, height: height - 4 * measure("0", .axisLabel).height)
+        let labels = out.panel.layers.flatMap { if case .labels(let labels) = $0 { labels } else { [Layer.Label]() } }
+        let t = PlotTransform(panel: out.panel, frame: frame), lines = LabelLayout.lines(of: out.panel, in: t)
+        let result = LabelLayout.place(labels.filter { $0.anchor == .above }, in: t, bounds: frame, lines: lines) { measure($0.text, $0.role) }
+        // A number without room may move to another side, where it lies on a column.
+        for one in result.placed { #expect(one.frame.maxY <= t.y(one.label.y) ?? 0, "\(height) \(one)") }
+        #expect(result.omitted.isEmpty && result.placed.map(\.label.text) == ["100", "+40", "120"], "\(height) \(out.panel.y.scale)")
+    }
 }
 
 @Test(.enabled(if: knowsParts)) func arrowsAndBreaksKnowTheWholeStep() throws {

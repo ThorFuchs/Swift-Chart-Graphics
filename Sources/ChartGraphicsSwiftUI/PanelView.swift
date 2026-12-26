@@ -358,6 +358,7 @@ struct PanelView: View {
                     if keys { KeyLetters(scene: scene, panel: panel, transform: t, taken: labels.map(\.frame)) }
                     texts(labels)
                     ends(t)
+                    if finished.panel.valueLines != nil { ValueLineView(scene: scene, drawings: valueLines(t)) }
                     if finished.panel.changes != nil { ChangeView(scene: scene, drawings: changes(t)) }
                     if interactive { selectionRing(t) }
                 }
@@ -401,10 +402,13 @@ struct PanelView: View {
         }
     }
 
-    private func changes(_ t: PlotTransform) -> [ChangeLayout.Drawing] {
+    private func changes(_ t: PlotTransform) -> [ChangeLayout.Drawing] { ChangeLayout.drawings(visible, in: t, measure: scene.measure) }
+    private func valueLines(_ t: PlotTransform) -> [ValueLineLayout.Drawing] { ValueLineLayout.drawings(visible, in: t, measure: scene.measure) }
+    /// The finished panel with the part that a zoom shows.
+    private var visible: FinishedPanel {
         var visible = finished
         visible.panel = panel
-        return ChangeLayout.drawings(visible, in: t, measure: scene.measure)
+        return visible
     }
 
     /// Values at bars stand still, names of series share the edge of the plot.

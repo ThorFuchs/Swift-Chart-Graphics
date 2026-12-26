@@ -339,6 +339,7 @@ extension Planner {
             return b.done()
         },
         "indexed-series/waterfall/waterfall-contributions": { input in
+            if input.rows.contains(where: { $0.values["part"] != nil }) { return try waterfallOfParts(input) }
             try input.unique("step")
             var running: Double?
             for row in input.rows {
@@ -380,6 +381,44 @@ extension Planner {
             return b.done()
         },
     ]
+
+    /// Every step in its parts. The colour names the part, so the sign of a number says which way a step goes.
+    private static func waterfallOfParts(_ input: Input) throws -> ChartPlan {
+        var b = Builder(input, .categorical)
+        let steps = try input.groups("step"), parts = try input.rows.reduce(into: [String]()) { out, row in
+            if row.values["part"] != nil, case let name = try row.text("part"), !out.contains(name) { out.append(name) }
+        }
+        b.panel(x: b.categories("", steps.map(\.name)), y: try b.values(try input.text("unit"), try input.rows.flatMap { [try $0.number("start"), try $0.number("end")] }, zero: true))
+        let slots = b.series(parts, as: .fill)
+        if input.rows.contains(where: { $0.values["part"] == nil }) { b.legend.append(LegendEntry(label: "Total", paint: Paint(.muted), swatch: .fill, key: "=")) }
+        var labels: [Layer.Label] = [], bars: [Layer.Bar] = []
+        for step in steps {
+            let isTotal = try step.rows[0].text("kind") == "total", bounds = try step.rows.flatMap { [try $0.number("start"), try $0.number("end")] }
+            let first = try step.rows[0].number("start"), last = try step.rows[step.rows.count - 1].number("end"), high = bounds.max() ?? last
+            for row in step.rows {
+                let start = try row.number("start"), end = try row.number("end"), slot = try row.values["part"] == nil ? nil : slots[row.text("part")]
+                let role: ColorRole = slot.map { .categorical($0) } ?? .muted, text = isTotal ? b.text(end - start) : input.format.signed(end - start)
+                b.item(row, x: category(step.name), y: at(end), extra: isTotal ? nil : "change \(input.format.signed(end - start))")
+                guard start != end else { b.diagnose(.invisible, "\(step.name)\(slot.map { ", " + parts[$0] } ?? "") is zero and has no bar"); continue }
+                bars.append(Layer.Bar(id: "row\(row.index)", category: step.name, start: min(start, end), end: max(start, end), paint: Paint(role), key: slot.map { Builder.key($0) } ?? "="))
+                labels.append(Layer.Label(text: text, x: category(step.name), y: at((start + end) / 2), paint: Paint(.contrast(on: role)),
+                                          fit: step.rows.count > 1 ? PlanPoint(0.7, abs(end - start)) : nil))
+            }
+            // The whole step, where it is more than one number.
+            if step.rows.count > 1 || first == last {
+                labels.append(Layer.Label(text: isTotal || first == last ? b.text(last - (isTotal ? 0 : first)) : input.format.signed(last - first), x: category(step.name), y: at(high), anchor: .above, distance: 3))
+            }
+        }
+        b.add(.bars(bars, horizontal: false))
+        if input.flag("showZeroRule") { b.add(zeroRule()) }
+        b.add(.shapes(try zip(steps, steps.dropFirst()).enumerated().map { i, pair in
+            func edge(_ rows: [Row]) throws -> Double { try rows.allSatisfy { try $0.number("start") == $0.number("end") } ? 0 : 0.35 }
+            let level = try pair.0.rows[pair.0.rows.count - 1].number("end"), from = Double(i) + (try edge(pair.0.rows)), to = Double(i + 1) - (try edge(pair.1.rows))
+            return Layer.Shape(id: "connector\(i)", steps: Geometry.polyline([PlanPoint(from, level), PlanPoint(to, level)]), line: Paint(.muted), stroke: Stroke(width: 1, dash: [4, 3]))
+        }))
+        b.add(.labels(labels))
+        return b.done()
+    }
 
     static let cg08Time: [String: Recipe] = [
         "indexed-series/state-timing/state-timing-traces": { input in

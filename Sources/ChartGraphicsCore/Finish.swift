@@ -130,6 +130,9 @@ extension ChartPlan {
     public func finished(_ index: Int, _ finish: ChartFinish, width: Double, height: Double, keepsDashes: Bool = false, measure: Measure) -> FinishedPanel {
         var out = (finish.refinesMarks ? refinedPlan : self).drawn(index, finish, width: width, height: height, keepsDashes: keepsDashes, measure: measure)
         out.writeBrokenValues(numberFormat, width: width, height: height, measure: measure)
+        if out.panel.valueLines != nil {
+            out.makeRoomForValueLines(width: width, height: height, beside: namesBeside(out.panel, width: width, measure: measure), measure: measure)
+        }
         if out.panel.changes != nil {
             out.makeRoomForChanges(width: width, height: height, beside: namesBeside(out.panel, width: width, measure: measure), measure: measure)
         }
@@ -548,7 +551,7 @@ extension Panel {
             guard case .labels(let labels) = layer else { return layer }
             return .labels(labels.map { label in
                 let line = measure(label.text, label.role).height
-                guard label.anchor == .center, case .category(let name) = label.x, let bar = bars.first(where: { $0.category == name }),
+                guard label.anchor == .center, label.fit == nil, case .category(let name) = label.x, let bar = bars.first(where: { $0.category == name }),
                       abs(bar.end - bar.start) / (high - low) * (height - 3 * line) < line else { return label }
                 var label = label
                 (label.y, label.anchor, label.distance, label.paint) = (.number(max(bar.start, bar.end)), .above, 3, Paint(.label))

@@ -280,6 +280,8 @@ public struct Panel: Hashable, Sendable, Codable {
     public var layers: [Layer]
     /// Arrows between two marks, drawn over everything else.
     public var changes: [Change]?
+    /// Lines at a mean or a target across the whole plot.
+    public var valueLines: [ValueLine]?
     /// A stretch that the value axis leaves out. All places on it, ticks included, are on the shortened axis.
     public var valueBreak: ValueBreak?
 }
@@ -402,7 +404,7 @@ public struct ChartPlan: Hashable, Sendable, Codable {
             if case .contrast(let fill) = role { roles.insert(fill) }
         }
         for entry in legend { add(entry.paint) }
-        if panels.contains(where: { $0.changes != nil || $0.valueBreak != nil }) { roles.formUnion([.label, .background]) }
+        if panels.contains(where: { $0.changes != nil || $0.valueLines != nil || $0.valueBreak != nil }) { roles.formUnion([.label, .background]) }
         for layer in panels.flatMap(\.layers) {
             switch layer {
             case .bars(let items, _): items.forEach { add($0.paint) }

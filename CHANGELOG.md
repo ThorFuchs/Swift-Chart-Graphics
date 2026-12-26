@@ -4,6 +4,10 @@
 
 **New:** a request takes `annotations`, arrows between two marks with the change from one to the other. The number always comes from the data: `percent`, `absolute`, `both` or `annualGrowth`. An arrow is `angled` or `straight`, and runs `above` the marks or from `middle` to middle. Columns, bars, stacks, groups, periods, waterfalls and lines take them, every other profile refuses them.
 
+**New:** `annotations` also take lines across the plot, `{"kind": "valueLine", "at": "mean"}`. `at` is `mean`, `median` or a number, `label` a name such as "Target", and `of` picks one segment or series. The value axis reaches the line, its name keeps clear of numbers, and a line stops where it would strike a number through. A mean of the steps of a waterfall is refused.
+
+**New:** the steps of a waterfall can have parts. Rows with the same `step` and a `part` each are stacked in the colour of the part, with the sum of the step above them. This needs the contract of Swift-Diagram-Catalog after 1.3.
+
 **New:** `valueBreak` leaves out a stretch of the value axis for an outlier, given with `from` and `to` or as `"auto"`. Every mark that goes through it carries the sign and its value, and both sides keep one scale. A break that hides the end of a mark, or zero, is refused. Without `valueBreak` an axis is never cut.
 
 **Changed look:** `ChartOptions` draws the refined finish without technical notes unless told otherwise. `ChartOptions(finish: .plain)` draws as before, with its notes, and `showsNotes: true` brings them back in the refined finish. `ChartScene.rendererVersion` is 5.

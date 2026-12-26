@@ -220,3 +220,116 @@ private let outlier: KeyValuePairs = ["A": 420.0, "B": 310, "C": 48000, "D": 560
     #expect(arrows[0].change.text == "+47,580" && t.frame.grown(1).contains(arrows[0].badge))
     #expect(arrows[0].head[0].y < t.y(.number(try #require(panel.panel.valueBreak).place(48000))) ?? 0)
 }
+
+// MARK: Lines at a value
+
+private func lineAt(_ at: JSONValue, _ label: String? = nil, of: JSONValue? = nil) -> JSONValue {
+    var members: [String: JSONValue] = ["kind": "valueLine", "at": at]
+    members["label"] = label.map { .string($0) }
+    members["of"] = of
+    return .object(members)
+}
+private func lines(_ request: ChartRequest, _ format: ChartNumberFormat = .posix) throws -> [ValueLine] { try ChartPlan(request, format: format).panels[0].valueLines ?? [] }
+
+@Test func aLineStandsAtAMeanAMedianOrANumber() throws {
+    let values: KeyValuePairs = ["a": 100.0, "b": 112, "c": 131, "d": 118, "e": 156]
+    let read = try lines(columns(values, annotations: [lineAt("mean"), lineAt("median"), lineAt(180, "Target"), lineAt(90)]))
+    #expect(read.map(\.value) == [123.4, 118, 180, 90])
+    #expect(read.map(\.text) == ["\u{D8} 123.4", "Median 118", "Target 180", "90"])
+    // One decimal more than the data, in the format of the reader.
+    #expect(try lines(columns(["a": 1, "b": 1, "c": 2], annotations: [lineAt("mean")]), .german)[0].text == "\u{D8} 1,3")
+    #expect(try lines(columns(["a": 1, "b": 2, "c": 3, "d": 9], annotations: [lineAt("median")]))[0].value == 2.5)
+    // The axis reaches the line, and the summary names it.
+    let plan = try ChartPlan(columns(values, annotations: [lineAt(1000, "Target"), lineAt(-50)]))
+    guard case .number(let low, let high) = plan.panels[0].y.scale else { Issue.record("no scale"); return }
+    #expect(low <= -50 && high >= 1000)
+    #expect(plan.summary.contains("A line marks Target 1,000.") || plan.summary.contains("A line marks Target 1000."), "\(plan.summary)")
+}
+
+@Test func aMeanCountsWholeStacksAndOnePartOfGroups() throws {
+    let values = [[40.0, 20], [50, 30], [70, 40]]
+    #expect(abs(try lines(parts(stacked, values, annotations: [lineAt("mean")]))[0].value - 250.0 / 3) < 1e-9)
+    #expect(try lines(parts(grouped, values, annotations: [lineAt("mean", of: ["segment": "B"])]))[0].value == 30)
+    #expect(try lines(parts(grouped, values, annotations: [lineAt("median")]))[0].value == 40)
+    #expect(issue(parts(stacked, values, annotations: [lineAt("mean", of: ["segment": "B"])])) == "unsupported /annotations/0/of")
+    #expect(issue(parts(grouped, values, annotations: [lineAt("mean", of: ["segment": "C"])])) == "reference /annotations/0/of/segment")
+    #expect(issue(parts(grouped, values, annotations: [lineAt(5, of: ["segment": "B"])])) == "schema /annotations/0/of")
+}
+
+@Test func aLineThatWouldMeanNothingIsRefused() {
+    let steps = ChartRequest(selector: waterfall, data: [["step": "a", "kind": "total", "value": 100], ["step": "b", "kind": "change", "value": 50], ["step": "c", "kind": "total"]],
+                             context: ["unit": "items"], annotations: [lineAt("mean")])
+    #expect(issue(steps) == "unsupported /annotations/0/at")
+    func one(_ line: JSONValue) -> String { issue(columns(["a": 1, "b": 2], annotations: [line])) }
+    #expect(one(lineAt("mode")) == "schema /annotations/0/at" && one(["kind": "valueLine"]) == "schema /annotations/0/at")
+    #expect(one(lineAt(1, " ")) == "schema /annotations/0/label" && one(lineAt(1, "a\nb")) == "schema /annotations/0/label")
+    #expect(one(["kind": "valueLine", "at": 1, "show": "percent"]) == "schema /annotations/0/show")
+}
+
+@Test func aLineKeepsItsPlaceOnABrokenAxis() throws {
+    let outlier: KeyValuePairs = ["a": 420.0, "b": 310, "c": 48000, "d": 560]
+    let panel = try ChartPlan(columns(outlier, annotations: [lineAt("median"), lineAt(50000)], valueBreak: "auto")).panels[0]
+    let axis = try #require(panel.valueBreak)
+    #expect(panel.valueLines?.map { axis.value($0.value) } == [490, 50000])
+    #expect(issue(columns(outlier, annotations: [lineAt(5000)], valueBreak: ["from": 1000, "to": 40000])) == "range /valueBreak")
+}
+
+/// The name of a line lies in the plot, on no number and no other name, and no line strikes a number through.
+@Test(arguments: [column, ranked], [ChartFinish.refined, .plain])
+func aLineAndItsNameKeepClearOfNumbers(selector: String, finish: ChartFinish) throws {
+    let values: KeyValuePairs = ["a": 100.0, "b": 112, "c": 131, "d": 118, "e": 156]
+    let out = try ChartPlan(columns(values, selector, annotations: [lineAt("mean"), lineAt("median"), lineAt(180, "Target"), arrow(named("a"), named("e"))])).finished(0, finish, width: 460, height: 300, measure: measure)
+    let t = PlotTransform(panel: out.panel, frame: PlanRect(x: 30, y: 20, width: 430, height: 250)), drawings = ValueLineLayout.drawings(out, in: t, measure: measure)
+    #expect(drawings.count == 3 && drawings.allSatisfy { !$0.pieces.isEmpty })
+    let badges = ChangeLayout.drawings(out, in: t, measure: measure).map(\.badge)
+    for (i, one) in drawings.enumerated() {
+        #expect(one.label.x >= t.frame.x - 2 && one.label.maxX <= t.frame.maxX + 2 && one.label.y >= t.frame.y - 2 && one.label.maxY <= t.frame.maxY + 2, "\(one)")
+        #expect(!(badges + drawings[..<i].map(\.label)).contains { $0.intersects(one.label) }, "\(one)")
+    }
+}
+
+// MARK: Steps with several parts
+
+/// The catalogue knows `part` from the version after 1.3 on.
+private let knowsParts: Bool = {
+    let request = steps([("a", "total", "X", 1)])
+    return issue(request) == "accepted"
+}()
+private func steps(_ rows: [(step: String, kind: String, part: String?, value: Double?)], annotations: JSONValue? = nil, valueBreak: JSONValue? = nil) -> ChartRequest {
+    ChartRequest(selector: waterfall, data: .array(rows.map { row in
+        var members: [String: JSONValue] = ["step": .string(row.step), "kind": .string(row.kind)]
+        members["part"] = row.part.map { .string($0) }
+        members["value"] = row.value.map { .number($0) }
+        return .object(members)
+    }), context: ["unit": "items"], annotations: annotations, valueBreak: valueBreak)
+}
+private let gains: [(step: String, kind: String, part: String?, value: Double?)] = [("2024", "total", "A", 60), ("2024", "total", "B", 40), ("New", "change", "A", 25), ("New", "change", "B", 15), ("Lost", "change", "B", -20)]
+
+@Test(.enabled(if: knowsParts)) func aStepIsStackedFromItsParts() throws {
+    let plan = try ChartPlan(steps(gains + [("2025", "total", "A", nil), ("2025", "total", "B", nil)]))
+    let bars = plan.panels[0].layers.flatMap { if case .bars(let bars, _) = $0 { bars } else { [Layer.Bar]() } }
+    #expect(bars.map { [$0.start, $0.end] } == [[0, 60], [60, 100], [100, 125], [125, 140], [120, 140], [0, 85], [85, 120]])
+    #expect(bars.map(\.paint.role) == [0, 1, 0, 1, 1, 0, 1].map { .categorical($0) })
+    #expect(plan.legend.map(\.label) == ["A", "B"])
+    let labels = plan.panels[0].layers.flatMap { if case .labels(let labels) = $0 { labels } else { [Layer.Label]() } }
+    #expect(labels.filter { $0.anchor == .above }.map(\.text) == ["100", "+40", "120"])
+    // One total for all parts has a colour of its own.
+    let whole = try ChartPlan(steps(gains + [("2025", "total", nil, nil)]))
+    #expect(whole.legend.map(\.label) == ["A", "B", "Total"] && whole.legend[2].paint.role == .muted)
+}
+
+@Test(.enabled(if: knowsParts)) func arrowsAndBreaksKnowTheWholeStep() throws {
+    let rows = gains + [("2025", "total", nil, nil)]
+    #expect(try text(steps(rows, annotations: [arrow(["step": "2024"], ["step": "2025"], "both"), arrow(["step": "New"], ["step": "Lost"], "absolute")])) == ["+20 (+20\u{A0}%)", "\u{2212}20"])
+    let cut = try ChartPlan(steps(rows, valueBreak: ["from": 5, "to": 55])).panels[0]
+    #expect(cut.valueBreak != nil)
+}
+
+@Test(.enabled(if: knowsParts)) func partsThatDoNotAddUpAreRefused() {
+    #expect(issue(steps([("a", "total", "X", 5), ("b", "change", "X", 5), ("b", "change", "Y", -2)])) == "range /data/2/value")
+    #expect(issue(steps([("a", "total", "X", 5), ("b", "change", "Y", 5), ("c", "total", "X", nil)])) == "sum /data/2/part")
+    #expect(issue(steps([("a", "total", "X", 5), ("b", "change", nil, 5)])) == "incomplete /data/1/part")
+    #expect(issue(steps([("a", "total", "X", 5), ("b", "change", "X", 5), ("a", "total", "Y", 5)])) == "order /data/2/step")
+    #expect(issue(steps([("a", "total", "X", 5), ("b", "change", "X", -9), ("c", "total", "X", nil)])) == "range /data/2/part")
+    #expect(issue(steps([("a", "total", "X", 5), ("a", "total", "X", 5)])) == "duplicate /data/1/part")
+}

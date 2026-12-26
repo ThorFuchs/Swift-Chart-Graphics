@@ -285,6 +285,18 @@ struct PanelView: View {
 
     /// Room for labels that reach beyond the ends of the axes.
     private func insets(_ width: Double) -> EdgeInsets {
+        var out = axisInsets(width)
+        guard let room = finished.tableRoom else { return out }
+        // The table goes on from the texts of the y axis, which already have their room.
+        let beside = panel.y.hidden ? 0 : yLabelWidth(width) + Self.labelGap
+        out.leading = max(out.leading, room.leading - beside)
+        out.trailing = max(out.trailing, room.trailing)
+        out.top += room.top
+        out.bottom = max(out.bottom, room.bottom)
+        return out
+    }
+
+    private func axisInsets(_ width: Double) -> EdgeInsets {
         let line = appearance.face(panel.y.role).lineHeight / 2
         var out = EdgeInsets()
         if case .number = panel.y.scale, !panel.y.hidden {
@@ -351,8 +363,12 @@ struct PanelView: View {
 
     private func overlay(plot: CGRect, page: CGRect, layers: [Layer], front: Bool, available: CGSize? = nil) -> some View {
         let t = transform(plot), size = page.size
+        let table = finished.tableRoom.map { _ in TableLayout.drawing(finished, in: t, legend: tableLegend, measure: scene.measure) }
         return ZStack(alignment: .topLeading) {
-            if !front { grid(t) }
+            if !front {
+                grid(t)
+                if let table { DataTableView.rules(table, scene) }
+            }
             if front, rings.isEmpty { categoryNames(t) }
             ZStack(alignment: .topLeading) {
                 ForEach(Array(layers.enumerated()), id: \.offset) { _, layer in OverlayLayer(scene: scene, layer: layer, transform: t) }
@@ -369,12 +385,15 @@ struct PanelView: View {
             }
             .frame(width: size.width, height: size.height, alignment: .topLeading)
             .modifier(Clipped(enabled: !viewport.isWhole, to: plot))
+            if front, let table { DataTableView(scene: scene, drawing: table, legend: tableLegend, keys: keys) }
             // Outside the clipped part, which is made anew when the zoom starts. That would end the gesture.
             if front, interactive { touch(t) }
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
         .allowsHitTesting(front && interactive)
     }
+
+    private var tableLegend: [LegendEntry] { scene.plan.finishedLegend(scene.options.finish, keepsDashes: keys) }
 
     private func directLabels(_ t: PlotTransform, _ size: CGSize, _ available: CGSize) -> [LabelLayout.Placed] {
         let all = panel.layers.flatMap { layer -> [Layer.Label] in if case .labels(let labels) = layer { labels } else { [] } }

@@ -187,18 +187,10 @@
   "keyed-measures/composition/concentric-ring-composition": {
    "limits": [],
    "images": {
-    "editorial.macOS-27.0.png": "a1c090046efd8d65683cfe1bb08343bcc457239d2207bf311b7f1ac22cea378d",
-    "editorial.png": "a0cc67f1a607e20b40770b4230a8280f6424c4fc2d6f30b8ec2f887d7c952252",
-    "keys.macOS-27.0.png": "ac994a6855e75ad80a1420bf887f91aa6c485d396092550d70b937629f8fc3d5",
-    "keys.png": "cefe5186b463ffcf3a20b05e7b3da8798bf10f951fcb264fbdb60881c192fb7f",
-    "midnight.macOS-27.0.png": "551dd8e38c60db9e30a34e7cbba0803bd522e4034ffbc2c96b300ac7658ed83d",
-    "midnight.png": "859ecc7fcd7e9413dffc56d3f40bac9a008511aa81e4b8bc555544b5a73588a1",
-    "standard.macOS-27.0.png": "a1c090046efd8d65683cfe1bb08343bcc457239d2207bf311b7f1ac22cea378d",
-    "standard.png": "a0cc67f1a607e20b40770b4230a8280f6424c4fc2d6f30b8ec2f887d7c952252"
-   },
-   "human": {
-    "date": "2026-12-24",
-    "kind": "approved the light and the dark picture on an overview of all profiles"
+    "editorial.png": "848eaf762f705b04f8c322971fd389c08a8f5b5ce1b3dc046bd67ea0c3793bc4",
+    "keys.png": "db224c3f2fe4a698752f764b00e2b0bced73d84642198be9aadc8d380362f305",
+    "midnight.png": "dc2d54ae9bc3385d295224037b12c0e11e9562ee59861c95ba78a28ad18ffb3d",
+    "standard.png": "848eaf762f705b04f8c322971fd389c08a8f5b5ce1b3dc046bd67ea0c3793bc4"
    }
   },
   "keyed-measures/composition/radial-part-to-whole": {

@@ -131,6 +131,21 @@ private let refinedPictures = roundedPictures + [
     #expect(cut.isEmpty, "\(selector): something touches the left edge")
 }
 
+/// The columns of a Marimekko chart keep upright names. Narrow ones have a number, which the line below the plot explains.
+@MainActor @Test(arguments: ["sechs-gruppen", "elf-gruppen"]) func narrowColumnsHaveFootnotes(_ name: String) throws {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    let request = try ChartRequest(json: Data(contentsOf: root.appending(path: "Examples/Pilot/50-marimekko--\(name).json")))
+    let size = CGSize(width: 640, height: 400)
+    for context in [ChartTheme.Context.standard, .midnight] {
+        let scene = try ChartScene(plan: ChartPlan(request), appearance: GalleryStyles.appearance(context, profile: .rounded))
+        try keep(ChartExport.image(scene, size: size, scale: 2), "footnotes/" + name, context.rawValue)
+        #expect(scene.log.panels[0]?.axisLabels == .horizontal)
+        let words = Set(try PDFInspection(ChartExport.pdf(scene, size: size)).text.split { $0.isWhitespace })
+        let groups = Set(scene.plan.table.rows.map { $0[scene.plan.table.columns.firstIndex(of: "group") ?? 0] })
+        #expect(groups.allSatisfy { $0.split(separator: " ").allSatisfy { words.contains($0) } }, "\(words)")
+    }
+}
+
 @MainActor private func keep(_ image: CGImage, _ selector: String, _ name: String) throws {
     guard let target = ProcessInfo.processInfo.environment["CHART_DIFFS"] else { return }
     let out = URL(fileURLWithPath: target).appending(path: selector)

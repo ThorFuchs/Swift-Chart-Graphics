@@ -392,6 +392,37 @@ private func texts(_ panel: Panel) -> [Layer.Label] { layers(panel) { if case .l
     #expect(fields.panel.y.hidden && !fields.values.isEmpty && fields.values.allSatisfy { $0.text.hasSuffix(" %") })
 }
 
+private func marimekko(_ groups: [(String, Double)]) throws -> ChartPlan {
+    let rows = groups.flatMap { name, total in [("Wind", 0.75), ("Sun", 0.25)].map { part, share in
+        JSONValue.object(["group": .string(name), "component": .string(part), "value": .number(total * share)])
+    } }
+    return try ChartPlan(ChartRequest(selector: "keyed-measures/marimekko/marimekko", data: .array(rows), context: .object(["unit": .string("TWh")])))
+}
+
+/// Names of columns never turn: a share moves below its name, and a narrow column gets a number with a footnote.
+@Test func columnNamesStayUpright() throws {
+    let few = finished(try marimekko([("Europe", 50), ("Asia", 50)]))
+    #expect(few.lines.isEmpty && few.footnote == nil)
+    let plan = try marimekko([("Europe", 215), ("Asia", 426), ("North America", 228), ("South America", 73), ("Africa", 46), ("Oceania", 12)])
+    let six = finished(plan)
+    #expect(six.panel.x.ticks.map { six.lines[$0.label] ?? "" } == ["Europe\n21.5 %", "Asia\n42.6 %", "North America\n22.8 %", "1", "2", "3"])
+    #expect(six.footnote?.replacing("\u{a0}", with: " ").contains("1 South America 7.3 %") == true && six.footnote?.contains("Oceania") == true)
+    // Ten columns of one point each cannot have a number each.
+    let many = finished(try marimekko([("Rest", 990)] + (1...10).map { ("Island \($0)", 1) }))
+    #expect(many.panel.x.ticks.count == 2 && many.lines.values.contains("1\u{2013}10") && many.footnote?.contains("10\u{a0}Island\u{a0}10") == true)
+    // Texts next to each other keep their distance.
+    for width in stride(from: 240.0, through: 900, by: 60) {
+        let panel = finished(plan, width: width), room = width - 40
+        guard !panel.lines.isEmpty else { continue }
+        let spans = panel.panel.x.ticks.map { tick in
+            let half = (panel.lines[tick.label] ?? tick.label).split(separator: "\n").map { Double($0.count) * 6.5 }.max()! / 2
+            return (tick.value * room - half, tick.value * room + half)
+        }
+        #expect(zip(spans, spans.dropFirst()).allSatisfy { $0.1 < $1.0 }, "\(width)")
+    }
+    #expect(finished(plan, width: 200, height: 60).lines.isEmpty && finished(plan, .plain).lines.isEmpty)
+}
+
 @Test func whatNotesSaidStaysReadable() throws {
     let rings = try plan("keyed-measures/composition/concentric-ring-composition"), order = try #require(rings.table.columns.firstIndex(of: "ring"))
     let large = finished(rings, width: 600, height: 340)

@@ -405,11 +405,11 @@ private func marimekko(_ groups: [(String, Double)]) throws -> ChartPlan {
     #expect(few.lines.isEmpty && few.footnote == nil)
     let plan = try marimekko([("Europe", 215), ("Asia", 426), ("North America", 228), ("South America", 73), ("Africa", 46), ("Oceania", 12)])
     let six = finished(plan)
-    #expect(six.panel.x.ticks.map { six.lines[$0.label] ?? "" } == ["Europe\n21.5 %", "Asia\n42.6 %", "North America\n22.8 %", "1", "2", "3"])
-    #expect(six.footnote?.replacing("\u{a0}", with: " ").contains("1 South America 7.3 %") == true && six.footnote?.contains("Oceania") == true)
+    #expect(six.panel.x.ticks.map { six.lines[$0.label] ?? "" } == ["Europe\n21.5 %", "Asia\n42.6 %", "North America\n22.8 %", "1)", "2)", "3)"])
+    #expect(six.footnote?.replacing("\u{a0}", with: " ").contains("1) South America 7.3 %") == true && six.footnote?.contains("Oceania") == true)
     // Ten columns of one point each cannot have a number each.
     let many = finished(try marimekko([("Rest", 990)] + (1...10).map { ("Island \($0)", 1) }))
-    #expect(many.panel.x.ticks.count == 2 && many.lines.values.contains("1\u{2013}10") && many.footnote?.contains("10\u{a0}Island\u{a0}10") == true)
+    #expect(many.panel.x.ticks.count == 2 && many.lines.values.contains("1\u{2013}10)") && many.footnote?.contains("10)\u{a0}Island\u{a0}10") == true)
     // Texts next to each other keep their distance.
     for width in stride(from: 240.0, through: 900, by: 60) {
         let panel = finished(plan, width: width), room = width - 40

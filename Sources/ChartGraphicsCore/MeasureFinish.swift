@@ -161,8 +161,8 @@ extension ChartPlan {
             let text = name + "\n" + words.suffix(2).joined(separator: " ")
             return complete && !name.isEmpty && wide(text) + gap <= column ? text : nil
         }
-        // A number stands under its own column. Neighbours without room for one each share a range such as 4–7.
-        var numbered = names.map { $0 == nil }, shared = zip(names, columns).map { $0 == nil && $1 < wide("0") + 2 }
+        // A number stands under its own column. Neighbours without room for one each share a range such as 4–7). The bracket tells a reference from a value.
+        var numbered = names.map { $0 == nil }, shared = zip(names, columns).map { $0 == nil && $1 < wide("0)") + 2 }
         var items: [(first: Int, last: Int, text: String, middle: Double)] = []
         while true {
             items = []
@@ -170,10 +170,10 @@ extension ChartPlan {
             for i in ticks.indices {
                 if numbered[i] { number += 1 }
                 if let item = items.last, shared[i], shared[i - 1] {
-                    let start = item.text.prefix { $0 != "\u{2013}" }, left = ticks[item.first].value * width - columns[item.first] / 2
-                    items[items.count - 1] = (item.first, i, "\(start)\u{2013}\(number)", (left + ticks[i].value * width + columns[i] / 2) / 2)
+                    let start = item.text.prefix(while: \.isNumber), left = ticks[item.first].value * width - columns[item.first] / 2
+                    items[items.count - 1] = (item.first, i, "\(start)\u{2013}\(number))", (left + ticks[i].value * width + columns[i] / 2) / 2)
                 } else {
-                    items.append((i, i, numbered[i] ? "\(number)" : names[i] ?? "", ticks[i].value * width))
+                    items.append((i, i, numbered[i] ? "\(number))" : names[i] ?? "", ticks[i].value * width))
                 }
             }
             guard let (a, b) = zip(items, items.dropFirst()).first(where: { $1.middle - $0.middle < (wide($0.text) + wide($1.text)) / 2 + 3 }) else { break }
@@ -184,7 +184,7 @@ extension ChartPlan {
             }
         }
         let lines = Dictionary(items.map { (ticks[$0.first].label, $0.text) }) { first, _ in first }
-        let notes = ticks.indices.filter { numbered[$0] }.enumerated().map { "\($0 + 1)\u{00a0}" + ticks[$1].label.replacing(" ", with: "\u{00a0}") }
+        let notes = ticks.indices.filter { numbered[$0] }.enumerated().map { "\($0 + 1))\u{00a0}" + ticks[$1].label.replacing(" ", with: "\u{00a0}") }
         let line = measure("0", role).height, footnote = TextLines.broken(notes.joined(separator: "\u{2003} "), width: whole, most: .max, splitsWords: false) { measure($0, .axisLabel).width }.text
         let more = Double((lines.values.map { $0.split(separator: "\n").count }.max() ?? 1) - 1) * line, below = footnote.isEmpty ? 0 : Double(footnote.split(separator: "\n").count) * measure("0", .axisLabel).height + 4
         // A very small plot keeps the turned names.

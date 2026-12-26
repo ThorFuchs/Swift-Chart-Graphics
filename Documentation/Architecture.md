@@ -59,6 +59,6 @@ Source pixels become points once, in the planner, at 96 px to 72 pt. The export 
 
 Categories use the three slots of the style binding. A fourth category is an error. Lines and symbols also differ in dash and shape. Filled marks show letters when the system asks to differentiate without colour or when `ChartOptions.redundancyKeys` is set.
 
-Quantities, missing values and help lines use `chart-scales-v1` from Swift-Styles (`ChartScaleProfile.v1`). It names the palettes, the tokens and their order; this package chooses none of them. The style context does not change the palettes, so one value has one colour in every theme. The domain and the centre come from the request.
+Quantities, missing values and help lines use `chart-scales-v1` from Swift-Styles (`ChartScaleProfile.v1`), and with the rounded profile `ChartScaleProfile.rounded`, which also has eight categories. It names the palettes, the tokens and their order; this package chooses none of them. The style context does not change the palettes, so one value has one colour in every theme. The domain and the centre come from the request.
 
 `ChartTheme(profile:context:scales: nil)` works without that binding. Help lines then have the label colour. A chart that colours a quantity or a missing value is refused with `ChartThemeError.unsupportedStyle`, before anything is drawn. The render key contains the resolved colours of the binding.

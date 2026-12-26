@@ -18,7 +18,7 @@ private let columns = "keyed-measures/bar/vertical-category-column"
 
 /// Small and large pages draw the same plan. Nothing turns into pixels and nothing leaves the page.
 @MainActor @Test(arguments: selectors()) func otherFrames(_ selector: String) throws {
-    let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard), options: ChartOptions(redundancyKeys: true))
+    let scene = try GallerySamples.scene(selector, appearance: GalleryStyles.appearance(.standard), options: ChartOptions(redundancyKeys: true, finish: .plain))
     for size in [CGSize(width: 300, height: 220), CGSize(width: 1200, height: 800)] {
         let pdf = try PDFInspection(ChartExport.pdf(scene, size: size))
         #expect(pdf.width == size.width && pdf.height == size.height && pdf.pages == 1)
@@ -151,7 +151,7 @@ private let columns = "keyed-measures/bar/vertical-category-column"
     request.data = [["category": .string(long), "value": 27], ["category": "Design", "value": 18]]
     request.context = ["unit": "count", "categoryOrder": [.string(long), "Design"]]
     let appearance = try GalleryStyles.appearance(.standard), size = CGSize(width: 480, height: 270)
-    let scene = try ChartScene(plan: ChartPlan(request), appearance: appearance), plain = try GallerySamples.scene(selector, appearance: appearance)
+    let scene = try ChartScene(plan: ChartPlan(request), appearance: appearance, options: ChartOptions(finish: .plain)), plain = try GallerySamples.scene(selector, appearance: appearance)
     _ = try ChartExport.image(scene, size: size)
     _ = try ChartExport.image(plain, size: size)
     #expect(scene.log.panels[0]?.shortenedNames == [long])
@@ -218,6 +218,8 @@ private let columns = "keyed-measures/bar/vertical-category-column"
     keys.append(try ChartScene(plan: plan, appearance: GalleryStyles.appearance(.standard, profile: .rounded)).renderKey(size: size, output: "pdf"))
     keys.append(try ChartScene(plan: plan, appearance: plain).renderKey(size: size, output: "pdf"))
     keys.append(try ChartScene(plan: plan, appearance: standard, options: ChartOptions(redundancyKeys: true)).renderKey(size: size, output: "pdf"))
+    keys.append(try ChartScene(plan: plan, appearance: standard, options: ChartOptions(finish: .plain)).renderKey(size: size, output: "pdf"))
+    keys.append(try ChartScene(plan: plan, appearance: standard, options: ChartOptions(showsNotes: true)).renderKey(size: size, output: "pdf"))
     var request = try ChartRequest.example(columns)
     request.parameters = ["grid": .bool(false)]
     keys.append(try ChartScene(plan: ChartPlan(request), appearance: standard).renderKey(size: size, output: "pdf"))

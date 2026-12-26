@@ -55,9 +55,14 @@ public struct ChartTheme: Sendable {
     /// changes with them.
     public static let styleRevision = "4aa9e2587e4e0a32ecbd64aa1a21cc20f0b94286"
 
+    /// With the scales that belong to the profile. Those of the rounded profile have eight categories.
+    public init(profile: DiagramProfile, context: Context) throws {
+        try self.init(profile: profile, context: context, scales: profile == .rounded ? .rounded : .v1)
+    }
+
     /// `scales` names the binding for quantities, missing values and help lines. With `nil`, help lines and notes have
     /// the label colour, and a chart that colours quantities or missing values is refused before it is drawn.
-    public init(profile: DiagramProfile, context: Context, scales: ChartScaleProfile? = .v1) throws {
+    public init(profile: DiagramProfile, context: Context, scales: ChartScaleProfile?) throws {
         try self.init(profile: profile, context: context, bindings: profile.styleBindings(), resolver: profile.resolver(), scales: scales?.binding())
     }
 

@@ -6,6 +6,11 @@
 
 `ChartTheme(profile: .rounded, context:)` takes the scales made for that profile, with eight categories. `scales: .v1` gives the earlier ones.
 
+- A gauge shows one large number with its unit below. The name stands in the gap of the arc.
+- Symbols of an isotype row stand close together and have their amount behind them instead of an axis.
+- A waffle has its shares beside the names, seats have their number there, and the fields of a Marimekko chart carry their shares when all of them fit.
+- Dots in a count and proportion strip are as large as their cells allow. `Layer.Label.scale` is the size of a text relative to its role.
+
 ## 0.7.0
 
 The refined finish says more numbers at the marks, so the value axis can go, and refines series over time, distributions, scatter plots, grids, networks and hierarchies.

@@ -190,6 +190,8 @@ public enum Layer: Hashable, Sendable, Codable {
         public var fit: PlanPoint?
         /// Stands on a patch of the background colour, for text that crosses rings, spokes or fills.
         public var backed = false
+        /// The size of the text in parts of its role's size. `nil` is 1.
+        public var scale: Double?
         /// False when another side would put the text on its own mark. It is then left out and reported.
         public var movable = true
 

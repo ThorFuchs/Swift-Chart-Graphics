@@ -379,7 +379,10 @@ struct PanelView: View {
         let x = max(0, Double(available.width - size.width)), y = max(0, Double(available.height - size.height))
         let whole = PlanRect(x: -x / 2, y: -y / 2, width: Double(size.width) + x, height: Double(size.height) + y)
         let bounds = !viewport.isWhole ? t.frame : panel.x.hidden && panel.y.hidden ? whole : t.frame.grown(2)
-        let result = LabelLayout.place(labels, in: t, bounds: bounds, lines: labels.isEmpty ? [] : LabelLayout.lines(of: panel, in: t)) { scene.measure($0.text, $0.role) }
+        let result = LabelLayout.place(labels, in: t, bounds: bounds, lines: labels.isEmpty ? [] : LabelLayout.lines(of: panel, in: t)) {
+            let size = scene.measure($0.text, $0.role), scale = $0.scale ?? 1
+            return (size.width * scale, size.height * scale)
+        }
         if !labels.isEmpty {
             scene.log.panels[index]?.omittedLabels = result.omitted.map(\.text)
         }
@@ -388,7 +391,7 @@ struct PanelView: View {
 
     private func texts(_ labels: [LabelLayout.Placed]) -> some View {
         ForEach(Array(labels.enumerated()), id: \.offset) { _, item in
-            appearance.text(item.label.text, item.label.role, scene.color(item.label.paint))
+            appearance.text(item.label.text, item.label.role, scene.color(item.label.paint), scale: item.label.scale ?? 1)
                 .multilineTextAlignment(refines ? .center : .leading)
                 .fixedSize()
                 .background(item.label.backed ? scene.color(.background) : scene.plate(item.label.paint) ?? .clear)

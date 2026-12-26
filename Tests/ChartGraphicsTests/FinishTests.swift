@@ -350,3 +350,44 @@ private func dots(_ panel: Panel) -> [Layer.Point] { layers(panel) { if case .po
     func ticks(_ height: Double) -> Int { plan.finished(0, .refined, width: 200, height: height, measure: wide).panel.y.ticks.count }
     #expect(ticks(90) < ticks(350) && ticks(90) >= 2)
 }
+
+private func texts(_ panel: Panel) -> [Layer.Label] { layers(panel) { if case .labels(let l) = $0 { l } else { nil } } }
+
+@Test func aGaugeShowsOneLargeNumber() throws {
+    let plan = try plan("keyed-measures/gauge/bounded-value-gauge")
+    #expect(texts(finished(plan, .plain).panel).allSatisfy { $0.scale == nil })
+    for (width, height) in [(600.0, 350.0), (300, 200), (160, 120)] {
+        let panel = finished(plan, width: width, height: height).panel, labels = texts(panel)
+        let number = try #require(labels.first { $0.role == .chartTitle })
+        #expect((number.scale ?? 0) >= (width > 500 ? 2.5 : 1) && labels.contains { $0.text == "bar" && $0.paint.role == .muted })
+        // With equal units on both axes, as it is drawn.
+        guard case .number(let a, let b) = panel.x.scale, case .number(let c, let d) = panel.y.scale else { Issue.record("no scale"); return }
+        let unit = min(width / (b - a), height / (d - c)), frame = PlanRect(x: 0, y: 0, width: unit * (b - a), height: unit * (d - c))
+        let left = LabelLayout.place(labels, in: PlotTransform(panel: panel, frame: frame), bounds: frame.grown(20)) { label in
+            let lines = label.text.split(separator: "\n").map { wide(String($0), label.role) }, scale = label.scale ?? 1
+            return ((lines.map(\.width).max() ?? 0) * scale, lines.reduce(0) { $0 + $1.height } * scale)
+        }.omitted
+        #expect(width < 200 || left.isEmpty, "\(width): \(left.map(\.text))")
+    }
+}
+
+@Test func symbolsStandTogetherWithTheirAmount() throws {
+    let plan = try plan("keyed-measures/unit/isotype-unit"), out = finished(plan)
+    #expect(out.panel.x.hidden && out.values.count == plan.table.rows.count && Set(dots(out.panel).map(\.radius)).count == 1)
+    for value in out.values {
+        #expect(value.x == .number(Double(dots(out.panel).filter { $0.y == value.y }.count)))
+    }
+    // Symbols never touch, and the places of the plain plan stay.
+    let unit = PlotTransform(panel: out.panel, frame: PlanRect(x: 0, y: 0, width: 500, height: 300)).unit
+    #expect(dots(out.panel)[0].radius * 2 < unit.x && dots(out.panel).map(\.x) == dots(plan.panels[0]).map(\.x))
+}
+
+@Test func partsOfAWholeCarryTheirNumbers() throws {
+    let waffle = try plan("keyed-measures/unit/waffle-composition").legendShares
+    #expect(waffle.count > 1 && abs(waffle.reduce(0, +) - 1) < 1e-9)
+    #expect(try plan("keyed-measures/bar/grouped-column").legendShares.isEmpty)
+    let seats = try plan("keyed-measures/seat-layout/semicircular-seat-map")
+    #expect(seats.finishedLegend(.plain) == seats.legend && seats.finishedLegend(.refined).allSatisfy { $0.label.last?.isNumber == true })
+    let fields = try finished(plan("keyed-measures/marimekko/marimekko"))
+    #expect(fields.panel.y.hidden && !fields.values.isEmpty && fields.values.allSatisfy { $0.text.hasSuffix(" %") })
+}

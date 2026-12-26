@@ -169,6 +169,7 @@ extension ChartPlan {
         if finish.refinesMarks {
             fillStacks(&out, width: width - beside, height: height, measure: measure)
             stepNames(&out, width: width, height: height, measure: measure)
+            fitMeasures(&out, width: width, height: height, beside: beside, measure: measure)
             out.panel.fitSmall(height: height, line: measure("0", .axisLabel).height)
         }
         if finish.valueLabels == .whenReadable { labelSlopes(&out, width: width, height: height, measure: measure) }
@@ -374,7 +375,7 @@ extension ChartPlan {
     /// With `keepsDashes` series differ in more than their colour.
     public func finishedLegend(_ finish: ChartFinish, keepsDashes: Bool = false) -> [LegendEntry] {
         guard finish.refinesMarks else { return legend }
-        let legend = refinedPlan.legend
+        let legend = countSeats(refinedPlan.legend)
         let solid = Set(panels.flatMap(\.frontBars))
         return legend.map { entry in
             var entry = entry

@@ -52,6 +52,7 @@ extension Panel {
         var out = self
         out.x = x.visible(from: w.x, to: w.maxX, format)
         out.y = y.visible(from: 1 - w.maxY, to: 1 - w.y, format)
+        out.trailing = trailing?.visible(from: 1 - w.maxY, to: 1 - w.y, format)
         return out
     }
 }

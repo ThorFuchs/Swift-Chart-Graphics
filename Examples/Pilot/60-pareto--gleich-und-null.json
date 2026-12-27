@@ -1,0 +1,1 @@
+{"selector": "keyed-measures/bar/pareto-column", "data": [{"category": "Nord", "value": 25}, {"category": "Süd", "value": 25}, {"category": "Ost", "value": 25}, {"category": "West", "value": 25}, {"category": "Mitte", "value": 0}], "context": {"unit": "Millionen Euro"}, "parameters": {"reference": 0.75}}

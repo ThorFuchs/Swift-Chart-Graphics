@@ -20,7 +20,7 @@ A profile is `qualified` only if every check below passes. A check without evide
 
 ## Review of the pictures
 
-The tests compare pictures automatically. `Tests/Baselines/review.json` says who has looked at them, bound to the digest of each file. A changed picture has to be looked at again. The field `kind` is `model` for a review by Claude. A review by a person goes into the field `human` of a profile, with what it covered. It exists for the light and dark pictures of all profiles except the waterfall, whose connecting lines came later, and the concentric rings, whose gap and hole came with 0.8. `qualified` does not depend on it.
+The tests compare pictures automatically. `Tests/Baselines/review.json` says who has looked at them, bound to the digest of each file. A changed picture has to be looked at again. The field `kind` is `model` for a review by Claude. A review by a person goes into the field `human` of a profile, with what it covered. It exists for the light and dark pictures of all profiles except the waterfall, whose connecting lines came later, the concentric rings, whose gap and hole came with 0.8, and the five profiles added in 0.8. `qualified` does not depend on it.
 
 `Tests/Baselines` and the files of the run show the plain finish, because only it draws every word and mark of the plan. The refined finish, which is the default, has the checks `refined` and `refinedIOS`. Its reviewed pictures are in the field `refined` of `review.json`, with their digests. No person has approved those yet.
 

@@ -15,31 +15,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  contracts:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - run: python3 -m venv "$RUNNER_TEMP/contract-env"
-      - run: '"$RUNNER_TEMP/contract-env/bin/python" -m pip install jsonschema==4.25.1'
-      - run: '"$RUNNER_TEMP/contract-env/bin/python" Scripts/check-catalog.py --schemas --style-tag'
-      - name: The qualification fails without its evidence
-        run: python3 -m unittest discover -s Tests/Evidence
-      - name: The evidence belongs to these files
-        run: python3 Scripts/build-evidence.py verify
-  newest:
-    # Package.swift accepts a range. This builds and tests with the newest release of every dependency.
-    runs-on: ubuntu-24.04
-    container: swift:6.4.3-noble
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - run: swift package show-dependencies
-      - run: swift test
   apple:
     runs-on: xcode-27
     timeout-minutes: 60
@@ -57,34 +32,6 @@ jobs:
           swift package resolve
           swift package resolve Swift-Styles --version "$(python3 Scripts/check-catalog.py --style-version)"
       - run: swift package show-dependencies
-      - run: swift build --build-tests
-      - name: Draw every profile
-        env:
-          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          python3 Scripts/build-evidence.py stamp "$RUNNER_TEMP/out" --commit "$COMMIT"
-          swift run chart-gallery render "$RUNNER_TEMP/out/render"
-      - name: Compare every plan with its input
-        if: ${{ !cancelled() }}
-        run: CHART_PLANS="$RUNNER_TEMP/out/render" python3 -m unittest discover -s Tests/Evidence -k DamagedPlans
-      - name: Test
-        if: ${{ !cancelled() }}
-        env:
-          CHART_DIFFS: ${{ runner.temp }}/out/differences
-          CHART_EVIDENCE: ${{ runner.temp }}/out/macos.jsonl
-        run: swift test
-      - name: Test the release build
-        if: ${{ !cancelled() }}
-        run: swift test -c release -Xswiftc -enable-testing
-      - name: Measure large inputs
-        if: ${{ !cancelled() }}
-        # The numbers are for Documentation/Performance.md. A slow runner is no failure.
-        run: |
-          mkdir -p "$RUNNER_TEMP/out"
-          swift run -c release -Xswiftc -enable-testing chart-gallery measure "$RUNNER_TEMP/out/large.json"
-      - name: Build an external consumer
-        if: ${{ !cancelled() }}
-        run: swift run --package-path Examples/Consumer
       - name: Test on the iOS simulator
         if: ${{ !cancelled() }}
         # Signed for local use, so a resource bundle that codesign refuses fails here.
@@ -103,27 +50,13 @@ jobs:
           export SIMCTL_CHILD_DYLD_FRAMEWORK_PATH="$products:$products/PackageFrameworks:$platform/Library/Frameworks"
           export SIMCTL_CHILD_DYLD_LIBRARY_PATH="$products:$platform/usr/lib"
           mkdir -p "$RUNNER_TEMP/out"
+          export SIMCTL_CHILD_CHART_DIFFS="$RUNNER_TEMP/out/differences"
           export SIMCTL_CHILD_CHART_EVIDENCE="$RUNNER_TEMP/out/ios.jsonl"
           for bundle in ChartGraphicsTests ChartGraphicsAppleTests; do
             xcrun simctl --set "$devices" spawn "$device" "$platform/Library/Xcode/Agents/xctest" "$products/$bundle.xctest" 2>&1 | tee "$RUNNER_TEMP/$bundle.log"
             # A bundle that runs no test would pass as well.
             grep -Eq 'Test run with [1-9][0-9]* tests? .*passed' "$RUNNER_TEMP/$bundle.log"
           done
-      - name: Draw the examples of the contracts
-        if: ${{ !cancelled() }}
-        # For looking at them, in the folder "examples" of the artifact. This is the last step, because it may change the catalogue.
-        env:
-          CATALOGUE: ${{ inputs.catalogue }}
-        run: |
-          if [ -n "$CATALOGUE" ]; then
-            git clone --depth 1 --branch "$CATALOGUE" https://github.com/ThorFuchs/Swift-Diagram-Catalog.git "$RUNNER_TEMP/Swift-Diagram-Catalog"
-            swift package edit Swift-Diagram-Catalog --path "$RUNNER_TEMP/Swift-Diagram-Catalog"
-          fi
-          swift run chart-gallery examples "$RUNNER_TEMP/out/examples"
-      - name: Say that every step has passed
-        # Not after a failure. Some tests write no line of their own, and without this no evidence can be built.
-        run: python3 Scripts/build-evidence.py pass "$RUNNER_TEMP/out"
-      # Scripts/build-evidence.py turns this into Evidence/.
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

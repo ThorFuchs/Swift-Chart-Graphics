@@ -5,15 +5,15 @@
     "planned": 0
   },
   "failures": {},
-  "commit": "5fa80b6ecdb0c8690782bdf086df1325a7ca1707",
-  "sources": "6da2536a79e47b02cba10091f247b64c9ed0a31a0cfe0870b93c18784252dc13",
-  "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51852075206",
+  "commit": "4971da15722c3a4c615c9637780ad8f3e8e83c40",
+  "sources": "a3d657d47776c1cf177e0ed72a725060f198ac211aaca0a7ede730cf980e323d",
+  "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52009637968",
   "systems": {
     "macOS": "Version 27.0.1 (Build 26A434)",
     "iOS simulator": "Version 27.2 (Build 24B8117)"
   },
   "styleRevision": "4aa9e2587e4e0a32ecbd64aa1a21cc20f0b94286",
-  "rendererVersion": "4",
+  "rendererVersion": "5",
   "faces": {
     "editorial": [
       "component.axisLabel.typography SourceSans3-Regular 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6 12.0 pt",
@@ -47,20 +47,20 @@
     ]
   },
   "pdfMilliseconds": {
-    "median": 11.7,
-    "largest": 527.9
+    "median": 13.0,
+    "largest": 194.4
   },
-  "peakMemoryMegabytes": 116.4,
+  "peakMemoryMegabytes": 119.3,
   "review": {
     "by": "Claude, from the pictures at 480 × 270 px",
     "kind": "model",
-    "humanReviews": 129
+    "humanReviews": 128
   },
   "notCovered": [
     "VoiceOver was not listened to; the accessibility tree was read on macOS only.",
     "No real iPhone or iPad. The iOS tests ran in the simulator, without picture comparison and accessibility tree.",
     "macOS 15 and iOS 18 are checked by the compiler only.",
-    "The test process on macOS 27.0.1 draws 18 profiles up to half a point away from macOS 27.3. They have a second reviewed baseline; the cause is not known.",
+    "The test process on macOS 27.0.1 draws 17 profiles up to half a point away from macOS 27.3. They have a second reviewed baseline; the cause is not known.",
     "No colour vision review of the palettes.",
     "The contexts standard and editorial of diagram-v1 have the same values, so their pictures are equal. Only midnight looks different.",
     "No person has approved the pictures yet."

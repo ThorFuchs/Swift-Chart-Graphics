@@ -19,7 +19,10 @@
     "rendering/midnight": true,
     "renderingIOS/midnight": true,
     "export/midnight": true,
-    "style/midnight": true
+    "style/midnight": true,
+    "refined/standard": true,
+    "refined/midnight": true,
+    "refinedIOS": true
   },
   "problems": {},
   "input": "cac4519974c675a5c4639685f60aeb90dae45608773b9ea5cc00e0ebfd417c60",
@@ -30,9 +33,10 @@
         "file": "standard.png",
         "sha256": "8400c44713ea1a05b2ae6bb96f829da5cdbcb1df929375f4bf4dff0cf7db5923"
       },
+      "refined": null,
       "png": "8400c44713ea1a05b2ae6bb96f829da5cdbcb1df929375f4bf4dff0cf7db5923",
-      "pdf": "8ccfdfa634ee012c152bf3d739effc4533e9cdab1853e9cccf0415d754b67dc9",
-      "renderKey": "15c25937803e8d516d006f22d4e58f02119e14561f418615b7a0d41a1c664851",
+      "pdf": "3bf0651871b222a000477fb9d91cdec1bdf7cafc98e0622dcaca0d72814446bf",
+      "renderKey": "32e61294cf4abfb899f9793567c5e56220b7c5f58455a1672ebaac5615350b08",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -54,8 +58,8 @@
         "sha256": "8400c44713ea1a05b2ae6bb96f829da5cdbcb1df929375f4bf4dff0cf7db5923"
       },
       "png": "8400c44713ea1a05b2ae6bb96f829da5cdbcb1df929375f4bf4dff0cf7db5923",
-      "pdf": "2a7f74e936ba5f73af49944ec12e3264664858b037c783260898db5f0418d3c0",
-      "renderKey": "6588b21d2dc1383100e0f09edbc2de5debc06c4f467b5ce7d76e6a49ca7f29ea",
+      "pdf": "c0f52368148cabb49715cf93b541ccefb82f9941b060a84d36a2230b549791c5",
+      "renderKey": "ed442c988b1ae0a36f259d76fbe38d9fad6f813c9adab1a1a115c0804f31c4d8",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -76,9 +80,10 @@
         "file": "midnight.png",
         "sha256": "75a0ede9abd5573b97f8f255e503823721f36198865f937920e5c58e4db59540"
       },
+      "refined": null,
       "png": "75a0ede9abd5573b97f8f255e503823721f36198865f937920e5c58e4db59540",
-      "pdf": "c7d597cdf5c9a78dd8532c581a306f36c99957c7f77b82f6859d5e28ac99226c",
-      "renderKey": "fc9dde91c9dcde12bc31669ffcfd936f55eefb48d47bd1426c8211e1e5202b85",
+      "pdf": "b297d8035e6a64d50677eb5cf9bc430359fb129fab894676c23c0cc991db60ae",
+      "renderKey": "a62e3eec74404e30d249274645a8a316c2c2c6306ac2c16425bfc3f31f761a03",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
         "horizontal"
@@ -143,14 +148,14 @@
     "No audio graph, because the vertical axis is not one measured quantity."
   ],
   "source": {
-    "commit": "5fa80b6ecdb0c8690782bdf086df1325a7ca1707",
-    "sources": "6da2536a79e47b02cba10091f247b64c9ed0a31a0cfe0870b93c18784252dc13",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51852075206",
+    "commit": "4971da15722c3a4c615c9637780ad8f3e8e83c40",
+    "sources": "a3d657d47776c1cf177e0ed72a725060f198ac211aaca0a7ede730cf980e323d",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52009637968",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"
     },
     "styleRevision": "4aa9e2587e4e0a32ecbd64aa1a21cc20f0b94286",
-    "rendererVersion": "4"
+    "rendererVersion": "5"
   }
 }

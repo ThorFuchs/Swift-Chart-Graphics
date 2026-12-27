@@ -88,6 +88,8 @@ extension ChartPlan {
         let fills = legend.filter { $0.swatch == .fill }.count
         guard fills == 0 || fills == legend.count else { return [] }
         guard finish.seriesNames == .whenReadable, panels.count == 1, (2...8).contains(legend.count) else { return [] }
+        // Names need room at the end of a scale of numbers, and a second scale stands there.
+        guard panels[0].trailing == nil, case .number = panels[0].x.scale else { return [] }
         if hasPeaks {
             var panel = panels[0]
             if finish.refinesMarks { panel.trimAxis(numberFormat, among: panels) }
@@ -155,6 +157,7 @@ extension ChartPlan {
             if selector.hasPrefix("keyed-measures/dot/") { out.panel.refineDots() }
             out.panel.x.groupDigits(numberFormat)
             out.panel.y.groupDigits(numberFormat)
+            out.panel.trailing?.groupDigits(numberFormat)
         }
         if finish.refinesMarks, selector.hasPrefix("indexed-series/waterfall/") { out.panel.liftLabels(height: height, measure: measure) }
         let beside = namesBeside(out.panel, width: width, measure: measure)
@@ -403,9 +406,10 @@ extension ChartPlan {
 
     /// What the names on the y axis take of the width.
     private func namesBeside(_ panel: Panel, width: Double, measure: Measure) -> Double {
-        guard !panel.y.hidden else { return 0 }
+        let right = panel.trailing.map { axis in (axis.ticks.map { measure($0.label, axis.role).width }.max() ?? 0) + 7 } ?? 0
+        guard !panel.y.hidden else { return right }
         let texts: [String] = if case .category(let names) = panel.y.scale { names } else { panel.y.ticks.map(\.label) }
-        return min(width * 0.35, (texts.map { measure($0, panel.y.role).width }.max() ?? 0) + 1) + 6
+        return min(width * 0.35, (texts.map { measure($0, panel.y.role).width }.max() ?? 0) + 1) + 6 + right
     }
 }
 

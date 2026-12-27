@@ -301,16 +301,7 @@ extension Planner {
             let inset = try input.points("candleWidthInset")
             var b = Builder(input, .interval)
             b.panel(x: b.categories("", order), y: try b.values(try input.text("unit"), try input.rows.flatMap { [try $0.number("low"), try $0.number("high")] }))
-            b.legend = [LegendEntry(label: "Close above open", paint: Paint(.categorical(0)), swatch: .fill, key: "+"), LegendEntry(label: "Close below open", paint: Paint(.categorical(2)), swatch: .fill, key: "\u{2212}")]
-            b.add(.rules(try input.rows.map { Layer.Rule(direction: .vertical, at: category(try $0.text("period")), from: try $0.number("low"), to: try $0.number("high"), paint: Paint(.label)) }))
-            for row in input.rows {
-                let name = try row.text("period"), open = try row.number("open"), close = try row.number("close")
-                if open == close {
-                    b.add(.cells([Layer.Cell(id: "row\(row.index)", x: category(name), y: at(close), width: .inset(inset), height: .points(2), paint: Paint(.label))]))
-                } else {
-                    b.add(.bars([Layer.Bar(id: "row\(row.index)", category: name, start: min(open, close), end: max(open, close), paint: Paint(.categorical(close > open ? 0 : 2)), width: .inset(inset), key: close > open ? "+" : "\u{2212}")], horizontal: false))
-                }
-            }
+            try addCandles(&b, inset: inset)
             for name in order { if let row = try input.rows.first(where: { try $0.text("period") == name }) { b.item(row, x: category(name), y: at(try row.number("close"))) } }
             return b.done()
         },

@@ -25,6 +25,10 @@ enum PlanAudit {
                 if case .number(let lower, let upper) = axis.scale, !(lower < upper) { out.append("empty domain \(lower)...\(upper)") }
                 for tick in axis.ticks { check(.number(tick.value), Axis("", axis.scale), "tick") }
             }
+            if let axis = panel.trailing {
+                if axis.scale != panel.y.scale { out.append("panel \(index): the second scale is not in units of the first") }
+                for tick in axis.ticks { check(.number(tick.value), panel.y, "tick at the right") }
+            }
             for layer in panel.layers {
                 switch layer {
                 case .bars(let bars, let horizontal):

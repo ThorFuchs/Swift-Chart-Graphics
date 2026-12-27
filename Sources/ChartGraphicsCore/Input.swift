@@ -234,8 +234,8 @@ struct Builder {
     /// A supplied value, with every digit.
     func exact(_ value: Double) -> String { input.format.exact(value) }
 
-    mutating func panel(_ title: String? = nil, x: Axis, y: Axis, equalUnits: Bool = false) {
-        panels.append(Panel(title: title, x: x, y: y, equalUnits: equalUnits, layers: []))
+    mutating func panel(_ title: String? = nil, x: Axis, y: Axis, trailing: Axis? = nil, equalUnits: Bool = false) {
+        panels.append(Panel(title: title, x: x, y: y, trailing: trailing, equalUnits: equalUnits, layers: []))
     }
 
     mutating func add(_ layer: Layer) {
@@ -416,7 +416,7 @@ struct Builder {
         var parts = [input.contract.purpose]
         parts.append(panels.count > 1 ? "\(panels.count) panels, \(items.count) data items." : "\(items.count) data item\(items.count == 1 ? "" : "s").")
         // The titles carry the units, which the items leave out.
-        for (name, axes) in [("Horizontal axis", panels.map(\.x)), ("Vertical axis", panels.map(\.y))] {
+        for (name, axes) in [("Horizontal axis", panels.map(\.x)), ("Vertical axis", panels.map(\.y)), ("Right axis", panels.compactMap(\.trailing))] {
             var titles: [String] = []
             for axis in axes where !axis.hidden && !axis.title.isEmpty && !titles.contains(axis.title) { titles.append(axis.title) }
             if !titles.isEmpty { parts.append("\(name): \(titles.joined(separator: ", ")).") }
@@ -434,7 +434,7 @@ struct Builder {
 enum Planner {
     typealias Recipe = @Sendable (Input) throws -> ChartPlan
 
-    static let recipes: [String: Recipe] = [cg03, cg04, cg05, cg06, cg07, cg08, cg09, cg10, cg11, cg12, cg17]
+    static let recipes: [String: Recipe] = [cg03, cg04, cg05, cg06, cg07, cg08, cg09, cg10, cg11, cg12, cg17, cg18]
         .reduce(into: [:]) { $0.merge($1) { first, _ in first } }
 
     /// A key of an earlier version of the catalogue leads to the type of today. If its input changed too, the error says how.

@@ -20,12 +20,12 @@ def require(ok, label):
         raise ValueError(label)
 
 profiles = read("Sources/ChartGraphicsCore/Profiles.json")
-require(len(profiles) == len({p["id"] for p in profiles}) == 130, "profile identities")
-require(Counter(p["grade"] for p in profiles) == {"A": 41, "B": 89}, "effort estimates")
-require(sum(p["overlay"] for p in profiles) == 26, "custom geometry subset")
-require(sum(p["spec"] == "-" for p in profiles) == 31, "local drafts")
+require(len(profiles) == len({p["id"] for p in profiles}) == 135, "profile identities")
+require(Counter(p["grade"] for p in profiles) == {"A": 41, "B": 94}, "effort estimates")
+require(sum(p["overlay"] for p in profiles) == 27, "custom geometry subset")
+require(sum(p["spec"] == "-" for p in profiles) == 36, "local drafts")
 require(Counter(p["batch"] for p in profiles) == {
-    **{f"CG{i:02}": n for i, n in enumerate([8,18,15,11,16,22,8,6,15,8], start=3)}, "CG17": 3
+    **{f"CG{i:02}": n for i, n in enumerate([8,18,15,11,16,22,8,6,15,8], start=3)}, "CG17": 3, "CG18": 5
 }, "batch totals")
 
 examples = read("Sources/ChartGraphicsCore/Examples.json")
@@ -57,7 +57,7 @@ for p in profiles:
     require(set(examples[key]) == {"data", "context", "parameters"} and examples[key]["data"], key)
     if p["state"] == "qualified":
         require((root / "Evidence" / (key + ".json")).is_file(), "Missing evidence for " + key)
-print("130 distinct selectors, 11 batches")
+print("135 distinct selectors, 12 batches")
 if "--schemas" in sys.argv:
     from jsonschema import Draft202012Validator
     import catalogue

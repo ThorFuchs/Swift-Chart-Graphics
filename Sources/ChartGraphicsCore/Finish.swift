@@ -552,6 +552,11 @@ public enum TextLines {
             // Letters that are one sound stay together.
             var start = i
             for sound in ["sch", "ch", "ck", "ph", "sh", "th"] where i + 1 >= sound.count && (i + 1 - sound.count...i).map(plain).joined() == sound { start = i + 1 - sound.count; break }
+            // A short first syllable of the next part goes with it: "fahrts-gesellschaft", not "fahrtsge-sellschaft".
+            for prefix in ["ver", "zer", "be", "ge"] where start - prefix.count >= max(2, (most + 1) / 2) && (start - prefix.count..<start).map(plain).joined() == prefix {
+                start -= prefix.count
+                break
+            }
             if start <= most, start >= max(2, (most + 1) / 2), word[..<start].contains(where: \.isLetter) { return start }
         }
         return nil

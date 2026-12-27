@@ -47,7 +47,7 @@ private func pictures() throws -> [(name: String, picture: Picture)] {
         ("bars-line", Picture(request: columns(cities, ranked, annotations: [["kind": "valueLine", "at": "mean"]]))),
         ("bars-break", Picture(request: columns(["Nordrhein-Westfalen": 48000, "Bremen": 700, "Hessen": 400, "Saarland": 250], ranked, table: ["total": true], valueBreak: "auto"))),
         ("bars-long-names", Picture(request: columns(offices, ranked, table: ["total": true]), size: CGSize(width: 760, height: 460))),
-        ("columns-long-names", Picture(request: columns(offices, table: ["total": true]), size: CGSize(width: 760, height: 460))),
+        ("columns-long-names", Picture(request: columns(offices, table: ["total": true]), size: CGSize(width: 900, height: 460))),
         ("no-room", Picture(request: ChartRequest(selector: "keyed-measures/bar/vertical-category-column", data: .array(many), context: ["unit": "Besuche", "categoryOrder": .array((0..<24).map { .string("\($0) Uhr") })], dataTable: true))),
     ]
     for selector in DataTables.selectors.sorted() {

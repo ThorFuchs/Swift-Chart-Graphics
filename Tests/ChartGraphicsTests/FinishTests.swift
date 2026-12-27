@@ -107,6 +107,7 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
     #expect(TextLines.broken("Mecklenburg-Vorpommern", width: 11, most: 4, measure: width) == ("Mecklen-\nburg-\nVorpommern", true))
     // A syllable begins at a single consonant before a vowel, and letters of one sound stay together.
     #expect(TextLines.broken("Donaudampfschifffahrtsgesellschaft", width: 24, most: 4, measure: width) == ("Donaudampfschifffahrts-\ngesellschaft", true))
+    #expect(TextLines.broken("Donaudampfschifffahrtsgesellschaft", width: 25, most: 4, measure: width) == ("Donaudampfschifffahrts-\ngesellschaft", true))
     #expect(TextLines.broken("Grundstücksverkehrsgenehmigung", width: 14, most: 4, measure: width) == ("Grundstücks-\nverkehrsgeneh-\nmigung", true))
     #expect(TextLines.broken("Dampfschifffahrt", width: 7, most: 3, measure: width) == ("Dampf-\nschiff-\nfahrt", true))
     // Full lines hold more, so syllables give way before a name is cut. Digits have none.

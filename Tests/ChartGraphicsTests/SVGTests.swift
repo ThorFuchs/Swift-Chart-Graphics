@@ -133,3 +133,12 @@ private final class Reader: NSObject, XMLParserDelegate {
     // Too short for the long bend.
     #expect(ChartSVG.outline(PlanRect(x: 0, y: 0, width: 12, height: 40), [6, 6, 6, 6]).hasPrefix("M0 6C0 2.686"))
 }
+
+/// The colours that SwiftUI drew in a PDF, from the upper end of a blue bar to the lower one.
+@Test func svgGradientsFollowSwiftUI() throws {
+    let file = try svg(request()), line = try #require(file.split(separator: "\n").first { $0.contains("<linearGradient") && $0.contains("#0088ff") })
+    let drawn = line.components(separatedBy: "stop-color=\"#").dropFirst().compactMap { Int($0.prefix(6), radix: 16) }
+    let pdf = [0x3DA5FF, 0x37A1FF, 0x339EFF, 0x2F9AFF, 0x2896FF, 0x1F93FF, 0x178FFF, 0x108BFF, 0x0088FF]
+    #expect(drawn.count == pdf.count)
+    for (a, b) in zip(drawn, pdf) { for shift in [0, 8, 16] { #expect(abs((a >> shift & 255) - (b >> shift & 255)) <= 6, "\(String(a, radix: 16)) \(String(b, radix: 16))") } }
+}

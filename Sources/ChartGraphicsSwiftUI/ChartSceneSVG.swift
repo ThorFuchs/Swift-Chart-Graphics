@@ -25,6 +25,6 @@ extension ChartAppearance {
         let axes = (run?.face.variation ?? []).filter { $0.tag != "wght" }.map { "'\($0.tag)' \($0.value)" }.joined(separator: ", ")
         let settings = run?.face.variation.isEmpty ?? true ? "" : "font-feature-settings: 'calt' 0" + (axes.isEmpty ? "" : "; font-variation-settings: \(axes)")
         return ChartSVG.Face(family: CTFontCopyFamilyName(face.font) as String, size: Double(CTFontGetSize(face.font)), weight: run?.face.weight ?? 400, italic: run.map { $0.face.slope != .upright } ?? false,
-                             tracking: face.tracking, pitch: ascent + below + face.lineSpacing, ascent: ascent.rounded(), height: (ascent + below).rounded(.up), settings: settings)
+                             tracking: face.tracking, pitch: (ascent + below).rounded(.up) + face.lineSpacing, ascent: ascent.rounded(), height: (ascent + below).rounded(.up), settings: settings)
     }
 }

@@ -9,6 +9,7 @@ package struct ChartSVG {
 
     package struct Unsupported: Error, Equatable {
         package let reason: String
+        package init(reason: String) { self.reason = reason }
     }
 
     /// The face of a text role, in points.
@@ -359,10 +360,22 @@ package struct ChartSVG {
         let line = [start.x, start.y, end.x, end.y].map(Self.number)
         func written(_ stop: ChartFill.Stop) -> [String] { [Self.number(stop.offset), String(Self.hex(stop.color).dropFirst()), Self.number(stop.color.alpha)] }
         let name = Self.identifier("gradient", line + stops.flatMap(written))
-        gradients[name] = "<linearGradient id=\"\(name)\" x1=\"\(line[0])\" y1=\"\(line[1])\" x2=\"\(line[2])\" y2=\"\(line[3])\">" + stops.map { stop in
+        gradients[name] = "<linearGradient id=\"\(name)\" x1=\"\(line[0])\" y1=\"\(line[1])\" x2=\"\(line[2])\" y2=\"\(line[3])\">" + Self.perceptual(stops).map { stop in
             "<stop offset=\"\(Self.number(stop.offset))\" stop-color=\"\(Self.hex(stop.color))\"" + (stop.color.alpha < 1 ? " stop-opacity=\"\(Self.number(stop.color.alpha))\"" : "") + "/>"
         }.joined() + "</linearGradient>"
         return "fill=\"url(#\(name))\"" + opacity
+    }
+
+    /// SwiftUI mixes the colours of a gradient evenly for the eye, SVG evenly in sRGB. Steps in between bring both together.
+    private static func perceptual(_ stops: [ChartFill.Stop]) -> [ChartFill.Stop] {
+        zip(stops, stops.dropFirst()).flatMap { a, b -> [ChartFill.Stop] in
+            guard a.color != b.color, a.offset < b.offset else { return [a] }
+            return (0..<8).map { i in
+                let share = Double(i) / 8, mixed = i == 0 ? a.color : (try? ChartTheme.sample([a.color, b.color], at: share)) ?? a.color
+                return .init(offset: a.offset + (b.offset - a.offset) * share,
+                             color: ChartRGB(red: mixed.red, green: mixed.green, blue: mixed.blue, alpha: a.color.alpha + (b.color.alpha - a.color.alpha) * share))
+            }
+        } + stops.suffix(1)
     }
 
     // MARK: Writing

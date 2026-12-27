@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+**Changed:** a word that is too long for its line breaks where a syllable begins, "Donaudampfschifffahrts-gesellschaft" rather than "Donaudampfschifffahrtsg-esellschaft". Where that would cost a line that is not there, it breaks as before.
+
+**Changed:** a name beside the plot takes three or four lines where its row has the room, before it ends in "…".
+
+**Fixed:** beside horizontal bars with a data table the number of a bar with an axis break stood twice in its row.
+
 ## 0.8.0
 
 **New:** a request takes `annotations`, arrows between two marks with the change from one to the other. The number always comes from the data: `percent`, `absolute`, `both` or `annualGrowth`. An arrow is `angled` or `straight`, and runs `above` the marks or from `middle` to middle. Columns, bars, stacks, groups, periods, waterfalls and lines take them, every other profile refuses them.

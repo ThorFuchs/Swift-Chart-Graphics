@@ -101,10 +101,17 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
 @Test func longTextBreaksIntoLines() {
     func width(_ text: String) -> Double { Double(text.count) }
     #expect(TextLines.broken("Road maintenance and lighting", width: 12, most: 4, measure: width) == ("Road\nmaintenance\nand lighting", true))
-    #expect(TextLines.broken("Dampfschifffahrt", width: 8, most: 4, measure: width) == ("Dampfsc-\nhifffah-\nrt", true))
+    #expect(TextLines.broken("Dampfschifffahrt", width: 8, most: 4, measure: width) == ("Dampf-\nschiff-\nfahrt", true))
     // A hyphen of the word is not written twice, and no single letter stands alone before it.
     #expect(TextLines.broken("Nordrhein-Westfalen", width: 10, most: 4, measure: width) == ("Nordrhein-\nWestfalen", true))
-    #expect(TextLines.broken("Mecklenburg-Vorpommern", width: 11, most: 4, measure: width) == ("Mecklenbu-\nrg-\nVorpommern", true))
+    #expect(TextLines.broken("Mecklenburg-Vorpommern", width: 11, most: 4, measure: width) == ("Mecklen-\nburg-\nVorpommern", true))
+    // A syllable begins at a single consonant before a vowel, and letters of one sound stay together.
+    #expect(TextLines.broken("Donaudampfschifffahrtsgesellschaft", width: 24, most: 4, measure: width) == ("Donaudampfschifffahrts-\ngesellschaft", true))
+    #expect(TextLines.broken("Grundstücksverkehrsgenehmigung", width: 14, most: 4, measure: width) == ("Grundstücks-\nverkehrsgeneh-\nmigung", true))
+    #expect(TextLines.broken("Dampfschifffahrt", width: 7, most: 3, measure: width) == ("Dampf-\nschiff-\nfahrt", true))
+    // Full lines hold more, so syllables give way before a name is cut. Digits have none.
+    #expect(TextLines.broken("Dampfschifffahrt", width: 9, most: 2, measure: width) == ("Dampfsch-\nifffahrt", true))
+    #expect(TextLines.broken("123456789", width: 5, most: 4, measure: width) == ("1234-\n56789", true))
     #expect(TextLines.broken("one two three four", width: 5, most: 2, measure: width) == ("one\ntwo…", false))
 }
 

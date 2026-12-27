@@ -174,7 +174,8 @@ extension ChartPlan {
             var out = (finish.refinesMarks ? refinedPlan : self).drawn(index, finish.withTable(dataTable), width: inner.width, height: inner.height, keepsDashes: keepsDashes, measure: measure)
             out.giveWay(to: dataTable) { labelledMarks($0, measure: measure) }
             (out.table, out.tableRoom) = (dataTable, room)
-            out.writeBrokenValues(numberFormat, width: inner.width, height: inner.height, measure: measure)
+            // A table beside the marks has the number of a cut mark in the same row.
+            if !(dataTable.isBeside && dataTable.repeatsLabels) { out.writeBrokenValues(numberFormat, width: inner.width, height: inner.height, measure: measure) }
             if selector.hasPrefix("indexed-series/waterfall/") { out.makeRoomAboveColumns(height: inner.height, measure: measure) }
             if out.panel.valueLines != nil { out.makeRoomForValueLines(width: inner.width, height: inner.height, beside: beside, measure: measure) }
             if out.panel.changes != nil { out.makeRoomForChanges(width: inner.width, height: inner.height, beside: beside, measure: measure) }
@@ -480,7 +481,7 @@ extension FinishedPanel {
         values = []
         panel.layers = panel.layers.compactMap { layer in
             guard case .labels(let labels) = layer else { return layer }
-            // The length of a mark with a cut is no measure, so its number stays.
+            // The length of a mark with a cut is no measure, so its number stays above it.
             let kept = labels.filter { label in
                 guard let axis = panel.valueBreak, case .category(let name) = label.x else { return false }
                 return panel.layers.contains { if case .bars(let bars, false) = $0 { bars.contains { $0.category == name && axis.crosses($0.start, $0.end) } } else { false } }
@@ -537,6 +538,26 @@ extension ChartNumberFormat {
 public enum TextLines {
     /// Breaks a text between words, and a word that is too long at its own hyphen or with a new one. `whole` is false when the last line had to end early.
     public static func broken(_ text: String, width: Double, most: Int, splitsWords: Bool = true, measure: (String) -> Double) -> (text: String, whole: Bool) {
+        let first = broken(text, width: width, most: most, splitsWords: splitsWords, bySyllables: true, measure: measure)
+        // Lines that are filled to the last letter hold more.
+        return first.whole || !splitsWords ? first : broken(text, width: width, most: most, splitsWords: true, bySyllables: false, measure: measure)
+    }
+
+    /// The last place among the first `most` letters where a syllable probably begins: at a single consonant before a vowel.
+    /// That needs no dictionary and no language. Nil where a line would stay less than half full.
+    private static func syllable(in word: [Character], most: Int) -> Int? {
+        func plain(_ i: Int) -> String { String(word[i]).folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil) }
+        func isVowel(_ i: Int) -> Bool { "aeiouy".contains(plain(i)) }
+        for i in stride(from: min(most + 2, word.count - 2), through: max(2, (most + 1) / 2), by: -1) where word[i].isLetter && !isVowel(i) && word[i + 1].isLetter && isVowel(i + 1) {
+            // Letters that are one sound stay together.
+            var start = i
+            for sound in ["sch", "ch", "ck", "ph", "sh", "th"] where i + 1 >= sound.count && (i + 1 - sound.count...i).map(plain).joined() == sound { start = i + 1 - sound.count; break }
+            if start <= most, start >= max(2, (most + 1) / 2), word[..<start].contains(where: \.isLetter) { return start }
+        }
+        return nil
+    }
+
+    private static func broken(_ text: String, width: Double, most: Int, splitsWords: Bool, bySyllables: Bool, measure: (String) -> Double) -> (text: String, whole: Bool) {
         var lines: [String] = [], line = "", whole = true
         for word in text.split(separator: " ").map(String.init) {
             if measure(line.isEmpty ? word : line + " " + word) <= width { line += (line.isEmpty ? "" : " ") + word; continue }
@@ -552,6 +573,7 @@ public enum TextLines {
                 // At least two letters stay together, also before the next hyphen.
                 var head = max(2, (hyphens.first.map { line.distance(from: line.startIndex, to: $0) } ?? line.count) - 2)
                 while head > 2, measure(line.prefix(head) + "-") > width { head -= 1 }
+                if bySyllables, let start = syllable(in: Array(line), most: head) { head = start }
                 lines.append(line.prefix(head) + "-")
                 line = String(line.dropFirst(head))
             }

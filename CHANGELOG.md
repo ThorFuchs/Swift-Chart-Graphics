@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.8.0
+## Unreleased
 
 **New:** a request takes `annotations`, arrows between two marks with the change from one to the other. The number always comes from the data: `percent`, `absolute`, `both` or `annualGrowth`. An arrow is `angled` or `straight`, and runs `above` the marks or from `middle` to middle. Columns, bars, stacks, groups, periods, waterfalls and lines take them, every other profile refuses them.
 

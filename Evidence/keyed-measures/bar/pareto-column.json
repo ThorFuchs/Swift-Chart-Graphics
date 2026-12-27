@@ -1,0 +1,147 @@
+{
+  "selector": "keyed-measures/bar/pareto-column",
+  "batch": "CG18",
+  "origin": "Swift-Diagram-Catalog",
+  "state": "qualified",
+  "checks": {
+    "run": true,
+    "contract": true,
+    "semantics": true,
+    "accessibility": true,
+    "rendering/standard": true,
+    "renderingIOS/standard": true,
+    "export/standard": true,
+    "style/standard": true,
+    "rendering/editorial": true,
+    "renderingIOS/editorial": true,
+    "export/editorial": true,
+    "style/editorial": true,
+    "rendering/midnight": true,
+    "renderingIOS/midnight": true,
+    "export/midnight": true,
+    "style/midnight": true,
+    "refined/standard": true,
+    "refined/midnight": true,
+    "refinedIOS": true
+  },
+  "problems": {},
+  "input": "b6697984550ea2a53fcfde99b4e12af785cefb7097b2ff55a979f13d80535e28",
+  "plan": "3d2c7e3d74616ccff51bb6ab5b3ed6c7c8706ba79691d63f0b8f9337e5aa0f30",
+  "contexts": {
+    "standard": {
+      "baseline": {
+        "file": "standard.png",
+        "sha256": "1dff4ac2506e4aec04df33512f9f9c0a2c30bd218b637fe9c85065c6f3dbf486"
+      },
+      "refined": null,
+      "png": "1dff4ac2506e4aec04df33512f9f9c0a2c30bd218b637fe9c85065c6f3dbf486",
+      "pdf": "65ed9968fb47202e0562e41f074c410c758feb1121eb33dd39f902649a46bd99",
+      "renderKey": "3d9b3d81aad2bc6f509e327087af6b0f77289b91c123d95ac80fad9b618c4244",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30413
+        }
+      ],
+      "rasters": [],
+      "words": 35,
+      "pdfBytes": 32590
+    },
+    "editorial": {
+      "baseline": {
+        "file": "editorial.png",
+        "sha256": "1dff4ac2506e4aec04df33512f9f9c0a2c30bd218b637fe9c85065c6f3dbf486"
+      },
+      "png": "1dff4ac2506e4aec04df33512f9f9c0a2c30bd218b637fe9c85065c6f3dbf486",
+      "pdf": "84b3f86efd423692fb747f07863a95e7d8215c4e14158df74db4e79dc8a7cde3",
+      "renderKey": "3b002a496390a88b8e24dabf1a591803a12c6a0d2c1794715a3fe21a10e15897",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30413
+        }
+      ],
+      "rasters": [],
+      "words": 35,
+      "pdfBytes": 32590
+    },
+    "midnight": {
+      "baseline": {
+        "file": "midnight.png",
+        "sha256": "fe4b515c7b8a39559602bd9a5dc5d9100ef8f66fc660b6f1c11312a1f63cbbc9"
+      },
+      "refined": null,
+      "png": "fe4b515c7b8a39559602bd9a5dc5d9100ef8f66fc660b6f1c11312a1f63cbbc9",
+      "pdf": "dee75cf5ed3c05fd5c57e5f71fff1942b1008dad3c548e5a3343d2aea59d0f61",
+      "renderKey": "ea039a0dc31978e0a361a1888cde744bf06214ace10f49db90222fdfabf570b4",
+      "axisDeviationPoints": 0.0,
+      "axisLabels": [
+        "horizontal"
+      ],
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "AAAAAB+SourceSans3-Regular",
+          "programBytes": 30413
+        }
+      ],
+      "rasters": [],
+      "words": 35,
+      "pdfBytes": 32582
+    }
+  },
+  "keys": null,
+  "review": {
+    "by": "Claude, from the pictures at 480 × 270 px",
+    "kind": "model",
+    "date": "2026-12-23",
+    "human": null
+  },
+  "accessibility": {
+    "items": 5,
+    "tableRows": 5,
+    "audioGraph": false
+  },
+  "contract": {
+    "rejectedChanges": {
+      "category as number": "schema",
+      "category empty": "schema",
+      "category missing": "schema",
+      "context restCategory other text": "declaration",
+      "context unit missing": "schema",
+      "extra field": "schema",
+      "extra parameter": "schema",
+      "first row only": "schema",
+      "first row repeated": "duplicate",
+      "no rows": "schema",
+      "value as text": "schema",
+      "value missing": "schema",
+      "value negative": "schema"
+    }
+  },
+  "diagnostics": [],
+  "limits": [
+    "No audio graph, because the vertical axis is not one measured quantity."
+  ],
+  "source": {
+    "commit": "69e092078a91e7a4316a8b553be5459e33ab6727",
+    "sources": "e7d5498f2311d18c4e182006893db6adae0e0e2f0c8d885f689e07398efc27b1",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52039727897",
+    "systems": {
+      "macOS": "Version 27.0.1 (Build 26A434)",
+      "iOS simulator": "Version 27.2 (Build 24B8117)"
+    },
+    "styleRevision": "4aa9e2587e4e0a32ecbd64aa1a21cc20f0b94286",
+    "rendererVersion": "5"
+  }
+}

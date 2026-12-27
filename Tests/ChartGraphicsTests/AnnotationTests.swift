@@ -288,6 +288,30 @@ func aLineAndItsNameKeepClearOfNumbers(selector: String, finish: ChartFinish) th
     }
 }
 
+/// The ground under a name would cut a notch into a column that it touches.
+@Test(arguments: [ChartFinish.refined, .plain]) func theNameOfALineKeepsClearOfTheColumns(finish: ChartFinish) throws {
+    let values: KeyValuePairs = ["2021": 100.0, "2022": 112, "2023": 131, "2024": 118, "2025": 156]
+    // Faces differ in width, and a narrow name once stood in a gap that was still too small for its ground.
+    for width in stride(from: 4.5, through: 7.5, by: 0.25) {
+        func narrow(_ text: String, _ role: TextRole) -> (width: Double, height: Double) { (Double(text.count) * width, 15) }
+        let out = try ChartPlan(columns(values, annotations: [lineAt("mean"), lineAt(180, "Target")])).finished(0, finish, width: 480, height: 300, measure: narrow)
+        let t = PlotTransform(panel: out.panel, frame: PlanRect(x: 30, y: 20, width: 450, height: 250))
+        let marks = ValueLineLayout.marks(out.panel, t, horizontal: false)
+        #expect(marks.count == 5)
+        for one in ValueLineLayout.drawings(out, in: t, measure: narrow) { #expect(!marks.contains { $0.intersects(one.label.grown(3)) }, "\(width) \(one)") }
+    }
+}
+
+@Test(arguments: [ChartFinish.refined, .plain]) func theBadgeOfAnArrowThroughAStackLeavesItsNumbers(finish: ChartFinish) throws {
+    let change = arrow(["category": "2023", "segment": "B"], ["category": "2025", "segment": "B"], "percent", "straight", "middle")
+    let request = parts(stacked, [[40, 30], [2400, 28], [70, 33]], annotations: [change], valueBreak: "auto")
+    let out = try ChartPlan(request).finished(0, finish, width: 480, height: 300, measure: measure)
+    let t = PlotTransform(panel: out.panel, frame: PlanRect(x: 30, y: 50, width: 450, height: 220))
+    let numbers = ValueLineLayout.numbers(out, t, measure: measure), arrows = ChangeLayout.drawings(out, in: t, measure: measure)
+    #expect(!numbers.isEmpty && arrows.count == 1)
+    for arrow in arrows { #expect(!numbers.contains { $0.intersects(arrow.badge) }, "\(arrow.badge) \(numbers)") }
+}
+
 // MARK: Steps with several parts
 
 /// The catalogue knows `part` from the version after 1.3 on.
@@ -316,6 +340,25 @@ private let gains: [(step: String, kind: String, part: String?, value: Double?)]
     // One total for all parts has a colour of its own.
     let whole = try ChartPlan(steps(gains + [("2025", "total", nil, nil)]))
     #expect(whole.legend.map(\.label) == ["A", "B", "Total"] && whole.legend[2].paint.role == .muted)
+}
+
+/// The highest step had its sum left out, because the axis ended just above it.
+@Test(.enabled(if: knowsParts), arguments: [ChartFinish.refined, .plain]) func theSumOfTheHighestStepHasRoom(finish: ChartFinish) throws {
+    let plan = try ChartPlan(steps(gains + [("2025", "total", "A", nil), ("2025", "total", "B", nil)]))
+    let single = try ChartPlan(ChartRequest.example(waterfall))
+    #expect(plan.makesRoom(0) && !single.makesRoom(0))
+    // Without a size nothing can be measured, and the axis stays.
+    #expect(plan.finished(0, finish, width: 0, height: 0) { _, _ in (0, 0) }.panel.y.scale == plan.panels[0].y.scale)
+    for height in [180.0, 240, 300] {
+        let out = plan.finished(0, finish, width: 480, height: height, measure: measure)
+        let frame = PlanRect(x: 30, y: 20, width: 450, height: height - 4 * measure("0", .axisLabel).height)
+        let labels = out.panel.layers.flatMap { if case .labels(let labels) = $0 { labels } else { [Layer.Label]() } }
+        let t = PlotTransform(panel: out.panel, frame: frame), lines = LabelLayout.lines(of: out.panel, in: t)
+        let result = LabelLayout.place(labels.filter { $0.anchor == .above }, in: t, bounds: frame, lines: lines) { measure($0.text, $0.role) }
+        // A number without room may move to another side, where it lies on a column.
+        for one in result.placed { #expect(one.frame.maxY <= t.y(one.label.y) ?? 0, "\(height) \(one)") }
+        #expect(result.omitted.isEmpty && result.placed.map(\.label.text) == ["100", "+40", "120"], "\(height) \(out.panel.y.scale)")
+    }
 }
 
 @Test(.enabled(if: knowsParts)) func arrowsAndBreaksKnowTheWholeStep() throws {
@@ -347,4 +390,60 @@ private let gains: [(step: String, kind: String, part: String?, value: Double?)]
     for finish in [ChartFinish.plain, .refined] {
         for value in plan.finished(0, finish, width: 460, height: 300, measure: measure).values where value.side == .center { #expect(plan.colorRoles.contains(value.role)) }
     }
+}
+
+// MARK: Which charts take them
+
+/// Every other profile says that it takes none, so nothing that a request asks for is dropped without a word.
+@Test func everyProfileTakesOrRefusesEachAddition() throws {
+    var taken = ["annotations": 0, "valueBreak": 0, "dataTable": 0]
+    for profile in try ChartProfile.catalog() {
+        let example = try ChartContract.contract(for: profile.id).example
+        func request(_ annotations: JSONValue? = nil, _ valueBreak: JSONValue? = nil, _ dataTable: JSONValue? = nil) -> ChartRequest {
+            ChartRequest(selector: profile.id, data: example.data, context: example.context, parameters: example.parameters, annotations: annotations, valueBreak: valueBreak, dataTable: dataTable)
+        }
+        for (name, own, takes) in [("annotations", request([lineAt(1)]), Annotations.selectors.contains(profile.id)), ("valueBreak", request(nil, "auto"), ValueBreaks.selectors.contains(profile.id)),
+                                   ("dataTable", request(nil, nil, true), DataTables.selectors.contains(profile.id))] {
+            #expect(issue(own) == (takes ? "accepted" : "unsupported /\(name)"), "\(profile.id)")
+            taken[name, default: 0] += takes ? 1 : 0
+        }
+    }
+    #expect(taken == ["annotations": 10, "valueBreak": 8, "dataTable": 38])
+}
+
+/// Arrow, break and table together, on the examples of the contracts: the badge stays in the plot and covers no number.
+@Test(arguments: Annotations.selectors.sorted()) func anArrowGoesWithBreakAndTable(selector: String) throws {
+    let example = try ChartContract.contract(for: selector).example, rows = try #require(example.data.arrayValue)
+    func end(_ row: JSONValue?) -> JSONValue {
+        .object((row?.objectValue ?? [:]).filter { ["category", "segment", "component", "period", "start", "step", "x", "series"].contains($0.key) })
+    }
+    var tried = 0
+    for position in ["above", "middle"] {
+        for form in ["angled", "straight"] {
+            for cut in [Optional<JSONValue>.none, .some("auto")] where cut == nil || ValueBreaks.selectors.contains(selector) {
+                for table in [Optional<JSONValue>.none, .some(true)] where table == nil || DataTables.selectors.contains(selector) {
+                    // Pieces of a stack take only arrows through their middle.
+                    if position == "above", ["segment", "component"].contains(where: { rows[0][$0] != nil }), selector.contains("stacked") { continue }
+                    let request = ChartRequest(selector: selector, data: example.data, context: example.context, parameters: example.parameters,
+                                               annotations: [arrow(end(rows.first), end(rows.last), "absolute", form, position)], valueBreak: cut, dataTable: table)
+                    let plan = try ChartPlan(request)
+                    for finish in [ChartFinish.refined, .plain] {
+                        let out = plan.finished(0, finish, width: 600, height: 360, measure: measure)
+                        let frame = out.tableRoom.map { PlanRect(x: $0.leading, y: $0.top + 16, width: 600 - $0.leading - $0.trailing, height: 360 - $0.top - $0.bottom - 16 - (out.panel.x.hidden ? 0 : 19)) }
+                            ?? PlanRect(x: 40, y: 20, width: 560, height: 310)
+                        let t = PlotTransform(panel: out.panel, frame: frame), numbers = ValueLineLayout.numbers(out, t, measure: measure)
+                        let drawings = ChangeLayout.drawings(out, in: t, measure: measure)
+                        #expect(drawings.count == 1)
+                        for drawing in drawings {
+                            let what = "\(form) \(position) break \(cut != nil) table \(table != nil)"
+                            #expect(frame.grown(1).contains(drawing.badge), "\(what)")
+                            #expect(!numbers.contains { $0.grown(-1).intersects(drawing.badge) }, "\(what)")
+                            tried += 1
+                        }
+                    }
+                }
+            }
+        }
+    }
+    #expect(tried >= 8)
 }

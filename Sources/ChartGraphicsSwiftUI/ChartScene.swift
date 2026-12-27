@@ -43,6 +43,8 @@ public final class ChartLayoutLog {
         public var shortenedNames: [String] = []
     }
     public internal(set) var panels: [Int: PanelReport] = [:]
+    /// The size in points from which on the drawing has room for its data table, when this one has not. The drawing then has no table.
+    public internal(set) var sizeForTable: CGSize?
     public init() {}
 }
 

@@ -102,6 +102,9 @@ private func wide(_ text: String, _ role: TextRole) -> (width: Double, height: D
     func width(_ text: String) -> Double { Double(text.count) }
     #expect(TextLines.broken("Road maintenance and lighting", width: 12, most: 4, measure: width) == ("Road\nmaintenance\nand lighting", true))
     #expect(TextLines.broken("Dampfschifffahrt", width: 8, most: 4, measure: width) == ("Dampfsc-\nhifffah-\nrt", true))
+    // A hyphen of the word is not written twice, and no single letter stands alone before it.
+    #expect(TextLines.broken("Nordrhein-Westfalen", width: 10, most: 4, measure: width) == ("Nordrhein-\nWestfalen", true))
+    #expect(TextLines.broken("Mecklenburg-Vorpommern", width: 11, most: 4, measure: width) == ("Mecklenbu-\nrg-\nVorpommern", true))
     #expect(TextLines.broken("one two three four", width: 5, most: 2, measure: width) == ("one\ntwo…", false))
 }
 

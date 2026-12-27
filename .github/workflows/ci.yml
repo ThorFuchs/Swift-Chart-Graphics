@@ -120,6 +120,9 @@ jobs:
             swift package edit Swift-Diagram-Catalog --path "$RUNNER_TEMP/Swift-Diagram-Catalog"
           fi
           swift run chart-gallery examples "$RUNNER_TEMP/out/examples"
+      - name: Say that every step has passed
+        # Not after a failure. Some tests write no line of their own, and without this no evidence can be built.
+        run: python3 Scripts/build-evidence.py pass "$RUNNER_TEMP/out"
       # Scripts/build-evidence.py turns this into Evidence/.
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}

@@ -304,6 +304,7 @@ public enum ChangeLayout {
         let bounds = horizontal ? (frame.y, frame.maxY) : (frame.x, frame.maxX)
         let marks = obstacles(finished, t, horizontal: horizontal, u: u, h: h, measure: measure)
 
+        let numbers = ValueLineLayout.numbers(finished, t, measure: measure)
         let levels = (finished.panel.valueLines ?? []).map { h($0.value) }.sorted()
 
         // Several arrows at one mark start beside each other: the longer one on the outside, so that they do not cross.
@@ -356,8 +357,10 @@ public enum ChangeLayout {
                 if change.from.isPoint { path = trimmed(path, start: 7, end: 7) }
                 let pieces = zip(path, path.dropFirst()).map { ($0, $1) }
                 let longest = pieces.max { hypot($0.0.u - $0.1.u, $0.0.h - $0.1.h) < hypot($1.0.u - $1.1.u, $1.0.h - $1.1.h) } ?? (p, q)
-                let spots = [0.5, 0.35, 0.65, 0.2, 0.8].map { Spot(u: longest.0.u + (longest.1.u - longest.0.u) * $0, h: longest.0.h + (longest.1.h - longest.0.h) * $0) }
-                badge = spots.first { s in !badges.contains { $0.intersects(box(s)) } } ?? spots[0]
+                // Nearest to the middle where the badge covers neither another badge nor a number.
+                let spots = [0.5, 0.42, 0.58, 0.35, 0.65, 0.28, 0.72, 0.2, 0.8].map { Spot(u: longest.0.u + (longest.1.u - longest.0.u) * $0, h: longest.0.h + (longest.1.h - longest.0.h) * $0) }
+                let costs = spots.map { ValueLineLayout.overlap(box($0), badges) * 4 + ValueLineLayout.overlap(box($0).grown(1), numbers) }
+                badge = spots[costs.firstIndex(of: costs.min() ?? 0) ?? 0]
                 badge.u = inside(badge.u)
             } else {
                 let start = a + offset(i, true), end = b + offset(i, false), left = min(start, end), right = max(start, end)

@@ -106,6 +106,8 @@ public struct ChartAppearance {
 
     /// The instance of a variable face, with every axis set. A static face stays as it is.
     /// The optical size is fixed too, because Core Text would otherwise change it with the size of the text.
+    /// Contextual alternates are off. Inter would put a raised form of − + - – : ( ) next to digits and capitals. That form has
+    /// only a private code, so a PDF would lose the sign: −8 would be copied, searched and read aloud as 8.
     private static func instance(of descriptor: CTFontDescriptor, at variation: [FontAxisValue]) -> CTFontDescriptor {
         guard !variation.isEmpty else { return descriptor }
         let coordinates = Dictionary(uniqueKeysWithValues: variation.map { (axisNumber($0.tag), NSNumber(value: $0.value)) })
@@ -113,6 +115,7 @@ public struct ChartAppearance {
         return CTFontDescriptorCreateCopyWithAttributes(descriptor, [
             kCTFontVariationAttribute: coordinates as NSDictionary,
             kCTFontOpticalSizeAttribute: opticalSize,
+            kCTFontFeatureSettingsAttribute: [[kCTFontOpenTypeFeatureTag: "calt", kCTFontOpenTypeFeatureValue: 0] as NSDictionary] as NSArray,
         ] as CFDictionary)
     }
 

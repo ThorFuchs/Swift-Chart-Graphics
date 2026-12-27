@@ -1,19 +1,19 @@
 {
   "counts": {
-    "qualified": 130,
+    "qualified": 135,
     "preview": 0,
     "planned": 0
   },
   "failures": {},
-  "commit": "5fa80b6ecdb0c8690782bdf086df1325a7ca1707",
-  "sources": "6da2536a79e47b02cba10091f247b64c9ed0a31a0cfe0870b93c18784252dc13",
-  "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/51852075206",
+  "commit": "69e092078a91e7a4316a8b553be5459e33ab6727",
+  "sources": "e7d5498f2311d18c4e182006893db6adae0e0e2f0c8d885f689e07398efc27b1",
+  "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52039727897",
   "systems": {
     "macOS": "Version 27.0.1 (Build 26A434)",
     "iOS simulator": "Version 27.2 (Build 24B8117)"
   },
   "styleRevision": "4aa9e2587e4e0a32ecbd64aa1a21cc20f0b94286",
-  "rendererVersion": "4",
+  "rendererVersion": "5",
   "faces": {
     "editorial": [
       "component.axisLabel.typography SourceSans3-Regular 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6 12.0 pt",
@@ -47,20 +47,20 @@
     ]
   },
   "pdfMilliseconds": {
-    "median": 11.7,
-    "largest": 527.9
+    "median": 12.8,
+    "largest": 287.0
   },
-  "peakMemoryMegabytes": 116.4,
+  "peakMemoryMegabytes": 123.6,
   "review": {
     "by": "Claude, from the pictures at 480 × 270 px",
     "kind": "model",
-    "humanReviews": 129
+    "humanReviews": 128
   },
   "notCovered": [
     "VoiceOver was not listened to; the accessibility tree was read on macOS only.",
     "No real iPhone or iPad. The iOS tests ran in the simulator, without picture comparison and accessibility tree.",
     "macOS 15 and iOS 18 are checked by the compiler only.",
-    "The test process on macOS 27.0.1 draws 18 profiles up to half a point away from macOS 27.3. They have a second reviewed baseline; the cause is not known.",
+    "The test process on macOS 27.0.1 draws 17 profiles up to half a point away from macOS 27.3. They have a second reviewed baseline; the cause is not known.",
     "No colour vision review of the palettes.",
     "The contexts standard and editorial of diagram-v1 have the same values, so their pictures are equal. Only midnight looks different.",
     "No person has approved the pictures yet."
@@ -713,6 +713,31 @@
     },
     {
       "selector": "keyed-measures/gauge/concentric-progress-rings",
+      "state": "qualified",
+      "failed": []
+    },
+    {
+      "selector": "indexed-series/bar/combined-period-series",
+      "state": "qualified",
+      "failed": []
+    },
+    {
+      "selector": "keyed-measures/bar/pareto-column",
+      "state": "qualified",
+      "failed": []
+    },
+    {
+      "selector": "multivariate-observations/scatter/grouped-area-bubble",
+      "state": "qualified",
+      "failed": []
+    },
+    {
+      "selector": "indexed-series/financial/high-low-close",
+      "state": "qualified",
+      "failed": []
+    },
+    {
+      "selector": "indexed-series/financial/price-with-volume",
       "state": "qualified",
       "failed": []
     }

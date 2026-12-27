@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0
 
 **New:** a request takes `annotations`, arrows between two marks with the change from one to the other. The number always comes from the data: `percent`, `absolute`, `both` or `annualGrowth`. An arrow is `angled` or `straight`, and runs `above` the marks or from `middle` to middle. Columns, bars, stacks, groups, periods, waterfalls and lines take them, every other profile refuses them.
 
@@ -8,11 +8,13 @@ Between pieces of stacks an arrow runs through their middle, because over the st
 
 **New:** `annotations` also take lines across the plot, `{"kind": "valueLine", "at": "mean"}`. `at` is `mean`, `median` or a number, `label` a name such as "Target", and `of` picks one segment or series. The value axis reaches the line, its name keeps clear of numbers, and a line stops where it would strike a number through. A mean of the steps of a waterfall is refused.
 
-**New:** the steps of a waterfall can have parts. Rows with the same `step` and a `part` each are stacked in the colour of the part, with the sum of the step above them. This needs the contract of Swift-Diagram-Catalog after 1.3.
+**New:** the steps of a waterfall can have parts. Rows with the same `step` and a `part` each are stacked in the colour of the part, with the sum of the step above them. This needs Swift-Diagram-Catalog 1.6.
 
 **New:** `valueBreak` leaves out a stretch of the value axis for an outlier, given with `from` and `to` or as `"auto"`. Every mark that goes through it carries the sign and its value, and both sides keep one scale. A break that hides the end of a mark, or zero, is refused. Without `valueBreak` an axis is never cut.
 
-**Changed look:** `ChartOptions` draws the refined finish without technical notes unless told otherwise. `ChartOptions(finish: .plain)` draws as before, with its notes, and `showsNotes: true` brings them back in the refined finish. `ChartScene.rendererVersion` is 5.
+**New:** `dataTable` shows the numbers as a table that shares the places of the marks: below columns, lines and areas, beside horizontal bars, dots, intervals and funnels. `true` takes the numbers of the chart. `{"total": true}` adds the sum, and `"columns": [{"name", "values"}]` adds further columns with one value for every row of `data`. The table takes the place of the legend, of the names on that axis and of the numbers at the marks. 38 profiles take it, every other one refuses it. A table that does not fit is left out, and `ChartLayoutLog.sizeForTable` has the size that it needs.
+
+**Changed look:** `ChartOptions` draws the refined finish without technical notes unless told otherwise. `ChartOptions(finish: .plain)` draws as before, with its notes and except for the corrected concentric rings, and `showsNotes: true` brings them back in the refined finish. `ChartScene.rendererVersion` is 5.
 
 `ChartTheme(profile: .rounded, context:)` takes the scales made for that profile, with eight categories. `scales: .v1` gives the earlier ones.
 
@@ -24,7 +26,7 @@ Between pieces of stacks an arrow runs through their middle, because over the st
 - Concentric rings have their names inside, or above the plot if one does not fit. A ranked bar sequence names its frame, radial bars their unit and a count and proportion strip its subset, even without notes (`ChartPlan.subject`).
 - A number that is wider than its stage of a funnel stands beside it.
 
-**New:** five profiles, as preview until their evidence is recorded.
+**New:** five profiles.
 
 - `indexed-series/bar/combined-period-series` draws columns, lines and areas together, on one scale or two. Both scales have the same grid lines, and their zeros are at the same height.
 - `multivariate-observations/scatter/grouped-area-bubble` colours bubbles by group.
@@ -33,7 +35,7 @@ Between pieces of stacks an arrow runs through their middle, because over the st
 
 `Panel.trailing` is a second value axis at the right. Its ticks are placed in units of the left axis.
 
-**Fixed:** concentric rings reached under each other, because the inner radius of a sector is a part of its own outer radius. In a PDF, a transparent gradient was opaque.
+**Fixed:** concentric rings reached under each other, because the inner radius of a sector is a part of its own outer radius. In a PDF, a transparent gradient was opaque. In the rounded profile a PDF lost the signs beside numbers as text, so −8 was copied and searched as 8. Inter's raised forms of these signs are no longer used, and the signs stand slightly lower. A name that breaks at its own hyphen no longer gets a second one.
 
 ## 0.7.0
 

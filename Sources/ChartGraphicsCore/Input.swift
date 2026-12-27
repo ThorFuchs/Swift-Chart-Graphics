@@ -456,6 +456,8 @@ enum Planner {
         }
         try Statements.check(input)
         let plan = try recipe(input)
-        return try plan.adding(annotations: request.annotations, valueBreak: request.valueBreak, input)
+        var out = try plan.adding(annotations: request.annotations, valueBreak: request.valueBreak, input)
+        if let table = request.dataTable { try out.add(DataTables.table(table, input, plan), from: table) }
+        return out
     }
 }

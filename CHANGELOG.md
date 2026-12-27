@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+**New:** `ChartExport.svg(_:size:)` writes a chart as SVG, first for `keyed-measures/bar/grouped-column` with its change arrows, lines at a value and axis breaks. Labels stay text in the font family of the style, and bars and changes have identifiers made of their data keys. The file holds no pixels, scripts or references. `ChartExport.svgProfiles` lists the profiles; every other one throws `ChartExportError.unsupportedSVG`.
+
+`Change.End.part` names the segment or series at the end of an arrow. The drawings are the same, so `ChartScene.rendererVersion` stays 6.
+
 ## 0.8.1
 
 **Changed:** a word that is too long for its line breaks where a syllable begins, "Donaudampfschifffahrts-gesellschaft" rather than "Donaudampfschifffahrtsg-esellschaft". Where that would cost a line that is not there, it breaks as before.

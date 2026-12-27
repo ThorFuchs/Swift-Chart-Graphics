@@ -28,6 +28,7 @@
 - Rings of a polar chart carry numbers only where no data lies. Otherwise the note lists their values.
 - No layout of graphs or trees apart from the sectors of `radial-hierarchy`, whose angles follow from the weights, no routing, no map projection, no network access.
 - The same chart gives the same PDF content every time. The system adds the date and a file identifier, so the bytes of two files still differ.
+- SVG covers `grouped-column` only, in both directions, with change arrows, lines at a value and axis breaks. A data table, letters on the marks, patterns and names that stand upright below the plot are refused. The file names its font family and does not embed it, so a reader without the font shows another one.
 - PDF files have no accessibility tags. Host images stay raster images in them.
 - `bounded-value-gauge` marks the limits of its zones. The zones have no colours, because the contract does not say what they mean.
 - `ordered-event-timeline` names at most 30 periods on the axis. The plan reports how many, and the table has all.

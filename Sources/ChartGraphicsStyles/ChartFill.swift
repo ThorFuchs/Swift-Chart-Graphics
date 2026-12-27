@@ -45,6 +45,20 @@ public struct ChartTile: Hashable, Sendable {
     public let shapes: [Shape]
 }
 
+/// The corners and gaps of a style in points.
+package struct MarkShape {
+    package let radius: Double, gap: Double
+
+    package init?(_ shape: DiagramShape) {
+        guard shape != .plain else { return nil }
+        (radius, gap) = (shape.markRadius * 72 / 96, shape.markGap * 72 / 96)
+    }
+    /// Cells and blocks lie close together and get half of the radius. A small mark gets less.
+    package func corner(_ width: Double, _ height: Double, tiled: Bool = false) -> Double {
+        max(0, min(tiled ? radius / 2 : radius, width / 2, height / 2))
+    }
+}
+
 extension ChartTheme {
     private static let tiles = Result { try TileCatalog.bundled() }
     /// The height of the tiles that are not square, for a width of 1. Swift-Color 0.2 gives the width only.

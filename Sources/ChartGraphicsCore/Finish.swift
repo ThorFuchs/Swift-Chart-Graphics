@@ -78,7 +78,7 @@ public struct FinishedPanel: Hashable, Sendable {
 extension ChartPlan {
     public typealias Measure = (_ text: String, _ role: TextRole) -> (width: Double, height: Double)
     /// Between a mark and its value, and between the end of a line and its name.
-    static let endGap = 6.0
+    package static let endGap = 6.0
 
     /// The names that stand at the ends of lines or areas instead of in the legend, or an empty list.
     /// That works for one panel with up to eight series that all reach its last tenth, and with names that leave most of the width to the lines.

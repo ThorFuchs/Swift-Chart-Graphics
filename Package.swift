@@ -28,7 +28,7 @@ let appleTargets: [Target] = [
         .product(name: "ColorKit", package: "Swift-Color"),
         .product(name: "Paint", package: "Swift-Color"),
     ]),
-    .target(name: "ChartGraphicsExport", dependencies: ["ChartGraphicsSwiftUI"]),
+    .target(name: "ChartGraphicsExport", dependencies: ["ChartGraphicsStyles", "ChartGraphicsSwiftUI"]),
     // The rounded style needs Inter. An app that uses it links this pack itself.
     .target(name: "ChartGraphicsGallery", dependencies: [
         "ChartGraphicsCore", "ChartGraphicsStyles", "ChartGraphicsSwiftUI",

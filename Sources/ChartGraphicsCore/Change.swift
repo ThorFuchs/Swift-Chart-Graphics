@@ -21,6 +21,8 @@ public struct Change: Hashable, Sendable, Codable {
         public var place: PlanValue
         /// From the middle of a category, in parts of its band.
         public var shift: Double
+        /// The segment or series of the mark. `nil` where the place alone names it.
+        public var part: String?
         /// The bounds of the mark on the value axis. A point has two equal ones.
         public var low: Double, high: Double
         /// Whether other marks may lie over this one, as with points of several lines.
@@ -198,9 +200,11 @@ enum Annotations {
         }
         // The parts of a step in a waterfall lead to one level.
         let sum = source.value == "end" ? numbers[numbers.count - 1] : try input.finite(numbers.reduce(0, +), "the sum")
+        // A mark that the place alone names still belongs to its segment.
+        let part = source.part.flatMap { wanted[$0] ?? (rows.count == 1 ? first.values[$0] : nil) }?.stringValue
         func found(_ place: PlanValue, _ low: Double, _ high: Double, shift: Double = 0, horizontal: Bool = false) -> Found {
             Found(rows: rows.map(\.index), value: sum, place: first.values[source.place],
-                  end: .init(place: place, shift: shift, low: low, high: high, isPoint: source.points), horizontal: horizontal)
+                  end: .init(place: place, shift: shift, part: part, low: low, high: high, isPoint: source.points), horizontal: horizontal)
         }
         if source.points {
             guard input.choice("orientation") != "vertical" else { throw ChartIssue(.unsupported, "a line that runs down takes no change arrows", path: path) }

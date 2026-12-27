@@ -119,12 +119,19 @@ public struct ChartTheme: Sendable {
         case .background: background
         case .muted: own?.guide ?? scales?.guideLine ?? label
         case .missing: try own?.missing ?? chosen().missing
+        case .gathered: quiet(try color(.muted))
         case .categorical(let slot): try categorical(count: slot + 1)[slot]
         case .sequential(let t): try own.map { try Self.sample($0.sequential, at: t) } ?? chosen().sequential(at: t)
         case .diverging(let t): try own.map { try Self.sample($0.diverging, at: (t + 1) / 2) } ?? chosen().diverging(at: t)
         case .contrast(let fill):
             try weakest(label, on: fill) >= weakest(background, on: fill) ? label : background
         }
+    }
+
+    /// The palest step of a colour towards the background that a mark can have, with a contrast of 3.
+    private func quiet(_ color: ChartRGB) -> ChartRGB {
+        let steps = (0...20).map { Self.mix(color, into: background, Double($0) / 20) }
+        return steps.first { Self.contrast($0, background) >= 3 } ?? color
     }
 
     /// The text colour of `ChartFinish.FillText.white` on a fill. The style decides it with `component.markLabel`:
@@ -154,7 +161,7 @@ public struct ChartTheme: Sendable {
     /// because another shade would be another value.
     public func gradientStart(_ role: ColorRole) throws -> ChartRGB? {
         switch role {
-        case .area, .categorical: try fill(role) != nil ? nil : shape.gradientStart(for: try color(role))
+        case .area, .categorical, .gathered: try fill(role) != nil ? nil : shape.gradientStart(for: try color(role))
         default: nil
         }
     }

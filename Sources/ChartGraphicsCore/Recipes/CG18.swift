@@ -135,7 +135,7 @@ extension Planner {
 
     private static let pareto: Recipe = { input in
         try input.unique("category")
-        let rest = input.context["restCategory"]?.stringValue
+        let rest = input.context["restCategory"]?.stringValue ?? input.others?.label
         if let rest, try !input.names("category").contains(rest) { throw input.declaration("restCategory", "'\(rest)' has no row") }
         let sorted = try input.rows.map { (row: $0, name: try $0.text("category"), value: try $0.number("value")) }.sorted { a, b in
             if (a.name == rest) != (b.name == rest) { return b.name == rest }

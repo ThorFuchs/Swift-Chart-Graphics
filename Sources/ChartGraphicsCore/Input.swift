@@ -50,6 +50,8 @@ struct Input {
     let format: ChartNumberFormat
     /// Whether the request follows the contract of today, not the format before it.
     let isCurrent: Bool
+    /// The member that stands for several small ones.
+    private(set) var others: Others?
     /// What the plan reports besides the diagnostics of its planner.
     var notices: [ChartDiagnostic] = []
 
@@ -71,9 +73,13 @@ struct Input {
         self.parameters = parameters
         self.format = format
         isCurrent = !isEarlier
-        guard isCurrent else { return }
+        guard isCurrent else {
+            if request.others != nil { throw ChartIssue(.unsupported, "the input format before the catalogue has no gathered member", path: "/others") }
+            return
+        }
         for (key, value) in CatalogueInput.constants[selector] ?? [:] { context[key] = .string(value) }
         try CatalogueInput.translations[selector]?(&self)
+        others = try request.others.map { try Others($0, self) }
     }
 
     // MARK: Context and parameters
@@ -455,9 +461,11 @@ enum Planner {
             throw ChartIssue(.unsupported, "'\(request.selector)' has a contract but no renderer yet")
         }
         try Statements.check(input)
-        let plan = try recipe(input)
+        var plan = try recipe(input)
+        if let others = input.others { plan = others.drawn(in: plan) }
         var out = try plan.adding(annotations: request.annotations, valueBreak: request.valueBreak, input)
         if let table = request.dataTable { try out.add(DataTables.table(table, input, plan), from: table) }
+        out.add(input.others?.note)
         return out
     }
 }

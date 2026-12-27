@@ -46,12 +46,12 @@ public struct ChartView: View {
     public var body: some View {
         // A finish depends on the size. The plain drawing does without the reader, whose rounding could move it.
         Group {
-            if finish == .plain, plan.dataTable == nil {
+            if finish == .plain, plan.dataTable == nil, plan.othersNote == nil {
                 content(legend: !plan.legend.isEmpty)
             } else {
                 GeometryReader { geometry in
                     let showsTable = tableFits(geometry.size)
-                    content(legend: showsTable || (!plan.legend.isEmpty && plan.namesAtEnds(finish, width: Double(geometry.size.width), measure: scene.measure).isEmpty), table: showsTable)
+                    content(legend: showsTable || (!plan.legend.isEmpty && plan.namesAtEnds(finish, width: Double(geometry.size.width), measure: scene.measure).isEmpty), table: showsTable, width: Double(geometry.size.width))
                         .frame(width: geometry.size.width, height: geometry.size.height)
                 }
             }
@@ -75,6 +75,11 @@ public struct ChartView: View {
         return table ? plan.legendBesideTable(all) : all
     }
 
+    /// The entries behind the member that stands for several small ones, as many as three lines of this width hold.
+    private func othersNote(width: Double) -> String? {
+        plan.othersNote?.text(width: width) { scene.measure($0, .swatchCaption).width }
+    }
+
     /// One answer for the legend and the plot. Without room the report names the size that has it.
     private func tableFits(_ size: CGSize) -> Bool {
         guard plan.dataTable != nil else { return false }
@@ -88,12 +93,13 @@ public struct ChartView: View {
             let own = scene.measure(plan.notes.joined(separator: " · "), .swatchCaption)
             above += own.height * max(1, (own.width / Double(size.width) * 1.1).rounded(.up)) + 8
         }
+        if let note = othersNote(width: Double(size.width)) { above += scene.measure(note, .swatchCaption).height + 8 }
         guard let fit = plan.tableFit(finish, width: Double(size.width), height: Double(size.height) - above, measure: scene.measure) else { return false }
         scene.log.sizeForTable = fit.room == nil ? CGSize(width: fit.neededWidth + 24, height: fit.neededHeight + above + 24) : nil
         return fit.room != nil
     }
 
-    private func content(legend: Bool, table: Bool = false) -> some View {
+    private func content(legend: Bool, table: Bool = false, width: Double = 0) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             if let title = scene.options.title, !title.isEmpty {
                 scene.appearance.text(title, .chartTitle, scene.color(.label)).fixedSize(horizontal: false, vertical: true)
@@ -113,6 +119,10 @@ public struct ChartView: View {
             if scene.options.showsNotes, !plan.notes.isEmpty {
                 scene.appearance.text(plan.notes.joined(separator: " · "), .swatchCaption, scene.color(.muted))
                     .fixedSize(horizontal: false, vertical: true)
+            }
+            if let note = othersNote(width: width) {
+                // The lines are broken already, and must not break again by a fraction of a point.
+                scene.appearance.text(note, .swatchCaption, scene.color(.muted)).fixedSize()
             }
         }
     }

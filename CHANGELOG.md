@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+**New:** a request takes `others` for a member that stands for several small ones, such as "Other": `{"role": "category", "label": "Other", "entries": [{"name", "value"}]}`. The caller adds them up, and Swift-Diagram-Engine does so for its documents. This member is drawn last, also where the bars are ranked, and in a grey that takes no colour from the palette. 21 profiles take it, every other one refuses it.
+
+**New:** `"note": true` in `others` writes the name and number of every entry below the drawing, the largest first. The note has at most three lines. What has no room is counted and added up at its end: "and 9 more (130)". `{"more": "und {count} weitere"}` has other words for that.
+
+`ColorRole` has the new case `gathered` for this grey. A `switch` over all cases needs it.
+
 ## 0.8.1
 
 **Changed:** a word that is too long for its line breaks where a syllable begins, "Donaudampfschifffahrts-gesellschaft" rather than "Donaudampfschifffahrtsg-esellschaft". Where that would cost a line that is not there, it breaks as before.

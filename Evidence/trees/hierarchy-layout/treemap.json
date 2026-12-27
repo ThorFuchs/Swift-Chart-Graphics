@@ -38,7 +38,7 @@
         "sha256": "64d942069216118101de30e3180618711ee9d3fd53065971abf11176b39ed6b2"
       },
       "png": "0177dbe21e63f6ef44969222f7ad30bd2fc5f3bd4ef058ab285ad105d9364084",
-      "pdf": "68121e810cd3cdb3587655496bb1eddf6b5a832ada82ba4633eb27dcd03cc807",
+      "pdf": "ea38d2e719e277cbc4f2e81dccdc14378290caa95f29acee6f4db65288a06644",
       "renderKey": "7244be214ab320a34bfd44a805214ebc5faa3148548cccc1c9c53aed9ecda2e9",
       "axisDeviationPoints": 0,
       "axisLabels": [
@@ -61,7 +61,7 @@
         "sha256": "0177dbe21e63f6ef44969222f7ad30bd2fc5f3bd4ef058ab285ad105d9364084"
       },
       "png": "0177dbe21e63f6ef44969222f7ad30bd2fc5f3bd4ef058ab285ad105d9364084",
-      "pdf": "58df52f48f4c60aa1453fe580fc85384376d58b8f2165c350565128fef14d00f",
+      "pdf": "a34c3c2541d5624a9fea99279bcb569f1008b9fb7ff32569362a3e63bd4c6d6c",
       "renderKey": "a4dbbe31d1079b462e16eb171d3b515221092c22ff6ab32f7f583986cfdbcf18",
       "axisDeviationPoints": 0,
       "axisLabels": [
@@ -88,7 +88,7 @@
         "sha256": "70e6cf7654abfce42ad2cac96945c0e2bd6070b7eb8547f512c90d2b6cba7e06"
       },
       "png": "d3f59b02a92e0ea28fe0e78cbd9e6e140761583e2a5354b6e39ba82949a51ada",
-      "pdf": "634ff1aed0ec929932f0eb77677f1d8ffe7a12d8ed63e895102a5b085513a6ff",
+      "pdf": "f31fa6e0e03e5d9274cca616fc94abbb4c8a81c9baaeb7e86c4d7961b7eec405",
       "renderKey": "b2724d065813195f3cf2b4f53d5c95cc365f1f18a67f02d6d3b2a4ab90e32891",
       "axisDeviationPoints": 0,
       "axisLabels": [
@@ -187,9 +187,9 @@
     "No audio graph, because the vertical axis is not one measured quantity."
   ],
   "source": {
-    "commit": "4971da15722c3a4c615c9637780ad8f3e8e83c40",
-    "sources": "a3d657d47776c1cf177e0ed72a725060f198ac211aaca0a7ede730cf980e323d",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52009637968",
+    "commit": "69e092078a91e7a4316a8b553be5459e33ab6727",
+    "sources": "e7d5498f2311d18c4e182006893db6adae0e0e2f0c8d885f689e07398efc27b1",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52039727897",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

@@ -8,7 +8,7 @@ Between pieces of stacks an arrow runs through their middle, because over the st
 
 **New:** `annotations` also take lines across the plot, `{"kind": "valueLine", "at": "mean"}`. `at` is `mean`, `median` or a number, `label` a name such as "Target", and `of` picks one segment or series. The value axis reaches the line, its name keeps clear of numbers, and a line stops where it would strike a number through. A mean of the steps of a waterfall is refused.
 
-**New:** the steps of a waterfall can have parts. Rows with the same `step` and a `part` each are stacked in the colour of the part, with the sum of the step above them. This needs Swift-Diagram-Catalog 1.5.
+**New:** the steps of a waterfall can have parts. Rows with the same `step` and a `part` each are stacked in the colour of the part, with the sum of the step above them. This needs Swift-Diagram-Catalog 1.6.
 
 **New:** `valueBreak` leaves out a stretch of the value axis for an outlier, given with `from` and `to` or as `"auto"`. Every mark that goes through it carries the sign and its value, and both sides keep one scale. A break that hides the end of a mark, or zero, is refused. Without `valueBreak` an axis is never cut.
 
@@ -25,6 +25,15 @@ Between pieces of stacks an arrow runs through their middle, because over the st
 - Dots in a count and proportion strip are as large as their cells allow. `Layer.Label.scale` is the size of a text relative to its role.
 - Concentric rings have their names inside, or above the plot if one does not fit. A ranked bar sequence names its frame, radial bars their unit and a count and proportion strip its subset, even without notes (`ChartPlan.subject`).
 - A number that is wider than its stage of a funnel stands beside it.
+
+**New:** five profiles.
+
+- `indexed-series/bar/combined-period-series` draws columns, lines and areas together, on one scale or two. Both scales have the same grid lines, and their zeros are at the same height.
+- `multivariate-observations/scatter/grouped-area-bubble` colours bubbles by group.
+- `keyed-measures/bar/pareto-column` sorts the columns, adds up their shares and highlights the causes that make up the reference share.
+- `indexed-series/financial/price-with-volume` has the traded amounts in a strip below the prices, `high-low-close` shows prices without an opening.
+
+`Panel.trailing` is a second value axis at the right. Its ticks are placed in units of the left axis.
 
 **Fixed:** concentric rings reached under each other, because the inner radius of a sector is a part of its own outer radius. In a PDF, a transparent gradient was opaque. In the rounded profile a PDF lost the signs beside numbers as text, so −8 was copied and searched as 8. Inter's raised forms of these signs are no longer used, and the signs stand slightly lower. A name that breaks at its own hyphen no longer gets a second one.
 

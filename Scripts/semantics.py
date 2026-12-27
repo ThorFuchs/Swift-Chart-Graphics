@@ -45,6 +45,15 @@ def bearing(x, y):
     return math.degrees(math.atan2(x, y)) % 360
 
 
+def second_scale(axis):
+    """The function from the height of a mark to its value on the scale at the right, read from two labels there."""
+    def value(tick):
+        return float(tick["label"].replace("\u2212", "-").removesuffix(" %"))
+    low, high = axis["ticks"][0], axis["ticks"][-1]
+    unit = (value(high) - value(low)) / (high["value"] - low["value"])
+    return lambda y: value(low) + (y - low["value"]) * unit
+
+
 def around(radius, degrees):
     return radius * math.sin(math.radians(degrees)), radius * math.cos(math.radians(degrees))
 
@@ -82,6 +91,7 @@ class Marks(list):
                 axis = panel[side]
                 for tick in axis["ticks"]:
                     self.append({"kind": "tick", "panel": index, "axis": side, "at": tick["value"], "text": tick["label"], "id": ""})
+            begin = len(self)
             for layer in panel["layers"]:
                 kind, body = next(iter(layer.items()))
                 for raw in body["_0"]:
@@ -112,6 +122,10 @@ class Marks(list):
                         self += [dict(base, kind="sample", x=s["x"], low=s["low"], high=s["high"], height=s["high"] - s["low"]) for s in raw["samples"]]
                     else:
                         self.append(base)
+            if panel.get("trailing"):
+                right = second_scale(panel["trailing"])
+                for mark in self[begin:]:
+                    mark.update({"right" + field: right(mark[field]) for field in ("y", "start", "end") if number(mark.get(field))})
         # Sizes relative to the largest data mark of the same kind.
         for field in ("reach", "radius", "height", "width"):
             groups = defaultdict(list)
@@ -897,7 +911,7 @@ def _(rows, context):
 # MARK: The checks
 
 # These rules check the order themselves, or the names on the axis are made from a number.
-OWN_ORDER = {"keyed-measures/bar/horizontal-ranked-bar", "indexed-series/rank-frames/ranked-bar-sequence",
+OWN_ORDER = {"keyed-measures/bar/horizontal-ranked-bar", "keyed-measures/bar/pareto-column", "indexed-series/rank-frames/ranked-bar-sequence",
              "sample-populations/estimate-interval/forest-effect-interval", "sample-populations/estimate-interval/point-interval-estimate"}
 
 def drawn(contract, plan):
@@ -957,13 +971,66 @@ def has_word(text, word):
     return re.search(r"(?<!\w)" + re.escape(word) + r"(?!\w)", text) is not None
 
 
+def candles(rows):
+    return [f for r in rows for f in (
+        fact("rule", at=r["period"], **{"from": r["low"], "to": r["high"]}),
+        fact("cell", x=r["period"], y=r["close"]) if r["close"] == r["open"] else
+        fact("bar", category=r["period"], start=min(r["open"], r["close"]), end=max(r["open"], r["close"]), series="Close above open" if r["close"] > r["open"] else "Close below open"))]
+
+
+@rule("indexed-series/financial/price-with-volume")
+def _(rows, context):
+    return candles(rows) + [fact("bar", category=r["period"], rightstart=0, rightend=r["volume"]) for r in rows]
+
+
+@rule("indexed-series/financial/high-low-close")
+def _(rows, context):
+    place = context["sessionOrder"].index
+    return [f for r in rows for f in (
+        fact("rule", at=r["period"], **{"from": r["low"], "to": r["high"]}),
+        fact("shape", path=[(place(r["period"]), r["close"]), (place(r["period"]) + 0.33, r["close"])]))]
+
+
+@rule("indexed-series/bar/combined-period-series")
+def _(rows, context):
+    series, place, facts = {s["name"]: s for s in context["series"]}, context["periodOrder"].index, []
+    for r in rows:
+        own = series[r["series"]]
+        right = own.get("axis") == "right"
+        side, name = "right" if right else "", r["series"] + (" (right)" if right else "")
+        if own["mark"] == "column":
+            facts.append(fact("bar", category=r["period"], series=name, **{side + "start": 0, side + "end": r["value"]}))
+        else:
+            facts += [fact(kind, x=place(r["period"]), series=name, **{side + "y": r["value"]}) for kind in ("vertex", "point")]
+    return facts
+
+
+@rule("keyed-measures/bar/pareto-column")
+def _(rows, context):
+    # The rest stands last, however large it is.
+    ranked = sorted(rows, key=lambda r: (r["category"] == context.get("restCategory"), -r["value"]))
+    total, facts = sum(r["value"] for r in rows), [("categories", [r["category"] for r in ranked])]
+    for i, r in enumerate(ranked):
+        share = 100 * sum(q["value"] for q in ranked[:i + 1]) / total
+        facts += [fact("bar", category=r["category"], start=0, end=r["value"], series=context["unit"])] + [
+            fact(kind, x=i, righty=share, series="Cumulative share") for kind in ("vertex", "point")]
+    return facts + [fact("rule", at=0.8 * total)]
+
+
+@rule("multivariate-observations/scatter/grouped-area-bubble")
+def _(rows, context):
+    top = max(r["size"] for r in rows)
+    return [fact("point", x=r["x"], y=r["y"], series=r["group"], relradius=math.sqrt(r["size"] / top)) for r in rows] + [
+        fact("label", text=r["name"], x=r["x"], y=r["y"]) for r in rows if "name" in r]
+
+
 def shown_text(plan):
     parts = list(plan["notes"]) + [e["label"] for e in plan["legend"]]
     if plan.get("colorScale"):
         parts.append(plan["colorScale"]["title"])
     for panel in plan["panels"]:
         parts.append(panel.get("title") or "")
-        parts += [panel[side]["title"] for side in ("x", "y") if not panel[side]["hidden"]]
+        parts += [panel[side]["title"] for side in ("x", "y", "trailing") if panel.get(side) and not panel[side]["hidden"]]
     return "\n".join(parts)
 
 

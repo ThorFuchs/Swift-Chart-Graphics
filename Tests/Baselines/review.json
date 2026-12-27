@@ -1711,6 +1711,49 @@
     "date": "2026-12-24",
     "kind": "approved the light and the dark picture on an overview of all profiles"
    }
+  },
+  "indexed-series/bar/combined-period-series": {
+   "limits": [],
+   "images": {
+    "editorial.png": "52f9e5386fdd2e2d711870ba4b0e6219df8ad22fdc77c0f0b06e171c0fa983a5",
+    "keys.png": "ab091626c072c24e8ec79651ec22593fbf54fd4c8d40f9f9937316a5df70eb4d",
+    "midnight.png": "bb8c3bcdba954b2ed260d753e8c676ba82c7c0351902f1e3a495f0147c6c0830",
+    "standard.png": "52f9e5386fdd2e2d711870ba4b0e6219df8ad22fdc77c0f0b06e171c0fa983a5"
+   }
+  },
+  "multivariate-observations/scatter/grouped-area-bubble": {
+   "limits": [],
+   "images": {
+    "editorial.png": "902adaae018145f280f56a9b66a8616f3d600310eedca7e6be3d684b08d4aaa7",
+    "keys.png": "3f0e857ef459bd89e4b11d3c7320bc6ff6424f14ba644e741da539443e20cb85",
+    "midnight.png": "7ac9a6812f0a16cbaf0778ffe937fc08be0d2ce93bcbb30c5d033b6b76722889",
+    "standard.png": "902adaae018145f280f56a9b66a8616f3d600310eedca7e6be3d684b08d4aaa7"
+   }
+  },
+  "keyed-measures/bar/pareto-column": {
+   "limits": [],
+   "images": {
+    "editorial.png": "1dff4ac2506e4aec04df33512f9f9c0a2c30bd218b637fe9c85065c6f3dbf486",
+    "midnight.png": "fe4b515c7b8a39559602bd9a5dc5d9100ef8f66fc660b6f1c11312a1f63cbbc9",
+    "standard.png": "1dff4ac2506e4aec04df33512f9f9c0a2c30bd218b637fe9c85065c6f3dbf486"
+   }
+  },
+  "indexed-series/financial/price-with-volume": {
+   "limits": [],
+   "images": {
+    "editorial.png": "df2e8ec39a1511d8eaeae3dffd5c185c995a40e927464f263998a7002102d7b0",
+    "keys.png": "c02d05257079f120f5bc69bf26b728dc009190ef912a2e95669695fead6f587b",
+    "midnight.png": "aeee24bd8759b249a285896cde5025cffd66ed1d9049e82a74db4b8d69c47801",
+    "standard.png": "df2e8ec39a1511d8eaeae3dffd5c185c995a40e927464f263998a7002102d7b0"
+   }
+  },
+  "indexed-series/financial/high-low-close": {
+   "limits": [],
+   "images": {
+    "editorial.png": "1fd75959487010d66fdf801256010398d09bc73a53e46b95b34aeef4d73e674c",
+    "midnight.png": "edad5408e60b79049acb58e7ef172c0a8bc655c548051c9f58b7efb47d3ab8b8",
+    "standard.png": "1fd75959487010d66fdf801256010398d09bc73a53e46b95b34aeef4d73e674c"
+   }
   }
  }
 }

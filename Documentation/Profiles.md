@@ -186,3 +186,13 @@ The full ID is the dispatch key. A plus sign marks custom geometry within B. Eac
 | `trees/hierarchy-layout/radial-hierarchy` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/trees/hierarchy-layout/radial-hierarchy.json) |
 | `keyed-measures/gauge/bounded-value-gauge` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/gauge/bounded-value-gauge.json) |
 | `keyed-measures/gauge/concentric-progress-rings` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/gauge/concentric-progress-rings.json) |
+
+## CG18 · Draw two scales, sums of shares, grouped bubbles and prices with volume
+
+| Profile | Effort | Contract |
+| --- | --- | --- |
+| `indexed-series/bar/combined-period-series` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/bar/combined-period-series.json) |
+| `keyed-measures/bar/pareto-column` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/keyed-measures/bar/pareto-column.json) |
+| `multivariate-observations/scatter/grouped-area-bubble` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/multivariate-observations/scatter/grouped-area-bubble.json) |
+| `indexed-series/financial/high-low-close` | B+ | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/financial/high-low-close.json) |
+| `indexed-series/financial/price-with-volume` | B | [Contract](https://github.com/ThorFuchs/Swift-Diagram-Catalog/blob/main/Sources/DiagramProfiles/Catalog/contracts/indexed-series/financial/price-with-volume.json) |

@@ -35,7 +35,7 @@
       },
       "refined": null,
       "png": "c22c48f2b74656c9cf03161b33a0213de027e961ef7d670c0d168cdffd5ee83b",
-      "pdf": "804d78e8738a3841a04dec6f8a110241951a6cde71090d5460050288e57d51ce",
+      "pdf": "ab146fa3c3a385742d22bda304a27706edde53284c1a5dc3f80b47aa243dcec8",
       "renderKey": "b1af1bc0e15ce5f9f8fb11aeb5fded208652d3985f13aebafa2af8ee8786a574",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -58,7 +58,7 @@
         "sha256": "c22c48f2b74656c9cf03161b33a0213de027e961ef7d670c0d168cdffd5ee83b"
       },
       "png": "c22c48f2b74656c9cf03161b33a0213de027e961ef7d670c0d168cdffd5ee83b",
-      "pdf": "2464cc03707bc1fd5295a347ea162a83a93f8f3c770ae19a97cacd7b8c8b4879",
+      "pdf": "93432f341a3e8204f2631d4a52139422be411d69d952bda765e35688233c5f47",
       "renderKey": "0ea09dc2b5714c8c4b6b7c967426d30cf88fb3d53d545e55a0f927023d623a98",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -82,7 +82,7 @@
       },
       "refined": null,
       "png": "239124d08b1f9b492dae0ceeea10ff71b9e0687c2b84356c60b9b63f78b8eea8",
-      "pdf": "d646e2b7ba9ed8a5b53aa204c234785dc0c227f83d289c9daab5b8bfc90be6f6",
+      "pdf": "cfd0de60fb7e4c9ef7a1af08ee6be2e05ea4f412f1e491ba74fe7107b9afe8f9",
       "renderKey": "1bc816cbbb7893c88fbd4bd1a436f31f193179dc9e6dc2bc7edd0344c7165fe2",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -132,9 +132,9 @@
   "diagnostics": [],
   "limits": [],
   "source": {
-    "commit": "4971da15722c3a4c615c9637780ad8f3e8e83c40",
-    "sources": "a3d657d47776c1cf177e0ed72a725060f198ac211aaca0a7ede730cf980e323d",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52009637968",
+    "commit": "69e092078a91e7a4316a8b553be5459e33ab6727",
+    "sources": "e7d5498f2311d18c4e182006893db6adae0e0e2f0c8d885f689e07398efc27b1",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52039727897",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

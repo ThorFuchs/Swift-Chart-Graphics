@@ -5,15 +5,15 @@
     "planned": 0
   },
   "failures": {},
-  "commit": "69e092078a91e7a4316a8b553be5459e33ab6727",
-  "sources": "e7d5498f2311d18c4e182006893db6adae0e0e2f0c8d885f689e07398efc27b1",
-  "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52039727897",
+  "commit": "d3ebb960e6ec38b5d9d7721b752aa1680d60a6ea",
+  "sources": "a63c24850462464328dce16b0f359e3cc210543799370e4f8e0c1b2a9cba385d",
+  "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52155420380",
   "systems": {
     "macOS": "Version 27.0.1 (Build 26A434)",
     "iOS simulator": "Version 27.2 (Build 24B8117)"
   },
   "styleRevision": "4aa9e2587e4e0a32ecbd64aa1a21cc20f0b94286",
-  "rendererVersion": "5",
+  "rendererVersion": "6",
   "faces": {
     "editorial": [
       "component.axisLabel.typography SourceSans3-Regular 08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6 12.0 pt",
@@ -47,14 +47,14 @@
     ]
   },
   "pdfMilliseconds": {
-    "median": 12.8,
-    "largest": 287.0
+    "median": 16.8,
+    "largest": 329.5
   },
-  "peakMemoryMegabytes": 123.6,
+  "peakMemoryMegabytes": 124.1,
   "review": {
     "by": "Claude, from the pictures at 480 × 270 px",
     "kind": "model",
-    "humanReviews": 128
+    "humanReviews": 129
   },
   "notCovered": [
     "VoiceOver was not listened to; the accessibility tree was read on macOS only.",

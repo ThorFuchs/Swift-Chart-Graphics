@@ -179,6 +179,10 @@ private let knowsParts = issue(ChartRequest(selector: "indexed-series/waterfall/
 @Test func aMarkWithACutKeepsItsNumber() throws {
     let broken = try drawn(columns(["A": 420, "B": 310, "C": 48000], valueBreak: "auto")).panel
     #expect(broken.values.map(\.text) == ["48,000"])
+    // Beside bars it already stands in the same row, and with or without a table it is there once.
+    let bars = columns(["A": 48000, "B": 420, "C": 310], ranked, valueBreak: "auto"), row = try drawn(bars)
+    #expect(row.panel.values.isEmpty && row.table.texts.filter { $0.text == "48,000" }.count == 1)
+    #expect(row.panel.panel.valueBreak != nil)
     let arrow: JSONValue = [["kind": "change", "from": ["category": "A"], "to": ["category": "C"]]]
     let (panel, frame, t, _) = try drawn(columns(["A": 100, "B": 110, "C": 150], annotations: arrow))
     #expect(ChangeLayout.drawings(panel, in: t, measure: measure).allSatisfy { frame.grown(12).contains($0.badge) })

@@ -29,6 +29,8 @@ private func pictures() throws -> [(name: String, picture: Picture)] {
     let cities: KeyValuePairs = ["Hamburg": 48.2, "München": 41.7, "Köln": 29.3, "Leipzig": 18.6, "Freiburg": 9.4], ranked = "keyed-measures/bar/horizontal-ranked-bar"
     let further: JSONValue = [["name": "Filialen", "values": [14, 11, 9, 6, 3]], ["name": "zum Vorjahr", "values": ["+6,1 %", "+2,4 %", "\u{2212}3,8 %", "+11,2 %", "+0,9 %"]]]
     let states = ["Nordrhein-Westfalen", "Mecklenburg-Vorpommern", "Baden-Württemberg", "Schleswig-Holstein"]
+    let offices: KeyValuePairs = ["Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen": 1234.5, "Landesbetrieb Straßenbau Nordrhein-Westfalen, Regionalniederlassung Südwestfalen": 987.25,
+                                  "Donaudampfschifffahrtsgesellschaft": 654, "Kurz": 12]
     let many: [JSONValue] = (0..<24).map { ["category": .string("\($0) Uhr"), "value": .number(Double($0) * 137.5)] }
     var out: [(String, Picture)] = [
         ("stack-total", Picture(request: parts("stacked-absolute-column", years, segments, sales))),
@@ -43,6 +45,9 @@ private func pictures() throws -> [(name: String, picture: Picture)] {
         ("negative", Picture(request: columns(["Jan": 12.5, "Feb": -8, "Mrz": 0, "Apr": -20.25, "Mai": 4], table: ["total": true]))),
         ("stack-line", Picture(request: parts("stacked-absolute-column", years, segments, sales, annotations: [["kind": "valueLine", "at": 80, "label": "Ziel"]]))),
         ("bars-line", Picture(request: columns(cities, ranked, annotations: [["kind": "valueLine", "at": "mean"]]))),
+        ("bars-break", Picture(request: columns(["Nordrhein-Westfalen": 48000, "Bremen": 700, "Hessen": 400, "Saarland": 250], ranked, table: ["total": true], valueBreak: "auto"))),
+        ("bars-long-names", Picture(request: columns(offices, ranked, table: ["total": true]), size: CGSize(width: 760, height: 460))),
+        ("columns-long-names", Picture(request: columns(offices, table: ["total": true]), size: CGSize(width: 900, height: 460))),
         ("no-room", Picture(request: ChartRequest(selector: "keyed-measures/bar/vertical-category-column", data: .array(many), context: ["unit": "Besuche", "categoryOrder": .array((0..<24).map { .string("\($0) Uhr") })], dataTable: true))),
     ]
     for selector in DataTables.selectors.sorted() {

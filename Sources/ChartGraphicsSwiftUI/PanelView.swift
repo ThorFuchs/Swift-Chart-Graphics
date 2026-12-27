@@ -106,7 +106,7 @@ struct PanelView: View {
         }
         .chartOverlay { proxy in
             measured(proxy) { plot, page, origin in
-                let _ = record(proxy, plot, origin, page, labelLayout, shortened(width) + finished.cutNames)
+                let _ = record(proxy, plot, origin, page, labelLayout, shortened(width, height: plot.height) + finished.cutNames)
                 overlay(plot: plot, page: page, layers: layers.above, front: true, available: size)
             }
         }
@@ -201,11 +201,11 @@ struct PanelView: View {
         return (axis.ticks.map { face.size($0.label).width }.max() ?? 0) + Self.labelGap
     }
 
-    /// Line breaks fall between words, so two lines are only counted on for a good part of their length.
-    private func shortened(_ width: Double) -> [String] {
+    /// Line breaks fall between words, so lines are only counted on for a good part of their length.
+    private func shortened(_ width: Double, height: Double) -> [String] {
         guard !panel.y.hidden, case .category(let names) = panel.y.scale else { return [] }
         let limit = yLabelWidth(width), face = appearance.face(panel.y.role)
-        return names.filter { face.size($0).width > limit * 1.6 }
+        return names.filter { face.size($0).width > limit * 0.8 * Double(nameLines(names.count, height: height)) }
     }
 
     /// Numbers that measure step back behind names.
@@ -288,7 +288,7 @@ struct PanelView: View {
             let scale = refines ? min(1, max(0.75, t.frame.height / Double(max(1, names.count)) / line)) : 1
             ForEach(names, id: \.self) { name in
                 if let y = t.y(.category(name)) {
-                    wrapped(name, limit, scale: scale).position(x: t.frame.x - Self.labelGap - limit / 2, y: y)
+                    wrapped(name, limit, scale: scale, most: nameLines(names.count, height: t.frame.height)).position(x: t.frame.x - Self.labelGap - limit / 2, y: y)
                 }
             }
         }
@@ -329,8 +329,14 @@ struct PanelView: View {
         return out
     }
 
-    private func wrapped(_ text: String, _ limit: Double, scale: Double = 1) -> some View {
-        appearance.text(text, panel.y.role, tickColor(panel.y), scale: scale).multilineTextAlignment(.trailing).lineLimit(2).frame(width: limit, alignment: .trailing)
+    /// A name beside the plot takes as many lines as its row has room for, up to four.
+    private func nameLines(_ rows: Int, height: Double) -> Int {
+        guard refines else { return 2 }
+        return min(4, max(2, Int((height / Double(max(1, rows)) - 2) / appearance.face(panel.y.role).lineHeight)))
+    }
+
+    private func wrapped(_ text: String, _ limit: Double, scale: Double = 1, most: Int = 2) -> some View {
+        appearance.text(text, panel.y.role, tickColor(panel.y), scale: scale).multilineTextAlignment(.trailing).lineLimit(most).frame(width: limit, alignment: .trailing)
     }
 
     private func tick(_ mark: AxisValue, _ axis: ChartGraphicsCore.Axis) -> Int? {

@@ -108,8 +108,6 @@ public enum Layer: Hashable, Sendable, Codable {
         public var width: Extent = .ratio(0.7)
         /// Short code drawn when colour alone must not carry the series.
         public var key: String?
-        /// `start` is the baseline of a second scale, so it is no value. Zero is one without this.
-        public var standsOnStart: Bool?
     }
     /// A rectangle with its centre on the axes.
     public struct Cell: Hashable, Sendable, Codable {
@@ -153,12 +151,10 @@ public enum Layer: Hashable, Sendable, Codable {
         public var symbol: PlanSymbol = .circle
         public var paint: Paint
         public var outlined = false
-        /// Short code drawn on a symbol with enough room when colour alone must not carry the group.
-        public var key: String?
 
-        public init(id: String, x: PlanValue, y: PlanValue, radius: Double, symbol: PlanSymbol = .circle, paint: Paint, outlined: Bool = false, key: String? = nil) {
+        public init(id: String, x: PlanValue, y: PlanValue, radius: Double, symbol: PlanSymbol = .circle, paint: Paint, outlined: Bool = false) {
             (self.id, self.x, self.y, self.radius) = (id, x, y, radius)
-            (self.symbol, self.paint, self.outlined, self.key) = (symbol, paint, outlined, key)
+            (self.symbol, self.paint, self.outlined) = (symbol, paint, outlined)
         }
     }
     /// A straight mark parallel to an axis. `from`/`to` nil spans the plot.
@@ -279,8 +275,6 @@ public struct Panel: Hashable, Sendable, Codable {
     public var title: String?
     public var x: Axis
     public var y: Axis
-    /// A second scale at the right. Every place, of its ticks and of its marks, is in units of `y`; only its labels are in its own.
-    public var trailing: Axis?
     /// One unit has the same length on both axes.
     public var equalUnits: Bool
     public var layers: [Layer]

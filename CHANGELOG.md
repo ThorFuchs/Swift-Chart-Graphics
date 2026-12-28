@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.0
 
 **New:** `ChartExport.svg(_:size:)` writes a chart as SVG, first for `keyed-measures/bar/grouped-column` with its change arrows, lines at a value and axis breaks. Labels stay text in the font family of the style, and bars and changes have identifiers made of their data keys. The file holds no pixels, scripts or references. `ChartExport.svgProfiles` lists the profiles; every other one throws `ChartExportError.unsupportedSVG`.
 
@@ -11,6 +11,8 @@
 **New:** `"note": true` in `others` writes the name and number of every entry below the drawing, the largest first. The note has at most three lines. What has no room is counted and added up at its end: "and 9 more (130)". `{"more": "und {count} weitere"}` has other words for that.
 
 `ColorRole` has the new case `gathered` for this grey. A `switch` over all cases needs it.
+
+Drawings without `others` stay the same, so `ChartScene.rendererVersion` is still 6.
 
 ## 0.8.1
 

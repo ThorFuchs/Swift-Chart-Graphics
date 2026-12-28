@@ -12,7 +12,7 @@ Development baseline for Swift 6.4, macOS 15+ and iOS 18+. Use one semantic plan
 | ChartGraphicsExport | Static projection through ImageRenderer into a PDF context. SVG is written from the finished panel and the plot frame that Swift Charts chose, in ChartGraphicsStyles without a system framework. Export fidelity needs separate verification. |
 | ChartGraphicsGallery | Offline gallery of every registered profile. Also material for tests and evidence. |
 
-One `ChartPlan` type carries all profiles. It holds panels with explicit axes and ticks, twelve kinds of typed layer, a legend, notes, diagnostics, accessible items and the data table. Each profile has a planner in `Sources/ChartGraphicsCore/Recipes`, and one renderer draws every plan. There is no universal dictionary after planning and there is no renderer per profile. Validation is portable. Resolve the appearance once per revision outside repeated view evaluation. Apple view construction and PDF drawing use the main actor.
+One `ChartPlan` type carries all profiles. It holds panels with explicit axes and ticks, twelve kinds of typed layer, a legend, notes, diagnostics, accessible items, the data table and the note on gathered members. Each profile has a planner in `Sources/ChartGraphicsCore/Recipes`, and one renderer draws every plan. There is no universal dictionary after planning and there is no renderer per profile. Validation is portable. Resolve the appearance once per revision outside repeated view evaluation. Apple view construction and PDF drawing use the main actor.
 
 ## Input and ownership
 
@@ -44,7 +44,7 @@ Test the actual SwiftUI view, not only the data model. Inspect PDF geometry, cli
 
 ## How a chart is drawn
 
-1. `ChartRequest` holds selector, data, context, parameters and, where wanted, `annotations`, a `valueBreak` and a `dataTable`. `JSONValue` bounds size, depth and value count.
+1. `ChartRequest` holds selector, data, context, parameters and, where wanted, `annotations`, a `valueBreak`, a `dataTable` and `others`. `JSONValue` bounds size, depth and value count.
 2. `SchemaValidator` checks the three payloads against the contract from Swift-Diagram-Catalog, or against the earlier format of this package where the two differ. An unknown schema keyword is an error, so a contract cannot carry a rule that nobody checks.
 3. The planner checks the semantics and builds the plan. It owns stacking, steps, bins, domains, ticks and number text. Swift Charts never sees an automatic scale, a stack or an interpolation.
 4. `ChartScene` resolves every colour, face and image once. After that, drawing cannot fail.

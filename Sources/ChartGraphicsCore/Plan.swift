@@ -17,6 +17,8 @@ public indirect enum ColorRole: Hashable, Sendable, Codable {
     case area, label, stroke, background, muted
     /// The theme's "no data" colour.
     case missing
+    /// The member that stands for several small ones. It is grey, because it is no category of its own.
+    case gathered
     /// Slot in the declared categorical order.
     case categorical(Int)
     /// Position 0...1 on the quantitative scale.
@@ -30,6 +32,14 @@ public indirect enum ColorRole: Hashable, Sendable, Codable {
     public var isQuantitative: Bool {
         switch self {
         case .sequential, .diverging: true
+        default: false
+        }
+    }
+
+    /// The colour tells one member from another.
+    public var isMember: Bool {
+        switch self {
+        case .categorical, .gathered: true
         default: false
         }
     }
@@ -371,6 +381,8 @@ public struct ChartPlan: Hashable, Sendable, Codable {
     public let numberFormat: ChartNumberFormat
     /// The numbers as a table that shares the places of the marks, where the request asks for one.
     public private(set) var dataTable: DataTable?
+    /// The entries behind the member that stands for several small ones, where the request asks for them below the drawing.
+    public private(set) var othersNote: OthersNote?
 
     /// Validates the request against its contract and its semantic rules.
     public init(_ request: ChartRequest, format: ChartNumberFormat = .posix) throws {
@@ -408,6 +420,8 @@ public struct ChartPlan: Hashable, Sendable, Codable {
         }
     }
 
+    mutating func add(_ note: OthersNote?) { othersNote = note }
+
     /// Stable text form for debugging, comparison and cache keys.
     public func debugJSON(pretty: Bool = true) throws -> String {
         let encoder = JSONEncoder()
@@ -429,6 +443,7 @@ public struct ChartPlan: Hashable, Sendable, Codable {
         for panel in panels where panel.valueBreak != nil {
             for case .bars(let bars, _) in panel.layers { bars.forEach { roles.insert(.contrast(on: $0.paint.role)) } }
         }
+        if othersNote != nil { roles.insert(.muted) }
         if dataTable != nil { roles.formUnion([.label, .muted, .stroke, .background]) }
         for layer in panels.flatMap(\.layers) {
             switch layer {

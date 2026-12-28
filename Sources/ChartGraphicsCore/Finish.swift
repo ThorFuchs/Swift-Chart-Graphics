@@ -772,7 +772,7 @@ extension Panel {
 
     /// Lines get stronger and lose the dots on their points; the last one stays. Dots without a line stay too.
     fileprivate mutating func refineMarks(plainLines: Bool, keepsDots: Bool, endsAll: Bool) {
-        func isData(_ role: ColorRole) -> Bool { if case .categorical = role { true } else { role == .area } }
+        func isData(_ role: ColorRole) -> Bool { role.isMember || role == .area }
         var drawn: [ColorRole: Set<PlanPoint>] = [:], last: [ColorRole: PlanPoint] = [:], gaps: [ColorRole: Set<PlanPoint>] = [:]
         // Lines that stand beside each other have an end each.
         var ownEnds: Set<PlanPoint> = []

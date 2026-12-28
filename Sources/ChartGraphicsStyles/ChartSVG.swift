@@ -115,10 +115,19 @@ package struct ChartSVG {
         return y + row + Self.spacing
     }
 
+    /// The texts below the panel from top to bottom: the notes, then the entries behind the member that stands for several small ones.
+    private var footers: [String] {
+        let own = showsNotes && !plan.notes.isEmpty ? [wrapped(plan.notes.joined(separator: " · "), .swatchCaption)] : []
+        return own + (plan.othersNote.map { [$0.text(width: width - 2 * Self.margin) { measure($0, .swatchCaption).width }] } ?? [])
+    }
+
     private func notes(_ body: inout [String]) {
-        guard showsNotes, !plan.notes.isEmpty else { return }
-        let lines = wrapped(plan.notes.joined(separator: " · "), .swatchCaption)
-        body.append(text(lines, .swatchCaption, .muted, x: Self.margin, top: height - Self.margin - blockHeight(lines, .swatchCaption), anchor: .start))
+        var bottom = height - Self.margin
+        for lines in footers.reversed() {
+            bottom -= blockHeight(lines, .swatchCaption)
+            body.append(text(lines, .swatchCaption, .muted, x: Self.margin, top: bottom, anchor: .start))
+            bottom -= Self.spacing
+        }
     }
 
     // MARK: Axes
@@ -146,7 +155,7 @@ package struct ChartSVG {
             body.append(text(panel.y.title, panel.y.role, titles, x: Self.margin, top: top + above, anchor: .start))
         }
         if title(panel.x) {
-            let below = showsNotes && !plan.notes.isEmpty ? blockHeight(wrapped(plan.notes.joined(separator: " · "), .swatchCaption), .swatchCaption) + Self.spacing : 0
+            let below = footers.reduce(0) { $0 + blockHeight($1, .swatchCaption) + Self.spacing }
             // Swift Charts centres the box of the title, whose width is a whole number. The words begin at its left edge.
             let width = measure(panel.x.title, panel.x.role).width
             body.append(text(panel.x.title, panel.x.role, titles, x: plot.x + (plot.width - width.rounded(.up) + width) / 2, top: height - Self.margin - below - face(panel.x.role).height, anchor: .middle))
@@ -332,7 +341,7 @@ package struct ChartSVG {
 
     private func hex(_ role: ColorRole) -> String { Self.hex(colors[role] ?? ChartRGB(red: 0, green: 0, blue: 0)) }
 
-    private static func hex(_ color: ChartRGB) -> String {
+    static func hex(_ color: ChartRGB) -> String {
         "#" + [color.red, color.green, color.blue].map { channel in
             let value = String(Int((min(1, max(0, channel)) * 255).rounded()), radix: 16)
             return value.count == 1 ? "0" + value : value

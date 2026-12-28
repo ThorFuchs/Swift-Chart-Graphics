@@ -78,7 +78,7 @@ public struct ChartScene {
         if options.finish.refinesMarks { palette[.muted] = try appearance.theme.color(.muted) }
         if options.finish.valueLabels != .never {
             // Shares stand inside their pieces.
-            for role in Array(palette.keys) { if case .categorical = role { palette[.contrast(on: role)] = try appearance.theme.color(.contrast(on: role)) } }
+            for role in Array(palette.keys) { if role.isMember { palette[.contrast(on: role)] = try appearance.theme.color(.contrast(on: role)) } }
         }
         if options.finish.fillText == .white {
             for case .contrast(let fill) in Array(palette.keys) { palette[.contrast(on: fill)] = try appearance.theme.white(on: fill) }
@@ -104,7 +104,7 @@ public struct ChartScene {
         return paint.opacity == 1 ? base : base.opacity(paint.opacity)
     }
     /// Values have their own colours, names of curves among them that of their curve.
-    func endColor(_ role: ColorRole) -> SwiftUI.Color { if case .categorical = role { nameColor(role) } else { color(role) } }
+    func endColor(_ role: ColorRole) -> SwiftUI.Color { role.isMember ? nameColor(role) : color(role) }
     func nameColor(_ role: ColorRole) -> SwiftUI.Color { names[role] ?? color(.label) }
     func measure(_ text: String, _ role: TextRole) -> (width: Double, height: Double) {
         let face = appearance.face(role), lines = text.split(separator: "\n", omittingEmptySubsequences: false).map { face.size(String($0)) }

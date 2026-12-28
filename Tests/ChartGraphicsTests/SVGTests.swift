@@ -67,6 +67,18 @@ private final class Reader: NSObject, XMLParserDelegate {
     }
 }
 
+/// The member that stands for several small ones is grey, and its entries stand below the plot.
+@Test func svgHoldsTheEntriesOfOther() throws {
+    var own = request(segments: ["Direct", "Other"])
+    own.others = ["role": "segment", "label": "Other", "note": true, "entries": [["name": "Fairs", "value": 50], ["name": "Mail", "value": 90]]]
+    for finish in [ChartFinish.refined, .plain] {
+        let drawn = try svg(own, .v1, .standard, finish), theme = try ChartTheme(profile: .v1, context: .standard)
+        #expect(Reader(drawn).written.contains("Other: Mail\u{A0}90, Fairs\u{A0}50"), "\(Reader(drawn).written)")
+        let grey = "fill=\"\(ChartSVG.hex(try theme.color(.gathered)))\""
+        #expect(drawn.split(separator: "\n").count { $0.contains("id=\"bar-") && $0.contains("Other") && $0.contains(grey) } == 2)
+    }
+}
+
 @Test func svgIsVectorAndTextOnly() throws {
     for profile in [DiagramProfile.v1, .rounded] {
         let read = Reader(try svg(request(), profile))

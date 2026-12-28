@@ -10,15 +10,21 @@ import Foundation
 import Testing
 
 private func request(_ values: [[Double]] = [[100, 60], [125, 80]], categories: [String] = ["2024", "2025"], segments: [String] = ["Direct", "Partner"], annotations: JSONValue? = [change()],
-                     parameters: JSONValue = [:], valueBreak: JSONValue? = nil) -> ChartRequest {
+                     parameters: JSONValue = [:], valueBreak: JSONValue? = nil, others: JSONValue? = nil) -> ChartRequest {
     let data = zip(categories, values).flatMap { name, own in zip(segments, own).map { ["category": .string(name), "segment": .string($0), "value": .number($1)] as JSONValue } }
     return ChartRequest(selector: "keyed-measures/bar/grouped-column", data: .array(data),
                         context: ["unit": "million euros", "categoryOrder": .array(categories.map { .string($0) }), "segmentOrder": .array(segments.map { .string($0) })],
-                        parameters: parameters, annotations: annotations, valueBreak: valueBreak)
+                        parameters: parameters, annotations: annotations, valueBreak: valueBreak, others: others)
 }
 private func change(_ from: (String, String) = ("2024", "Direct"), _ to: (String, String) = ("2025", "Direct"), show: String = "percent", form: String = "angled", position: String = "above") -> JSONValue {
     ["kind": "change", "from": ["category": .string(from.0), "segment": .string(from.1)], "to": ["category": .string(to.0), "segment": .string(to.1)],
      "show": .string(show), "form": .string(form), "position": .string(position)]
+}
+
+/// "Other" with this many entries in its note.
+private func other(_ count: Int, _ parameters: JSONValue = [:]) -> ChartRequest {
+    let entries = (1...count).map { ["name": .string("Channel \($0)"), "value": .number(Double(140 / count))] as JSONValue }
+    return request(segments: ["Direct", "Other"], parameters: parameters, others: ["role": "segment", "label": "Other", "note": true, "entries": .array(entries)])
 }
 
 private func requests() -> KeyValuePairs<String, ChartRequest> {
@@ -30,6 +36,7 @@ private func requests() -> KeyValuePairs<String, ChartRequest> {
         "horizontal": request(parameters: ["orientation": "horizontal"]), "negative": request([[100, -60], [-125, 80]], annotations: nil),
         "lines": request(annotations: [["kind": "valueLine", "at": "mean"], ["kind": "valueLine", "at": 140, "label": "Target"]]),
         "break": request([[40, 30], [2400, 28]], valueBreak: "auto"),
+        "other": other(3), "other-many": other(40), "other-horizontal": other(12, ["orientation": "horizontal"]),
         "long-names": request(three, categories: long, segments: ["Direct", "Partner", "Online"], annotations: nil),
         "long-names-horizontal": request(three, categories: long, segments: ["Direct", "Partner", "Online"], annotations: nil, parameters: ["orientation": "horizontal"]),
     ]

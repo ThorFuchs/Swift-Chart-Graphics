@@ -45,21 +45,9 @@ public final class ChartLayoutLog {
     public internal(set) var panels: [Int: PanelReport] = [:]
     /// The size in points from which on the drawing has room for its data table, when this one has not. The drawing then has no table.
     public internal(set) var sizeForTable: CGSize?
+    /// What was drawn last, for an output that writes the same panels in another format.
+    var drawn: [Int: FinishedPanel] = [:]
     public init() {}
-}
-
-/// The corners and gaps of a style in points.
-struct MarkShape {
-    let radius: Double, gap: Double
-
-    init?(_ shape: DiagramShape) {
-        guard shape != .plain else { return nil }
-        (radius, gap) = (shape.markRadius * 72 / 96, shape.markGap * 72 / 96)
-    }
-    /// Cells and blocks lie close together and get half of the radius. A small mark gets less.
-    func corner(_ width: Double, _ height: Double, tiled: Bool = false) -> Double {
-        max(0, min(tiled ? radius / 2 : radius, width / 2, height / 2))
-    }
 }
 
 /// A plan with every colour, face and asset resolved. Drawing it cannot fail.
@@ -70,12 +58,14 @@ public struct ChartScene {
     public let options: ChartOptions
     public let log = ChartLayoutLog()
     let assets: [String: CGImage]
+    /// The colours as numbers, and those at the upper ends of filled marks.
+    let palette: [ColorRole: ChartRGB], starts: [ColorRole: ChartRGB]
     private let colors: [ColorRole: SwiftUI.Color]
     /// The colours as text on the background.
     private let names: [ColorRole: SwiftUI.Color]
     private let lifted: [ColorRole: SwiftUI.Color]
     /// Gradients and patterns of a host.
-    private let fills: [ColorRole: ResolvedFill]
+    let fills: [ColorRole: ResolvedFill]
 
     /// Images come from the host under their identifier. Nothing is loaded from a path or the network.
     public init(plan: ChartPlan, appearance: ChartAppearance, options: ChartOptions = .init(), assets: [String: CGImage] = [:]) throws {
@@ -94,10 +84,12 @@ public struct ChartScene {
             for case .contrast(let fill) in Array(palette.keys) { palette[.contrast(on: fill)] = try appearance.theme.white(on: fill) }
         }
         self.names = options.finish.seriesNames == .never ? [:] : palette.mapValues { SwiftUI.Color(chartRGB: appearance.theme.readable($0)) }
+        self.palette = palette
         self.colors = palette.mapValues { SwiftUI.Color(chartRGB: $0) }
-        var lifted: [ColorRole: SwiftUI.Color] = [:]
-        for role in palette.keys { lifted[role] = try appearance.theme.gradientStart(role).map { SwiftUI.Color(chartRGB: $0) } }
-        self.lifted = lifted
+        var starts: [ColorRole: ChartRGB] = [:]
+        for role in palette.keys { starts[role] = try appearance.theme.gradientStart(role) }
+        self.starts = starts
+        self.lifted = starts.mapValues { SwiftUI.Color(chartRGB: $0) }
         var fills: [ColorRole: ResolvedFill] = [:]
         for role in palette.keys { fills[role] = try appearance.theme.fill(role) }
         self.fills = fills

@@ -212,7 +212,7 @@ public enum BreakLayout {
 
 extension Panel {
     /// The place that a bar takes across the values, in points.
-    func span(of bar: Layer.Bar, in t: PlotTransform, horizontal: Bool) -> (from: Double, to: Double)? {
+    package func span(of bar: Layer.Bar, in t: PlotTransform, horizontal: Bool) -> (from: Double, to: Double)? {
         var groups: [String] = []
         for case .bars(let bars, _) in layers { for case let name? in bars.map(\.dodge) where !groups.contains(name) { groups.append(name) } }
         guard let place = horizontal ? t.y(.category(bar.category)) : t.x(.category(bar.category)) else { return nil }

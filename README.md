@@ -42,6 +42,8 @@ import ChartGraphicsExport
 let pdf = try ChartExport.pdf(scene, size: CGSize(width: 480, height: 270)) // points
 ```
 
+`ChartExport.svg` writes the same drawing as SVG, so far for `keyed-measures/bar/grouped-column` only. `ChartExport.svgProfiles` lists what it accepts, and everything else throws `ChartExportError.unsupportedSVG` with the reason. Labels stay text in the font family of the style, which the reader of the file needs to have. Every bar and every change arrow has an identifier made of its data keys, such as `bar-2024-Direct` and `change-2024-Direct-2025-Direct`.
+
 Resolve one `ChartAppearance` per style context and share it. All errors come from the initialisers, before anything is drawn:
 
 - `ChartIssue` names the rejected field, row and identity.

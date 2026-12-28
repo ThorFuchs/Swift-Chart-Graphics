@@ -9,7 +9,7 @@ Development baseline for Swift 6.4, macOS 15+ and iOS 18+. Use one semantic plan
 | ChartGraphicsCore | Stable qualified IDs, local inventory, validated data and typed plans. No dependency on SwiftUI, Charts or a style provider. |
 | ChartGraphicsStyles | Portable resolution of the chosen Swift-Styles profile. Semantic roles, protected data, palette order and physical dimensions. |
 | ChartGraphicsSwiftUI | Exact face lookup, Swift Charts marks, custom SwiftUI geometry and interaction. |
-| ChartGraphicsExport | Static projection through ImageRenderer into a PDF context. Export fidelity needs separate verification. |
+| ChartGraphicsExport | Static projection through ImageRenderer into a PDF context. SVG is written from the finished panel and the plot frame that Swift Charts chose, in ChartGraphicsStyles without a system framework. Export fidelity needs separate verification. |
 | ChartGraphicsGallery | Offline gallery of every registered profile. Also material for tests and evidence. |
 
 One `ChartPlan` type carries all profiles. It holds panels with explicit axes and ticks, twelve kinds of typed layer, a legend, notes, diagnostics, accessible items, the data table and the note on gathered members. Each profile has a planner in `Sources/ChartGraphicsCore/Recipes`, and one renderer draws every plan. There is no universal dictionary after planning and there is no renderer per profile. Validation is portable. Resolve the appearance once per revision outside repeated view evaluation. Apple view construction and PDF drawing use the main actor.

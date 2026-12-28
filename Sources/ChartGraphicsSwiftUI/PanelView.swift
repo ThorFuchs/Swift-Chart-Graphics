@@ -382,6 +382,7 @@ struct PanelView: View {
         }
         let omitted = scene.log.panels[index]?.omittedLabels ?? []
         scene.log.panels[index] = .init(plotFrame: t.frame, pageFrame: PlanRect(plot.offsetBy(dx: page.minX, dy: page.minY)), deviation: worst, omittedLabels: omitted, axisLabels: layout, shortenedNames: shortened)
+        scene.log.drawn[index] = finished
     }
 
     private func overlay(plot: CGRect, page: CGRect, layers: [Layer], front: Bool, available: CGSize? = nil) -> some View {

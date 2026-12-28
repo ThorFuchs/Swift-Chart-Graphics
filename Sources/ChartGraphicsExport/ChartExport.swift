@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import ChartGraphicsStyles
 import ChartGraphicsSwiftUI
 import CoreGraphics
 import Foundation
@@ -6,7 +7,11 @@ import ImageIO
 import SwiftUI
 import UniformTypeIdentifiers
 
-public enum ChartExportError: Error, Equatable { case invalidFrame, invalidScale, missingContext, noPage }
+public enum ChartExportError: Error, Equatable {
+    case invalidFrame, invalidScale, missingContext, noPage
+    /// There is no SVG of this chart yet. The text says what is missing.
+    case unsupportedSVG(String)
+}
 
 /// Static output of the same view that the app shows, without selection.
 /// The caller supplies the physical frame in points. Source pixels are never interpreted here.
@@ -32,6 +37,22 @@ public enum ChartExport {
         context.closePDF()
         guard drewPage, bytes.length > 0 else { throw ChartExportError.noPage }
         return bytes as Data
+    }
+
+    /// The profiles that ``svg(_:size:)`` can write.
+    public static var svgProfiles: Set<String> { ChartSVG.profiles }
+
+    /// The same drawing as SVG, `size` in points. Every label is text in the family of the style, which the reader of the file
+    /// needs to have. The file holds no pixels, no script and no reference to another file.
+    ///
+    /// Each bar and each change has an identifier made of its data keys, such as `bar-2024-Direct` and
+    /// `change-2024-Direct-2025-Direct`. All characters other than letters and digits of ASCII are written as `_` and their hexadecimal bytes.
+    /// - Throws: ``ChartExportError/unsupportedSVG(_:)`` for every other profile, and for parts of a chart that have no SVG yet.
+    public static func svg(_ scene: ChartScene, size: CGSize) throws -> String {
+        try check(size)
+        // Swift Charts decides where the plot lies, and only a drawing tells.
+        _ = try pdf(scene, size: size)
+        do { return try scene.svg(size: size) } catch let gap as ChartSVG.Unsupported { throw ChartExportError.unsupportedSVG(gap.reason) }
     }
 
     /// `scale` pixels per point.

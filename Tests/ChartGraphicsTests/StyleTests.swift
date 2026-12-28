@@ -127,7 +127,7 @@ import Testing
     }
 }
 
-/// The palettes and roles come from Swift-Styles. A binding that this package was not tested with is an error, not a guess.
+/// The palettes and roles come from Swift-Style-Engine. A binding that this package was not tested with is an error, not a guess.
 @Test func unknownScaleBindingsAreRefused() throws {
     func change(_ edit: (inout ChartScaleBinding) -> Void) throws -> ChartScaleBinding {
         var binding = try ChartScaleProfile.v1.binding()

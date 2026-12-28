@@ -7,7 +7,7 @@ Development baseline for Swift 6.4, macOS 15+ and iOS 18+. Use one semantic plan
 | Product | Responsibilities |
 | --- | --- |
 | ChartGraphicsCore | Stable qualified IDs, local inventory, validated data and typed plans. No dependency on SwiftUI, Charts or a style provider. |
-| ChartGraphicsStyles | Portable resolution of the chosen Swift-Styles profile. Semantic roles, protected data, palette order and physical dimensions. |
+| ChartGraphicsStyles | Portable resolution of the chosen Swift-Style-Engine profile. Semantic roles, protected data, palette order and physical dimensions. |
 | ChartGraphicsSwiftUI | Exact face lookup, Swift Charts marks, custom SwiftUI geometry and interaction. |
 | ChartGraphicsExport | Static projection through ImageRenderer into a PDF context. SVG is written from the finished panel and the plot frame that Swift Charts chose, in ChartGraphicsStyles without a system framework. Export fidelity needs separate verification. |
 | ChartGraphicsGallery | Offline gallery of every registered profile. Also material for tests and evidence. |
@@ -26,10 +26,10 @@ Prepared graphs and hierarchies consume supplied geometry. Route planning, tree 
 
 ## Style contract
 
-Use [Swift-Styles at 4aa9e25](https://github.com/ThorFuchs/Swift-Styles/blob/4aa9e2587e4e0a32ecbd64aa1a21cc20f0b94286/Docs/DiagramProfile.md) as a development dependency. Its [external client](https://github.com/ThorFuchs/Swift-Styles/tree/97ef93e4a77dd6d27c8fa0210e838748645e915f/Clients/10-DiagramProfile) demonstrates the paired theme and exact bindings. The original 0.1.0 candidates resolve only two diagram roles together. Do not combine independent candidate bindings.
+Use [Swift-Style-Engine 2.0.0](https://github.com/ThorFuchs/Swift-Style-Engine/blob/2.0.0/Docs/DiagramProfile.md) as a development dependency. Its [external client](https://github.com/ThorFuchs/Swift-Style-Engine/tree/2.0.0/Clients/10-DiagramProfile) demonstrates the paired theme and exact bindings. The original 0.1.0 candidates resolve only two diagram roles together. Do not combine independent candidate bindings.
 
 - Choose `DiagramProfile.v1` explicitly. Keep the profile name, context, style revision and any document overrides with the request. Standard uses the empty context, with editorial and midnight as named alternatives. Preserve existing document choices. Unknown profiles and missing resources produce errors.
-- Swift-Styles owns DTCG resolution, semantic assignment and typography bindings. Swift-Color owns concrete colors and paint resources. Use DesignTokensCore and resolveStrict for portable validation. On Apple enable FontResolution, resolve all required roles and verify actual font bytes. DocumentStyleTokens remains the document bridge. No second design token module, independent theme parser or chart-specific font table.
+- Swift-Style-Engine owns DTCG resolution, semantic assignment and typography bindings. Swift-Color owns concrete colors and paint resources. Use DesignTokensCore and resolveStrict for portable validation. On Apple enable FontResolution, resolve all required roles and verify actual font bytes. DocumentStyleTokens remains the document bridge. No second design token module, independent theme parser or chart-specific font table.
 - Read background, labelColor, areaFill, stroke and strokeWidth through StyleBindings. The sample uses the bound area fill for one measure. Keep axisLabel, legendLabel and chartTitle independent even when their faces coincide. Bind the required roles explicitly as the renderer grows. Do not synthesize bold titles.
 - Categorical order is supplied by the binding. This revision has three slots. Reject overflow without a separately qualified central extension. Require a dedicated continuous or diverging scale and explicit missing-data policy where needed. Never cycle colors silently or use a categorical palette as a numeric ramp. Preserve protected colors, scale domains, civil time and geographical identity.
 - Use the resolved point size, letter spacing and line height. Typography already converts the diagram profile's 16 CSS px to 12 pt. Convert dimension tokens once only. Keep source pixel parameters distinct from the explicit physical export frame. Validate each mapping before registering a recipe.
@@ -38,7 +38,7 @@ Use [Swift-Styles at 4aa9e25](https://github.com/ThorFuchs/Swift-Styles/blob/4aa
 
 ## Integration and verification
 
-Swift-Styles is required from the reviewed version up to 2.0.0, so a host can resolve it together with other packages. The style revision in the render key names the reviewed version. The key also holds the resolved palette and the digests of the faces, so it changes when a newer version changes them. Check a fresh consumer resolving one Swift-Styles, Swift-Color, Swift-Typography and Swift-Fonts graph before promotion. Preserve portability when the Apple host condition is false. Plan the handoff as a downstream adapter with the host owning registration. No upstream dependency on the adapter.
+Swift-Style-Engine is required from the reviewed version up to the next major one, so a host can resolve it together with other packages. The style revision in the render key names the reviewed version. The key also holds the resolved palette and the digests of the faces, so it changes when a newer version changes them. Check a fresh consumer resolving one Swift-Style-Engine, Swift-Color, Swift-Typography and Swift-Fonts graph before promotion. Preserve portability when the Apple host condition is false. Plan the handoff as a downstream adapter with the host owning registration. No upstream dependency on the adapter.
 
 Test the actual SwiftUI view, not only the data model. Inspect PDF geometry, clipping, scales, accessibility and fonts at small and large sizes. A successful PDF page decode proves container validity only. Record rasterized portions and unsupported features. Keep image baselines reproducible with pinned environments, declared scales and no remote assets.
 
@@ -59,6 +59,6 @@ Source pixels become points once, in the planner, at 96 px to 72 pt. The export 
 
 Categories use the three slots of the style binding. A fourth category is an error. Lines and symbols also differ in dash and shape. Filled marks show letters when the system asks to differentiate without colour or when `ChartOptions.redundancyKeys` is set.
 
-Quantities, missing values and help lines use `chart-scales-v1` from Swift-Styles (`ChartScaleProfile.v1`), and with the rounded profile `ChartScaleProfile.rounded`, which also has eight categories. It names the palettes, the tokens and their order; this package chooses none of them. The style context does not change the palettes, so one value has one colour in every theme. The domain and the centre come from the request.
+Quantities, missing values and help lines use `chart-scales-v1` from Swift-Style-Engine (`ChartScaleProfile.v1`), and with the rounded profile `ChartScaleProfile.rounded`, which also has eight categories. It names the palettes, the tokens and their order; this package chooses none of them. The style context does not change the palettes, so one value has one colour in every theme. The domain and the centre come from the request.
 
 `ChartTheme(profile:context:scales: nil)` works without that binding. Help lines then have the label colour. A chart that colours a quantity or a missing value is refused with `ChartThemeError.unsupportedStyle`, before anything is drawn. The render key contains the resolved colours of the binding.

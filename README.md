@@ -1,6 +1,6 @@
 # Swift-Chart-Graphics
 
-Native charts for prepared data, drawn with Swift Charts and SwiftUI and styled by Swift-Styles. Swift 6.4 · macOS 15+ · iOS 18+.
+Native charts for prepared data, drawn with Swift Charts and SwiftUI and styled by Swift-Style-Engine. Swift 6.4 · macOS 15+ · iOS 18+.
 
 The package draws 135 chart profiles. Each one has an input contract, checks its data, and gives the same drawing on screen and in a PDF. All of them are qualified by [automatic evidence](Documentation/Evidence.md), listed in the [report](Evidence/report.json). The pictures were reviewed by Claude, and a person approved most of them on an overview. Open points are listed in [Limits](Documentation/Limits.md).
 
@@ -12,7 +12,7 @@ The package draws 135 chart profiles. Each one has an input contract, checks its
 .package(url: "https://github.com/ThorFuchs/Swift-Chart-Graphics.git", from: "0.9.0")
 ```
 
-It accepts Swift-Styles from 0.7.0 up to 2.0.0; the pictures were reviewed with 0.7.0. Changes are listed in the [changelog](CHANGELOG.md).
+It accepts Swift-Style-Engine from 0.7.0 up to 2.0.0; the pictures were reviewed with 0.7.0. Changes are listed in the [changelog](CHANGELOG.md).
 
 ## First chart
 

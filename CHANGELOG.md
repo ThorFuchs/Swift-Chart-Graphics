@@ -1,10 +1,12 @@
 # Changelog
 
-## 0.9.0
+## Unreleased
 
-**New:** `ChartExport.svg(_:size:)` writes a chart as SVG, first for `keyed-measures/bar/grouped-column` with its change arrows, lines at a value and axis breaks. Labels stay text in the font family of the style, and bars and changes have identifiers made of their data keys. The file holds no pixels, scripts or references. `ChartExport.svgProfiles` lists the profiles; every other one throws `ChartExportError.unsupportedSVG`.
+**New:** `ChartExport.svg(_:size:)` writes a chart as SVG, first for `keyed-measures/bar/grouped-column` with its change arrows, lines at a value and axis breaks. Labels stay text in the font family of the style, and bars and changes have identifiers made of their data keys. "Other" is grey there too, with its note. The file holds no pixels, scripts or references. `ChartExport.svgProfiles` lists the profiles; every other one throws `ChartExportError.unsupportedSVG`.
 
 `Change.End.part` names the segment or series at the end of an arrow. The drawings are the same, so `ChartScene.rendererVersion` stays 6.
+
+## 0.9.0
 
 **New:** a request takes `others` for a member that stands for several small ones, such as "Other": `{"role": "category", "label": "Other", "entries": [{"name", "value"}]}`. The caller adds them up, and Swift-Diagram-Engine does so for its documents. This member is drawn last, also where the bars are ranked, and in a grey that takes no colour from the palette. 21 profiles take it, every other one refuses it.
 

@@ -35,7 +35,7 @@
       },
       "refined": null,
       "png": "0cec7ba9366ea9a712948cc41fb45adc57b2e43b1628449772e88fd8e6df19cb",
-      "pdf": "b5398087298308ecd602a12404e22fab82d586817c95901c1eb41a2cd8b05823",
+      "pdf": "96c403820483b3f286b3149e98a1473aab1d6ca659c1878a44cd798f8b403427",
       "renderKey": "c6120b49866d3daa4c8f27ed845f090129450d472b09877f3f92087d0c564d7e",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -58,7 +58,7 @@
         "sha256": "0cec7ba9366ea9a712948cc41fb45adc57b2e43b1628449772e88fd8e6df19cb"
       },
       "png": "0cec7ba9366ea9a712948cc41fb45adc57b2e43b1628449772e88fd8e6df19cb",
-      "pdf": "418922e54aaad07b53c17ca6d58726fa706020e6ee76f89650a6d5a938273837",
+      "pdf": "b8b0c1ae2944a9a7849b40e1dce8a7652262183f0d4c4adc62d506ebc3aaa273",
       "renderKey": "bb9fd518d4ee1a0ce2be5410a2f8107f9a7f514c083bc708f0853269f9482991",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -82,7 +82,7 @@
       },
       "refined": null,
       "png": "12220dca9630f1cb11d94dcec71106f2c5d01a7c2384309130fbf98858bc0c5d",
-      "pdf": "d32106362e2be4d7a2461b75c5fc0e11f1ed3684dadf1210c0879ddf28999372",
+      "pdf": "da9bfa29c020df1ebc782e1d9b8fec866f94c01d694720021bb7e124400c6553",
       "renderKey": "cbfb52261eb52150b33b356d7c8a1d793b5d03fbfdcd269352beeb3c1f170140",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -143,9 +143,9 @@
     "No audio graph, because the vertical axis is not one measured quantity."
   ],
   "source": {
-    "commit": "d3ebb960e6ec38b5d9d7721b752aa1680d60a6ea",
-    "sources": "a63c24850462464328dce16b0f359e3cc210543799370e4f8e0c1b2a9cba385d",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52155420380",
+    "commit": "cbf74542bce5a478cb1ca9eeac2cabbced2cab57",
+    "sources": "7db9dfd7a2778b04737de0f8cf948c4faf322b3e2360cd0c7c863c8fbbd991ec",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52188978283",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

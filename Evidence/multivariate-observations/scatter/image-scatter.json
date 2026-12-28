@@ -35,7 +35,7 @@
       },
       "refined": null,
       "png": "5e18eb3cb92185e46f3ea91a0fe83b291ca6eb58664e00a538a1ede203f2a9f8",
-      "pdf": "1545a15d6d416fd79921bc476f758f3062e217af00e5cdd444d269f8f353a762",
+      "pdf": "fe9d2f752ecd7dafc71dcb94723620ad9266074a66907fc189f005976b0f92ea",
       "renderKey": "ae6668b72d55e96d494c35815d48dd1123c7d54db3672f6b8c1734117423cb97",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -67,7 +67,7 @@
         "sha256": "36688f15e9f61bccdb1957f08f6bf233082a83dd081bb0553665dc821f7755fc"
       },
       "png": "5e18eb3cb92185e46f3ea91a0fe83b291ca6eb58664e00a538a1ede203f2a9f8",
-      "pdf": "b4710455bf87059118f73091f045bf078c535c64e229f10445eaf3739ad57281",
+      "pdf": "031f78c61671f8536dc7d7f235087e6b22f39c6455a53ca60156d3994e7cc42f",
       "renderKey": "a88cf3705b8261114f04ce118ac7e70302440d26d74447e01ab5704c4fa6d092",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -100,7 +100,7 @@
       },
       "refined": null,
       "png": "5456fb1fac4ec1d0941c67dedba8dca27fb0af5331bbabc83803d38a622c4184",
-      "pdf": "8ce7a9ba7ea2ba4af12414705eca89ffd06ab86d429d9ac28b82eb0f36643254",
+      "pdf": "8622725186bcc7055f1283cfc5812fbcbc925815be6b9a786a98996db395983c",
       "renderKey": "887ff342f18f47c74292edd869aa22d9687d8c96fb3c8736be29cf1b479cc222",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -165,9 +165,9 @@
     "Host images stay raster images in the PDF."
   ],
   "source": {
-    "commit": "d3ebb960e6ec38b5d9d7721b752aa1680d60a6ea",
-    "sources": "a63c24850462464328dce16b0f359e3cc210543799370e4f8e0c1b2a9cba385d",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52155420380",
+    "commit": "cbf74542bce5a478cb1ca9eeac2cabbced2cab57",
+    "sources": "7db9dfd7a2778b04737de0f8cf948c4faf322b3e2360cd0c7c863c8fbbd991ec",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52188978283",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

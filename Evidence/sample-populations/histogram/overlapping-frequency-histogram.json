@@ -36,7 +36,7 @@
       },
       "refined": null,
       "png": "aa5619a57beabe8938a6561a9c9d5abb6b1632624ab679b002e85dc720cbd750",
-      "pdf": "43c93452a8b1c1bc93d0da113f8424ce1c0f56f83180a544140d3daf9de4cc63",
+      "pdf": "7b5cae8df90b522cdb8dda2d0f9a1ef1fed8c403a9c15a3117ab3c6370ef7308",
       "renderKey": "8253928080defff853643cb588a904adc702d5e09658d8cb8929391a1a6c173a",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -59,7 +59,7 @@
         "sha256": "aa5619a57beabe8938a6561a9c9d5abb6b1632624ab679b002e85dc720cbd750"
       },
       "png": "aa5619a57beabe8938a6561a9c9d5abb6b1632624ab679b002e85dc720cbd750",
-      "pdf": "cdd8ea1fa84362135a9b7d11cabb3a8057869b7516b41b1ad8e86f76dcf576b3",
+      "pdf": "a547c13359ade4cc28e6e8572e166049aadf6305b3fa2c9af31e44886f9d671a",
       "renderKey": "b629613704bfbd27f3902ac9942e9870cac55cb1cbaec1efcdeffa550e796bf1",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -83,7 +83,7 @@
       },
       "refined": null,
       "png": "608c9cd4a93db10ea25f659dfe2fa1cf794d01d2c5ed00204c2a9ed556ecfcb5",
-      "pdf": "e7029b9920159ce626877d02490cf8d299f14a109ca3417584c1081c2d8cfbec",
+      "pdf": "c153d74ccd7aaa6c7e0e18fc10a9e1ec8f7e49837efbc46a5fe8825d1687f2dd",
       "renderKey": "0cf22a94aeb4dbf9128142ff60066d6cff4d22d3cb2343ded6f901946b283240",
       "axisDeviationPoints": 0.0,
       "axisLabels": [
@@ -160,9 +160,9 @@
   ],
   "limits": [],
   "source": {
-    "commit": "d3ebb960e6ec38b5d9d7721b752aa1680d60a6ea",
-    "sources": "a63c24850462464328dce16b0f359e3cc210543799370e4f8e0c1b2a9cba385d",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52155420380",
+    "commit": "cbf74542bce5a478cb1ca9eeac2cabbced2cab57",
+    "sources": "7db9dfd7a2778b04737de0f8cf948c4faf322b3e2360cd0c7c863c8fbbd991ec",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52188978283",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

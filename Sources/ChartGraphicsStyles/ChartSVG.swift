@@ -147,7 +147,9 @@ package struct ChartSVG {
         }
         if title(panel.x) {
             let below = showsNotes && !plan.notes.isEmpty ? blockHeight(wrapped(plan.notes.joined(separator: " · "), .swatchCaption), .swatchCaption) + Self.spacing : 0
-            body.append(text(panel.x.title, panel.x.role, titles, x: plot.x + plot.width / 2, top: height - Self.margin - below - face(panel.x.role).height, anchor: .middle))
+            // Swift Charts centres the box of the title, whose width is a whole number. The words begin at its left edge.
+            let width = measure(panel.x.title, panel.x.role).width
+            body.append(text(panel.x.title, panel.x.role, titles, x: plot.x + (plot.width - width.rounded(.up) + width) / 2, top: height - Self.margin - below - face(panel.x.role).height, anchor: .middle))
         }
         if !panel.x.hidden {
             let places: [(PlanValue, String)] = if case .category(let names) = panel.x.scale { names.map { (.category($0), $0) } } else { panel.x.ticks.map { (.number($0.value), $0.label) } }

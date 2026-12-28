@@ -35,7 +35,7 @@
       },
       "refined": null,
       "png": "16cf5a4876211b78c722d03380e0553c23e223ebd1de3f35d9606a4bb231970e",
-      "pdf": "8152d2419d7877656e3ceb9c4334b5d484d2248a4e746086ec5c0a9c19909df9",
+      "pdf": "e0a5044096cd040a07f361e69632571e2e3df4f7a428287d82f91899b281f094",
       "renderKey": "45aad67ebd032cfccf51bbe94d57d4ad791abd68c0b05314fd1da5d907452ac0",
       "axisDeviationPoints": 0,
       "axisLabels": [
@@ -63,7 +63,7 @@
         "sha256": "16cf5a4876211b78c722d03380e0553c23e223ebd1de3f35d9606a4bb231970e"
       },
       "png": "16cf5a4876211b78c722d03380e0553c23e223ebd1de3f35d9606a4bb231970e",
-      "pdf": "794e693ad499bf2ead2c6ca2feeecc4d793753e5970dd51aa819d171e5268fad",
+      "pdf": "049938426d8e139819aea7e80bb3661df5bfc17d09d44980409edfe4d5e9ca51",
       "renderKey": "523b8ef94426ebf92a7ae0c4f65f25ed3e8bfe44d8f57783e4645aaa0d4fe0d4",
       "axisDeviationPoints": 0,
       "axisLabels": [
@@ -92,7 +92,7 @@
       },
       "refined": null,
       "png": "020670e4cbce7d5b043d4f23786b8af15c86e27088a31c3cf06180a6909ad543",
-      "pdf": "750d928f86d8c940da63cf27f83c31e519473acb005aeabc3e89c64935fd7dac",
+      "pdf": "6a84154d543e6c4c2dc08c31da99fd4d805cd4c960ad208b474d7758169ed87c",
       "renderKey": "9c391e1bbdd9d7aee264999b6cb25406c8f84bf111f20c1bca2e6562b8d9dd48",
       "axisDeviationPoints": 0,
       "axisLabels": [
@@ -152,9 +152,9 @@
   "diagnostics": [],
   "limits": [],
   "source": {
-    "commit": "d3ebb960e6ec38b5d9d7721b752aa1680d60a6ea",
-    "sources": "a63c24850462464328dce16b0f359e3cc210543799370e4f8e0c1b2a9cba385d",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52155420380",
+    "commit": "cbf74542bce5a478cb1ca9eeac2cabbced2cab57",
+    "sources": "7db9dfd7a2778b04737de0f8cf948c4faf322b3e2360cd0c7c863c8fbbd991ec",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52188978283",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

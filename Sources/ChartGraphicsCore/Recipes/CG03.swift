@@ -119,9 +119,11 @@ extension Planner {
 
     static func ranked(_ input: Input, _ order: [String], _ mode: String) throws -> [Row] {
         let position = Dictionary(uniqueKeysWithValues: order.enumerated().map { ($1, $0) })
-        // Ties keep the declared order.
+        let last = input.others.flatMap { $0.role == "category" ? position[$0.label] : nil }
+        // Ties keep the declared order. What stands for several small ones comes last, whatever its value.
         return try input.rows.map { (row: $0, place: position[try $0.text("category")] ?? 0, value: try $0.number("value")) }.sorted { a, b in
             switch mode {
+            case _ where (a.place == last) != (b.place == last): b.place == last
             case "ascending" where a.value != b.value: a.value < b.value
             case "descending" where a.value != b.value: a.value > b.value
             default: a.place < b.place

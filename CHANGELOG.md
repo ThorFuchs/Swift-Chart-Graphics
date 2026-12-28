@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.10.0
 
 **Dependency:** colours and fonts come from Swift-Style-Engine 2.0, the new name of Swift-Styles. Imports and drawings stay the same. If another package still asks for Swift-Styles, that one has to be 1.3.0 or newer. Xcode needs to be 27 or newer while both names are in one project.
 

@@ -33,14 +33,14 @@ public struct ChartTheme: Sendable {
     public internal(set) var label: ChartRGB
     public internal(set) var stroke: ChartRGB
     public internal(set) var areaFill: ChartRGB
-    /// Swift-Styles' colours for quantities, missing values and help lines, or `nil`.
+    /// Swift-Style-Engine' colours for quantities, missing values and help lines, or `nil`.
     public let scales: ChartScales?
     public internal(set) var strokeWidthPoints: Double
     /// Corners, gaps and gradient of filled marks in CSS pixels. `diagram-v1` is plain.
     public internal(set) var shape: DiagramShape
     /// The categories in their order. `styled(_:)` puts the colours of the host first.
     var colors: [ChartRGB]
-    /// The scales of `styled(_:)`, or `nil` for those of Swift-Styles.
+    /// The scales of `styled(_:)`, or `nil` for those of Swift-Style-Engine.
     var own: OwnScales?
     /// The family that `styled(_:)` asks for, or `nil` for the fonts of the profile.
     public internal(set) var fontFamily: String?
@@ -50,10 +50,10 @@ public struct ChartTheme: Sendable {
     /// Whether `strokeWidthPoints` is that of the host.
     var ownsLineWidth = false
 
-    /// The Swift-Styles revision the evidence was drawn with, the lower bound in `Package.swift`.
+    /// The Swift-Style-Engine revision the evidence was drawn with, the lower bound in `Package.swift`.
     /// A host may resolve a newer version. The render key also holds the resolved colours and faces, so it
     /// changes with them.
-    public static let styleRevision = "4aa9e2587e4e0a32ecbd64aa1a21cc20f0b94286"
+    public static let styleRevision = "49967e698cadbf3d1be296498ec7e251eeb5e4ae"
 
     /// With the scales that belong to the profile. Those of the rounded profile have eight categories.
     public init(profile: DiagramProfile, context: Context) throws {

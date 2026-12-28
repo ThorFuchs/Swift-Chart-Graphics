@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check every local fixture without a sibling checkout. Add --schemas for jsonschema,
---style-tag to compare the Swift-Styles tag with the style revision (needs network).
+--style-tag to compare the Swift-Style-Engine tag with the style revision (needs network).
 
---style-version only prints the reviewed version of Swift-Styles.
+--style-version only prints the reviewed version of Swift-Style-Engine.
 --schemas reads the contracts of Swift-Diagram-Catalog, see catalogue.py."""
 from collections import Counter
 import json
@@ -33,21 +33,21 @@ earlier = read("Sources/ChartGraphicsCore/EarlierInputs.json")
 require(set(examples) == {p["id"] for p in profiles}, "one example per profile")
 require(set(earlier) <= set(examples), "earlier inputs of unknown profiles")
 
-# ChartTheme names the commit of the reviewed Swift-Styles version, the lower bound in Package.swift.
+# ChartTheme names the commit of the reviewed Swift-Style-Engine version, the lower bound in Package.swift.
 theme = (root / "Sources/ChartGraphicsStyles/ChartTheme.swift").read_text(encoding="utf-8")
 manifest = (root / "Package.swift").read_text(encoding="utf-8")
 revision = theme.split('styleRevision = "')[1].split('"')[0]
-style = re.search(r'/Swift-Styles\.git",\s*"([0-9.]+)"\.\.<"2\.0\.0"', manifest)
-require(style, "Package.swift needs Swift-Styles from the reviewed version up to 2.0.0")
+style = re.search(r'/Swift-Style-Engine\.git",\s*from: "([0-9.]+)"', manifest)
+require(style, "Package.swift needs Swift-Style-Engine from the reviewed version")
 if "--style-version" in sys.argv:
     print(style[1])
     sys.exit()
 if "--style-tag" in sys.argv:
     tag = f"refs/tags/{style[1]}"
-    listed = subprocess.run(["git", "ls-remote", "https://github.com/ThorFuchs/Swift-Styles.git", tag, tag + "^{}"],
+    listed = subprocess.run(["git", "ls-remote", "https://github.com/ThorFuchs/Swift-Style-Engine.git", tag, tag + "^{}"],
                             check=True, capture_output=True, text=True).stdout.split()
     # An annotated tag lists itself first and its commit last.
-    require(listed and listed[-2] == revision, f"Swift-Styles {style[1]} is not the style revision {revision}")
+    require(listed and listed[-2] == revision, f"Swift-Style-Engine {style[1]} is not the style revision {revision}")
 
 for p in profiles:
     key = p["id"]

@@ -3,7 +3,7 @@ import ChartGraphicsCore
 import ColorKit
 import DesignTokensCore
 
-/// Colours and a font of the host, on top of a profile of Swift-Styles. What is `nil` or empty stays with the profile
+/// Colours and a font of the host, on top of a profile of Swift-Style-Engine. What is `nil` or empty stays with the profile
 /// or is mixed from what is given.
 public struct ChartStyle: Hashable, Sendable {
     public var background: ChartRGB?
@@ -130,7 +130,7 @@ extension ChartTheme {
         return ((p.0 - q.0) * (p.0 - q.0) + (p.1 - q.1) * (p.1 - q.1)).squareRoot()
     }
 
-    /// The colour at `position` from 0 to 1 between evenly spaced colours, straight in OKLab as in Swift-Styles.
+    /// The colour at `position` from 0 to 1 between evenly spaced colours, straight in OKLab as in Swift-Style-Engine.
     static func sample(_ colors: [ChartRGB], at position: Double) throws -> ChartRGB {
         guard (0...1).contains(position) else { throw ChartScaleError.positionOutOfRange }
         let last = Double(colors.count - 1), index = (position * last).rounded()

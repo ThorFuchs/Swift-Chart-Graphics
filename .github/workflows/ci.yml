@@ -50,12 +50,12 @@ jobs:
         with:
           persist-credentials: false
       - run: swift --version
-      - name: Use the reviewed Swift-Styles version
+      - name: Use the reviewed Swift-Style-Engine version
         # The evidence belongs to it. The external consumer below resolves the newest one.
         # SwiftPM finds a package by name only after a first resolution.
         run: |
           swift package resolve
-          swift package resolve Swift-Styles --version "$(python3 Scripts/check-catalog.py --style-version)"
+          swift package resolve Swift-Style-Engine --version "$(python3 Scripts/check-catalog.py --style-version)"
       - run: swift package show-dependencies
       - run: swift build --build-tests
       - name: Draw every profile

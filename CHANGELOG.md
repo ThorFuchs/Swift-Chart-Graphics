@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+**Dependency:** colours and fonts come from Swift-Style-Engine 2.0, the new name of Swift-Styles. Imports and drawings stay the same. If another package still asks for Swift-Styles, that one has to be 1.3.0 or newer. Xcode needs to be 27 or newer while both names are in one project.
+
 **New:** `ChartExport.svg(_:size:)` writes a chart as SVG, first for `keyed-measures/bar/grouped-column` with its change arrows, lines at a value and axis breaks. Labels stay text in the font family of the style, and bars and changes have identifiers made of their data keys. "Other" is grey there too, with its note. The file holds no pixels, scripts or references. `ChartExport.svgProfiles` lists the profiles; every other one throws `ChartExportError.unsupportedSVG`.
 
 `Change.End.part` names the segment or series at the end of an arrow. The drawings are the same, so `ChartScene.rendererVersion` stays 6.

@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: The required Swift-Styles version is published and matches the evidence
+      - name: The required Swift-Style-Engine version is published and matches the evidence
         run: python3 Scripts/check-catalog.py --style-tag
       - name: Create the tag and the release
         env:

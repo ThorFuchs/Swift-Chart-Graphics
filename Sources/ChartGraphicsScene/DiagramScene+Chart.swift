@@ -1,0 +1,347 @@
+// SPDX-License-Identifier: Apache-2.0
+import ChartGraphicsCore
+import ChartGraphicsStyles
+import DiagramKit
+
+public enum ChartSceneError: Error, Equatable {
+    /// The shared scene can't show this chart yet. The text says what is missing.
+    case unsupported(String)
+    case invalidSize
+}
+
+/// How a chart is laid out in a scene.
+public struct ChartSceneOptions: Hashable, Sendable {
+    public var finish: ChartFinish
+    /// Written over the drawing. `nil` leaves the title to the document around it.
+    public var title: String?
+    /// Units, methods and definitions below the drawing.
+    public var showsNotes: Bool
+    /// Letters inside the marks, for readers who don't tell the colours apart.
+    public var redundancyKeys: Bool
+
+    public init(finish: ChartFinish = .refined, title: String? = nil, showsNotes: Bool = false, redundancyKeys: Bool = false) {
+        (self.finish, self.title, self.showsNotes, self.redundancyKeys) = (finish, title, showsNotes, redundancyKeys)
+    }
+}
+
+extension DiagramScene {
+    /// The charts that ``init(_:theme:typefaces:size:options:)`` can lay out.
+    public static let chartProfiles: Set<String> = ["keyed-measures/bar/vertical-category-column", "keyed-measures/bar/grouped-column"]
+
+    /// A chart as the shared scene, without Swift Charts and on every platform. `size` is in points.
+    ///
+    /// Marks, entries of the legend, change arrows and lines at a value become elements. The IDs of marks and arrows are made of the
+    /// data, such as `mark` with `2025` and `Direct`. A mark also takes the pointer in the empty part of its column. The texts for the
+    /// pointer come from ``ChartRequest/interaction``.
+    public init(_ plan: ChartPlan, theme: ChartTheme, typefaces: ChartTypefaces, size: SceneSize, options: ChartSceneOptions = .init()) throws {
+        guard Self.chartProfiles.contains(plan.selector) else { throw ChartSceneError.unsupported("'\(plan.selector)' has no scene yet") }
+        guard plan.dataTable == nil else { throw ChartSceneError.unsupported("a data table has no scene yet") }
+        guard size.width.isFinite, size.height.isFinite, size.width > 0, size.height > 0 else { throw ChartSceneError.invalidSize }
+        var painter = ChartScenePainter(plan: plan, theme: theme, colors: try ChartColors(plan, theme: theme, finish: options.finish), typefaces: typefaces, options: options)
+        try painter.draw(size)
+        self.init(size: size, background: painter.colors.color(.background), title: options.title ?? "", summary: plan.summary,
+                  nodes: painter.nodes, elements: painter.elements, resources: .init(fonts: painter.fonts, tiles: painter.colors.tiles))
+    }
+}
+
+private struct ChartScenePainter {
+    let plan: ChartPlan
+    let theme: ChartTheme
+    let colors: ChartColors
+    let typefaces: ChartTypefaces
+    let options: ChartSceneOptions
+    private(set) var nodes: [SceneNode] = []
+    private(set) var elements: [DiagramElement] = []
+    private(set) var fonts: [String: SceneFont] = [:]
+
+    /// Around the whole drawing, and between its parts.
+    private static let margin = 12.0, spacing = 8.0
+
+    init(plan: ChartPlan, theme: ChartTheme, colors: ChartColors, typefaces: ChartTypefaces, options: ChartSceneOptions) {
+        (self.plan, self.theme, self.colors, self.typefaces, self.options) = (plan, theme, colors, typefaces, options)
+    }
+
+    private var finish: ChartFinish { options.finish }
+    private func measure(_ text: String, _ role: TextRole) -> (width: Double, height: Double) { typefaces.measure(text, role) }
+
+    mutating func draw(_ size: SceneSize) throws {
+        var frame = PlanRect(x: Self.margin, y: Self.margin, width: max(1, size.width - 2 * Self.margin), height: max(1, size.height - 2 * Self.margin))
+        heading(&frame)
+        footers(&frame)
+        let finished = plan.finished(0, finish, width: frame.width, height: frame.height, keepsDashes: options.redundancyKeys, measure: measure)
+        let axes = AxisLayout(finished, in: frame, refines: finish.refinesMarks, measure: measure)
+        let t = PlotTransform(panel: finished.panel, frame: axes.plot)
+        for line in axes.grid { stroke([line.from, line.to], .stroke, width: 0.75) }
+        let marks = try layers(finished.panel, t)
+        for text in axes.texts { self.text(text) }
+        breaks(finished.panel, t)
+        if options.redundancyKeys { keys(marks) }
+        values(finished, t, marks)
+        valueLines(finished, t)
+        changes(finished, t)
+        legendElements(marks)
+    }
+
+    // MARK: Around the panel
+
+    /// The title and the legend.
+    private mutating func heading(_ frame: inout PlanRect) {
+        func take(_ height: Double) {
+            frame.y += height + Self.spacing
+            frame.height = max(1, frame.height - height - Self.spacing)
+        }
+        if let title = options.title, !title.isEmpty {
+            let lines = wrapped(title, .chartTitle, frame.width)
+            text(lines, .chartTitle, .label, x: frame.x, top: frame.y)
+            take(measure(lines, .chartTitle).height)
+        }
+        let entries = plan.finishedLegend(finish, keepsDashes: options.redundancyKeys)
+        guard !entries.isEmpty else { return }
+        let line = measure("0", .legendLabel).height, row = max(14, line)
+        var x = frame.x, y = frame.y
+        for entry in entries {
+            let key = options.redundancyKeys ? entry.key : nil, swatch = key == nil ? 14.0 : 26, element = DiagramElementID("legend", entry.label)
+            let room = frame.width - swatch - 6, name = AxisLayout.shortened(entry.label, to: room) { measure($0, .legendLabel).width }
+            let own = swatch + 6 + measure(name, .legendLabel).width
+            if x > frame.x, x + own > frame.maxX { (x, y) = (frame.x, y + row + 4) }
+            let radius = MarkShape(theme.shape)?.corner(14, 14, tiled: true) ?? 0, box = PlanRect(x: x, y: y + (row - 14) / 2, width: swatch, height: 14)
+            nodes.append(.shape(.init(.rect(.init(box), corners: .init(radius)), fill: colors.fill(entry.paint, box: box, isFlat: true), element: element)))
+            if let key { self.key(key, PlanPoint(box.x + box.width / 2, box.y + box.height / 2), element) }
+            text(name, .legendLabel, .label, x: x + swatch + 6, top: y + (row - line) / 2, element: element)
+            x += own + 14
+        }
+        take(y + row - frame.y)
+    }
+
+    /// The notes, and below them the entries behind the member that stands for several small ones.
+    private mutating func footers(_ frame: inout PlanRect) {
+        var texts = options.showsNotes && !plan.notes.isEmpty ? [wrapped(plan.notes.joined(separator: " · "), .swatchCaption, frame.width)] : []
+        if let note = plan.othersNote { texts.append(note.text(width: frame.width) { measure($0, .swatchCaption).width }) }
+        for text in texts.reversed() {
+            let height = measure(text, .swatchCaption).height
+            self.text(text, .swatchCaption, .muted, x: frame.x, top: frame.maxY - height)
+            frame.height = max(1, frame.height - height - Self.spacing)
+        }
+    }
+
+    private func wrapped(_ text: String, _ role: TextRole, _ width: Double) -> String {
+        TextLines.broken(text, width: width, most: .max) { measure($0, role).width }.text
+    }
+
+    // MARK: Marks
+
+    private struct Mark {
+        var id: DiagramElementID, box: PlanRect, role: ColorRole, key: String?
+    }
+
+    private mutating func layers(_ panel: Panel, _ t: PlotTransform) throws -> [Mark] {
+        var marks: [Mark] = []
+        for layer in panel.layers {
+            switch layer {
+            case .bars(let bars, let horizontal): marks += self.bars(bars, horizontal, panel, t)
+            case .rules(let rules):
+                for rule in rules {
+                    guard rule.from == nil, rule.to == nil else { throw ChartSceneError.unsupported("a rule across a part of the plot has no scene yet") }
+                    let line = switch rule.direction {
+                    case .horizontal: t.y(rule.at).map { [PlanPoint(t.frame.x, $0), PlanPoint(t.frame.maxX, $0)] }
+                    case .vertical: t.x(rule.at).map { [PlanPoint($0, t.frame.y), PlanPoint($0, t.frame.maxY)] }
+                    }
+                    let width = rule.stroke.width ?? theme.strokeWidthPoints
+                    if let line { stroke(line, rule.paint.role, opacity: rule.paint.opacity, width: width, dash: rule.stroke.dash.map { $0 * max(1, width) }) }
+                }
+            default: throw ChartSceneError.unsupported("a layer of this chart has no scene yet")
+            }
+        }
+        return marks
+    }
+
+    private mutating func bars(_ bars: [Layer.Bar], _ horizontal: Bool, _ panel: Panel, _ t: PlotTransform) -> [Mark] {
+        let shape = MarkShape(theme.shape), frame = t.frame, unit = (horizontal ? panel.x : panel.y).title
+        var places: [String: Int] = [:]
+        if case .category(let names) = (horizontal ? panel.y : panel.x).scale { for (i, name) in names.enumerated() { places[name] = i } }
+        var marks: [Mark] = [], own: [(place: Int, element: DiagramElement)] = []
+        for bar in bars {
+            guard let span = panel.span(of: bar, in: t, horizontal: horizontal),
+                  let a = horizontal ? t.x(.number(bar.start)) : t.y(.number(bar.start)), let b = horizontal ? t.x(.number(bar.end)) : t.y(.number(bar.end)) else { continue }
+            // Subgroups share the band, and each leaves a part of its share free.
+            let share = if case .ratio(let ratio) = bar.width, bar.dodge != nil { ratio } else { 1.0 }
+            let middle = (span.from + span.to) / 2, thick = (span.to - span.from) * share, low = min(a, b), long = abs(a - b)
+            let box = horizontal ? PlanRect(x: low, y: middle - thick / 2, width: long, height: thick) : PlanRect(x: middle - thick / 2, y: low, width: thick, height: long)
+            let id = DiagramElementID("mark", keys: [bar.category] + [bar.dodge].compactMap(\.self))
+            nodes.append(.shape(.init(.rect(.init(box), corners: corners(bar, box, horizontal, shape)), fill: colors.fill(bar.paint, box: box), element: id)))
+            marks.append(Mark(id: id, box: box, role: bar.paint.role, key: bar.key))
+
+            let value = plan.numberFormat.grouped(plan.numberFormat.exact(panel.valueBreak?.value(bar.end) ?? bar.end))
+            let column = horizontal ? PlanRect(x: frame.x, y: span.from, width: frame.width, height: span.to - span.from) : PlanRect(x: span.from, y: frame.y, width: span.to - span.from, height: frame.height)
+            own.append((places[bar.category] ?? 0, DiagramElement(id, role: "mark", label: id.keys.joined(separator: ", "), value: unit.isEmpty ? value : "\(value) \(unit)",
+                                                                  hint: item(bar, horizontal)?.hint, hitArea: .outline(.rect(.init(column))))))
+        }
+        // Along the axis, and within a category in the order of the legend.
+        elements += own.enumerated().sorted { ($0.element.place, $0.offset) < ($1.element.place, $1.offset) }.map(\.element.element)
+        return marks
+    }
+
+    /// The row of the data behind a bar. A bar and its item have the same place and value, and the bar knows the number of its row.
+    private func item(_ bar: Layer.Bar, _ horizontal: Bool) -> ChartItem? {
+        func belongs(_ item: ChartItem) -> Bool { (horizontal ? item.y : item.x) == .category(bar.category) && (horizontal ? item.x : item.y) == .number(bar.end) }
+        if let row = Int(bar.id.dropFirst(3)), plan.items.indices.contains(row), belongs(plan.items[row]) { return plan.items[row] }
+        return plan.items.first(where: belongs)
+    }
+
+    /// A bar is square where it stands on its baseline. The plain finish rounds all corners.
+    private func corners(_ bar: Layer.Bar, _ box: PlanRect, _ horizontal: Bool, _ shape: MarkShape?) -> SceneOutline.Corners {
+        guard let shape else { return .init(min(2, box.width / 2, box.height / 2)) }
+        let radius = shape.corner(box.width, box.height)
+        guard finish.refinesMarks else { return .init(radius) }
+        let start = bar.start == 0 || bar.standsOnStart == true ? 0 : radius, (low, high) = bar.end >= bar.start ? (start, radius) : (radius, start)
+        return horizontal ? .init(topLeft: low, topRight: high, bottomRight: high, bottomLeft: low) : .init(topLeft: high, topRight: high, bottomRight: low, bottomLeft: low)
+    }
+
+    private mutating func breaks(_ panel: Panel, _ t: PlotTransform) {
+        for sign in BreakLayout.signs(panel, in: t) {
+            fill(sign.band, colors.color(.background))
+            nodes.append(.shape(.init(.path(sign.edges.flatMap { Self.commands([$0.a, $0.b]) }), stroke: .init(colors.color(.label), width: 1.25, cap: .round))))
+        }
+    }
+
+    private mutating func keys(_ marks: [Mark]) {
+        for mark in marks {
+            guard let key = mark.key, case let size = measure(key, .legendLabel), mark.box.width >= size.width, mark.box.height >= size.height * 0.8 else { continue }
+            self.key(key, PlanPoint(mark.box.x + mark.box.width / 2, mark.box.y + mark.box.height / 2), mark.id)
+        }
+    }
+
+    private mutating func key(_ key: String, _ center: PlanPoint, _ element: DiagramElementID) {
+        let size = measure(key, .legendLabel), plate = PlanRect(x: center.x - size.width / 2 - 1, y: center.y - size.height / 2, width: size.width + 2, height: size.height)
+        nodes.append(.shape(.init(.rect(.init(plate)), fill: .color(colors.color(.background, opacity: 0.8)), element: element)))
+        text(key, .legendLabel, .label, x: center.x, top: plate.y, anchor: .center, element: element)
+    }
+
+    /// The numbers at the ends of the bars belong to them.
+    private mutating func values(_ finished: FinishedPanel, _ t: PlotTransform, _ marks: [Mark]) {
+        for end in finished.values {
+            guard let p = t.point(end.x, end.y) else { continue }
+            let size = measure(end.text, .axisLabel), w = size.width / 2 + ChartPlan.endGap + finished.markRadius, h = (size.height + ChartPlan.endGap) / 2 + finished.markRadius
+            let horizontal = if case .category = finished.panel.y.scale { true } else { false }, shift = end.shift * (horizontal ? t.unit.y : t.unit.x)
+            let foot = horizontal ? PlanPoint(p.x, p.y + shift) : PlanPoint(p.x + shift, p.y)
+            let center = switch end.side {
+            case .leading: PlanPoint(foot.x - w, foot.y)
+            case .trailing: PlanPoint(foot.x + w, foot.y)
+            case .above: PlanPoint(foot.x, foot.y - h)
+            case .below: PlanPoint(foot.x, foot.y + h)
+            case .center: foot
+            }
+            let mark = marks.first { $0.box.grown(0.5).contains(PlanRect(x: foot.x, y: foot.y, width: 0, height: 0)) }?.id
+            let top = center.y - size.height / 2
+            if let plate = colors.plate(end.role) {
+                nodes.append(.shape(.init(.rect(.init(x: center.x - size.width / 2, y: top, width: size.width, height: size.height)), fill: .color(plate), element: mark)))
+            }
+            text(end.text, .axisLabel, end.role, x: center.x, top: top, anchor: .center, element: mark)
+        }
+    }
+
+    private mutating func legendElements(_ marks: [Mark]) {
+        for entry in plan.finishedLegend(finish, keepsDashes: options.redundancyKeys) {
+            elements.append(DiagramElement(.init("legend", entry.label), role: "legend", label: entry.label, related: marks.filter { $0.role == entry.paint.role }.map(\.id)))
+        }
+    }
+
+    // MARK: Annotations
+
+    private mutating func valueLines(_ finished: FinishedPanel, _ t: PlotTransform) {
+        let drawings = ValueLineLayout.drawings(finished, in: t, measure: measure)
+        func id(_ index: Int) -> DiagramElementID { .init("line", String(index)) }
+        for (i, drawing) in drawings.enumerated() {
+            for piece in drawing.pieces { stroke([piece.a, piece.b], .label, width: ValueLineLayout.width, dash: ValueLineLayout.dash, element: id(i)) }
+        }
+        // No line runs over a name.
+        for (i, drawing) in drawings.enumerated() {
+            let label = drawing.label, plate = PlanRect(x: label.x - 2, y: label.y, width: label.width + 4, height: label.height)
+            nodes.append(.shape(.init(.rect(.init(plate), corners: .init(3)), fill: .color(colors.color(.background)), element: id(i))))
+            text(drawing.line.text, .axisLabel, .label, x: label.x + label.width / 2, top: label.y, anchor: .center, element: id(i))
+            elements.append(DiagramElement(id(i), role: "line", label: drawing.line.text))
+        }
+    }
+
+    private mutating func changes(_ finished: FinishedPanel, _ t: PlotTransform) {
+        let drawings = ChangeLayout.drawings(finished, in: t, measure: measure)
+        var seen: [DiagramElementID: Int] = [:]
+        let ids = drawings.map { drawing -> DiagramElementID in
+            var id = DiagramElementID("change", keys: names(drawing.change.from) + names(drawing.change.to))
+            seen[id, default: 0] += 1
+            // Two arrows can join the same marks, one with a percentage and one with a difference.
+            if let count = seen[id], count > 1 { id.keys.append(String(count)) }
+            return id
+        }
+        for (drawing, id) in zip(drawings, ids) {
+            if drawing.change.position == .middle {
+                stroke(drawing.line, .background, width: ChangeLayout.width + 3, element: id)
+                nodes.append(.shape(.init(.path(Self.commands(drawing.head) + [.close]), stroke: .init(colors.color(.background), width: 3), element: id)))
+            }
+            for guide in drawing.guides { stroke([guide.a, guide.b], .label, width: ChangeLayout.width / 2, element: id) }
+            stroke(drawing.line, .label, width: ChangeLayout.width, element: id)
+            fill(drawing.head, colors.color(.label), element: id)
+        }
+        // No line runs over a number, so the badges come after all arrows.
+        for (drawing, id) in zip(drawings, ids) {
+            let badge = drawing.badge, change = drawing.change
+            nodes.append(.shape(.init(.rect(.init(badge), corners: .init(min(badge.width, badge.height) / 2)), fill: .color(colors.color(.background)), stroke: .init(colors.color(.label), width: 1), element: id)))
+            text(change.text, .axisLabel, .label, x: badge.x + badge.width / 2, top: badge.y + (badge.height - measure(change.text, .axisLabel).height) / 2, anchor: .center, element: id)
+            let ends = [change.from, change.to].map(names)
+            elements.append(DiagramElement(id, role: "change", label: ends.map { $0.joined(separator: ", ") }.joined(separator: " – "), value: change.text, related: ends.map { .init("mark", keys: $0) }))
+        }
+    }
+
+    private func names(_ end: Change.End) -> [String] {
+        let place = switch end.place { case .category(let name): name; case .number(let value): plan.numberFormat.exact(value) }
+        return [place] + [end.part].compactMap(\.self)
+    }
+
+    // MARK: Drawing
+
+    private static func commands(_ points: [PlanPoint]) -> [SceneOutline.Command] { points.enumerated().map { $0 == 0 ? .move(.init($1)) : .line(.init($1)) } }
+
+    private mutating func stroke(_ points: [PlanPoint], _ role: ColorRole, opacity: Double = 1, width: Double, dash: [Double] = [], element: DiagramElementID? = nil) {
+        nodes.append(.shape(.init(.path(Self.commands(points)), stroke: .init(colors.color(role, opacity: opacity), width: width, dash: dash), element: element)))
+    }
+
+    private mutating func fill(_ points: [PlanPoint], _ color: DiagramColor, element: DiagramElementID? = nil) {
+        nodes.append(.shape(.init(.path(Self.commands(points) + [.close]), fill: .color(color), element: element)))
+    }
+
+    private mutating func text(_ text: AxisLayout.Text) {
+        guard text.isUpright else {
+            let anchor: SceneText.Anchor = switch text.anchor { case .left: .left; case .center: .center; case .right: .right }
+            self.text(text.string, text.role, text.color, x: text.x, top: text.top, anchor: anchor, scale: text.scale)
+            return
+        }
+        // The line runs down, with its baseline on the left.
+        let face = typefaces[text.role]
+        line(text.string, text.role, text.color, at: .init(x: text.x - (face.baseline - face.lineHeight / 2) * text.scale, y: text.top), .left, scale: text.scale, rotation: 90)
+    }
+
+    private mutating func text(_ string: String, _ role: TextRole, _ color: ColorRole, x: Double, top: Double, anchor: SceneText.Anchor = .left, scale: Double = 1, element: DiagramElementID? = nil) {
+        let face = typefaces[role]
+        for (i, own) in string.split(separator: "\n", omittingEmptySubsequences: false).enumerated() where !own.isEmpty {
+            line(String(own), role, color, at: .init(x: x, y: top + (Double(i) * face.lineHeight + face.baseline) * scale), anchor, scale: scale, element: element)
+        }
+    }
+
+    private mutating func line(_ string: String, _ role: TextRole, _ color: ColorRole, at position: ScenePoint, _ anchor: SceneText.Anchor, scale: Double = 1, rotation: Double = 0, element: DiagramElementID? = nil) {
+        let face = typefaces[role]
+        // Roles with the same font share it.
+        let name = fonts.first { $0.value == face.font }?.key ?? role.rawValue
+        fonts[name] = face.font
+        var text = SceneText(string, at: position, anchor: anchor, font: name, size: face.size * scale, width: face.width(string) * scale, color: colors.color(color), element: element)
+        (text.tracking, text.rotation) = (face.tracking * scale, rotation)
+        nodes.append(.text(text))
+    }
+}
+
+extension ScenePoint {
+    init(_ point: PlanPoint) { self.init(x: point.x, y: point.y) }
+}
+
+extension SceneRect {
+    init(_ rect: PlanRect) { self.init(x: rect.x, y: rect.y, width: rect.width, height: rect.height) }
+}

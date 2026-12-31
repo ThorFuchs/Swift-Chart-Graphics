@@ -378,7 +378,7 @@ package struct ChartSVG {
     }
 
     /// SwiftUI mixes the colours of a gradient evenly for the eye, SVG evenly in sRGB. Steps in between bring both together.
-    private static func perceptual(_ stops: [ChartFill.Stop]) -> [ChartFill.Stop] {
+    package static func perceptual(_ stops: [ChartFill.Stop]) -> [ChartFill.Stop] {
         zip(stops, stops.dropFirst()).flatMap { a, b -> [ChartFill.Stop] in
             guard a.color != b.color, a.offset < b.offset else { return [a] }
             return (0..<8).map { i in

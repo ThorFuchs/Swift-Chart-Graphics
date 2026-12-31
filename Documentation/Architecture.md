@@ -8,6 +8,7 @@ Development baseline for Swift 6.4, macOS 15+ and iOS 18+. Use one semantic plan
 | --- | --- |
 | ChartGraphicsCore | Stable qualified IDs, local inventory, validated data and typed plans. No dependency on SwiftUI, Charts or a style provider. |
 | ChartGraphicsStyles | Portable resolution of the chosen Swift-Style-Engine profile. Semantic roles, protected data, palette order and physical dimensions. |
+| ChartGraphicsScene | Finished panel to `DiagramScene` of Swift-DiagramKit, with an axis layout of its own. No Swift Charts, no font files: the host measures. It is to replace the drawing of ChartGraphicsSwiftUI and the SVG writer, one group of profiles after the other. |
 | ChartGraphicsSwiftUI | Exact face lookup, Swift Charts marks, custom SwiftUI geometry and interaction. |
 | ChartGraphicsExport | Static projection through ImageRenderer into a PDF context. SVG is written from the finished panel and the plot frame that Swift Charts chose, in ChartGraphicsStyles without a system framework. Export fidelity needs separate verification. |
 | ChartGraphicsGallery | Offline gallery of every registered profile. Also material for tests and evidence. |

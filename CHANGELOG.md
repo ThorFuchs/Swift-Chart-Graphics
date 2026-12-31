@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+**New:** the product `ChartGraphicsScene` turns a plan into a `DiagramScene` of Swift-DiagramKit, first for `keyed-measures/bar/vertical-category-column` and `keyed-measures/bar/grouped-column`. The scene is drawn by `DiagramSceneView` on Apple platforms and written with `svg()` everywhere, without Swift Charts. Axes, names and numbers are placed by this package, so both show the same. Every mark, legend entry, change and line has an ID made of its data keys. Every other profile and a data table throw `ChartSceneError.unsupported`. `ChartView` and `ChartExport` are as before.
+
+**New:** a request takes `interaction` with texts for the pointer: `{"hints": [{"at": {"category": "2025"}, "text": "New shop"}]}`. The last text that fits a mark counts, and an empty one shows nothing. So far the scene shows them. `ChartItem.hint` holds the text.
+
 ## 0.10.0
 
 **Dependency:** colours and fonts come from Swift-Style-Engine 2.0, the new name of Swift-Styles. Imports and drawings stay the same. If another package still asks for Swift-Styles, that one has to be 1.3.0 or newer. Xcode needs to be 27 or newer while both names are in one project.

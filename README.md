@@ -44,6 +44,27 @@ let pdf = try ChartExport.pdf(scene, size: CGSize(width: 480, height: 270)) // p
 
 `ChartExport.svg` writes the same drawing as SVG, so far for `keyed-measures/bar/grouped-column` only. `ChartExport.svgProfiles` lists what it accepts, and everything else throws `ChartExportError.unsupportedSVG` with the reason. Labels stay text in the font family of the style, which the reader of the file needs to have. Every bar and every change arrow has an identifier made of its data keys, such as `bar-2024-Direct` and `change-2024-Direct-2025-Direct`.
 
+### Without Swift Charts
+
+`ChartGraphicsScene` turns a plan into a `DiagramScene` of Swift-DiagramKit, on every platform. So far it takes the profiles in `DiagramScene.chartProfiles`, simple and grouped columns and bars.
+
+```swift
+import ChartGraphicsScene
+let scene = try DiagramScene(plan, theme: theme, typefaces: typefaces, size: .init(width: 480, height: 270))
+let svg = scene.svg()                          // every platform
+DiagramSceneView(scene, selection: $selected)  // DiagramKitUI, with texts at the pointer, selection and menus
+```
+
+`ChartTypefaces` takes the widths of the texts from the host, which measures them in the fonts that draw them. `Integration/Scene` shows this with Swift-Typography. A request gives its own texts for the pointer:
+
+```json
+"interaction": {"hints": [{"at": {"category": "2025", "segment": "Direct"}, "text": "New shop in May"}]}
+```
+
+`at` names fields of the data. The last text that fits a mark counts, and an empty one shows nothing. A mark without one shows its name and value.
+
+### Errors and styles
+
 Resolve one `ChartAppearance` per style context and share it. All errors come from the initialisers, before anything is drawn:
 
 - `ChartIssue` names the rejected field, row and identity.
@@ -82,6 +103,7 @@ ChartOptions(showsNotes: true, title: "Delivery times") // title and technical n
 | --- | --- |
 | ChartGraphicsCore | Contracts, validation, plans, layout. Runs on Linux too. |
 | ChartGraphicsStyles | Colours, scales and shape of `diagram-v1` and `diagram-rounded-v1`. Runs on Linux too. |
+| ChartGraphicsScene | Simple and grouped columns as a `DiagramScene`, with their own axes. Runs on Linux too. |
 | ChartGraphicsSwiftUI | `ChartView`, exact fonts, accessibility, table |
 | ChartGraphicsExport | PDF and image export, PDF inspection |
 | ChartGraphicsGallery | `GalleryView` with every profile, offline |

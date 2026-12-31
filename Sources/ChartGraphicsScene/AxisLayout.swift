@@ -120,12 +120,25 @@ struct AxisLayout {
             }
         case .category:
             let room = plot.height / Double(max(1, rows.count))
-            // Below three quarters of the size nobody could read a name.
-            let scale = refines ? min(1, max(0.75, room / line)) : 1, most = refines ? min(4, max(1, Int((room - 2) / line))) : 2
-            for row in rows {
+            func broken(_ scale: Double) -> [(text: String, isWhole: Bool)] {
+                let most = refines ? min(4, max(1, Int((room - 2) / (line * scale)))) : 2
+                return rows.map { row in
+                    let text = TextLines.broken(row.text, width: limit, most: most) { measure($0, y.role).width * scale }.text
+                    return (text, !text.hasSuffix("…") || row.text.hasSuffix("…"))
+                }
+            }
+            // All names get smaller together where that saves some of them from an ellipsis. Below three quarters of the size
+            // nobody could read them.
+            var scale = refines ? min(1, max(0.75, room / line)) : 1, names = broken(scale)
+            if refines {
+                for smaller in stride(from: 0.95, through: 0.75, by: -0.05) where smaller < scale && names.contains(where: { !$0.isWhole }) {
+                    let others = broken(smaller)
+                    if others.count(where: \.isWhole) > names.count(where: \.isWhole) { (scale, names) = (smaller, others) }
+                }
+            }
+            for (row, name) in zip(rows, names) {
                 guard let place = t.y(row.at) else { continue }
-                let string = TextLines.broken(row.text, width: limit, most: most) { measure($0, y.role).width * scale }.text
-                texts.append(Text(string: string, role: y.role, color: color(y), x: edge, top: place - measure(string, y.role).height * scale / 2, anchor: .right, scale: scale))
+                texts.append(Text(string: name.text, role: y.role, color: color(y), x: edge, top: place - measure(name.text, y.role).height * scale / 2, anchor: .right, scale: scale))
             }
         }
 

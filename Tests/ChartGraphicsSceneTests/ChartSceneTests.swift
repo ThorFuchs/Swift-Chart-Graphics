@@ -113,6 +113,15 @@ private func mark(_ scene: DiagramScene, _ keys: String...) -> SceneRect? {
     }
 }
 
+@Test func namesGetSmallerBeforeTheyLoseTheirEnd() throws {
+    let names = ["Baden-Baden", "Nordrhein-Westfalen", "Sachsen"], rows = names.flatMap { name in ["A", "B"].map { ["category": .string(name), "segment": .string($0), "value": 5] as JSONValue } }
+    let request = ChartRequest(selector: grouped, data: .array(rows), context: ["unit": "euros", "categoryOrder": .array(names.map { .string($0) }), "segmentOrder": ["A", "B"]], parameters: ["orientation": "horizontal"])
+    func drawn(_ height: Double) throws -> [SceneText] { try texts(scene(request, .init(width: 240, height: height))).filter { $0.element == nil && $0.anchor == .right } }
+    let small = try drawn(175), large = try drawn(270)
+    #expect(!small.isEmpty && !small.contains { $0.string.contains("…") } && Set(small.map(\.size)).count == 1)
+    #expect(try #require(small.first).size < #require(large.first).size)
+}
+
 @Test func lettersStandInTheMarks() throws {
     let drawn = try scene(groups(), .init(width: 480, height: 270), .plain, keys: true), keyed = try ChartPlan(groups()).legend.compactMap(\.key)
     // Once in the legend and once in each of two bars.

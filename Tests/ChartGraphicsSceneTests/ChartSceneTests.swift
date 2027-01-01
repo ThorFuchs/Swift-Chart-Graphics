@@ -22,8 +22,10 @@ private func groups(_ values: [[Double]] = [[100, 60], [125, 80]], parameters: J
 private let change: JSONValue = ["kind": "change", "from": ["category": "2024", "segment": "Direct"], "to": ["category": "2025", "segment": "Direct"], "show": "percent"]
 
 /// Every character is half as wide as the text is high.
-private func scene(_ request: ChartRequest, _ size: SceneSize = .init(width: 480, height: 270), _ finish: ChartFinish = .refined, profile: DiagramProfile = .rounded, keys: Bool = false) throws -> DiagramScene {
-    let theme = try ChartTheme(profile: profile, context: .standard)
+private func scene(_ request: ChartRequest, _ size: SceneSize = .init(width: 480, height: 270), _ finish: ChartFinish = .refined, profile: DiagramProfile = .rounded, keys: Bool = false, values: ValuePlacement? = nil, grid: GridDensity? = nil) throws -> DiagramScene {
+    var style = ChartStyle()
+    (style.values, style.grid) = (values, grid)
+    let theme = try ChartTheme(profile: profile, context: .standard).styled(style)
     let faces = try ChartTypefaces(theme) { _, size in ChartFontMetrics(ascent: size, descent: size / 4) { Double($0.count) * size / 2 } }
     return try DiagramScene(ChartPlan(request), theme: theme, typefaces: faces, size: size, options: .init(finish: finish, redundancyKeys: keys))
 }
@@ -108,8 +110,8 @@ private func mark(_ scene: DiagramScene, _ keys: [String]) -> SceneRect? {
     let requests = [columns(long.enumerated().map { ($1, Double($0 + 1) * 1e6) }), columns(many), columns((1...31).map { (String($0), Double($0)) }), columns([("A", 1)]), groups(), groups(parameters: ["orientation": "horizontal"])]
     for (i, request) in requests.enumerated() {
         for size in [SceneSize(width: 200, height: 160), .init(width: 480, height: 270), .init(width: 1000, height: 300)] {
-            for (finish, profile) in [(ChartFinish.refined, DiagramProfile.rounded), (.plain, .v1)] {
-                let boxes = try texts(scene(request, size, finish, profile: profile)).map { ($0.string, box($0)) }
+            for (finish, profile, values, grid) in [(ChartFinish.refined, DiagramProfile.rounded, ValuePlacement?.none, GridDensity?.none), (.plain, .v1, nil, nil), (.refined, .rounded, .insideEnd, .fine), (.refined, .rounded, .outsideEnd, .normal), (.refined, .rounded, .insideStart, nil), (.refined, .rounded, .center, .hidden)] {
+                let boxes = try texts(scene(request, size, finish, profile: profile, values: values, grid: grid)).map { ($0.string, box($0)) }
                 for (j, one) in boxes.enumerated() {
                     #expect(one.1.x >= -0.01 && one.1.maxX <= size.width + 0.01 && one.1.maxY <= size.height + 0.01, "\(i) \(size): \(one.0) leaves the drawing")
                     for other in boxes[..<j] {
@@ -139,9 +141,6 @@ private func mark(_ scene: DiagramScene, _ keys: [String]) -> SceneRect? {
 
 @Test func unknownChartsAreRefused() throws {
     #expect(throws: ChartSceneError.unsupported("'keyed-measures/bar/horizontal-ranked-bar' has no scene yet")) { try scene(.example("keyed-measures/bar/horizontal-ranked-bar")) }
-    var table = groups()
-    table.dataTable = true
-    #expect(throws: ChartSceneError.unsupported("a data table has no scene yet")) { try scene(table) }
     #expect(throws: ChartSceneError.invalidSize) { try scene(groups(), .init(width: 0, height: 100)) }
 }
 
@@ -205,4 +204,76 @@ private func mark(_ scene: DiagramScene, _ keys: [String]) -> SceneRect? {
         let stops = ChartColors.systemGradient(rgb(color)), drawn = color == 0xF5F5F5 || color == 0xFFCC00 ? stops[2].color : stops[0].color
         for (a, b) in zip([drawn.red, drawn.green, drawn.blue], [rgb(end).red, rgb(end).green, rgb(end).blue]) { #expect(abs(a - b) * 255 <= 10.5, "\(String(color, radix: 16))") }
     }
+}
+
+/// The lines without an element, from edge to edge of the plot, by their opacity.
+private func lines(_ scene: DiagramScene) -> [UInt8: Int] {
+    scene.nodes.reduce(into: [:]) { out, node in
+        if case .shape(let shape) = node, shape.element == nil, shape.fill == nil, let color = shape.stroke?.color { out[color.alpha, default: 0] += 1 }
+    }
+}
+
+@Test(arguments: [false, true]) func aStyleChoosesThePlaceOfTheValues(horizontal: Bool) throws {
+    let request = groups([[100, 60], [-125, 80]], parameters: horizontal ? ["orientation": "horizontal"] : [:])
+    for placement in ValuePlacement.allCases {
+        let drawn = try scene(request, values: placement)
+        for (keys, text, value) in [(["2024", "Direct"], "100", 100.0), (["2025", "Direct"], "−125", -125), (["2025", "Partner"], "80", 80)] {
+            let bar = try #require(mark(drawn, keys)), number = texts(drawn).first { $0.string == text && $0.element == .init("mark", keys: keys) }
+            guard placement != .hidden else { #expect(number == nil); continue }
+            let own = box(try #require(number)), middle = horizontal ? own.x + own.width / 2 : own.y + own.height / 2
+            // From 0 at the baseline to 1 at the end of the bar, whatever its direction.
+            let place = horizontal ? (middle - bar.x) / bar.width : (bar.maxY - middle) / bar.height, along = value < 0 ? 1 - place : place
+            switch placement {
+            case .outsideEnd: #expect(along > 1)
+            case .insideEnd: #expect(along > 0.6 && along < 1)
+            case .center: #expect(abs(along - 0.5) < 0.06)
+            case .insideStart: #expect(along > 0 && along < 0.4)
+            case .hidden: break
+            }
+        }
+    }
+}
+
+@Test func aShortColumnHasItsNumberOutside() throws {
+    for placement in [ValuePlacement.insideEnd, .center, .insideStart] {
+        let drawn = try scene(columns([("A", 100), ("B", 2), ("C", 0)]), values: placement)
+        func isInside(_ name: String, _ text: String) throws -> Bool {
+            let bar = try #require(mark(drawn, name)), number = box(try #require(texts(drawn).first { $0.string == text && $0.element != nil || $0.string == text && abs($0.position.x - bar.x - bar.width / 2) < 1 }))
+            return number.y >= bar.y && number.maxY <= bar.maxY
+        }
+        #expect(try isInside("A", "100") && !isInside("B", "2") && !isInside("C", "0"))
+    }
+    // Numbers that are wider than a column all stand over the columns.
+    let wide = try scene(columns([("A", 1234.5), ("B", 2345.5), ("C", 3456.5), ("D", 4567.5)]), .init(width: 230, height: 200), values: .center)
+    for (name, text) in [("A", "1234.5"), ("D", "4567.5")] { #expect(try box(#require(texts(wide).first { $0.string == text })).maxY < #require(mark(wide, name)).y) }
+}
+
+@Test func aStyleChoosesTheGrid() throws {
+    func drawn(_ grid: GridDensity?, _ values: ValuePlacement? = nil) throws -> [UInt8: Int] { try lines(scene(columns([("A", 27), ("B", 18), ("C", 34)]), values: values, grid: grid)) }
+    // 26 % and half of it. Without a grid only the baseline is left.
+    let strong: UInt8 = 66, weak: UInt8 = 33
+    #expect(try drawn(nil) == [strong: 1] && drawn(.hidden) == [strong: 1] && drawn(nil, .hidden) == [strong: 5])
+    #expect(try drawn(.coarse) == [strong: 3] && drawn(.normal) == [strong: 5])
+    #expect(try drawn(.fine) == [strong: 5, weak: 4] && drawn(.ultraFine) == [strong: 5, weak: 16])
+    // The grid and the numbers stand together when both are asked for, and the numbers of the axis go only with both.
+    let both = try texts(scene(columns([("A", 27), ("B", 18), ("C", 34)]), values: .outsideEnd, grid: .normal)).map(\.string)
+    #expect(both.contains("27") && both.contains("30"))
+    #expect(try !texts(scene(columns([("A", 27), ("B", 18), ("C", 34)]), values: .hidden, grid: .hidden)).contains { Double($0.string) != nil })
+}
+
+@Test func aDataTableReplacesNumbersGridAndLegend() throws {
+    var request = groups()
+    request.dataTable = true
+    let size = SceneSize(width: 480, height: 270), drawn = try scene(request, size), all = texts(drawn).map(\.string)
+    for text in ["100", "60", "125", "80", "Direct", "Partner", "2024", "2025"] { #expect(all.count { $0 == text } == 1, "\(text)") }
+    // Every number stands under its group and below the plot.
+    for year in ["2024", "2025"] {
+        let first = try #require(mark(drawn, year, "Direct")), last = try #require(mark(drawn, year, "Partner")), name = try #require(texts(drawn).first { $0.string == year })
+        #expect(abs(name.position.x - (first.x + last.maxX) / 2) < 1 && box(name).y > first.maxY)
+    }
+    // A style that asks for them gets them beside the table.
+    #expect(try texts(scene(request, size, values: .insideEnd)).count { $0.string == "100" } == 2)
+    #expect(try texts(scene(request, size, grid: .normal)).contains { $0.string == "150" })
+    #expect(throws: ChartSceneError.self) { try scene(request, .init(width: 90, height: 90)) }
+    do { _ = try scene(request, .init(width: 90, height: 90)) } catch ChartSceneError.dataTableNeeds(let needed) { #expect(throws: Never.self) { try scene(request, needed) } }
 }

@@ -20,9 +20,13 @@ struct AxisLayout {
     }
 
     private(set) var plot: PlanRect
+    /// Whether the numbers of the y axis stand on the right.
+    let isOnRight: Bool
     private(set) var texts: [Text] = []
     /// The grid from edge to edge of the plot.
     private(set) var grid: [(from: PlanPoint, to: PlanPoint)] = []
+    /// Fainter lines between them.
+    private(set) var minorGrid: [(from: PlanPoint, to: PlanPoint)] = []
 
     /// Between two rows of text, and between neighbouring labels.
     private static let spacing = 4.0, apart = 6.0
@@ -32,7 +36,7 @@ struct AxisLayout {
     init(_ finished: FinishedPanel, in frame: PlanRect, refines: Bool, look: SceneLook, measure: ChartPlan.Measure) {
         let panel = finished.panel, x = panel.x, y = panel.y
         let below = look.below
-        let isOnRight = if case .number = y.scale { look.isNative && !y.hidden } else { false }
+        isOnRight = if case .number = y.scale { look.isNative && !y.hidden && finished.tableRoom == nil } else { false }
         func height(_ role: TextRole) -> Double { measure("0", role).height }
         func labels(_ axis: Axis) -> [(at: PlanValue, text: String)] {
             if axis.hidden { return [] }
@@ -95,6 +99,12 @@ struct AxisLayout {
             bottom += line / 2
         }
 
+        // Every number of a data table stands in line with its mark, so the table says where the plot ends.
+        if let room = finished.tableRoom {
+            (left, right, bottom) = (max(left, room.leading), max(right, room.trailing), max(bottom, room.bottom))
+            top += room.top
+        }
+
         // Whole points keep the lines of the grid sharp.
         let origin = PlanPoint((frame.x + left).rounded(.up), top.rounded(.up))
         plot = PlanRect(x: origin.x, y: origin.y, width: max(1, (frame.maxX - right).rounded(.down) - origin.x), height: max(1, (frame.maxY - bottom).rounded(.down) - origin.y))
@@ -148,6 +158,10 @@ struct AxisLayout {
         if y.grid, !y.hidden {
             let end = finished.gridEnd.flatMap { t.x(.number($0)) }.map { min($0, plot.maxX) } ?? plot.maxX
             for tick in y.ticks { if let at = t.y(.number(tick.value)) { grid.append((PlanPoint(plot.x, at), PlanPoint(end, at))) } }
+        }
+        for value in finished.minorGrid {
+            if x.grid, !x.hidden, let at = t.x(.number(value)) { minorGrid.append((PlanPoint(at, plot.y), PlanPoint(at, plot.maxY))) }
+            if y.grid, !y.hidden, let at = t.y(.number(value)) { minorGrid.append((PlanPoint(plot.x, at), PlanPoint(plot.maxX, at))) }
         }
         self.texts = texts
     }

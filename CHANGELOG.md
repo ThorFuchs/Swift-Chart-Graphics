@@ -4,6 +4,8 @@
 
 **New:** the product `ChartGraphicsScene` turns a plan into a `DiagramScene` of Swift-DiagramKit, first for `keyed-measures/bar/vertical-category-column` and `keyed-measures/bar/grouped-column`. The scene is drawn by `DiagramSceneView` on Apple platforms and written with `svg()` everywhere, without Swift Charts. Axes, names and numbers are placed by this package, so both show the same. Every mark, legend entry, change and line has an ID made of its data keys. Every other profile and a data table throw `ChartSceneError.unsupported`. `ChartView` and `ChartExport` are as before. In the refined finish of the rounded profile, columns have the measures of Swift Charts on macOS 27, and values that a `ChartStyle` sets win. `ChartView` and `ChartExport` draw as before.
 
+**New:** `ChartStyle.values` places the values of bars outside, inside at the end, in the middle, inside at the start, or nowhere, and `ChartStyle.grid` chooses from no grid to a very fine one. The scene draws data tables as well, and then leaves out values and grid unless the style asks for them. Without room for the table it throws `ChartSceneError.dataTableNeeds` with the size that has it.
+
 **New:** a request takes `interaction` with texts for the pointer: `{"hints": [{"at": {"category": "2025"}, "text": "New shop"}]}`. The last text that fits a mark counts, and an empty one shows nothing. So far the scene shows them. `ChartItem.hint` holds the text.
 
 ## 0.10.0

@@ -23,6 +23,8 @@ public struct ChartFinish: Hashable, Sendable, Codable {
     /// Numbers on axes and units have the quiet colour, bars stand square on their baseline, lines are stronger,
     /// and an axis with lines or areas ends with the data.
     public var refinesMarks: Bool
+    /// What a style wants for the values of bars and their grid. `nil` leaves it to the finish and the room.
+    package var values: ValuePlacement?, grid: GridDensity?
 
     public init(valueLabels: Labels = .never, seriesNames: Labels = .never, fillText: FillText = .strongest, refinesMarks: Bool = false) {
         (self.valueLabels, self.seriesNames, self.fillText, self.refinesMarks) = (valueLabels, seriesNames, fillText, refinesMarks)
@@ -64,6 +66,8 @@ public struct FinishedPanel: Hashable, Sendable {
     public var cutNames: [String] = []
     /// Where horizontal lines of the grid stop, in units of the x axis. `nil` is the end of the plot.
     public var gridEnd: Double?
+    /// Fainter lines between those of the value axis, in its units.
+    package var minorGrid: [Double] = []
 
     /// The numbers below or beside the plot, and the room that they take. Without room there is no table.
     public var table: DataTable?
@@ -147,7 +151,7 @@ extension ChartPlan {
 
     private func fit(_ table: DataTable, _ finish: ChartFinish, width: Double, height: Double, keepsDashes: Bool, measure: Measure) -> (fit: TableFit, panel: FinishedPanel) {
         var out = (finish.refinesMarks ? refinedPlan : self).drawn(0, finish.withTable(table), width: width, height: height, keepsDashes: keepsDashes, measure: measure)
-        out.giveWay(to: table) { labelledMarks($0, measure: measure) }
+        out.giveWay(to: table, finish) { labelledMarks($0, measure: measure) }
         let line = measure("0", .axisLabel).height, panel = out.panel
         // Titles and the names of an axis that stays.
         let rows = (out.caption == nil ? 0 : line + 4) + (panel.y.hidden || panel.y.title.isEmpty ? 0 : line + 4) + (panel.x.hidden ? 0 : line + 7 + (panel.x.title.isEmpty ? 0 : line + 4))
@@ -172,7 +176,7 @@ extension ChartPlan {
             let beside = namesBeside(first.panel, width: width, measure: measure)
             let inner = (width: width - (room.leading - beside) - room.trailing, height: height - room.top - room.bottom)
             var out = (finish.refinesMarks ? refinedPlan : self).drawn(index, finish.withTable(dataTable), width: inner.width, height: inner.height, keepsDashes: keepsDashes, measure: measure)
-            out.giveWay(to: dataTable) { labelledMarks($0, measure: measure) }
+            out.giveWay(to: dataTable, finish) { labelledMarks($0, measure: measure) }
             (out.table, out.tableRoom) = (dataTable, room)
             // A table beside the marks has the number of a cut mark in the same row.
             if !(dataTable.isBeside && dataTable.repeatsLabels) { out.writeBrokenValues(numberFormat, width: inner.width, height: inner.height, measure: measure) }
@@ -197,6 +201,7 @@ extension ChartPlan {
         var out = FinishedPanel(panels[index])
         guard finish != .plain else { return out }
         let names = endNames(finish, width: width, measure: measure)
+        out.coarsenGrid(finish, numberFormat)
         if finish.refinesMarks {
             // Panels with one scale keep one scale.
             out.panel.trimAxis(numberFormat, among: panels.filter { $0.x.scale == panels[index].x.scale })
@@ -235,7 +240,7 @@ extension ChartPlan {
             fitMeasures(&out, width: width, height: height, beside: beside, measure: measure)
             out.panel.fitSmall(height: height, line: measure("0", .axisLabel).height)
         }
-        if finish.valueLabels == .whenReadable { labelSlopes(&out, width: width, height: height, measure: measure) }
+        if finish.writesValues { labelSlopes(&out, width: width, height: height, measure: measure) }
         if finish.refinesMarks, !out.panel.x.hidden, case .category(let categories) = out.panel.x.scale {
             let role = out.panel.x.role, band = (width - beside) / Double(max(1, categories.count)) - 8
             if band >= 56, categories.contains(where: { measure($0, role).width > band + 2 }) {
@@ -246,10 +251,11 @@ extension ChartPlan {
                 }
             }
         }
-        if finish.valueLabels == .whenReadable { labelMarks(&out, index: index, width: width, height: height, beside: beside, measure: measure) }
+        if finish.writesValues { labelMarks(&out, finish, index: index, width: width, height: height, beside: beside, measure: measure) }
         if finish.refinesMarks, let subject, !nameRings(&out, width: width, height: height, measure: measure) {
             out.caption = [out.caption, subject].compactMap { $0 }.joined(separator: " · ")
         }
+        out.finishGrid(finish)
         return out
     }
 
@@ -273,6 +279,8 @@ extension ChartPlan {
             var share: Double
             /// On the side of the smaller values.
             var before: Bool
+            /// The fill under a number inside the mark. Without one it stands outside.
+            var fill: ColorRole?
         }
         var kind: Kind
         var horizontal: Bool
@@ -306,7 +314,8 @@ extension ChartPlan {
         func value(_ bar: Layer.Bar, _ number: Double, sum: Bool = false, shift: Double = 0, share: Double) -> LabelledMarks.Value {
             // A sum has no more digits than its parts need; `string` rounds the rest away.
             let real = panel.valueBreak?.value(number) ?? number, shown = signs ? real : abs(real), text = numberFormat.grouped(sum ? numberFormat.string(shown) : numberFormat.exact(shown))
-            return .init(place: .category(bar.category), value: number, text: text, shift: shift, size: measure(text, .axisLabel), share: share, before: number < 0)
+            return .init(place: .category(bar.category), value: number, text: text, shift: shift, size: measure(text, .axisLabel), share: share, before: number < 0,
+                         fill: panel.valueBreak?.crosses(bar.start, bar.end) == true || bar.paint.opacity < 1 ? nil : bar.paint.role)
         }
         func marks(_ kind: LabelledMarks.Kind, _ values: [LabelledMarks.Value]) -> LabelledMarks { .init(kind: kind, horizontal: horizontal, axis: axis, values: values) }
 
@@ -358,7 +367,7 @@ extension ChartPlan {
         })
     }
 
-    private func labelMarks(_ out: inout FinishedPanel, index: Int, width: Double, height: Double, beside own: Double, measure: Measure) {
+    private func labelMarks(_ out: inout FinishedPanel, _ finish: ChartFinish, index: Int, width: Double, height: Double, beside own: Double, measure: Measure) {
         if labelShares(&out, index: index, width: width, height: height, beside: own, measure: measure) { return }
         guard let mine = labelledMarks(out.panel, measure: measure) else { return }
         let horizontal = mine.horizontal
@@ -376,6 +385,10 @@ extension ChartPlan {
         var low = min(0, all.min() ?? 0), high = max(0, all.max() ?? 0)
         if mine.kind == .dots { (low, high) = (min(first, all.min() ?? first), all.max() ?? last) }
         guard high > low else { return }
+        if mine.kind == .bars, finish.insistsOnGrid || (finish.values ?? .outsideEnd) != .outsideEnd {
+            placeValues(&out, mine, finish, low: finish.insistsOnGrid ? min(first, low) : low, high: finish.insistsOnGrid ? max(last, high) : high, width: width, height: height, beside: beside)
+            return
+        }
         // Names of categories stand at the side of the smaller values.
         var before = family.map { $0.room(true) }.max() ?? 0
         let after = family.map { $0.room(false) }.max() ?? 0
@@ -404,6 +417,36 @@ extension ChartPlan {
             // Without the grid a faint line leads from the name to its dot.
             out.panel.layers.insert(.rules(names.map { Layer.Rule(direction: .horizontal, at: .category($0), paint: Paint(.stroke), stroke: .hairline) }), at: 0)
         }
+    }
+
+    /// Numbers inside the bars, or beside a grid that stays.
+    private func placeValues(_ out: inout FinishedPanel, _ marks: LabelledMarks, _ finish: ChartFinish, low: Double, high: Double, width: Double, height: Double, beside: Double) {
+        let horizontal = marks.horizontal, wanted = finish.values ?? .outsideEnd
+        let across = horizontal ? height - 2 * marks.line : width - beside, length = horizontal ? width - beside : height - 2 * marks.line
+        let room = ValueRoom(marks.values.map { item in
+            // A bar takes at least this part of its share. Above and below the letters a line of text is empty.
+            let thick = item.share * across * Self.groupSpan
+            return .init(value: item.value, long: horizontal ? item.size.width : item.size.height, wide: horizontal ? item.size.height * 0.9 : item.size.width + 2, thick: thick, canHold: item.fill != nil)
+        }, wanted, low: low, high: high, length: length)
+        out.values = zip(marks.values, room.isInside).map { item, isInside in
+            let outward: FinishedPanel.End.Side = horizontal ? (item.before ? .leading : .trailing) : (item.before ? .below : .above)
+            let inward: FinishedPanel.End.Side = horizontal ? (item.before ? .trailing : .leading) : (item.before ? .above : .below)
+            let (value, side): (Double, FinishedPanel.End.Side) = switch isInside ? wanted : .outsideEnd {
+            case .outsideEnd, .hidden: (item.value, outward)
+            case .insideEnd: (item.value, inward)
+            case .center: (item.value / 2, .center)
+            case .insideStart: (0, outward)
+            }
+            return .init(text: item.text, x: horizontal ? .number(value) : item.place, y: horizontal ? item.place : .number(value), side: side, shift: item.shift,
+                         role: isInside ? item.fill.map { .contrast(on: $0) } ?? .label : .label)
+        }
+        var axis = marks.axis
+        axis.scale = .number(lower: room.lower, upper: room.upper)
+        if !finish.insistsOnGrid {
+            (axis.hidden, axis.grid) = (true, false)
+            out.caption = axis.title.isEmpty ? nil : axis.title
+        }
+        if horizontal { out.panel.x = axis } else { out.panel.y = axis }
     }
 
     /// Shares stand inside their pieces when every piece has room for its number.
@@ -468,16 +511,16 @@ extension ChartFinish {
     fileprivate func withTable(_ table: DataTable) -> ChartFinish {
         var out = self
         out.seriesNames = .never
-        if table.repeatsLabels { out.valueLabels = .never }
+        if table.repeatsLabels, !insistsOnValues { (out.valueLabels, out.values) = (.never, nil) }
         return out
     }
 }
 
 extension FinishedPanel {
     /// Leaves out what the table says: the names below the plot, the numbers at the marks and the axis that they replace.
-    fileprivate mutating func giveWay(to table: DataTable, marks: (Panel) -> ChartPlan.LabelledMarks?) {
+    fileprivate mutating func giveWay(to table: DataTable, _ finish: ChartFinish, marks: (Panel) -> ChartPlan.LabelledMarks?) {
         if !table.isBeside { (panel.x.hidden, lines, cutNames, footnote) = (true, [:], [], nil) }
-        guard table.repeatsLabels else { return }
+        guard table.repeatsLabels, !finish.insistsOnValues else { return }
         values = []
         panel.layers = panel.layers.compactMap { layer in
             guard case .labels(let labels) = layer else { return layer }
@@ -488,6 +531,7 @@ extension FinishedPanel {
             }
             return kept.isEmpty ? nil : .labels(kept)
         }
+        guard !finish.insistsOnGrid else { return }
         let marks = marks(panel)
         var axis = table.isBeside ? panel.x : panel.y
         guard case .number(let first, let last) = axis.scale, marks != nil || axis.hidden || table.lines.contains(where: { $0.sum != nil }) else { return }

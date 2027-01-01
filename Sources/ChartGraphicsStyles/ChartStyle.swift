@@ -28,6 +28,11 @@ public struct ChartStyle: Hashable, Sendable {
     public var lift: Double?
     /// The width of data lines in points.
     public var lineWidth: Double?
+    /// Where the values of bars stand. `nil` writes them behind the ends where they all have room, and draws the axis with its grid
+    /// where not. With a data table `nil` leaves out both, because the table says the numbers. Only a `DiagramScene` takes it.
+    public var values: ValuePlacement?
+    /// The lines of the value axis. `nil` draws the normal ones where no numbers say the values. Only a `DiagramScene` takes it.
+    public var grid: GridDensity?
 
     public init(background: ChartRGB? = nil, label: ChartRGB? = nil, stroke: ChartRGB? = nil, accent: ChartRGB? = nil,
                 palette: [ChartRGB] = [], fontFamily: String? = nil) {

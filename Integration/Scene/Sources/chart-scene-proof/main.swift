@@ -56,12 +56,22 @@ let charts: [(name: String, request: ChartRequest)] = [
     ("scripts", single([("東京", 14), ("القاهرة", 22), ("Αθήνα", 3), ("Zürich", 1.4)], unit: "Millionen")),
 ]
 let sizes: [(name: String, size: SceneSize)] = [("", .init(width: 480, height: 270)), ("-small", .init(width: 240, height: 180))]
-let looks: [(name: String, profile: DiagramProfile, context: ChartTheme.Context, finish: ChartFinish)] = [
-    ("refined", .rounded, .standard, .refined), ("dark", .rounded, .midnight, .refined), ("plain", .v1, .standard, .plain),
-]
+struct Look {
+    var name: String, profile = DiagramProfile.rounded, context = ChartTheme.Context.standard, finish = ChartFinish.refined
+    var values: ValuePlacement?, grid: GridDensity?, hasTable = false
+    /// Whether only some charts are drawn, to show what a style can choose.
+    var isChoice: Bool { values != nil || grid != nil || hasTable }
+}
+let looks = [Look(name: "refined"), Look(name: "dark", context: .midnight), Look(name: "plain", profile: .v1, finish: .plain)]
+    + ValuePlacement.allCases.map { Look(name: "values-\($0.rawValue)", values: $0) } + GridDensity.allCases.map { Look(name: "grid-\($0.rawValue)", grid: $0) }
+    + [Look(name: "table", hasTable: true), Look(name: "table-values-grid", values: .insideEnd, grid: .fine, hasTable: true), Look(name: "values-grid", values: .outsideEnd, grid: .fine),
+       Look(name: "nothing", values: .hidden, grid: .hidden), Look(name: "plain-inside", profile: .v1, finish: .plain, values: .center)]
+let choices: Set = ["grouped", "single", "horizontal", "negative", "change", "break", "small-numbers", "long-names"]
 
 for look in looks {
-    let theme = try ChartTheme(profile: look.profile, context: look.context)
+    var style = ChartStyle()
+    (style.values, style.grid) = (look.values, look.grid)
+    let theme = try ChartTheme(profile: look.profile, context: look.context).styled(style)
     var stacks: [SceneFont: FontStack] = [:]
     let typefaces = try ChartTypefaces(theme) { font, size in
         guard let query = resolver.query(familyNamed: font.family ?? "") else { print("no font \(font.family ?? "")"); exit(1) }
@@ -79,11 +89,18 @@ for look in looks {
     }
     let appearance = try ChartAppearance(theme: theme)
     #endif
-    for (chart, request) in charts {
+    for (chart, plain) in charts where !look.isChoice || choices.contains(chart) {
+        var request = plain
+        if look.hasTable { request.dataTable = true }
         let plan = try ChartPlan(request)
         for (suffix, size) in sizes {
             let name = "\(chart)-\(look.name)\(suffix)", title = chart == "change" ? "Sales by channel" : nil
-            var scene = try DiagramScene(plan, theme: theme, typefaces: typefaces, size: size, options: .init(finish: look.finish, title: title))
+            var scene: DiagramScene
+            do { scene = try DiagramScene(plan, theme: theme, typefaces: typefaces, size: size, options: .init(finish: look.finish, title: title)) }
+            catch ChartSceneError.dataTableNeeds(let needed) {
+                print("\(name): the table needs \(Int(needed.width)) x \(Int(needed.height))")
+                scene = try DiagramScene(plan, theme: theme, typefaces: typefaces, size: needed, options: .init(finish: look.finish, title: title))
+            }
             // Only the fallbacks that these labels need, so that the SVG doesn't name the others.
             var files: [Data] = []
             for (key, font) in scene.resources.fonts {
@@ -104,8 +121,11 @@ for look in looks {
             guard let view = ScenePainter(scene, fonts: fonts).image(), let printed = bitmap(pdf.data, width: view.width, height: view.height) else { failures += 1; print("FAIL \(name): no image"); continue }
             try save(view, to: output.appendingPathComponent(name + ".view.png"))
             try save(printed, to: output.appendingPathComponent(name + ".pdf.png"))
-            let before = try ChartScene(plan: plan, appearance: appearance, options: .init(title: title, finish: look.finish))
-            try save(ChartExport.image(before, size: CGSize(width: size.width, height: size.height), scale: 2), to: output.appendingPathComponent(name + ".charts.png"))
+            // The drawing before this one has no such choices.
+            if !look.isChoice {
+                let before = try ChartScene(plan: plan, appearance: appearance, options: .init(title: title, finish: look.finish))
+                try save(ChartExport.image(before, size: CGSize(width: size.width, height: size.height), scale: 2), to: output.appendingPathComponent(name + ".charts.png"))
+            }
             let share = difference(view, printed), isGood = worst < 0.25 && share < 0.002
             if !isGood { failures += 1 }
             print("\(isGood ? "ok  " : "FAIL") \(name): text off by at most \(String(format: "%.3f", worst)) pt, \(String(format: "%.3f", share * 100)) % of the pixels differ")

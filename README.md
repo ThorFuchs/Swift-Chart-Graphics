@@ -57,6 +57,15 @@ DiagramSceneView(scene, selection: $selected)  // DiagramKitUI, with texts at th
 
 In the refined finish of `diagram-rounded-v1`, columns have the measures of Swift Charts: corners of 2 points, half-point lines behind the marks, labels of 11 points, the gradient of `Color.gradient`, the legend below the plot and the numbers of a y axis on the right. Values stand above the columns where they fit, and then there is no axis. `radius`, `lift`, `stroke` and `lineWidth` of a `ChartStyle` win over these measures.
 
+A style says where values stand and how dense the grid is:
+
+```swift
+style.values = .insideEnd  // .outsideEnd, .insideEnd, .center, .insideStart or .hidden
+style.grid = .fine         // .hidden, .coarse, .normal, .fine or .ultraFine
+```
+
+Columns and bars share these names: the end is the side away from zero. Without `values` and `grid`, values stand behind the ends where they all have room, and the axis with its grid replaces them where not. With a data table there is neither. A style can ask for several of them together. Numbers without room still give way to the axis. A bar that is too short for its number inside gets it outside. Where numbers are wider than their bars, all of them stand outside.
+
 `ChartTypefaces` takes the widths of the texts from the host, which measures them in the fonts that draw them. `Integration/Scene` shows this with Swift-Typography. A request gives its own texts for the pointer:
 
 ```json

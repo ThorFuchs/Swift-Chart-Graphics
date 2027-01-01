@@ -152,7 +152,9 @@ public enum ValueLineLayout {
             case .trailing: out.append(box(p, size, dx: away + size.width / 2, dy: shift))
             case .above: out.append(box(p, size, dx: shift, dy: -across - size.height / 2))
             case .below: out.append(box(p, size, dx: shift, dy: across + size.height / 2))
-            case .center: out.append(box(p, size, dx: 0, dy: 0))
+            case .center:
+                let isLevel = if case .category = finished.panel.y.scale { true } else { false }
+                out.append(box(p, size, dx: isLevel ? 0 : t.unit.x * end.shift, dy: isLevel ? t.unit.y * end.shift : 0))
             }
         }
         return out

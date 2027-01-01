@@ -16,7 +16,7 @@ struct ChartColors {
         colors = try theme.palette(for: plan)
         if finish.refinesMarks { colors[.muted] = try theme.color(.muted) }
         for role in Array(colors.keys) {
-            if finish.valueLabels != .never, role.isMember { colors[.contrast(on: role)] = try theme.color(.contrast(on: role)) }
+            if finish.writesValues, role.isMember || role == .area { colors[.contrast(on: role)] = try theme.color(.contrast(on: role)) }
             starts[role] = try theme.gradientStart(role)
             fills[role] = try theme.fill(role)
         }

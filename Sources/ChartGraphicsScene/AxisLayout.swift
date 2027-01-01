@@ -80,6 +80,8 @@ struct AxisLayout {
             left += max(0, widths[0] / 2 - (low - a) / (b - a) * width - left)
             right += max(0, widths[widths.count - 1] / 2 - (b - high) / (b - a) * width - right)
         }
+        // Every number of a data table stands in line with its mark, so the table says where the plot ends.
+        if let room = finished.tableRoom { (left, right) = (max(left, room.leading), max(right, room.trailing)) }
         let width = max(1, frame.width - left - right)
         var arrangement = AxisLabelLayout.horizontal
         if refines, let thinned = AxisLabelLayout.thinned(x, widths: widths, plotWidth: width) {
@@ -99,9 +101,8 @@ struct AxisLayout {
             bottom += line / 2
         }
 
-        // Every number of a data table stands in line with its mark, so the table says where the plot ends.
         if let room = finished.tableRoom {
-            (left, right, bottom) = (max(left, room.leading), max(right, room.trailing), max(bottom, room.bottom))
+            bottom = max(bottom, room.bottom)
             top += room.top
         }
 
@@ -118,7 +119,9 @@ struct AxisLayout {
             texts.append(Text(string: string, role: x.role, color: color(x), x: place, top: plot.maxY + below, anchor: isUpright ? .left : .center, scale: small, isUpright: isUpright))
         }
         if hasTitle(x) {
-            texts.append(Text(string: x.title, role: x.role, color: titles, x: plot.x + plot.width / 2, top: frame.maxY - height(x.role), anchor: .center))
+            // In the middle of the plot, as far as the frame has room for it.
+            let half = measure(x.title, x.role).width / 2, middle = max(frame.x + half, min(frame.maxX - half, plot.x + plot.width / 2))
+            texts.append(Text(string: x.title, role: x.role, color: titles, x: middle, top: frame.maxY - height(x.role), anchor: .center))
         }
         let edge = isOnRight ? plot.maxX + look.beside : plot.x - look.beside
         switch y.scale {

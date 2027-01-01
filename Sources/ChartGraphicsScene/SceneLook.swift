@@ -17,6 +17,8 @@ struct SceneLook {
     let isNative: Bool
     /// In points.
     let radius: Double?
+    /// Between the pieces of a stack, in points.
+    let gap: Double
     /// Whether the corners bend like those of Apple's own shapes, or are parts of a circle.
     var isContinuous: Bool { isNative }
     let line: (role: ColorRole, opacity: Double, width: Double)
@@ -26,6 +28,7 @@ struct SceneLook {
     init(_ theme: ChartTheme, _ finish: ChartFinish) {
         isNative = finish.refinesMarks && theme.profile == .rounded
         radius = isNative ? theme.host?.radius ?? 2 : MarkShape(theme.shape)?.radius
+        gap = isNative ? theme.host?.gap ?? 0 : MarkShape(theme.shape)?.gap ?? 0
         line = !isNative ? (.stroke, 1, 0.75) : theme.host?.stroke != nil ? (.stroke, 1, 0.5) : (.label, 0.26, 0.5)
         (beside, below) = isNative ? (4, 4) : (6, finish.refinesMarks ? 7 : 4)
     }

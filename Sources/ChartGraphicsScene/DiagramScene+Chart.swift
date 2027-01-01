@@ -28,7 +28,10 @@ public struct ChartSceneOptions: Hashable, Sendable {
 
 extension DiagramScene {
     /// The charts that ``init(_:theme:typefaces:size:options:)`` can lay out.
-    public static let chartProfiles: Set<String> = ["keyed-measures/bar/vertical-category-column", "keyed-measures/bar/grouped-column"]
+    public static let chartProfiles: Set<String> = Set([
+        "vertical-category-column", "grouped-column", "horizontal-ranked-bar", "stacked-absolute-column", "stacked-proportion-column", "horizontal-stacked-composition",
+        "horizontal-stacked-proportion", "diverging-bar", "diverging-stacked-bar", "overlapping-category-bars", "population-pyramid",
+    ].map { "keyed-measures/bar/" + $0 } + ["indexed-series/rank-frames/ranked-bar-sequence"])
 
     /// A chart as the shared scene, without Swift Charts and on every platform. `size` is in points.
     ///
@@ -216,29 +219,58 @@ private struct ChartScenePainter {
     }
 
     private mutating func bars(_ bars: [Layer.Bar], _ horizontal: Bool, _ panel: Panel, _ t: PlotTransform) -> [Mark] {
-        let frame = t.frame, unit = (horizontal ? panel.x : panel.y).title
-        var places: [String: Int] = [:]
+        let frame = t.frame, axis = horizontal ? panel.x : panel.y, touching = MarkGaps.touching(bars), seams = StackSeams.overlaps(bars)
+        var places: [String: Int] = [:], counts: [String: Int] = [:]
         if case .category(let names) = (horizontal ? panel.y : panel.x).scale { for (i, name) in names.enumerated() { places[name] = i } }
+        for case .bars(let all, _) in panel.layers { for bar in all { counts[bar.category, default: 0] += 1 } }
         var marks: [Mark] = [], own: [(place: Int, element: DiagramElement)] = []
-        for bar in bars {
+        for (i, bar) in bars.enumerated() {
             guard let span = panel.span(of: bar, in: t, horizontal: horizontal),
-                  let a = horizontal ? t.x(.number(bar.start)) : t.y(.number(bar.start)), let b = horizontal ? t.x(.number(bar.end)) : t.y(.number(bar.end)) else { continue }
+                  var a = horizontal ? t.x(.number(bar.start)) : t.y(.number(bar.start)), var b = horizontal ? t.x(.number(bar.end)) : t.y(.number(bar.end)) else { continue }
             // Subgroups share the band, and each leaves a part of its share free.
             let share = if case .ratio(let ratio) = bar.width, bar.dodge != nil { look.isNative ? SceneLook.groupShare : ratio } else { 1.0 }
-            let middle = (span.from + span.to) / 2, thick = (span.to - span.from) * share, low = min(a, b), long = abs(a - b)
-            let box = horizontal ? PlanRect(x: low, y: middle - thick / 2, width: long, height: thick) : PlanRect(x: middle - thick / 2, y: low, width: thick, height: long)
-            let id = DiagramElementID("mark", keys: [bar.category] + [bar.dodge].compactMap(\.self))
-            nodes.append(.shape(.init(look.outline(box, corners(bar, box, horizontal)), fill: colors.fill(bar.paint, box: box), element: id)))
+            let middle = (span.from + span.to) / 2, thick = (span.to - span.from) * share
+            func box() -> PlanRect {
+                let low = min(a, b), long = abs(a - b)
+                return horizontal ? PlanRect(x: low, y: middle - thick / 2, width: long, height: thick) : PlanRect(x: middle - thick / 2, y: low, width: thick, height: long)
+            }
+            // Of several bars in one category, each takes the pointer on itself. A lone one takes it in the whole column.
+            let isAlone = bar.dodge != nil || counts[bar.category] == 1, whole = box()
+            let column = horizontal ? PlanRect(x: isAlone ? frame.x : whole.x, y: span.from, width: isAlone ? frame.width : whole.width, height: span.to - span.from)
+                : PlanRect(x: span.from, y: isAlone ? frame.y : whole.y, width: span.to - span.from, height: isAlone ? frame.height : whole.height)
+            let forward = b >= a ? 1.0 : -1.0
+            if look.gap > 0 {
+                let inset = MarkGaps.inset(look.gap, length: abs(a - b)) * forward
+                if touching[i].start { a += inset }
+                if touching[i].end { b -= inset }
+            } else {
+                // Without a gap a piece goes on for a point under its neighbour, or the background would shine through.
+                if seams[i].start != 0 { a -= forward }
+                if seams[i].end != 0 { b += forward }
+            }
+            let series = bar.dodge ?? (isAlone ? nil : plan.legend.first { $0.paint.role == bar.paint.role }?.label)
+            let box = box(), id = DiagramElementID("mark", keys: [bar.category] + [series].compactMap(\.self))
+            nodes.append(.shape(.init(look.outline(box, corners(bar, box, horizontal, touching[i])), fill: colors.fill(bar.paint, box: box), element: id)))
             marks.append(Mark(id: id, box: box, role: bar.paint.role, key: bar.key))
-
-            let value = plan.numberFormat.grouped(plan.numberFormat.exact(panel.valueBreak?.value(bar.end) ?? bar.end))
-            let column = horizontal ? PlanRect(x: frame.x, y: span.from, width: frame.width, height: span.to - span.from) : PlanRect(x: span.from, y: frame.y, width: span.to - span.from, height: frame.height)
-            own.append((places[bar.category] ?? 0, DiagramElement(id, role: "mark", label: id.keys.joined(separator: ", "), value: unit.isEmpty ? value : "\(value) \(unit)",
+            own.append((places[bar.category] ?? 0, DiagramElement(id, role: "mark", label: id.keys.joined(separator: ", "), value: value(of: bar, on: axis, panel.valueBreak),
                                                                   hint: item(bar, horizontal)?.hint, hitArea: .outline(.rect(.init(column))))))
         }
         // Along the axis, and within a category in the order of the legend.
         elements += own.enumerated().sorted { ($0.element.place, $0.offset) < ($1.element.place, $1.offset) }.map(\.element.element)
         return marks
+    }
+
+    /// The length of a bar as its axis says it, with the unit.
+    private func value(of bar: Layer.Bar, on axis: Axis, _ cut: ValueBreak?) -> String {
+        func real(_ value: Double) -> Double { cut?.value(value) ?? value }
+        let length = bar.start == 0 ? real(bar.end) : real(bar.end) - real(bar.start)
+        if axis.ticks.contains(where: { $0.label.contains("%") }), case .number(_, let high) = axis.scale {
+            return plan.numberFormat.exact((abs(length) * (high <= 1.5 ? 100 : 1) * 10).rounded() / 10) + " %"
+        }
+        // An axis to both sides may write its numbers without a sign.
+        let isUnsigned = axis.ticks.contains { $0.value < 0 && $0.label.first?.isNumber == true }, number = isUnsigned ? abs(length) : length
+        let text = plan.numberFormat.grouped(bar.start == 0 ? plan.numberFormat.exact(number) : plan.numberFormat.string(number))
+        return axis.title.isEmpty ? text : "\(text) \(axis.title)"
     }
 
     /// The row of the data behind a bar. A bar and its item have the same place and value, and the bar knows the number of its row.
@@ -248,12 +280,12 @@ private struct ChartScenePainter {
         return plan.items.first(where: belongs)
     }
 
-    /// A bar is square where it stands on its baseline. The plain finish rounds all corners.
-    private func corners(_ bar: Layer.Bar, _ box: PlanRect, _ horizontal: Bool) -> SceneOutline.Corners {
+    /// A bar is square where it stands on its baseline or meets another piece. The plain finish rounds all corners.
+    private func corners(_ bar: Layer.Bar, _ box: PlanRect, _ horizontal: Bool, _ touches: (start: Bool, end: Bool)) -> SceneOutline.Corners {
         let radius = max(0, min(look.radius ?? 2, box.width / 2, box.height / 2))
         guard look.radius != nil else { return .init(radius) }
         guard finish.refinesMarks else { return .init(radius) }
-        let start = bar.start == 0 || bar.standsOnStart == true ? 0 : radius, (low, high) = bar.end >= bar.start ? (start, radius) : (radius, start)
+        let start = bar.start == 0 || bar.standsOnStart == true || touches.start ? 0 : radius, end = touches.end ? 0 : radius, (low, high) = bar.end >= bar.start ? (start, end) : (end, start)
         return horizontal ? .init(topLeft: low, topRight: high, bottomRight: high, bottomLeft: low) : .init(topLeft: high, topRight: high, bottomRight: low, bottomLeft: low)
     }
 

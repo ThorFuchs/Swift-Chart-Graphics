@@ -46,7 +46,7 @@ let pdf = try ChartExport.pdf(scene, size: CGSize(width: 480, height: 270)) // p
 
 ### Without Swift Charts
 
-`ChartGraphicsScene` turns a plan into a `DiagramScene` of Swift-DiagramKit, on every platform. So far it takes the profiles in `DiagramScene.chartProfiles`, simple and grouped columns and bars.
+`ChartGraphicsScene` turns a plan into a `DiagramScene` of Swift-DiagramKit, on every platform. So far it takes the profiles in `DiagramScene.chartProfiles`, simple, grouped, stacked, ranked, diverging and overlapping columns and bars.
 
 ```swift
 import ChartGraphicsScene
@@ -114,7 +114,7 @@ ChartOptions(showsNotes: true, title: "Delivery times") // title and technical n
 | --- | --- |
 | ChartGraphicsCore | Contracts, validation, plans, layout. Runs on Linux too. |
 | ChartGraphicsStyles | Colours, scales and shape of `diagram-v1` and `diagram-rounded-v1`. Runs on Linux too. |
-| ChartGraphicsScene | Simple and grouped columns as a `DiagramScene`, with their own axes. Runs on Linux too. |
+| ChartGraphicsScene | Columns and bars as a `DiagramScene`, with their own axes. Runs on Linux too. |
 | ChartGraphicsSwiftUI | `ChartView`, exact fonts, accessibility, table |
 | ChartGraphicsExport | PDF and image export, PDF inspection |
 | ChartGraphicsGallery | `GalleryView` with every profile, offline |

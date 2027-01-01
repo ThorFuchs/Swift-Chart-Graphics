@@ -42,7 +42,7 @@ func change(_ show: String = "percent", _ part: String = "Direct", form: String 
 }
 
 let states = ["Mecklenburg-Vorpommern", "Baden-Württemberg", "Nordrhein-Westfalen"], three: [[Double]] = [[40, 30, 20], [52, 28, 31], [70, 33, 40]]
-let charts: [(name: String, request: ChartRequest)] = [
+var charts: [(name: String, request: ChartRequest)] = [
     ("grouped", try .example("keyed-measures/bar/grouped-column")), ("single", try .example("keyed-measures/bar/vertical-category-column")),
     ("change", grouped(annotations: [change()], interaction: ["hints": [["at": ["category": "2025", "segment": "Direct"], "text": "2025 with the new shop"]]])),
     ("several-changes", grouped(annotations: [change("absolute"), change("both"), change("percent", "Partner", form: "straight")])), ("middle", grouped(annotations: [change(position: "middle")])),
@@ -56,6 +56,8 @@ let charts: [(name: String, request: ChartRequest)] = [
     ("scripts", single([("東京", 14), ("القاهرة", 22), ("Αθήνα", 3), ("Zürich", 1.4)], unit: "Millionen")),
 ]
 let sizes: [(name: String, size: SceneSize)] = [("", .init(width: 480, height: 270)), ("-small", .init(width: 240, height: 180))]
+// Every other profile with its example.
+charts += try DiagramScene.chartProfiles.sorted().filter { !["vertical-category-column", "grouped-column"].contains($0.split(separator: "/").last) }.map { (String($0.split(separator: "/").last ?? ""), try .example($0)) }
 struct Look {
     var name: String, profile = DiagramProfile.rounded, context = ChartTheme.Context.standard, finish = ChartFinish.refined
     var values: ValuePlacement?, grid: GridDensity?, hasTable = false
@@ -66,7 +68,7 @@ let looks = [Look(name: "refined"), Look(name: "dark", context: .midnight), Look
     + ValuePlacement.allCases.map { Look(name: "values-\($0.rawValue)", values: $0) } + GridDensity.allCases.map { Look(name: "grid-\($0.rawValue)", grid: $0) }
     + [Look(name: "table", hasTable: true), Look(name: "table-values-grid", values: .insideEnd, grid: .fine, hasTable: true), Look(name: "values-grid", values: .outsideEnd, grid: .fine),
        Look(name: "nothing", values: .hidden, grid: .hidden), Look(name: "plain-inside", profile: .v1, finish: .plain, values: .center)]
-let choices: Set = ["grouped", "single", "horizontal", "negative", "change", "break", "small-numbers", "long-names"]
+let choices: Set = ["grouped", "single", "horizontal", "negative", "change", "break", "small-numbers", "long-names", "stacked-absolute-column", "horizontal-stacked-proportion", "population-pyramid"]
 
 for look in looks {
     var style = ChartStyle()

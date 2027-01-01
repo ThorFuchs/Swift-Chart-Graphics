@@ -140,7 +140,7 @@ private func mark(_ scene: DiagramScene, _ keys: [String]) -> SceneRect? {
 }
 
 @Test func unknownChartsAreRefused() throws {
-    #expect(throws: ChartSceneError.unsupported("'keyed-measures/bar/horizontal-ranked-bar' has no scene yet")) { try scene(.example("keyed-measures/bar/horizontal-ranked-bar")) }
+    #expect(throws: ChartSceneError.unsupported("'keyed-measures/composition/radial-part-to-whole' has no scene yet")) { try scene(.example("keyed-measures/composition/radial-part-to-whole")) }
     #expect(throws: ChartSceneError.invalidSize) { try scene(groups(), .init(width: 0, height: 100)) }
 }
 
@@ -276,4 +276,41 @@ private func lines(_ scene: DiagramScene) -> [UInt8: Int] {
     #expect(try texts(scene(request, size, grid: .normal)).contains { $0.string == "150" })
     #expect(throws: ChartSceneError.self) { try scene(request, .init(width: 90, height: 90)) }
     do { _ = try scene(request, .init(width: 90, height: 90)) } catch ChartSceneError.dataTableNeeds(let needed) { #expect(throws: Never.self) { try scene(request, needed) } }
+}
+
+private func stack(_ values: [[Double]], _ selector: String = "stacked-absolute-column") -> ChartRequest {
+    let names = ["North", "South"], parts = ["Direct", "Partner"]
+    let rows = zip(names, values).flatMap { name, own in zip(parts, own).map { ["category": .string(name), "segment": .string($0), "value": .number($1)] as JSONValue } }
+    return ChartRequest(selector: "keyed-measures/bar/" + selector, data: .array(rows),
+                        context: ["unit": "euros", "categoryOrder": .array(names.map { .string($0) }), "segmentOrder": .array(parts.map { .string($0) })])
+}
+
+@Test func piecesOfAStackStandOnEachOther() throws {
+    let drawn = try scene(stack([[30, 10], [20, 40]]), values: .hidden)
+    let low = try #require(mark(drawn, "North", "Direct")), high = try #require(mark(drawn, "North", "Partner")), other = try #require(mark(drawn, "South", "Partner"))
+    // Without a gap the pieces reach a point under each other at most, so no background shines through.
+    #expect(high.maxY >= low.y && high.maxY - low.y <= 2 && low.x == high.x && low.width == high.width)
+    // 40 of the south is as long as the whole north.
+    #expect(abs(other.height - (low.maxY - high.y)) <= 2)
+    // By category, and within it by segment.
+    let marks = drawn.elements.filter { $0.role == "mark" }
+    #expect(marks.map(\.id.keys) == [["North", "Direct"], ["North", "Partner"], ["South", "Direct"], ["South", "Partner"]])
+    #expect(marks.map(\.value) == ["30 euros", "10 euros", "20 euros", "40 euros"])
+}
+
+@Test func piecesOfAStackGetTheirNumbersInside() throws {
+    let wide = Set(try texts(scene(stack([[30, 10], [20, 41]]), values: .center)).map(\.string))
+    #expect(wide.isSuperset(of: ["30", "10", "20", "41", "40", "61"]))
+    // A piece without room for its number keeps the axis.
+    let tight = Set(try texts(scene(stack([[300, 1], [200, 410]]), values: .center)).map(\.string))
+    #expect(tight.isSuperset(of: ["300", "200", "410", "301", "610", "0"]) && !tight.contains("1"))
+}
+
+@Test(arguments: DiagramScene.chartProfiles.sorted()) func everyExampleHasNamedMarks(selector: String) throws {
+    for finish in [ChartFinish.refined, .plain] {
+        let drawn = try scene(.example(selector), .init(width: 480, height: 270), finish)
+        let marks = drawn.elements.filter { $0.role == "mark" }
+        #expect(!marks.isEmpty && Set(drawn.elements.map(\.id)).count == drawn.elements.count)
+        #expect(marks.allSatisfy { $0.value?.isEmpty == false })
+    }
 }

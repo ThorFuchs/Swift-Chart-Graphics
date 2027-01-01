@@ -368,7 +368,7 @@ extension ChartPlan {
     }
 
     private func labelMarks(_ out: inout FinishedPanel, _ finish: ChartFinish, index: Int, width: Double, height: Double, beside own: Double, measure: Measure) {
-        if labelShares(&out, index: index, width: width, height: height, beside: own, measure: measure) { return }
+        if labelShares(&out, finish, index: index, width: width, height: height, beside: own, measure: measure) { return }
         guard let mine = labelledMarks(out.panel, measure: measure) else { return }
         let horizontal = mine.horizontal
         // Panels with one scale keep one scale, or the same length would stand for different values. All of them lose the axis, or none.
@@ -405,6 +405,15 @@ extension ChartPlan {
         case .stacks:
             let across = horizontal ? width - beside : height - 2 * line
             plain.scale = .number(lower: first, upper: max(last, high + after * (high - first) / max(1, across - after)))
+            if let wanted = finish.values, wanted != .outsideEnd, case .number(let a, let b) = plain.scale {
+                // The pieces get their numbers, and the total stays over them. While a piece is too small for its number, the axis stays.
+                let bands = horizontal ? height - 2 * line : width - beside, pieces = pieceValues(out.panel, unit: across / (b - a), across: bands, measure: measure)
+                out.values += pieces.values
+                if pieces.isComplete, !finish.insistsOnGrid {
+                    (plain.hidden, plain.grid) = (true, false)
+                    out.caption = axis.title.isEmpty ? nil : axis.title
+                }
+            }
         case .bars, .dots:
             // Dots keep the lower end of their axis when the values beside them fit there.
             let lower = mine.kind == .dots ? min(low, (all.min() ?? low) - before * unit) : low - before * unit
@@ -417,6 +426,21 @@ extension ChartPlan {
             // Without the grid a faint line leads from the name to its dot.
             out.panel.layers.insert(.rules(names.map { Layer.Rule(direction: .horizontal, at: .category($0), paint: Paint(.stroke), stroke: .hairline) }), at: 0)
         }
+    }
+
+    /// The numbers of the pieces of a stack, in the middle of each.
+    private func pieceValues(_ panel: Panel, unit: Double, across: Double, measure: Measure) -> (values: [FinishedPanel.End], isComplete: Bool) {
+        guard let (bars, horizontal) = panel.barsAlone, case .category(let names) = (horizontal ? panel.y : panel.x).scale else { return ([], false) }
+        var out: [FinishedPanel.End] = [], isComplete = true
+        for bar in bars where bar.end != bar.start {
+            let size: (width: Double, height: Double), text = numberFormat.grouped(numberFormat.string(bar.end - bar.start))
+            size = measure(text, .axisLabel)
+            let thick = if case .ratio(let r) = bar.width { across * r / Double(names.count) } else { 0.0 }, long = abs(bar.end - bar.start) * unit
+            guard panel.valueBreak?.crosses(bar.start, bar.end) != true, horizontal ? size.width + 6 <= long && size.height * 0.9 <= thick : size.width + 2 <= thick && size.height <= long else { isComplete = false; continue }
+            let middle = PlanValue.number((bar.start + bar.end) / 2), name = PlanValue.category(bar.category)
+            out.append(.init(text: text, x: horizontal ? middle : name, y: horizontal ? name : middle, side: .center, role: .contrast(on: bar.paint.role)))
+        }
+        return (out, isComplete)
     }
 
     /// Numbers inside the bars, or beside a grid that stays.
@@ -450,7 +474,7 @@ extension ChartPlan {
     }
 
     /// Shares stand inside their pieces when every piece has room for its number.
-    private func labelShares(_ out: inout FinishedPanel, index: Int, width: Double, height: Double, beside own: Double, measure: Measure) -> Bool {
+    private func labelShares(_ out: inout FinishedPanel, _ finish: ChartFinish, index: Int, width: Double, height: Double, beside own: Double, measure: Measure) -> Bool {
         func pieces(_ panel: Panel, _ beside: Double) -> [FinishedPanel.End]? {
             guard let (bars, horizontal) = panel.barsAlone, (horizontal ? panel.x : panel.y).measuresShares, bars.allSatisfy({ $0.dodge == nil && $0.end >= $0.start }),
                   case .number(let a, let b) = (horizontal ? panel.x : panel.y).scale, case .category(let names) = (horizontal ? panel.y : panel.x).scale else { return nil }
@@ -470,6 +494,7 @@ extension ChartPlan {
         }
         guard let mine = pieces(out.panel, own), panels.allSatisfy({ pieces($0, namesBeside($0, width: width, measure: measure)) != nil }) else { return false }
         out.values = mine
+        if finish.insistsOnGrid { return true }
         if out.panel.x.measuresShares {
             out.caption = out.panel.x.title.isEmpty ? nil : out.panel.x.title
             (out.panel.x.hidden, out.panel.x.grid) = (true, false)

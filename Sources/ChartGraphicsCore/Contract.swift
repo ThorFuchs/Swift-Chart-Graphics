@@ -149,9 +149,13 @@ public struct ChartRequest: Hashable, Sendable, Codable {
     /// The caller has added them up; `data` has one member with this label, after all others. It is drawn last and in grey.
     /// `"note": true` writes the entries below the drawing. `{"more": "and {count} more"}` has the words for those without room.
     public var others: JSONValue?
+    /// What the pointer shows, as `{"hints": [{"at": {"category": "2025", "segment": "Direct"}, "text": "..."}]}`. `at` names data points by
+    /// their own fields; one that fits several gives all of them its text, and of several texts for a point the last one counts.
+    /// An empty text shows nothing. A point without one shows its name and value.
+    public var interaction: JSONValue?
 
     public init(selector: String, data: JSONValue, context: JSONValue, parameters: JSONValue = [:], annotations: JSONValue? = nil, valueBreak: JSONValue? = nil, dataTable: JSONValue? = nil,
-                others: JSONValue? = nil) {
+                others: JSONValue? = nil, interaction: JSONValue? = nil) {
         self.selector = selector
         self.data = data
         self.context = context
@@ -160,20 +164,21 @@ public struct ChartRequest: Hashable, Sendable, Codable {
         self.valueBreak = valueBreak
         self.dataTable = dataTable
         self.others = others
+        self.interaction = interaction
     }
 
-    /// Bounded decoding of `{"selector", "data", "context", "parameters", "annotations", "valueBreak", "dataTable", "others"}`.
+    /// Bounded decoding of `{"selector", "data", "context", "parameters", "annotations", "valueBreak", "dataTable", "others", "interaction"}`.
     public init(json: Data, limits: JSONValue.Limits = .init()) throws {
         let value = try JSONValue(parsing: json, limits: limits)
         guard let members = value.objectValue else { throw ChartIssue(.malformed, "a request is a JSON object") }
-        let allowed: Set<String> = ["selector", "data", "context", "parameters", "annotations", "valueBreak", "dataTable", "others"]
+        let allowed: Set<String> = ["selector", "data", "context", "parameters", "annotations", "valueBreak", "dataTable", "others", "interaction"]
         if let extra = members.keys.sorted().first(where: { !allowed.contains($0) }) {
             throw ChartIssue(.malformed, "unknown field '\(extra)'", path: "/\(extra)")
         }
         guard let selector = members["selector"]?.stringValue, let data = members["data"], let context = members["context"] else {
             throw ChartIssue(.malformed, "selector, data and context are required")
         }
-        self.init(selector: selector, data: data, context: context, parameters: members["parameters"] ?? [:], annotations: members["annotations"], valueBreak: members["valueBreak"], dataTable: members["dataTable"], others: members["others"])
+        self.init(selector: selector, data: data, context: context, parameters: members["parameters"] ?? [:], annotations: members["annotations"], valueBreak: members["valueBreak"], dataTable: members["dataTable"], others: members["others"], interaction: members["interaction"])
     }
 
     private static let examples = Result { () throws -> [String: ChartContract.Example] in

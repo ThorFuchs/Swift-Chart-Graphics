@@ -343,6 +343,11 @@ public struct ChartItem: Hashable, Sendable, Codable, Identifiable {
     public var value: String
     public var x: PlanValue
     public var y: PlanValue
+    /// The text of ``ChartRequest/interaction`` for the pointer.
+    public var hint: String?
+    /// The names that the data gives this item, where they are not just the label, and the number of its row. A scene makes its IDs of them.
+    package var keys: [String]?, row: Int?
+    package var names: [String] { keys ?? [label] }
 }
 
 /// The accepted input in contract order. It is the table equivalent of the drawing.

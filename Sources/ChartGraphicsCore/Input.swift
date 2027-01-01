@@ -52,6 +52,8 @@ struct Input {
     let isCurrent: Bool
     /// The member that stands for several small ones.
     private(set) var others: Others?
+    /// Texts for the pointer by the number of the row.
+    private(set) var hints: [Int: String] = [:]
     /// What the plan reports besides the diagnostics of its planner.
     var notices: [ChartDiagnostic] = []
 
@@ -74,12 +76,14 @@ struct Input {
         self.format = format
         isCurrent = !isEarlier
         guard isCurrent else {
+            if request.interaction != nil { throw ChartIssue(.unsupported, "the input format before the catalogue has no texts for the pointer", path: "/interaction") }
             if request.others != nil { throw ChartIssue(.unsupported, "the input format before the catalogue has no gathered member", path: "/others") }
             return
         }
         for (key, value) in CatalogueInput.constants[selector] ?? [:] { context[key] = .string(value) }
         try CatalogueInput.translations[selector]?(&self)
         others = try request.others.map { try Others($0, self) }
+        hints = try request.interaction.map { try Hints.read($0, self) } ?? [:]
     }
 
     // MARK: Context and parameters
@@ -299,6 +303,8 @@ struct Builder {
         }
         item(labels.isEmpty ? "Row \(row.index + 1)" : labels.joined(separator: ", "),
              (values + [extra].compactMap(\.self)).joined(separator: ", "), x: x, y: y)
+        items[items.count - 1].hint = input.hints[row.index]
+        (items[items.count - 1].keys, items[items.count - 1].row) = (labels.count == 1 ? nil : labels, row.index)
     }
 
     // MARK: Axes
@@ -462,6 +468,9 @@ enum Planner {
         }
         try Statements.check(input)
         var plan = try recipe(input)
+        if !input.hints.isEmpty, plan.items.allSatisfy({ $0.hint == nil }) {
+            throw ChartIssue(.unsupported, "'\(input.selector)' takes no texts for the pointer", path: "/interaction")
+        }
         if let others = input.others { plan = others.drawn(in: plan) }
         var out = try plan.adding(annotations: request.annotations, valueBreak: request.valueBreak, input)
         if let table = request.dataTable { try out.add(DataTables.table(table, input, plan), from: table) }

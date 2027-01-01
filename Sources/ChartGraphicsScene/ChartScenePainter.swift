@@ -16,6 +16,8 @@ struct ChartScenePainter {
     let ids: [DiagramElementID]
     /// Elements that have been added already.
     var seen: Set<DiagramElementID> = []
+    /// The symbols at the marks of a colour, where they are no circles. The dots of the legend take their shape.
+    private var symbols: [ColorRole: PlanSymbol] = [:]
     var nodes: [SceneNode] = []
     var elements: [DiagramElement] = []
     private(set) var fonts: [String: SceneFont] = [:]
@@ -37,6 +39,11 @@ struct ChartScenePainter {
         let shares = finish.refinesMarks ? plan.legendShares : []
         // The names at the ends of the lines are the legend already.
         let hasLegend = shares.isEmpty && (plan.dataTable != nil || plan.namesAtEnds(finish, width: frame.width, measure: measure).isEmpty)
+        for index in plan.panels.indices where hasLegend {
+            for case .points(let points) in plan.finished(index, finish, width: frame.width, height: frame.height, keepsDashes: options.redundancyKeys, measure: measure).panel.layers {
+                for point in points where point.symbol != .circle && point.paint.role.isMember { symbols[point.paint.role] = point.symbol }
+            }
+        }
         heading(&frame, hasLegend: hasLegend)
         footers(&frame)
         if let scale = plan.colorScale { colorScale(scale, &frame) }
@@ -74,9 +81,9 @@ struct ChartScenePainter {
         let t = PlotTransform(panel: finished.panel, frame: finished.panel.hasRings ? Self.square(axes.plot) : axes.plot)
         let table = TableLayout.drawing(finished, in: t, legend: legendEntries, measure: measure)
         for rule in table.rules { stroke([rule.from, rule.to], look.line.role, opacity: rule.isStrong ? min(1, look.line.opacity * 2) : look.line.opacity, width: look.line.width) }
-        for line in axes.minorGrid { stroke([line.from, line.to], look.line.role, opacity: look.line.opacity / 2, width: look.line.width) }
-        for line in axes.grid { stroke([line.from, line.to], look.line.role, opacity: look.line.opacity, width: look.line.width) }
-        var marks = layers(finished.panel, index, t, hasGrid: !axes.grid.isEmpty)
+        grid(axes.minorGrid, opacity: look.line.opacity / 2)
+        grid(axes.grid, opacity: look.line.opacity)
+        var marks = layers(finished.panel, index, t, grid: axes.grid)
         for text in axes.texts { self.text(text) }
         self.table(table)
         breaks(finished.panel, t, numbersOnRight: axes.isOnRight)
@@ -168,7 +175,7 @@ struct ChartScenePainter {
         let size = swatchSize(entry), element = DiagramElementID("legend", entry.label)
         let box = PlanRect(x: center.x - size.width / 2, y: center.y - size.height / 2, width: size.width, height: size.height)
         if hasDots {
-            nodes.append(.shape(.init(.ellipse(.init(box)), fill: colors.fill(entry.paint, box: box, isFlat: true), element: element)))
+            nodes.append(Self.symbol(symbols[entry.paint.role] ?? .circle, box, colors.fill(entry.paint, box: box, isFlat: true), element))
             return
         }
         switch entry.swatch {
@@ -442,6 +449,12 @@ struct ChartScenePainter {
     // MARK: Drawing
 
     static func commands(_ points: [PlanPoint]) -> [SceneOutline.Command] { points.enumerated().map { $0 == 0 ? .move(.init($1)) : .line(.init($1)) } }
+
+    /// Lines in one path, so that they don't get darker where they cross.
+    private mutating func grid(_ lines: [(from: PlanPoint, to: PlanPoint)], opacity: Double) {
+        guard !lines.isEmpty else { return }
+        nodes.append(.shape(.init(.path(lines.flatMap { Self.commands([$0.from, $0.to]) }), stroke: .init(colors.color(look.line.role, opacity: opacity), width: look.line.width))))
+    }
 
     mutating func stroke(_ points: [PlanPoint], _ role: ColorRole, opacity: Double = 1, width: Double, dash: [Double] = [], element: DiagramElementID? = nil) {
         nodes.append(.shape(.init(.path(Self.commands(points)), stroke: .init(colors.color(role, opacity: opacity), width: width, dash: dash), element: element)))

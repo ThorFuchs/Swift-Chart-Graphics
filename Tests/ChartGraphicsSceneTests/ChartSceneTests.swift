@@ -212,7 +212,7 @@ private func mark(_ scene: DiagramScene, _ keys: [String]) -> SceneRect? {
 /// The lines without an element, from edge to edge of the plot, by their opacity.
 private func lines(_ scene: DiagramScene) -> [UInt8: Int] {
     scene.nodes.reduce(into: [:]) { out, node in
-        if case .shape(let shape) = node, shape.element == nil, shape.fill == nil, let color = shape.stroke?.color { out[color.alpha, default: 0] += 1 }
+        if case .shape(let shape) = node, shape.element == nil, shape.fill == nil, let color = shape.stroke?.color, case .path(let steps) = shape.outline { out[color.alpha, default: 0] += steps.count { if case .move = $0 { true } else { false } } }
     }
 }
 
@@ -383,4 +383,26 @@ private func outline(_ scene: DiagramScene, _ key: String) -> SceneRect? {
     func request(_ image: String) -> ChartRequest { ChartRequest(selector: "x", data: [], context: ["pictures": [["picture": "a", "image": .string(image)]]]) }
     #expect(try ScenePicture.pictures(in: request(uri))["a"]?.pixelSize == .init(width: 1, height: 1))
     #expect(throws: ChartIssue.self) { try ScenePicture.pictures(in: request("https://example.org/a.png")) }
+}
+
+@Test func theLegendHasTheSymbolsOfTheMarks() throws {
+    let drawn = try example(selector("radar-profile"))
+    func isRound(_ name: String) -> [Bool] {
+        drawn.nodes.compactMap { if case .shape(let shape) = $0, shape.element == .init("legend", name) { if case .ellipse = shape.outline { true } else { false } } else { nil } }
+    }
+    #expect(isRound("A") == [true] && isRound("B") == [false])
+}
+
+@Test func smallRingsKeepTheirNames() throws {
+    let drawn = try example(selector("concentric-progress-rings"), .init(width: 240, height: 180)), names = texts(drawn).filter { $0.string.hasSuffix("%") }
+    #expect(names.count == 4 && Set(names.map(\.size)).count == 1)
+}
+
+@Test func columnsInAStripOfTheirOwnHaveABaseline() throws {
+    let drawn = try example(selector("price-with-volume")), name = try #require(texts(drawn).first { $0.string == "D1" })
+    let low = drawn.nodes.compactMap { node -> Double? in
+        guard case .shape(let shape) = node, shape.element == nil, shape.stroke?.width == 0.5, case .path(let steps) = shape.outline, case .move(let start)? = steps.first, case .line(let end)? = steps.last, start.y == end.y else { return nil }
+        return start.y
+    }.max()
+    #expect(try box(name).y - #require(low) < 12)
 }

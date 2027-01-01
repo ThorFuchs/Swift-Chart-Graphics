@@ -107,7 +107,7 @@ extension ChartScenePainter {
     // MARK: Layers
 
     /// Shapes, arrows and pictures lie behind the marks, unless they follow bars, areas or lines. Lines of the axes lie behind everything.
-    mutating func layers(_ panel: Panel, _ index: Int, _ t: PlotTransform, hasGrid: Bool) -> [Mark] {
+    mutating func layers(_ panel: Panel, _ index: Int, _ t: PlotTransform, grid: [(from: PlanPoint, to: PlanPoint)]) -> [Mark] {
         var below: [Layer] = [], native: [Layer] = [], above: [Layer] = []
         for layer in panel.layers {
             switch layer {
@@ -118,7 +118,7 @@ extension ChartScenePainter {
         }
         var marks: [Mark] = []
         if look.isNative {
-            for case .rules(let rules) in native { for rule in rules where isBaseline(rule) { baseline(rule, t, hasGrid: hasGrid) } }
+            for case .rules(let rules) in native { for rule in rules where isBaseline(rule) { baseline(rule, t, grid: grid) } }
         }
         for layer in below + native + above {
             switch layer {
@@ -157,9 +157,11 @@ extension ChartScenePainter {
         }
     }
 
-    /// The baseline is a line of the grid like the others.
-    private mutating func baseline(_ rule: Layer.Rule, _ t: PlotTransform, hasGrid: Bool) {
-        guard let line = ends(rule, t), let width = theme.host?.lineWidth.map({ _ in theme.strokeWidthPoints }) ?? (hasGrid ? nil : look.line.width) else { return }
+    /// The baseline is a line of the grid like the others, and drawn where the grid has none.
+    private mutating func baseline(_ rule: Layer.Rule, _ t: PlotTransform, grid: [(from: PlanPoint, to: PlanPoint)]) {
+        guard let line = ends(rule, t) else { return }
+        let isDrawn = grid.contains { rule.direction == .horizontal ? abs($0.from.y - line[0].y) + abs($0.to.y - line[0].y) < 0.01 : abs($0.from.x - line[0].x) + abs($0.to.x - line[0].x) < 0.01 }
+        guard let width = theme.host?.lineWidth.map({ _ in theme.strokeWidthPoints }) ?? (isDrawn ? nil : look.line.width) else { return }
         stroke(line, look.line.role, opacity: look.line.opacity, width: width)
     }
 
@@ -443,7 +445,14 @@ extension ChartScenePainter {
         var labels = panel.layers.flatMap { if case .labels(let labels) = $0 { labels } else { [Layer.Label]() } }
         guard !labels.isEmpty else { return [] }
         if finish.refinesMarks { labels = labels.map { LabelLayout.broken($0, unit: t.unit, measure: typefaces.measure) } }
-        return LabelLayout.place(labels, in: t, bounds: bounds, lines: LabelLayout.lines(of: panel, in: t)) {
+        // Names beside their marks have no other place. All of them get smaller together, down to three quarters, before one is left out.
+        let fixed = labels.indices.filter { !labels[$0].movable && labels[$0].anchor != .center && labels[$0].fit != nil }
+        if finish.refinesMarks, let least = fixed.map({ i in
+            let size = typefaces.measure(labels[i].text, labels[i].role), fit = labels[i].fit ?? PlanPoint(1, 1)
+            return min(fit.x * t.unit.x / max(1, size.width), fit.y * t.unit.y / max(1, size.height))
+        }).min(), least < 1 { for i in fixed { labels[i].scale = max(0.75, least * 0.999) } }
+        // Half a line of leading may reach into the margin there.
+        return LabelLayout.place(labels, in: t, bounds: fixed.isEmpty ? bounds : bounds.grown(4), lines: LabelLayout.lines(of: panel, in: t)) {
             let size = typefaces.measure($0.text, $0.role), scale = $0.scale ?? 1
             return (size.width * scale, size.height * scale)
         }.placed

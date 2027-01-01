@@ -86,6 +86,7 @@ for look in looks {
         }
     }
     #if canImport(CoreText)
+    let squareImage = CGImageSourceCreateWithData(Data(square) as CFData, nil).flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }
     let fonts = SceneFonts { font, size in
         guard let name = font.family, let query = resolver.query(familyNamed: name) else { return nil }
         return try? resolver.nearestFace(query, weight: font.weight).coreTextFont(size: size)
@@ -122,13 +123,13 @@ for look in looks {
             #if canImport(CoreText)
             var worst = 0.0
             for case .text(let text) in scene.nodes { worst = max(worst, abs(ScenePainter(scene, fonts: fonts).width(of: text) - text.width)) }
-            let pdf = try VectorRenderer(fonts: .init(fonts: files, sansSerif: 0)).pdf(from: svg)
+            let pdf = try VectorRenderer(fonts: .init(fonts: files, sansSerif: files.isEmpty ? nil : 0)).pdf(from: svg)
             guard let view = ScenePainter(scene, fonts: fonts).image(), let printed = bitmap(pdf.data, width: view.width, height: view.height) else { failures += 1; print("FAIL \(name): no image"); return }
             try save(view, to: output.appendingPathComponent(name + ".view.png"))
             try save(printed, to: output.appendingPathComponent(name + ".pdf.png"))
             // The drawing before this one has no such choices.
             if !look.isChoice {
-                let before = try ChartScene(plan: plan, appearance: appearance, options: .init(title: title, finish: look.finish))
+                let before = try ChartScene(plan: plan, appearance: appearance, options: .init(title: title, finish: look.finish), assets: pictures.compactMapValues { _ in squareImage })
                 try save(ChartExport.image(before, size: CGSize(width: size.width, height: size.height), scale: 2), to: output.appendingPathComponent(name + ".charts.png"))
             }
             let share = difference(view, printed), isGood = worst < 0.25 && share < 0.002

@@ -47,6 +47,8 @@ public struct ChartTheme: Sendable {
 
     /// Gradients and patterns of `styled(_:)` by the place of their category.
     var fills: [Int: ChartFill] = [:]
+    /// What `styled(_:)` was asked for.
+    package internal(set) var host: ChartStyle?
     /// Whether `strokeWidthPoints` is that of the host.
     var ownsLineWidth = false
 

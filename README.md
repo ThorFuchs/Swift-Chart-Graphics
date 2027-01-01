@@ -55,6 +55,8 @@ let svg = scene.svg()                          // every platform
 DiagramSceneView(scene, selection: $selected)  // DiagramKitUI, with texts at the pointer, selection and menus
 ```
 
+In the refined finish of `diagram-rounded-v1`, columns have the measures of Swift Charts: corners of 2 points, half-point lines behind the marks, labels of 11 points, the gradient of `Color.gradient`, the legend below the plot and the numbers of a y axis on the right. Values stand above the columns where they fit, and then there is no axis. `radius`, `lift`, `stroke` and `lineWidth` of a `ChartStyle` win over these measures.
+
 `ChartTypefaces` takes the widths of the texts from the host, which measures them in the fonts that draw them. `Integration/Scene` shows this with Swift-Typography. A request gives its own texts for the pointer:
 
 ```json

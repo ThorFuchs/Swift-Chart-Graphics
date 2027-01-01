@@ -3,8 +3,8 @@ import ChartGraphicsCore
 
 /// Divides the frame of a panel between its plot and the texts of its axes, from the measured size of every text.
 ///
-/// From top to bottom: the caption, the title of the y axis, the plot, the labels of the x axis and its title. The labels of the
-/// y axis stand on the left. No label of an axis covers another one: numbers leave some out, names take more lines, stand upright or
+/// From top to bottom: the caption, the title of the y axis, the plot, the labels of the x axis and its title. Names of the y axis
+/// stand on the left, and its numbers where the look wants them. No label of an axis covers another one: numbers leave some out, names take more lines, stand upright or
 /// end with an ellipsis.
 struct AxisLayout {
     enum Anchor { case left, center, right }
@@ -24,21 +24,22 @@ struct AxisLayout {
     /// The grid from edge to edge of the plot.
     private(set) var grid: [(from: PlanPoint, to: PlanPoint)] = []
 
-    /// Between the labels of an axis and the plot, between two rows of text, and between neighbouring labels.
-    private static let beside = 6.0, spacing = 4.0, apart = 6.0
+    /// Between two rows of text, and between neighbouring labels.
+    private static let spacing = 4.0, apart = 6.0
     /// The part of the frame that names beside or upright names below the plot may take.
     private static let most = 0.35
 
-    init(_ finished: FinishedPanel, in frame: PlanRect, refines: Bool, measure: ChartPlan.Measure) {
+    init(_ finished: FinishedPanel, in frame: PlanRect, refines: Bool, look: SceneLook, measure: ChartPlan.Measure) {
         let panel = finished.panel, x = panel.x, y = panel.y
-        let below = refines ? 7.0 : 4.0
+        let below = look.below
+        let isOnRight = if case .number = y.scale { look.isNative && !y.hidden } else { false }
         func height(_ role: TextRole) -> Double { measure("0", role).height }
         func labels(_ axis: Axis) -> [(at: PlanValue, text: String)] {
             if axis.hidden { return [] }
             if case .category(let names) = axis.scale { return names.map { (.category($0), $0) } }
             return axis.ticks.map { (.number($0.value), $0.label) }
         }
-        func color(_ axis: Axis) -> ColorRole { refines && (axis.isQuantitative || axis.isTime) ? .muted : .label }
+        func color(_ axis: Axis) -> ColorRole { look.isNative || refines && (axis.isQuantitative || axis.isTime) ? .muted : .label }
         func hasTitle(_ axis: Axis) -> Bool { !axis.hidden && !axis.title.isEmpty }
         let titles: ColorRole = refines ? .muted : .label
         var texts: [Text] = []
@@ -50,7 +51,7 @@ struct AxisLayout {
             top += measure(caption, .axisLabel).height + Self.spacing
         }
         if hasTitle(y) {
-            texts.append(Text(string: y.title, role: y.role, color: titles, x: frame.x, top: top, anchor: .left))
+            texts.append(Text(string: y.title, role: y.role, color: titles, x: isOnRight ? frame.maxX : frame.x, top: top, anchor: isOnRight ? .right : .left))
             top += height(y.role) + Self.spacing
         }
         let rows = labels(y), line = height(y.role)
@@ -61,7 +62,8 @@ struct AxisLayout {
         let widest = rows.isEmpty ? 0 : (rows.map { measure($0.text, y.role).width }.max() ?? 0) + 1
         // A name may break or end early. A number that lost a digit would be another number.
         let limit = if case .category = y.scale { min(frame.width * Self.most, widest) } else { widest }
-        var left = rows.isEmpty ? 0 : limit + Self.beside, right = 0.0
+        let side = rows.isEmpty ? 0 : limit + look.beside
+        var left = isOnRight ? 0 : side, right = isOnRight ? side : 0
 
         // Below the plot. The height of the labels depends on its width only.
         let columns = labels(x), title = hasTitle(x) ? height(x.role) + Self.spacing : 0
@@ -70,9 +72,9 @@ struct AxisLayout {
         if case .number(let a, let b) = x.scale, b > a, let first = columns.first, let last = columns.last,
            case .number(let low) = first.at, case .number(let high) = last.at {
             // Numbers at the ends may reach beyond the plot, as far as the frame goes.
-            let width = frame.width - left
+            let width = frame.width - left - right
             left += max(0, widths[0] / 2 - (low - a) / (b - a) * width - left)
-            right = max(0, widths[widths.count - 1] / 2 - (b - high) / (b - a) * width)
+            right += max(0, widths[widths.count - 1] / 2 - (b - high) / (b - a) * width - right)
         }
         let width = max(1, frame.width - left - right)
         var arrangement = AxisLabelLayout.horizontal
@@ -108,7 +110,7 @@ struct AxisLayout {
         if hasTitle(x) {
             texts.append(Text(string: x.title, role: x.role, color: titles, x: plot.x + plot.width / 2, top: frame.maxY - height(x.role), anchor: .center))
         }
-        let edge = plot.x - Self.beside
+        let edge = isOnRight ? plot.maxX + look.beside : plot.x - look.beside
         switch y.scale {
         case .number:
             // From the lowest number on, those that would touch the last one are left out. Their grid stays.
@@ -116,7 +118,7 @@ struct AxisLayout {
             for row in rows.sorted(by: { (t.y($0.at) ?? 0) > (t.y($1.at) ?? 0) }) {
                 guard let place = t.y(row.at), last - place >= line * 0.9 else { continue }
                 last = place
-                texts.append(Text(string: row.text, role: y.role, color: color(y), x: edge, top: place - line / 2, anchor: .right))
+                texts.append(Text(string: row.text, role: y.role, color: color(y), x: edge, top: place - line / 2, anchor: isOnRight ? .left : .right))
             }
         case .category:
             let room = plot.height / Double(max(1, rows.count))

@@ -9,8 +9,10 @@ struct ChartColors {
     private var colors: [ColorRole: ChartRGB], starts: [ColorRole: ChartRGB] = [:], fills: [ColorRole: ResolvedFill] = [:]
     private(set) var tiles: [String: SceneTile] = [:]
     private var tileNames: [ColorRole: String] = [:]
+    private let hasSystemGradient: Bool
 
     init(_ plan: ChartPlan, theme: ChartTheme, finish: ChartFinish) throws {
+        hasSystemGradient = SceneLook(theme, finish).isNative && theme.host?.lift == nil
         colors = try theme.palette(for: plan)
         if finish.refinesMarks { colors[.muted] = try theme.color(.muted) }
         for role in Array(colors.keys) {
@@ -44,8 +46,29 @@ struct ChartColors {
         case nil: break
         }
         guard !isFlat, let top = starts[paint.role], let color = colors[paint.role] else { return .color(color(paint.role, opacity: paint.opacity)) }
+        if hasSystemGradient {
+            let end = ScenePoint(x: box.x, y: box.maxY)
+            return .linear(from: .init(x: box.x, y: box.y), to: end, stops: Self.systemGradient(color).map { .init(offset: $0.offset, color: .init($0.color, opacity: paint.opacity)) })
+        }
         return linear([.init(offset: 0, color: top), .init(offset: 1, color: color)], PlanPoint(0, 0), PlanPoint(0, 1))
     }
+
+    /// Close to `Color.gradient` of SwiftUI: lighter at the top, or darker at the bottom where the colour is already light.
+    ///
+    /// Fitted to 25 colours on macOS 27, in sRGB without further steps. A channel differs by about 2 of 255, and by 10 at most.
+    static func systemGradient(_ color: ChartRGB) -> [ChartFill.Stop] {
+        func changed(_ change: (Double) -> Double) -> ChartRGB {
+            var new = color
+            (new.red, new.green, new.blue) = (min(1, change(color.red)), min(1, change(color.green)), min(1, change(color.blue)))
+            return new
+        }
+        // Between teal, which gets lighter, and yellow, which gets darker.
+        let isLight = ChartTheme.contrast(color, ChartRGB(red: 0, green: 0, blue: 0)) > 12.4
+        return isLight ? [.init(offset: 0, color: color), .init(offset: 0.3, color: color), .init(offset: 1, color: changed { $0 * 0.9 })]
+            : [.init(offset: 0, color: changed { $0 * 0.875 + 0.2 }), .init(offset: 0.7, color: color), .init(offset: 1, color: color)]
+    }
+
+    func isPatterned(_ role: ColorRole) -> Bool { tileNames[role] != nil }
 
     /// The plate under a text on a pattern, in the background colour of the pattern.
     func plate(_ role: ColorRole) -> DiagramColor? {

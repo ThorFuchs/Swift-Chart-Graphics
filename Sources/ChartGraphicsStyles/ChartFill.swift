@@ -117,6 +117,7 @@ extension ChartTheme {
 
     /// The fills of `style` at the places where its colours went, and its shape of marks.
     mutating func take(_ style: ChartStyle) {
+        host = style
         for (index, fill) in style.fills.enumerated() where fill != .plain {
             if style.palette.isEmpty {
                 fills[index] = fill

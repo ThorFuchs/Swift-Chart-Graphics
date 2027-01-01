@@ -35,8 +35,17 @@ private func box(_ text: SceneText) -> SceneRect {
         : SceneRect(x: left, y: text.position.y - text.size * 0.7, width: text.width, height: text.size * 0.7)
 }
 /// The filled shape of an element.
-private func mark(_ scene: DiagramScene, _ keys: String...) -> SceneRect? {
-    for case .shape(let shape) in scene.nodes where shape.element == .init("mark", keys: keys) { if case .rect(let box, _) = shape.outline { return box } }
+private func mark(_ scene: DiagramScene, _ keys: String...) -> SceneRect? { mark(scene, keys) }
+private func mark(_ scene: DiagramScene, _ keys: [String]) -> SceneRect? {
+    for case .shape(let shape) in scene.nodes where shape.element == .init("mark", keys: keys) {
+        switch shape.outline {
+        case .rect(let box, _), .ellipse(let box): return box
+        case .path(let commands):
+            let ends = commands.compactMap { switch $0 { case .move(let p), .line(let p), .curve(_, _, to: let p): p; case .close: nil } }, xs = ends.map(\.x), ys = ends.map(\.y)
+            guard let left = xs.min(), let right = xs.max(), let top = ys.min(), let bottom = ys.max() else { return nil }
+            return SceneRect(x: left, y: top, width: right - left, height: bottom - top)
+        }
+    }
     return nil
 }
 
@@ -117,7 +126,7 @@ private func mark(_ scene: DiagramScene, _ keys: String...) -> SceneRect? {
     let names = ["Baden-Baden", "Nordrhein-Westfalen", "Sachsen"], rows = names.flatMap { name in ["A", "B"].map { ["category": .string(name), "segment": .string($0), "value": 5] as JSONValue } }
     let request = ChartRequest(selector: grouped, data: .array(rows), context: ["unit": "euros", "categoryOrder": .array(names.map { .string($0) }), "segmentOrder": ["A", "B"]], parameters: ["orientation": "horizontal"])
     func drawn(_ height: Double) throws -> [SceneText] { try texts(scene(request, .init(width: 240, height: height))).filter { $0.element == nil && $0.anchor == .right } }
-    let small = try drawn(175), large = try drawn(270)
+    let small = try drawn(160), large = try drawn(270)
     #expect(!small.isEmpty && !small.contains { $0.string.contains("…") } && Set(small.map(\.size)).count == 1)
     #expect(try #require(small.first).size < #require(large.first).size)
 }
@@ -143,7 +152,57 @@ private func mark(_ scene: DiagramScene, _ keys: String...) -> SceneRect? {
     let bars = drawn.nodes.compactMap { node -> SceneShape? in if case .shape(let shape) = node, shape.element?.kind == "mark" { shape } else { nil } }
     // The gradient runs from the upper to the lower end of its own bar.
     for bar in bars {
-        guard case .linear(let from, let to, let stops)? = bar.fill, case .rect(let box, _) = bar.outline else { Issue.record("no gradient"); continue }
-        #expect(from.y == box.y && to.y == box.maxY && stops.count == 9)
+        guard case .linear(let from, let to, let stops)? = bar.fill, let element = bar.element, let box = mark(drawn, element.keys) else { Issue.record("no gradient"); continue }
+        // Like `Color.gradient`, it reaches the colour at 70 % of the height.
+        #expect(abs(from.y - box.y) < 1e-9 && abs(to.y - box.maxY) < 1e-9 && stops.map(\.offset) == [0, 0.7, 1])
+        #expect(stops[0].color != stops[1].color && stops[1].color == stops[2].color)
+    }
+}
+
+/// Measured in the vectors that Swift Charts draws on macOS 27.
+@Test func columnsHaveTheMeasuresOfSwiftCharts() throws {
+    let drawn = try scene(groups([[100, 60], [125, 80]])), a = try #require(mark(drawn, "2024", "Direct")), b = try #require(mark(drawn, "2024", "Partner")), c = try #require(mark(drawn, "2025", "Direct"))
+    // A group takes 70 % of its category, and a bar 70 % of its share.
+    let category = c.x - a.x
+    #expect(abs(a.width - category * 0.7 / 2 * 0.7) < 1e-9 && abs(b.x - a.x - category * 0.35) < 1e-9)
+    // Corners of 2 points begin 3.06 before the edge, at the upper end only.
+    guard case .shape(let bar)? = drawn.nodes.first(where: { if case .shape(let shape) = $0 { shape.element == .init("mark", "2024", "Direct") } else { false } }), case .path(let steps) = bar.outline,
+          case .move(let start)? = steps.first else { Issue.record("no outline"); return }
+    #expect(abs(start.x - a.x) < 1e-9 && abs(start.y - a.y - 3.05733) < 1e-5)
+    #expect(steps.count { if case .curve = $0 { true } else { false } } == 6)
+    // Lines lie behind the marks.
+    let firstMark = try #require(drawn.nodes.firstIndex { if case .shape(let shape) = $0 { shape.element?.kind == "mark" } else { false } })
+    let lines = drawn.nodes.enumerated().compactMap { i, node -> (Int, Double)? in if case .shape(let shape) = node, shape.fill == nil, let stroke = shape.stroke { (i, stroke.width) } else { nil } }
+    #expect(!lines.isEmpty && lines.allSatisfy { $0.0 < firstMark && $0.1 == 0.5 })
+    // The legend stands below the names, and both are 11 points high.
+    let name = try #require(texts(drawn).first { $0.string == "2024" }), entry = try #require(texts(drawn).first { $0.string == "Partner" })
+    #expect(entry.position.y > name.position.y && name.size == 11 && entry.size == 11)
+}
+
+@Test func numbersOfAnAxisStandOnTheRight() throws {
+    let drawn = try scene(columns((1...30).map { ("Region \($0)", Double($0)) })), last = try #require(mark(drawn, "Region 30"))
+    let numbers = texts(drawn).filter { Double($0.string) != nil }
+    #expect(numbers.count > 2 && numbers.allSatisfy { box($0).x > last.maxX })
+}
+
+@Test func theStyleOfAHostWins() throws {
+    var style = ChartStyle()
+    (style.radius, style.lift, style.lineWidth) = (0, 0, 2)
+    let theme = try ChartTheme(profile: .rounded, context: .standard).styled(style)
+    let faces = try ChartTypefaces(theme) { _, size in ChartFontMetrics(ascent: size, descent: size / 4) { Double($0.count) * size / 2 } }
+    let drawn = try DiagramScene(ChartPlan(groups()), theme: theme, typefaces: faces, size: .init(width: 480, height: 270))
+    for case .shape(let shape) in drawn.nodes where shape.element?.kind == "mark" {
+        guard case .rect(_, let corners) = shape.outline, case .color? = shape.fill else { Issue.record("not plain"); continue }
+        #expect(corners == .init(0))
+    }
+    #expect(drawn.nodes.contains { if case .shape(let shape) = $0 { shape.element == nil && shape.stroke?.width == theme.strokeWidthPoints } else { false } })
+}
+
+@Test func gradientsAreCloseToThoseOfSwiftUI() {
+    func rgb(_ hex: Int) -> ChartRGB { .init(red: Double(hex >> 16) / 255, green: Double(hex >> 8 & 255) / 255, blue: Double(hex & 255) / 255) }
+    // The colour, and the changed end that macOS 27 draws.
+    for (color, end) in [(0x0088FF, 0x2EA9FF), (0x34C759, 0x62DD81), (0xFF8D28, 0xFFAD58), (0xCB30E0, 0xE85DFB), (0xFF383C, 0xFF6367), (0x00D2E0, 0x35E6F1), (0x8E8E93, 0xB0B0B4), (0x1E3A5F, 0x476285), (0, 0x333333), (0xF5F5F5, 0xDDDDDD), (0xFFCC00, 0xEFB800)] {
+        let stops = ChartColors.systemGradient(rgb(color)), drawn = color == 0xF5F5F5 || color == 0xFFCC00 ? stops[2].color : stops[0].color
+        for (a, b) in zip([drawn.red, drawn.green, drawn.blue], [rgb(end).red, rgb(end).green, rgb(end).blue]) { #expect(abs(a - b) * 255 <= 10.5, "\(String(color, radix: 16))") }
     }
 }

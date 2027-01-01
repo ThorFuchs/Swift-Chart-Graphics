@@ -50,6 +50,7 @@ private struct ChartScenePainter {
     let colors: ChartColors
     let typefaces: ChartTypefaces
     let options: ChartSceneOptions
+    let look: SceneLook
     private(set) var nodes: [SceneNode] = []
     private(set) var elements: [DiagramElement] = []
     private(set) var fonts: [String: SceneFont] = [:]
@@ -59,6 +60,7 @@ private struct ChartScenePainter {
 
     init(plan: ChartPlan, theme: ChartTheme, colors: ChartColors, typefaces: ChartTypefaces, options: ChartSceneOptions) {
         (self.plan, self.theme, self.colors, self.typefaces, self.options) = (plan, theme, colors, typefaces, options)
+        look = SceneLook(theme, options.finish)
     }
 
     private var finish: ChartFinish { options.finish }
@@ -68,11 +70,12 @@ private struct ChartScenePainter {
         var frame = PlanRect(x: Self.margin, y: Self.margin, width: max(1, size.width - 2 * Self.margin), height: max(1, size.height - 2 * Self.margin))
         heading(&frame)
         footers(&frame)
+        if look.isNative { legend(&frame) }
         let finished = plan.finished(0, finish, width: frame.width, height: frame.height, keepsDashes: options.redundancyKeys, measure: measure)
-        let axes = AxisLayout(finished, in: frame, refines: finish.refinesMarks, measure: measure)
+        let axes = AxisLayout(finished, in: frame, refines: finish.refinesMarks, look: look, measure: measure)
         let t = PlotTransform(panel: finished.panel, frame: axes.plot)
-        for line in axes.grid { stroke([line.from, line.to], .stroke, width: 0.75) }
-        let marks = try layers(finished.panel, t)
+        for line in axes.grid { stroke([line.from, line.to], look.line.role, opacity: look.line.opacity, width: look.line.width) }
+        let marks = try layers(finished.panel, t, hasGrid: !axes.grid.isEmpty)
         for text in axes.texts { self.text(text) }
         breaks(finished.panel, t)
         if options.redundancyKeys { keys(marks) }
@@ -84,7 +87,7 @@ private struct ChartScenePainter {
 
     // MARK: Around the panel
 
-    /// The title and the legend.
+    /// The title, and the legend where it doesn't stand below the plot.
     private mutating func heading(_ frame: inout PlanRect) {
         func take(_ height: Double) {
             frame.y += height + Self.spacing
@@ -95,22 +98,40 @@ private struct ChartScenePainter {
             text(lines, .chartTitle, .label, x: frame.x, top: frame.y)
             take(measure(lines, .chartTitle).height)
         }
+        if !look.isNative, case let height = legend(from: PlanPoint(frame.x, frame.y), to: frame.maxX), height > 0 { take(height) }
+    }
+
+    /// The legend at the lower end of `frame`.
+    private mutating func legend(_ frame: inout PlanRect) {
+        // Drawn once to know its height.
+        let (before, names) = (nodes, fonts), height = legend(from: PlanPoint(frame.x, frame.y), to: frame.maxX)
+        (nodes, fonts) = (before, names)
+        guard height > 0 else { return }
+        _ = legend(from: PlanPoint(frame.x, frame.maxY - height), to: frame.maxX)
+        frame.height = max(1, frame.height - height - Self.spacing)
+    }
+
+    /// Draws the legend and returns its height.
+    private mutating func legend(from start: PlanPoint, to end: Double) -> Double {
         let entries = plan.finishedLegend(finish, keepsDashes: options.redundancyKeys)
-        guard !entries.isEmpty else { return }
-        let line = measure("0", .legendLabel).height, row = max(14, line)
-        var x = frame.x, y = frame.y
+        guard !entries.isEmpty else { return 0 }
+        // Letters and patterns need more room than a dot has.
+        let hasDots = look.isNative && !entries.contains { options.redundancyKeys && $0.key != nil || colors.isPatterned($0.paint.role) }
+        let side = hasDots ? 8.0 : 14, gap = hasDots ? 5.0 : 6, apart = hasDots ? 8.0 : 14
+        let line = measure("0", .legendLabel).height, row = max(side, line)
+        var x = start.x, y = start.y
         for entry in entries {
-            let key = options.redundancyKeys ? entry.key : nil, swatch = key == nil ? 14.0 : 26, element = DiagramElementID("legend", entry.label)
-            let room = frame.width - swatch - 6, name = AxisLayout.shortened(entry.label, to: room) { measure($0, .legendLabel).width }
-            let own = swatch + 6 + measure(name, .legendLabel).width
-            if x > frame.x, x + own > frame.maxX { (x, y) = (frame.x, y + row + 4) }
-            let radius = MarkShape(theme.shape)?.corner(14, 14, tiled: true) ?? 0, box = PlanRect(x: x, y: y + (row - 14) / 2, width: swatch, height: 14)
-            nodes.append(.shape(.init(.rect(.init(box), corners: .init(radius)), fill: colors.fill(entry.paint, box: box, isFlat: true), element: element)))
+            let key = options.redundancyKeys ? entry.key : nil, swatch = key == nil ? side : 26, element = DiagramElementID("legend", entry.label)
+            let room = end - start.x - swatch - gap, name = AxisLayout.shortened(entry.label, to: room) { measure($0, .legendLabel).width }
+            let own = swatch + gap + measure(name, .legendLabel).width
+            if x > start.x, x + own > end { (x, y) = (start.x, y + row + 4) }
+            let radius = MarkShape(theme.shape)?.corner(14, 14, tiled: true) ?? 0, box = PlanRect(x: x, y: y + (row - side) / 2, width: swatch, height: side)
+            nodes.append(.shape(.init(hasDots ? .ellipse(.init(box)) : .rect(.init(box), corners: .init(radius)), fill: colors.fill(entry.paint, box: box, isFlat: true), element: element)))
             if let key { self.key(key, PlanPoint(box.x + box.width / 2, box.y + box.height / 2), element) }
-            text(name, .legendLabel, .label, x: x + swatch + 6, top: y + (row - line) / 2, element: element)
-            x += own + 14
+            text(name, .legendLabel, look.isNative ? .muted : .label, x: x + swatch + gap, top: y + (row - line) / 2, element: element)
+            x += own + apart
         }
-        take(y + row - frame.y)
+        return y + row - start.y
     }
 
     /// The notes, and below them the entries behind the member that stands for several small ones.
@@ -134,9 +155,11 @@ private struct ChartScenePainter {
         var id: DiagramElementID, box: PlanRect, role: ColorRole, key: String?
     }
 
-    private mutating func layers(_ panel: Panel, _ t: PlotTransform) throws -> [Mark] {
+    private mutating func layers(_ panel: Panel, _ t: PlotTransform, hasGrid: Bool) throws -> [Mark] {
         var marks: [Mark] = []
-        for layer in panel.layers {
+        // Marks cover the lines of the axes.
+        let layers = look.isNative ? panel.layers.filter(\.isRules) + panel.layers.filter { !$0.isRules } : panel.layers
+        for layer in layers {
             switch layer {
             case .bars(let bars, let horizontal): marks += self.bars(bars, horizontal, panel, t)
             case .rules(let rules):
@@ -145,6 +168,11 @@ private struct ChartScenePainter {
                     let line = switch rule.direction {
                     case .horizontal: t.y(rule.at).map { [PlanPoint(t.frame.x, $0), PlanPoint(t.frame.maxX, $0)] }
                     case .vertical: t.x(rule.at).map { [PlanPoint($0, t.frame.y), PlanPoint($0, t.frame.maxY)] }
+                    }
+                    if look.isNative, rule.stroke.width == nil {
+                        // The baseline is a line of the grid like the others.
+                        if let line, let width = theme.host?.lineWidth.map({ _ in theme.strokeWidthPoints }) ?? (hasGrid ? nil : look.line.width) { stroke(line, look.line.role, opacity: look.line.opacity, width: width) }
+                        continue
                     }
                     let width = rule.stroke.width ?? theme.strokeWidthPoints
                     if let line { stroke(line, rule.paint.role, opacity: rule.paint.opacity, width: width, dash: rule.stroke.dash.map { $0 * max(1, width) }) }
@@ -156,7 +184,7 @@ private struct ChartScenePainter {
     }
 
     private mutating func bars(_ bars: [Layer.Bar], _ horizontal: Bool, _ panel: Panel, _ t: PlotTransform) -> [Mark] {
-        let shape = MarkShape(theme.shape), frame = t.frame, unit = (horizontal ? panel.x : panel.y).title
+        let frame = t.frame, unit = (horizontal ? panel.x : panel.y).title
         var places: [String: Int] = [:]
         if case .category(let names) = (horizontal ? panel.y : panel.x).scale { for (i, name) in names.enumerated() { places[name] = i } }
         var marks: [Mark] = [], own: [(place: Int, element: DiagramElement)] = []
@@ -164,11 +192,11 @@ private struct ChartScenePainter {
             guard let span = panel.span(of: bar, in: t, horizontal: horizontal),
                   let a = horizontal ? t.x(.number(bar.start)) : t.y(.number(bar.start)), let b = horizontal ? t.x(.number(bar.end)) : t.y(.number(bar.end)) else { continue }
             // Subgroups share the band, and each leaves a part of its share free.
-            let share = if case .ratio(let ratio) = bar.width, bar.dodge != nil { ratio } else { 1.0 }
+            let share = if case .ratio(let ratio) = bar.width, bar.dodge != nil { look.isNative ? SceneLook.groupShare : ratio } else { 1.0 }
             let middle = (span.from + span.to) / 2, thick = (span.to - span.from) * share, low = min(a, b), long = abs(a - b)
             let box = horizontal ? PlanRect(x: low, y: middle - thick / 2, width: long, height: thick) : PlanRect(x: middle - thick / 2, y: low, width: thick, height: long)
             let id = DiagramElementID("mark", keys: [bar.category] + [bar.dodge].compactMap(\.self))
-            nodes.append(.shape(.init(.rect(.init(box), corners: corners(bar, box, horizontal, shape)), fill: colors.fill(bar.paint, box: box), element: id)))
+            nodes.append(.shape(.init(look.outline(box, corners(bar, box, horizontal)), fill: colors.fill(bar.paint, box: box), element: id)))
             marks.append(Mark(id: id, box: box, role: bar.paint.role, key: bar.key))
 
             let value = plan.numberFormat.grouped(plan.numberFormat.exact(panel.valueBreak?.value(bar.end) ?? bar.end))
@@ -189,9 +217,9 @@ private struct ChartScenePainter {
     }
 
     /// A bar is square where it stands on its baseline. The plain finish rounds all corners.
-    private func corners(_ bar: Layer.Bar, _ box: PlanRect, _ horizontal: Bool, _ shape: MarkShape?) -> SceneOutline.Corners {
-        guard let shape else { return .init(min(2, box.width / 2, box.height / 2)) }
-        let radius = shape.corner(box.width, box.height)
+    private func corners(_ bar: Layer.Bar, _ box: PlanRect, _ horizontal: Bool) -> SceneOutline.Corners {
+        let radius = max(0, min(look.radius ?? 2, box.width / 2, box.height / 2))
+        guard look.radius != nil else { return .init(radius) }
         guard finish.refinesMarks else { return .init(radius) }
         let start = bar.start == 0 || bar.standsOnStart == true ? 0 : radius, (low, high) = bar.end >= bar.start ? (start, radius) : (radius, start)
         return horizontal ? .init(topLeft: low, topRight: high, bottomRight: high, bottomLeft: low) : .init(topLeft: high, topRight: high, bottomRight: low, bottomLeft: low)
@@ -199,8 +227,11 @@ private struct ChartScenePainter {
 
     private mutating func breaks(_ panel: Panel, _ t: PlotTransform) {
         for sign in BreakLayout.signs(panel, in: t) {
-            fill(sign.band, colors.color(.background))
-            nodes.append(.shape(.init(.path(sign.edges.flatMap { Self.commands([$0.a, $0.b]) }), stroke: .init(colors.color(.label), width: 1.25, cap: .round))))
+            // The numbers of the y axis stand on the right, and so does its sign.
+            let isMoved = if case .number = panel.y.scale { look.isNative && sign.isOnAxis } else { false }, shift = isMoved ? t.frame.width : 0
+            func moved(_ point: PlanPoint) -> PlanPoint { PlanPoint(point.x + shift, point.y) }
+            fill(sign.band.map(moved), colors.color(.background))
+            nodes.append(.shape(.init(.path(sign.edges.flatMap { Self.commands([moved($0.a), moved($0.b)]) }), stroke: .init(colors.color(.label), width: 1.25, cap: .round))))
         }
     }
 
@@ -336,6 +367,10 @@ private struct ChartScenePainter {
         (text.tracking, text.rotation) = (face.tracking * scale, rotation)
         nodes.append(.text(text))
     }
+}
+
+extension Layer {
+    fileprivate var isRules: Bool { if case .rules = self { true } else { false } }
 }
 
 extension ScenePoint {

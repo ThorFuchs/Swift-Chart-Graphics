@@ -46,7 +46,7 @@ let pdf = try ChartExport.pdf(scene, size: CGSize(width: 480, height: 270)) // p
 
 ### Without Swift Charts
 
-`ChartGraphicsScene` turns a plan into a `DiagramScene` of Swift-DiagramKit, on every platform. So far it takes the profiles in `DiagramScene.chartProfiles`, simple, grouped, stacked, ranked, diverging and overlapping columns and bars.
+`ChartGraphicsScene` turns a plan into a `DiagramScene` of Swift-DiagramKit, on every platform. It draws every qualified profile; `DiagramScene.chartProfiles` lists them.
 
 ```swift
 import ChartGraphicsScene
@@ -55,7 +55,7 @@ let svg = scene.svg()                          // every platform
 DiagramSceneView(scene, selection: $selected)  // DiagramKitUI, with texts at the pointer, selection and menus
 ```
 
-In the refined finish of `diagram-rounded-v1`, columns have the measures of Swift Charts: corners of 2 points, half-point lines behind the marks, labels of 11 points, the gradient of `Color.gradient`, the legend below the plot and the numbers of a y axis on the right. Values stand above the columns where they fit, and then there is no axis. `radius`, `lift`, `stroke` and `lineWidth` of a `ChartStyle` win over these measures.
+In the refined finish of `diagram-rounded-v1`, columns have the measures of Swift Charts: corners of 2 points, half-point lines behind the marks, labels of 11 points, the gradient of `Color.gradient`, the legend below the plot and the numbers of a y axis on the right. Values stand above the columns where they fit, and then there is no axis. Every other chart shares the lines, labels, legend and axis, and its marks keep the corners and gaps of the style. `radius`, `lift`, `stroke` and `lineWidth` of a `ChartStyle` win over these measures.
 
 A style says where values stand and how dense the grid is:
 
@@ -65,6 +65,8 @@ style.grid = .fine         // .hidden, .coarse, .normal, .fine or .ultraFine
 ```
 
 Columns and bars share these names: the end is the side away from zero. Without `values` and `grid`, values stand behind the ends where they all have room, and the axis with its grid replaces them where not. With a data table there is neither. A style can ask for several of them together. Numbers without room still give way to the axis. A bar that is too short for its number inside gets it outside. Where numbers are wider than their bars, all of them stand outside.
+
+Every mark is an element with an ID made of its data keys. Lines and areas are elements as well, such as `series` with `Slate`, and lead to their points. `image-scatter` needs its pictures: `ScenePicture.pictures(in: request)` takes them from the request, and the host passes them as `pictures`.
 
 `ChartTypefaces` takes the widths of the texts from the host, which measures them in the fonts that draw them. `Integration/Scene` shows this with Swift-Typography. A request gives its own texts for the pointer:
 
@@ -114,7 +116,7 @@ ChartOptions(showsNotes: true, title: "Delivery times") // title and technical n
 | --- | --- |
 | ChartGraphicsCore | Contracts, validation, plans, layout. Runs on Linux too. |
 | ChartGraphicsStyles | Colours, scales and shape of `diagram-v1` and `diagram-rounded-v1`. Runs on Linux too. |
-| ChartGraphicsScene | Columns and bars as a `DiagramScene`, with their own axes. Runs on Linux too. |
+| ChartGraphicsScene | Every chart as a `DiagramScene`, with its own axes. Runs on Linux too. |
 | ChartGraphicsSwiftUI | `ChartView`, exact fonts, accessibility, table |
 | ChartGraphicsExport | PDF and image export, PDF inspection |
 | ChartGraphicsGallery | `GalleryView` with every profile, offline |

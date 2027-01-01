@@ -58,6 +58,7 @@ var charts: [(name: String, request: ChartRequest)] = [
 let sizes: [(name: String, size: SceneSize)] = [("", .init(width: 480, height: 270)), ("-small", .init(width: 240, height: 180))]
 // Every other profile with its example.
 charts += try DiagramScene.chartProfiles.sorted().filter { !["vertical-category-column", "grouped-column"].contains($0.split(separator: "/").last) }.map { (String($0.split(separator: "/").last ?? ""), try .example($0)) }
+let square = Array(Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC")!)
 struct Look {
     var name: String, profile = DiagramProfile.rounded, context = ChartTheme.Context.standard, finish = ChartFinish.refined
     var values: ValuePlacement?, grid: GridDensity?, hasTable = false
@@ -95,13 +96,15 @@ for look in looks {
         var request = plain
         if look.hasTable { request.dataTable = true }
         let plan = try ChartPlan(request)
-        for (suffix, size) in sizes {
+        // Pictures that an example only names are a plain square.
+        let pictures = Dictionary(uniqueKeysWithValues: plan.assets.map { ($0, ScenePicture(png: square)) })
+        for (suffix, size) in sizes { try pooled {
             let name = "\(chart)-\(look.name)\(suffix)", title = chart == "change" ? "Sales by channel" : nil
             var scene: DiagramScene
-            do { scene = try DiagramScene(plan, theme: theme, typefaces: typefaces, size: size, options: .init(finish: look.finish, title: title)) }
+            do { scene = try DiagramScene(plan, theme: theme, typefaces: typefaces, size: size, options: .init(finish: look.finish, title: title), pictures: pictures) }
             catch ChartSceneError.dataTableNeeds(let needed) {
                 print("\(name): the table needs \(Int(needed.width)) x \(Int(needed.height))")
-                scene = try DiagramScene(plan, theme: theme, typefaces: typefaces, size: needed, options: .init(finish: look.finish, title: title))
+                scene = try DiagramScene(plan, theme: theme, typefaces: typefaces, size: needed, options: .init(finish: look.finish, title: title), pictures: pictures)
             }
             // Only the fallbacks that these labels need, so that the SVG doesn't name the others.
             var files: [Data] = []
@@ -120,7 +123,7 @@ for look in looks {
             var worst = 0.0
             for case .text(let text) in scene.nodes { worst = max(worst, abs(ScenePainter(scene, fonts: fonts).width(of: text) - text.width)) }
             let pdf = try VectorRenderer(fonts: .init(fonts: files, sansSerif: 0)).pdf(from: svg)
-            guard let view = ScenePainter(scene, fonts: fonts).image(), let printed = bitmap(pdf.data, width: view.width, height: view.height) else { failures += 1; print("FAIL \(name): no image"); continue }
+            guard let view = ScenePainter(scene, fonts: fonts).image(), let printed = bitmap(pdf.data, width: view.width, height: view.height) else { failures += 1; print("FAIL \(name): no image"); return }
             try save(view, to: output.appendingPathComponent(name + ".view.png"))
             try save(printed, to: output.appendingPathComponent(name + ".pdf.png"))
             // The drawing before this one has no such choices.
@@ -132,11 +135,20 @@ for look in looks {
             if !isGood { failures += 1 }
             print("\(isGood ? "ok  " : "FAIL") \(name): text off by at most \(String(format: "%.3f", worst)) pt, \(String(format: "%.3f", share * 100)) % of the pixels differ")
             #endif
-        }
+        } }
     }
 }
 print(failures == 0 ? "all charts are good" : "\(failures) failures")
 exit(failures == 0 ? 0 : 1)
+
+/// Gives the memory of every picture back before the next one.
+func pooled(_ body: () throws -> Void) rethrows {
+    #if canImport(CoreText)
+    try autoreleasepool(invoking: body)
+    #else
+    try body()
+    #endif
+}
 
 /// Texts that cover each other or leave the drawing.
 func problems(_ scene: DiagramScene) -> [String] {

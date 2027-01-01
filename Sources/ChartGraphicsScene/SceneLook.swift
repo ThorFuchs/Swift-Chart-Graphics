@@ -19,6 +19,8 @@ struct SceneLook {
     let radius: Double?
     /// Between the pieces of a stack, in points.
     let gap: Double
+    /// The corners and gaps of everything that is not a bar, as the style has them.
+    let tiles: MarkShape?
     /// Whether the corners bend like those of Apple's own shapes, or are parts of a circle.
     var isContinuous: Bool { isNative }
     let line: (role: ColorRole, opacity: Double, width: Double)
@@ -29,6 +31,7 @@ struct SceneLook {
         isNative = finish.refinesMarks && theme.profile == .rounded
         radius = isNative ? theme.host?.radius ?? 2 : MarkShape(theme.shape)?.radius
         gap = isNative ? theme.host?.gap ?? 0 : MarkShape(theme.shape)?.gap ?? 0
+        tiles = MarkShape(theme.shape)
         line = !isNative ? (.stroke, 1, 0.75) : theme.host?.stroke != nil ? (.stroke, 1, 0.5) : (.label, 0.26, 0.5)
         (beside, below) = isNative ? (4, 4) : (6, finish.refinesMarks ? 7 : 4)
     }

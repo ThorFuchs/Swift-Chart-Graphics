@@ -4,6 +4,7 @@
 import ChartGraphicsStyles
 import enum DesignTokensCore.DiagramProfile
 import DiagramKit
+import Foundation
 import Testing
 
 private let single = "keyed-measures/bar/vertical-category-column", grouped = "keyed-measures/bar/grouped-column"
@@ -139,9 +140,11 @@ private func mark(_ scene: DiagramScene, _ keys: [String]) -> SceneRect? {
     for key in keyed { #expect(texts(drawn).count { $0.string == key } == 3) }
 }
 
-@Test func unknownChartsAreRefused() throws {
-    #expect(throws: ChartSceneError.unsupported("'keyed-measures/composition/radial-part-to-whole' has no scene yet")) { try scene(.example("keyed-measures/composition/radial-part-to-whole")) }
+@Test func whatCannotBeDrawnIsRefused() throws {
     #expect(throws: ChartSceneError.invalidSize) { try scene(groups(), .init(width: 0, height: 100)) }
+    let request = try ChartRequest.example("multivariate-observations/scatter/image-scatter"), plan = try ChartPlan(request)
+    let name = try #require(plan.assets.sorted().first)
+    #expect(throws: ChartSceneError.missingPicture(name)) { try scene(request) }
 }
 
 @Test func patternsAndGradientsReachTheScene() throws {
@@ -306,11 +309,78 @@ private func stack(_ values: [[Double]], _ selector: String = "stacked-absolute-
     #expect(tight.isSuperset(of: ["300", "200", "410", "301", "610", "0"]) && !tight.contains("1"))
 }
 
-@Test(arguments: DiagramScene.chartProfiles.sorted()) func everyExampleHasNamedMarks(selector: String) throws {
+/// An example with a picture of one pixel for every name.
+private func example(_ selector: String, _ size: SceneSize = .init(width: 480, height: 270), _ finish: ChartFinish = .refined) throws -> DiagramScene {
+    let plan = try ChartPlan(ChartRequest.example(selector)), theme = try ChartTheme(profile: .rounded, context: .standard)
+    let faces = try ChartTypefaces(theme) { _, size in ChartFontMetrics(ascent: size, descent: size / 4) { Double($0.count) * size / 2 } }
+    return try DiagramScene(plan, theme: theme, typefaces: faces, size: size, options: .init(finish: finish), pictures: Dictionary(uniqueKeysWithValues: plan.assets.map { ($0, ScenePicture(png: pixel)) }))
+}
+private func selector(_ name: String) throws -> String { try #require(DiagramScene.chartProfiles.first { $0.hasSuffix("/" + name) }) }
+private let pixel: [UInt8] = Array(Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC") ?? Data())
+
+@Test(arguments: try DiagramScene.chartProfiles.sorted()) func everyExampleHasNamedMarks(selector: String) throws {
     for finish in [ChartFinish.refined, .plain] {
-        let drawn = try scene(.example(selector), .init(width: 480, height: 270), finish)
+        let drawn = try example(selector, .init(width: 480, height: 270), finish)
         let marks = drawn.elements.filter { $0.role == "mark" }
         #expect(!marks.isEmpty && Set(drawn.elements.map(\.id)).count == drawn.elements.count)
-        #expect(marks.allSatisfy { $0.value?.isEmpty == false })
+        #expect(marks.allSatisfy { !$0.label.isEmpty })
+        // Every node belongs to an element that exists, and every relation leads to one.
+        let known = Set(drawn.elements.map(\.id))
+        #expect(drawn.elements.flatMap(\.related).allSatisfy(known.contains))
     }
+}
+
+@Test func namesAtTheEndsOfLinesReplaceTheLegend() throws {
+    let drawn = try example(selector("numeric-multiseries-line")), line = try #require(drawn[.init("series", "Slate")])
+    #expect(line.role == "series" && line.related.count == 3 && line.related.allSatisfy { $0.keys.contains("Slate") })
+    #expect(!drawn.elements.contains { $0.role == "legend" } && texts(drawn).count { $0.string == "Slate" } == 1)
+    // The numbers of the axis make room for the names on the right.
+    let name = try #require(texts(drawn).first { $0.string == "Slate" }), numbers = texts(drawn).filter { Double($0.string) != nil && $0.anchor == .right }
+    #expect(!numbers.isEmpty && numbers.allSatisfy { box($0).maxX < box(name).x })
+}
+
+@Test func symbolsLeaveTheNumbersOfAnAxisFree() throws {
+    for name in ["numeric-line", "zero-baseline-area", "rank-bump-series", "xy-scatter", "connected-scatter"] {
+        let drawn = try example(selector(name), .init(width: 300, height: 220)), numbers = texts(drawn).filter { $0.element == nil && Double($0.string) != nil }.map(box)
+        let symbols = drawn.nodes.compactMap { node -> SceneRect? in if case .shape(let shape) = node, case .ellipse(let box) = shape.outline, shape.fill != nil { box } else { nil } }
+        #expect(!numbers.isEmpty && !symbols.isEmpty, "\(name)")
+        for symbol in symbols {
+            for number in numbers { #expect(symbol.maxX <= number.x || number.maxX <= symbol.x || symbol.maxY <= number.y || number.maxY <= symbol.y, "\(name)") }
+        }
+    }
+}
+
+/// The bounds of the first outline with this data key.
+private func outline(_ scene: DiagramScene, _ key: String) -> SceneRect? {
+    for case .shape(let shape) in scene.nodes where shape.element?.keys.contains(key) == true {
+        guard case .path(let steps) = shape.outline else { continue }
+        let ends = steps.compactMap { step -> ScenePoint? in switch step { case .move(let p), .line(let p): p; default: nil } }, xs = ends.map(\.x), ys = ends.map(\.y)
+        guard let left = xs.min(), let right = xs.max(), let top = ys.min(), let bottom = ys.max() else { continue }
+        return SceneRect(x: left, y: top, width: right - left, height: bottom - top)
+    }
+    return nil
+}
+
+@Test func equalUnitsHaveEqualLengths() throws {
+    for size in [SceneSize(width: 480, height: 270), .init(width: 260, height: 400)] {
+        let drawn = try example(selector("group-convex-hull"), size), marks = drawn.elements.filter { $0.role == "mark" }
+        #expect(!marks.isEmpty)
+        // Both triangles are two units wide and two units high.
+        for name in ["A", "B"] {
+            let shape = try #require(outline(drawn, name))
+            #expect(abs(shape.width / shape.height - 1) < 0.02)
+        }
+    }
+}
+
+@Test func colourScalesSayTheirEnds() throws {
+    let drawn = try example(selector("categorical-heatmap"))
+    #expect(Set(texts(drawn).map(\.string)).isSuperset(of: ["2", "8", "declared-common-unit"]))
+}
+
+@Test func picturesComeFromTheRequest() throws {
+    let uri = "data:image/png;base64," + Data(pixel).base64EncodedString()
+    func request(_ image: String) -> ChartRequest { ChartRequest(selector: "x", data: [], context: ["pictures": [["picture": "a", "image": .string(image)]]]) }
+    #expect(try ScenePicture.pictures(in: request(uri))["a"]?.pixelSize == .init(width: 1, height: 1))
+    #expect(throws: ChartIssue.self) { try ScenePicture.pictures(in: request("https://example.org/a.png")) }
 }

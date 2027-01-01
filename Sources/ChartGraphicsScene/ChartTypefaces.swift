@@ -52,7 +52,7 @@ public struct ChartTypefaces {
             guard let style = theme.theme.typography(path) else { throw ChartThemeError.invalidRole(path.description) }
             // Tokens are in CSS pixels.
             let font = SceneFont(family: theme.fontFamily ?? style.fontFamily, weight: style.fontWeight)
-            let isNative = theme.profile == .rounded && [.axisLabel, .legendLabel].contains(role), size = isNative ? SceneLook.textSize : style.fontSize * 72 / 96
+            let isNative = theme.profile == .rounded && [.axisLabel, .legendLabel, .dayLabel].contains(role), size = isNative ? SceneLook.textSize : style.fontSize * 72 / 96
             return ChartTypeface(font: font, size: size, lineHeight: size * style.lineHeight, tracking: style.letterSpacing * 72 / 96, metrics: try metrics(font, size))
         }
     }

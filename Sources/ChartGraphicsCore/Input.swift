@@ -304,6 +304,7 @@ struct Builder {
         item(labels.isEmpty ? "Row \(row.index + 1)" : labels.joined(separator: ", "),
              (values + [extra].compactMap(\.self)).joined(separator: ", "), x: x, y: y)
         items[items.count - 1].hint = input.hints[row.index]
+        (items[items.count - 1].keys, items[items.count - 1].row) = (labels.count == 1 ? nil : labels, row.index)
     }
 
     // MARK: Axes

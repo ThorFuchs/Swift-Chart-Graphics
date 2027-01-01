@@ -10,11 +10,18 @@ struct ChartColors {
     private(set) var tiles: [String: SceneTile] = [:]
     private var tileNames: [ColorRole: String] = [:]
     private let hasSystemGradient: Bool
+    private let theme: ChartTheme
+    /// From one end of the scale of colours to the other, or empty without one.
+    private(set) var scale: [ScenePaint.Stop] = []
 
     init(_ plan: ChartPlan, theme: ChartTheme, finish: ChartFinish) throws {
+        self.theme = theme
         hasSystemGradient = SceneLook(theme, finish).isNative && theme.host?.lift == nil
         colors = try theme.palette(for: plan)
-        if finish.refinesMarks { colors[.muted] = try theme.color(.muted) }
+        if finish.refinesMarks || plan.colorScale != nil { colors[.muted] = try theme.color(.muted) }
+        if let own = plan.colorScale {
+            scale = try (0...40).map { Double($0) / 40 }.map { .init(offset: $0, color: .init(try theme.color(own.kind == .diverging ? .diverging($0 * 2 - 1) : .sequential(own.lower == own.upper ? 0.5 : $0)))) }
+        }
         for role in Array(colors.keys) {
             if finish.writesValues, role.isMember || role == .area { colors[.contrast(on: role)] = try theme.color(.contrast(on: role)) }
             starts[role] = try theme.gradientStart(role)
@@ -32,6 +39,9 @@ struct ChartColors {
         guard let color = colors[role] else { preconditionFailure("init resolves every role") }
         return .init(color, opacity: opacity)
     }
+
+    /// The colour of a name that stands for a mark, dark or light enough to be read on the background.
+    func name(_ role: ColorRole) -> DiagramColor { role.isMember ? colors[role].map { .init(theme.readable($0)) } ?? color(.label) : color(role) }
 
     /// The fill of a mark. A gradient spans `box`. A swatch is flat unless the host chose a gradient or a pattern.
     func fill(_ paint: Paint, box: PlanRect, isFlat: Bool = false) -> ScenePaint {

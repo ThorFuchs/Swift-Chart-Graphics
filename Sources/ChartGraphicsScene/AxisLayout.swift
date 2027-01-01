@@ -4,8 +4,8 @@ import ChartGraphicsCore
 /// Divides the frame of a panel between its plot and the texts of its axes, from the measured size of every text.
 ///
 /// From top to bottom: the caption, the title of the y axis, the plot, the labels of the x axis and its title. Names of the y axis
-/// stand on the left, and its numbers where the look wants them. No label of an axis covers another one: numbers leave some out, names take more lines, stand upright or
-/// end with an ellipsis.
+/// stand on the left, and its numbers where the look wants them, unless the names of series are there. No label of an axis covers
+/// another one: numbers leave some out, names take more lines, stand upright or end with an ellipsis. A second scale has its numbers on the right, and then those of the y axis stand on the left.
 struct AxisLayout {
     enum Anchor { case left, center, right }
     /// Lines of one text. `top` is the upper edge of the first line.
@@ -20,6 +20,8 @@ struct AxisLayout {
     }
 
     private(set) var plot: PlanRect
+    /// How far labels over the highest marks reach beyond the plot.
+    private(set) var above = 0.0
     /// Whether the numbers of the y axis stand on the right.
     let isOnRight: Bool
     private(set) var texts: [Text] = []
@@ -35,8 +37,8 @@ struct AxisLayout {
 
     init(_ finished: FinishedPanel, in frame: PlanRect, refines: Bool, look: SceneLook, measure: ChartPlan.Measure) {
         let panel = finished.panel, x = panel.x, y = panel.y
-        let below = look.below
-        isOnRight = if case .number = y.scale { look.isNative && !y.hidden && finished.tableRoom == nil } else { false }
+        let edges = Self.radiiAtEdges(panel), beside = look.beside + edges.right, leading = look.beside + edges.left, below = look.below + edges.bottom
+        isOnRight = if case .number = y.scale { look.isNative && !y.hidden && y.isQuantitative && finished.tableRoom == nil && finished.names.isEmpty && panel.trailing == nil } else { false }
         func height(_ role: TextRole) -> Double { measure("0", role).height }
         func labels(_ axis: Axis) -> [(at: PlanValue, text: String)] {
             if axis.hidden { return [] }
@@ -58,16 +60,25 @@ struct AxisLayout {
             texts.append(Text(string: y.title, role: y.role, color: titles, x: isOnRight ? frame.maxX : frame.x, top: top, anchor: isOnRight ? .right : .left))
             top += height(y.role) + Self.spacing
         }
+        if let axis = panel.trailing, !axis.title.isEmpty {
+            // In one line with the other title where both have room.
+            let isBeside = hasTitle(y) && measure(y.title, y.role).width + measure(axis.title, axis.role).width + 2 * Self.apart <= frame.width
+            texts.append(Text(string: axis.title, role: axis.role, color: titles, x: frame.maxX, top: isBeside ? texts[texts.count - 1].top : top, anchor: .right))
+            if !isBeside { top += height(axis.role) + Self.spacing }
+        }
         let rows = labels(y), line = height(y.role)
         // The highest and the lowest number stand half beyond the plot.
         if case .number = y.scale, !rows.isEmpty { top += top > frame.y ? max(0, line / 2 + 1 - Self.spacing) : line / 2 }
+        above = Self.reachAbove(panel, height: frame.height - 4 * line, measure: measure)
+        if above > 0 { top += max(0, above - (rows.isEmpty ? 0 : line / 2)) }
 
         // Beside the plot.
         let widest = rows.isEmpty ? 0 : (rows.map { measure($0.text, y.role).width }.max() ?? 0) + 1
         // A name may break or end early. A number that lost a digit would be another number.
         let limit = if case .category = y.scale { min(frame.width * Self.most, widest) } else { widest }
-        let side = rows.isEmpty ? 0 : limit + look.beside
+        let side = rows.isEmpty ? 0 : limit + (isOnRight ? beside : leading)
         var left = isOnRight ? 0 : side, right = isOnRight ? side : 0
+        if let axis = panel.trailing { right = (axis.ticks.map { measure($0.label, axis.role).width }.max() ?? 0) + look.beside }
 
         // Below the plot. The height of the labels depends on its width only.
         let columns = labels(x), title = hasTitle(x) ? height(x.role) + Self.spacing : 0
@@ -82,7 +93,10 @@ struct AxisLayout {
         }
         // Every number of a data table stands in line with its mark, so the table says where the plot ends.
         if let room = finished.tableRoom { (left, right) = (max(left, room.leading), max(right, room.trailing)) }
-        let width = max(1, frame.width - left - right)
+        // Where both axes have the same unit, the plot may be narrower than the frame.
+        let ratio: Double? = if panel.equalUnits, case .number(let a, let b) = x.scale, case .number(let c, let d) = y.scale { (b - a) / (d - c) } else { nil }
+        let guess = ratio.map { $0 * max(1, frame.maxY - top - title - (columns.isEmpty ? 0 : below + height(x.role))) } ?? .infinity
+        let width = max(1, min(frame.width - left - right, guess))
         var arrangement = AxisLabelLayout.horizontal
         if refines, let thinned = AxisLabelLayout.thinned(x, widths: widths, plotWidth: width) {
             arrangement = thinned
@@ -109,6 +123,16 @@ struct AxisLayout {
         // Whole points keep the lines of the grid sharp.
         let origin = PlanPoint((frame.x + left).rounded(.up), top.rounded(.up))
         plot = PlanRect(x: origin.x, y: origin.y, width: max(1, (frame.maxX - right).rounded(.down) - origin.x), height: max(1, (frame.maxY - bottom).rounded(.down) - origin.y))
+        if let ratio {
+            let wide = max(1, min(plot.width, plot.height * ratio).rounded(.down)), high = max(1, (wide / ratio).rounded(.down))
+            let across = ((plot.width - wide) / 2).rounded(.down), down = ((plot.height - high) / 2).rounded(.down)
+            plot = PlanRect(x: plot.x + across, y: plot.y + down, width: wide, height: high)
+            // The title of the y axis goes with its numbers.
+            if hasTitle(y), let i = texts.firstIndex(where: { $0.string == y.title }) {
+                texts[i].top += down
+                texts[i].x = isOnRight ? min(frame.maxX, max(plot.maxX + side, frame.x + measure(y.title, y.role).width)) : max(frame.x, min(plot.x - side, frame.maxX - measure(y.title, y.role).width))
+            }
+        }
         let t = PlotTransform(panel: panel, frame: plot)
 
         for (i, column) in columns.enumerated() {
@@ -121,9 +145,9 @@ struct AxisLayout {
         if hasTitle(x) {
             // In the middle of the plot, as far as the frame has room for it.
             let half = measure(x.title, x.role).width / 2, middle = max(frame.x + half, min(frame.maxX - half, plot.x + plot.width / 2))
-            texts.append(Text(string: x.title, role: x.role, color: titles, x: middle, top: frame.maxY - height(x.role), anchor: .center))
+            texts.append(Text(string: x.title, role: x.role, color: titles, x: middle, top: ratio == nil ? frame.maxY - height(x.role) : min(frame.maxY - height(x.role), plot.maxY + bottom - height(x.role)), anchor: .center))
         }
-        let edge = isOnRight ? plot.maxX + look.beside : plot.x - look.beside
+        let edge = isOnRight ? plot.maxX + beside : plot.x - leading
         switch y.scale {
         case .number:
             // From the lowest number on, those that would touch the last one are left out. Their grid stays.
@@ -157,6 +181,15 @@ struct AxisLayout {
             }
         }
 
+        if let axis = panel.trailing {
+            var last = Double.infinity
+            for tick in axis.ticks.sorted(by: { $0.value < $1.value }) {
+                guard let place = t.y(.number(tick.value)), last - place >= line * 0.9 else { continue }
+                last = place
+                texts.append(Text(string: tick.label, role: axis.role, color: color(axis), x: plot.maxX + look.beside, top: place - line / 2, anchor: .left))
+            }
+        }
+
         if x.grid, !x.hidden { for tick in x.ticks { if let at = t.x(.number(tick.value)) { grid.append((PlanPoint(at, plot.y), PlanPoint(at, plot.maxY))) } } }
         if y.grid, !y.hidden {
             let end = finished.gridEnd.flatMap { t.x(.number($0)) }.map { min($0, plot.maxX) } ?? plot.maxX
@@ -167,6 +200,35 @@ struct AxisLayout {
             if y.grid, !y.hidden, let at = t.y(.number(value)) { minorGrid.append((PlanPoint(plot.x, at), PlanPoint(plot.maxX, at))) }
         }
         self.texts = texts
+    }
+
+    /// How far symbols on the left, the right and the lower edge of the plot reach over it, towards the numbers there.
+    private static func radiiAtEdges(_ panel: Panel) -> (left: Double, right: Double, bottom: Double) {
+        var (left, right, bottom) = (0.0, 0.0, 0.0)
+        for case .points(let points) in panel.layers {
+            for point in points {
+                let radius = point.radius + (point.outlined ? 1 : 0)
+                if case .number(let low, let high) = panel.x.scale, case .number(let x) = point.x {
+                    left = max(left, radius - (x - low) / (high - low) * 300)
+                    right = max(right, radius - (high - x) / (high - low) * 300)
+                }
+                if case .number(let low, let high) = panel.y.scale, case .number(let y) = point.y { bottom = max(bottom, radius - (y - low) / (high - low) * 150) }
+            }
+        }
+        return (left.rounded(.up), right.rounded(.up), bottom.rounded(.up))
+    }
+
+    /// The part of the labels over the marks that has no room in a plot of about this height.
+    private static func reachAbove(_ panel: Panel, height: Double, measure: ChartPlan.Measure) -> Double {
+        guard case .number(let low, let high) = panel.y.scale, !panel.x.hidden || !panel.y.hidden else { return 0 }
+        var most = 0.0
+        for case .labels(let labels) in panel.layers {
+            for label in labels where label.anchor == .above {
+                guard case .number(let y) = label.y else { continue }
+                most = max(most, measure(label.text, label.role).height * (label.scale ?? 1) + label.distance - (high - y) / (high - low) * max(1, height * 0.8))
+            }
+        }
+        return most.rounded(.up)
     }
 
     /// The beginning of a text that fits, with an ellipsis.

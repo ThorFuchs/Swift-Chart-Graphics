@@ -20,7 +20,7 @@ let package = Package(
     platforms: [.macOS(.v15)],
     dependencies: [
         .package(name: "Swift-Chart-Graphics", path: "../.."),
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", revision: "417ef0cb0e6b827ef4dd2ee82d9a5be2af5d255b"),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.4.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Style-Engine.git", from: "2.0.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Typography.git", revision: "ba86df0dc0f5b82e256a895ad0bea06a93168aa1"),
         .package(url: "https://github.com/ThorFuchs/Swift-Fonts.git", from: "0.4.0"),

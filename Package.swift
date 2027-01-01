@@ -63,8 +63,7 @@ let package = Package(
         .package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-Diagram-Catalog.git", from: "1.6.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
-        // TODO: `from: "0.4.0"` once it is released, before this is merged.
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", revision: "417ef0cb0e6b827ef4dd2ee82d9a5be2af5d255b"),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.4.0"),
     ] + appleDependencies,
     targets: [
         .target(name: "ChartGraphicsCore", dependencies: [

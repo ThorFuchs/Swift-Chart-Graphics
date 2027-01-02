@@ -383,6 +383,11 @@ private func outline(_ scene: DiagramScene, _ key: String) -> SceneRect? {
     func request(_ image: String) -> ChartRequest { ChartRequest(selector: "x", data: [], context: ["pictures": [["picture": "a", "image": .string(image)]]]) }
     #expect(try ScenePicture.pictures(in: request(uri))["a"]?.pixelSize == .init(width: 1, height: 1))
     #expect(throws: ChartIssue.self) { try ScenePicture.pictures(in: request("https://example.org/a.png")) }
+    // The size stands in the head of the file, so a picture that is too large is never decoded.
+    var large = Array(pixel)
+    large.replaceSubrange(16..<20, with: [0, 0, 0x10, 0x01])
+    let error = #expect(throws: ChartIssue.self) { try ScenePicture.pictures(in: request("data:image/png;base64," + Data(large).base64EncodedString())) }
+    #expect(error?.code == .limit)
 }
 
 @Test func theLegendHasTheSymbolsOfTheMarks() throws {

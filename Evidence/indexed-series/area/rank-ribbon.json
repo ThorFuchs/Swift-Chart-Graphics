@@ -27,7 +27,7 @@
   },
   "problems": {},
   "input": "286f343b26147b0514af5acc2cd40aa498db5d6b6ceee5d132e4e757739d80a9",
-  "plan": "abf2a7591fe2ab0e9fa82d4c297576ce9522deb4c7b434ceaf388370d34276bb",
+  "plan": "0a72947829124c86d3a047ea8f19a5806ffac271354090409cc48dc558b5ad07",
   "contexts": {
     "standard": {
       "baseline": {
@@ -36,8 +36,8 @@
       },
       "refined": null,
       "png": "112615ab7c68bfc8b000dbf292450dbea0c496e0858a3b4e931d87563d80023f",
-      "pdf": "61f9aa9b2c05f63462d548bba419fca1bb4e67cb176f1d732c510258f273552e",
-      "renderKey": "9b6d4cbe6bbb95cd2bd64834b6fe7993d4daa166a47ccfa7600e8f923bcbafae",
+      "pdf": "e0124bb34ac4e00b7f50390808406a3a66e1b30953bbbd383b6f50f775f678cd",
+      "renderKey": "83351b014b18930282af25bc545e79776823001c3de8d19dab99ba508ac85ff9",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -59,8 +59,8 @@
         "sha256": "a92c3bfb81bb346ffac07a4b0706e18cfcb054a9db1b7b9297749f71e7128ec6"
       },
       "png": "112615ab7c68bfc8b000dbf292450dbea0c496e0858a3b4e931d87563d80023f",
-      "pdf": "b7dfe705a4a8b240c168b2ededaf99609601c26173f1dc5fd897d32611d8231f",
-      "renderKey": "e28b9658ffc58a7e0f06b41dcd2136c5f31a491ae0ef4328439ccb550bd40f83",
+      "pdf": "d4a12db2694d7049a8aa765be027f0481c37d30226e87d2f405f8666d55a4d17",
+      "renderKey": "ef4847f53da25ec7d78f4f3c2b33ae4112156a940222919be451ffd0d8ebb74a",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -83,8 +83,8 @@
       },
       "refined": null,
       "png": "6062e8563478aaf4d5bfedde09bdd324628cae57d28999cc5a999d46c7793cf4",
-      "pdf": "d178a0f5e5ecddd35f10f3435be4a776923873c2d2602b4ed9d4d6932d93a30f",
-      "renderKey": "e1ffec5565c3d7b8a2f5f1f2750398a40aca7b5381db44b19b005f6fe5964d35",
+      "pdf": "8a02865594124025af8aebec52d0bb6a16b5691f17cb5d7dd4a810c89718cae3",
+      "renderKey": "54c81db719bf7319cf2491e45f70d1637ff88eff2bc48e04cbcc19f21d535431",
       "axisDeviationPoints": 0,
       "axisLabels": [
         "horizontal"
@@ -154,9 +154,9 @@
   ],
   "limits": [],
   "source": {
-    "commit": "5f586e12e7a2017b565a5e4c4390c6baaecd7de5",
-    "sources": "2068b85b5137ccec26b206c223fd726abd3c4fcf93b145e8a6342f28f40d167f",
-    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/52332954733",
+    "commit": "af351508a4f431c19e84d522b08ab962d9852664",
+    "sources": "3cad9cd36a0a73fe47993374d4a0e9132a3e7936efed576bbe51554da4b918ad",
+    "run": "https://github.com/ThorFuchs/Swift-Chart-Graphics/actions/runs/53296984209",
     "systems": {
       "macOS": "Version 27.0.1 (Build 26A434)",
       "iOS simulator": "Version 27.2 (Build 24B8117)"

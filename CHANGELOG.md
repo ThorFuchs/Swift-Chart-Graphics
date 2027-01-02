@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+**Fixed:** when the task that read the diagram catalogue first was cancelled, every later chart failed with `missingCatalog` until the app started again. The next chart now reads the catalogue again.
+
 ## 0.11.0
 
 **New:** the product `ChartGraphicsScene` turns a plan of any qualified profile into a `DiagramScene` of Swift-DiagramKit. The scene is drawn by `DiagramSceneView` on Apple platforms and written with `svg()` everywhere, without Swift Charts. Axes, names and numbers are placed by this package, so both show the same. Every mark, series, legend entry, change and line at a value has an ID made of its data keys. `ScenePicture.pictures(in:)` reads the pictures of `image-scatter` from the request, and a missing one throws `ChartSceneError.missingPicture`. `DiagramScene.chartRendererVersion` changes when a chart is laid out in another way. In the refined finish of the rounded profile, columns have the measures of Swift Charts on macOS 27, and values that a `ChartStyle` sets win. `ChartView` and `ChartExport` draw as before. The JSON of a plan names the row of an item, and its keys where it has several, so that a plan read back gives the same IDs. Older files are still read.

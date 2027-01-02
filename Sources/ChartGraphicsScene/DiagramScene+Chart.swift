@@ -29,6 +29,10 @@ public struct ChartSceneOptions: Hashable, Sendable {
 }
 
 extension DiagramScene {
+    /// Changes when the same chart is laid out or drawn in another way, so that a store of drawings draws again. Numbers up to 6
+    /// belong to `ChartScene.rendererVersion`, the drawing with Swift Charts.
+    public static let chartRendererVersion = "7"
+
     /// The charts that ``init(_:theme:typefaces:size:options:pictures:)`` can lay out.
     public static var chartProfiles: Set<String> {
         get throws { Set(try ChartProfile.catalog().filter { $0.state == .qualified }.map(\.id)) }

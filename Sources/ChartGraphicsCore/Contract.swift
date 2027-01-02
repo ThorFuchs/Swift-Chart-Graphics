@@ -3,6 +3,27 @@ import Foundation
 internal import DiagramProfiles
 internal import JSON
 
+/// A value that is read once. A failure isn't kept, so the next caller reads again.
+///
+/// The JSON reader of the catalogue stops in a cancelled task. A `Result` in a static property kept that failure, and no
+/// chart was drawn until the app started again.
+final class LoadedOnce<Value: Sendable>: @unchecked Sendable {
+    private let lock = NSLock()
+    private let load: @Sendable () throws -> Value
+    private var value: Value?
+
+    init(_ load: @escaping @Sendable () throws -> Value) { self.load = load }
+
+    func get() throws -> Value {
+        try lock.withLock {
+            if let value { return value }
+            let loaded = try load()
+            value = loaded
+            return loaded
+        }
+    }
+}
+
 /// The input contract of one selector, from Swift-Diagram-Catalog.
 public struct ChartContract: Sendable {
     public struct Example: Decodable, Sendable {
@@ -35,14 +56,14 @@ public struct ChartContract: Sendable {
                           parameters: try contract.example.parameters.map { try JSONValue($0) } ?? [:])
     }
 
-    private static let source = Result { () throws -> DiagramCatalogue in
+    private static let source = LoadedOnce { () throws -> DiagramCatalogue in
         do { return try DiagramCatalogue.bundled() } catch {
             throw ChartIssue(.missingCatalog, "the diagram catalogue cannot be read: \(error)")
         }
     }
 
     /// The contracts of the profiles in this package. The catalogue describes more types.
-    private static let bundled = Result { () throws -> [String: ChartContract] in
+    private static let bundled = LoadedOnce { () throws -> [String: ChartContract] in
         let catalogue = try source.get()
         var contracts: [String: ChartContract] = [:]
         for profile in try ChartProfile.catalog() {

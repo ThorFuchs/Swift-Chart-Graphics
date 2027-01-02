@@ -299,3 +299,18 @@ private func labels(_ plan: ChartPlan) -> [Layer.Label] {
     #expect(!accepts("abcd") && !accepts("a\n") && !accepts("a\nb") && !accepts(""))
     #expect(throws: ChartIssue.self) { try SchemaValidator.validate([1, 2, 3], ["type": "array", "maxItems": 2], path: "/") }
 }
+
+/// The first chart may belong to a task that is cancelled while the catalogue is read.
+@Test func aCancelledFirstReadIsRepeated() async throws {
+    let value = LoadedOnce { () throws -> Int in
+        try Task.checkCancellation()
+        return 7
+    }
+    let first = Task {
+        while !Task.isCancelled { await Task.yield() }
+        return try value.get()
+    }
+    first.cancel()
+    await #expect(throws: CancellationError.self) { try await first.value }
+    #expect(try value.get() == 7)
+}
